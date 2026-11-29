@@ -36,11 +36,11 @@
       "announceTry": "Experimentar",
       "feedbackTitle": "Vocês falaram, e nós ouvimos.",
       "feedbackBody": "Muitos de vocês nos disseram que o rosto trocado não se parecia o bastante com a foto. Lemos cada comentário. O Neo é nossa primeira resposta, e seguimos trabalhando na qualidade de todos os nossos modelos de vídeo: continuem nos contando o que veem.",
-      "pageTitle": "Neo: nosso primeiro modelo de vídeo por difusão para troca de rosto",
-      "pageDescription": "O Neo redesenha o rosto a partir da sua foto em cada quadro, para que a troca de rosto em vídeo se pareça com a pessoa escolhida. Agora na Melhor qualidade, pelo mesmo preço."
+      "pageTitle": "Neo: modelo de difusão para troca de rosto em vídeo",
+      "pageDescription": "O Neo redesenha o rosto a partir da sua foto em cada quadro, e o vídeo fica parecido com a pessoa escolhida. Agora na Melhor qualidade, pelo mesmo preço."
     },
-    "title": "Face swap em vídeo com IA online, grátis para testar: troque um rosto ou uma cabeça e mantenha o som",
-    "description": "Face swap em vídeo online: envie um vídeo e a foto de um rosto, e só a pessoa que você escolher recebe o novo rosto ou a cabeça inteira. Todos os outros e o som original ficam como foram filmados. {grant} créditos grátis no cadastro permitem testar um clipe curto primeiro.",
+    "title": "Face swap em vídeo com IA: troque o rosto ou a cabeça",
+    "description": "Envie um vídeo e a foto de um rosto: só a pessoa escolhida recebe o novo rosto ou a cabeça inteira, e o som original continua. {grant} créditos grátis no cadastro.",
     "keywords": [
       "trocar rosto em vídeo com IA",
       "face swap em vídeo online",
@@ -275,8 +275,8 @@
     }
   },
   "faceStudio": {
-    "title": "Troca de rosto grátis em fotos de grupo, online: até {max} rostos",
-    "description": "Grátis para começar: 1 troca de rosto grátis por dia, mais {grant} créditos no cadastro para mais {swaps}. Troque até {max} rostos numa foto, ou a cabeça inteira, e mantenha o cabelo, as mãos, os óculos e as joias que passam pelo rosto. Sem marca d'água nas fotos grátis e sem assinatura.",
+    "title": "Troca de rosto grátis em fotos de grupo: até {max} rostos",
+    "description": "1 troca de rosto grátis por dia e {grant} créditos no cadastro. Até {max} rostos numa foto, ou a cabeça inteira. Fotos grátis sem marca d'água e sem assinatura.",
     "kicker": "Ferramenta online · no navegador",
     "h1": "Troque todos os rostos. Mantenha todo o resto.",
     "lead": "Troque até {max} rostos numa foto, ou a cabeça inteira, e escolha o que fica do original: o cabelo sobre um olho, uma mão no rosto, óculos, um piercing no nariz. Toda conta com login tem 1 troca de rosto grátis por dia. As fotos grátis não têm marca d'água: até 1536 px com uma pequena marca nanopocket.ai num canto; uma recarga dá a resolução total sem ela.",
@@ -351,7 +351,7 @@
   },
   "imageEdit": {
     "title": "SpotEdit: retoque de fotos com IA em resolução total",
-    "description": "Retoque uma foto descrevendo a mudança. Ela volta em tamanho total, até 49 MP, e cada pixel fora da edição é idêntico ao original. {grant} créditos grátis no cadastro.",
+    "description": "Retoque uma foto descrevendo a mudança. Ela volta em tamanho total, até 49 MP, e cada pixel fora da edição fica idêntico. {grant} créditos grátis no cadastro.",
     "kicker": "Ferramenta online · no navegador",
     "h1": "Retoque em resolução total. Só muda o ponto que você indicar.",
     "lead": "Envie uma foto e diga o que deve mudar: remover uma pessoa ou um objeto, substituir algo ou alterar o texto de uma placa. Sua foto volta no tamanho original, e tudo fora da edição é idêntico ao arquivo enviado.",
@@ -428,8 +428,8 @@
     "english": "Versão em inglês"
   },
   "headswap": {
-    "metaTitle": "Troca de cabeça com IA online, grátis para começar: {name}",
-    "metaDescription": "Troque a cabeça inteira em um retrato ou em uma foto de grupo: rosto, cabelo e formato da cabeça vêm da nova cabeça, e o corpo, a pose e todas as outras pessoas ficam exatamente como estavam. Até {max} variações de cada vez. {grant} créditos grátis no cadastro rendem {free} trocas de cabeça.",
+    "metaTitle": "Troca de cabeça com IA online: {name}",
+    "metaDescription": "Troque a cabeça inteira num retrato ou foto de grupo: rosto, cabelo e formato mudam; corpo, pose e outras pessoas ficam iguais. {grant} créditos grátis no cadastro.",
     "tagline": "Estrelando: você.",
     "kicker": "Um original NanoPocket",
     "heroLine": "Coloque qualquer cabeça em qualquer foto, retrato ou grupo. O rosto novo, o cabelo novo, a mesma cena.",
@@ -555,8 +555,8 @@
     }
   },
   "pro": {
-    "title": "Nano FaceStudio Pro: troca de rosto e edição facial local para Windows e Mac",
-    "description": "Troca de rosto, troca de rosto em lote, edição com máscara, edição de expressões, restauração facial, ampliação, ajuste de luz e corte em um só app para desktop, para Windows e Mac com Apple Silicon. Roda no seu próprio computador, com licença de pagamento único, e suas fotos nunca são enviadas.",
+    "title": "Nano FaceStudio Pro: troca de rosto local para Windows e Mac",
+    "description": "Troca de rosto e em lote, edição com máscara e de expressões, restauração e ampliação para Windows e Mac. Roda no seu computador; nenhuma foto é enviada.",
     "kicker": "App para desktop",
     "h1": "O rosto inteiro, em um só estúdio, na sua própria GPU",
     "lead": "Sete ferramentas em um app para desktop: troca de rosto, edição com máscara, edição de expressões, Face Vivid, ampliação, ajuste de luz e corte. Tudo roda no seu computador, então suas fotos nunca são enviadas e não há cobrança por imagem.",
@@ -649,7 +649,7 @@
   },
   "pricing": {
     "title": "Preços: apps grátis e créditos pagos por uso",
-    "description": "Apps para desktop grátis, ferramentas online pagas por uso em créditos e licenças Pro de pagamento único. Troca de rosto a partir de {face} créditos por rosto, edição de foto a {edit} créditos. Sem assinatura.",
+    "description": "Apps grátis para desktop, ferramentas online pagas por uso em créditos e licenças Pro de pagamento único. Troca de rosto desde {face} créditos. Sem assinatura.",
     "kicker": "Preços",
     "h1": "Quanto custa o NanoPocket",
     "lead": "Três formas de pagar, e nenhuma é assinatura. Os apps para desktop grátis não custam nada. As ferramentas online são pagas por uso, a partir de um saldo de créditos, em que 100 créditos equivalem a um dólar americano, e o preço aparece antes de você começar. Os apps Pro para desktop têm licença de pagamento único.",
@@ -708,7 +708,7 @@
   },
   "faceswap": {
     "title": "Nano FaceSwap: troca de rosto local e grátis para Windows",
-    "description": "Troca de rosto grátis para desktop, em fotos e vídeos, na sua própria GPU NVIDIA. Sem cobrança por minuto ou por quadro, e nada é enviado. Sem limite de uso e sem marca d'água, até 4K.",
+    "description": "Troca de rosto grátis para desktop, em fotos e vídeos, na sua GPU NVIDIA. Sem limite de uso, sem marca d'água, até 4K, e nada é enviado.",
     "kicker": "App grátis para desktop",
     "h1": "Troca de rosto grátis no seu próprio computador",
     "lead": "Troque um rosto ou vários, em fotos e em vídeos, com um só app para desktop para Windows. Ele é grátis com uma chave de licença, não tem cobrança por minuto nem por quadro e nunca envia seus arquivos.",
@@ -844,7 +844,7 @@
   },
   "imagetryon": {
     "title": "Nano ImageTryon: provador virtual local e grátis para Windows",
-    "description": "Provador virtual grátis para desktop, na sua própria GPU NVIDIA: coloque uma peça de roupa de qualquer foto em uma pessoa, mantendo o corpo, a pose e a iluminação. Nada é enviado.",
+    "description": "Provador virtual grátis para desktop, na sua GPU NVIDIA: vista numa pessoa uma peça de roupa de qualquer foto, mantendo corpo, pose e luz. Nada é enviado.",
     "kicker": "App grátis para desktop",
     "h1": "Experimente roupas a partir de uma foto, no seu próprio computador",
     "lead": "Pegue uma peça de uma foto de catálogo, de uma peça estendida ou de moda de rua e coloque em uma pessoa em outra foto, com um app grátis para desktop para Windows. O corpo, a pose e a iluminação continuam como estavam, e nada é enviado.",

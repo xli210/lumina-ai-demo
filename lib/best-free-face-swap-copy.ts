@@ -222,8 +222,8 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
     consent: "Swap a face only if you have the right to use it.",
   },
   "pt-BR": {
-    title: "Melhores sites e apps de troca de rosto grátis (2026): limites grátis comparados",
-    description: `Magic Hour, Remaker, PixNova, Vidnoz, NanoPocket e o app grátis e ilimitado dela para Windows lado a lado: trocas grátis, cadastro, marca d'água, resolução e quantos rostos, segundo as páginas de cada site (lidas em 28/11/2026).`,
+    title: "Troca de rosto grátis: melhores sites e apps comparados (2026)",
+    description: `Magic Hour, Remaker, PixNova, Vidnoz e NanoPocket comparados: trocas grátis, cadastro, marca d'água, resolução e rostos, segundo cada site (28/11/2026).`,
     h1: "Melhores sites e apps para trocar rosto grátis: o que cada um dá de graça",
     answer: `Depende do que "grátis" precisa significar para você. Para trocas ilimitadas, sem marca d'água e sem pagar nada, em fotos e vídeos, o app grátis para Windows Nano FaceSwap, da NanoPocket, não tem limite por dia nem de duração; ele precisa de uma conta grátis para a chave de licença e de uma placa NVIDIA com 6 GB ou mais. Para algumas trocas rápidas de foto sem conta e sem marca d'água, o Magic Hour (5 trocas de foto por dia) e o Remaker são os mais simples. Para uma troca de rosto em foto grátis todo dia com uma conta gratuita, a NanoPocket dá 1 por dia sem marca d'água (até ${FREE_PHOTO_MAX_SIDE} px, com uma pequena marca nanopocket.ai num canto). Para vídeo grátis em HD, troca da cabeça inteira com o cabelo ou foto em grupo com até ${FACESTUDIO_MAX_FACES} rostos, a NanoPocket também dá ${SIGNUP_GRANT_CREDITS} créditos grátis no cadastro, que valem em vídeo 1080p ou 4K, com marca d'água nos vídeos e trocas de cabeça grátis até a primeira recarga. Todos os números abaixo vêm das páginas de cada site, lidas em 28/11/2026.`,
     cta: "Testar a NanoPocket grátis",

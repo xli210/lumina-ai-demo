@@ -7,7 +7,7 @@ import { PT_GUIDES } from "@/lib/pt-guides";
 
 const TITLE = "Guias de troca de cabeça e troca de rosto com IA";
 const DESCRIPTION =
-  "Guias da NanoPocket em português: como trocar a cabeça inteira (com o cabelo) em uma foto, como fazer uma troca de cabeça em vídeo e quando usar a troca de cabeça ou a troca de rosto. Com os passos, os créditos, os limites e a marca d'água explicados.";
+  "Guias em português: trocar a cabeça inteira em uma foto, troca de cabeça em vídeo e quando usar troca de cabeça ou de rosto. Passos, créditos e limites.";
 
 export const metadata: Metadata = {
   title: TITLE,

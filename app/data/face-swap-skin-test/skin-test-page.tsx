@@ -27,14 +27,14 @@ export function skinTestMetadata(locale: SkinTestLocale): Metadata {
   const c = SKIN_TEST_COPY[locale];
   const path = pathFor(locale);
   return {
-    title: { absolute: `${c.title} | NanoPocket` },
+    title: { absolute: `${c.metaTitle ?? c.title} | NanoPocket` },
     description: c.description,
     keywords: c.keywords,
     alternates: { canonical: path, languages: hreflangAlternates(BASE, SKIN_TEST_PATH, TRANSLATED_PAGES[SKIN_TEST_PATH]) },
     openGraph: {
       type: "article",
       url: `${BASE}${path}`,
-      title: c.title,
+      title: c.metaTitle ?? c.title,
       description: c.description,
       locale: locale.replace("-", "_"),
       images: [{ url: `${MEDIA}/p2_headswap_pro.webp`, width: 600, height: 533, alt: c.ogAlt }],

@@ -160,9 +160,9 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
     more: "More detail: video head swap modes compared on /video-head-swap, and how diffusion differs from a GAN in the blog post on diffusion head swap.",
   },
   "pt-BR": {
-    title: "Troca de cabeça com IA online: cabeça inteira com cabelo, em foto e vídeo",
+    title: "Troca de cabeça com IA: cabeça inteira com cabelo",
     keywords: ["troca de cabeça ia", "trocar cabeça online", "troca de cabeça com cabelo", "troca de cabeça em vídeo", "trocar cabeça em foto"],
-    description: `Troque a cabeça inteira, rosto, cabelo e formato da cabeça, numa foto ou num vídeo, no navegador. ${HEADSWAP_PRO_NAME} para fotos, Headswap Best e Fast para vídeo. Teste grátis com ${SIGNUP_GRANT_CREDITS} créditos, em resolução original ou 1080p/4K.`,
+    description: `Troque a cabeça inteira (rosto, cabelo e formato) em foto ou vídeo: ${HEADSWAP_PRO_NAME} para fotos, Headswap Best e Fast para vídeo. ${SIGNUP_GRANT_CREDITS} créditos grátis.`,
     h1: "Troca de cabeça com IA online: a cabeça inteira, com o cabelo, em fotos e vídeos",
     answer: `A troca de cabeça substitui a cabeça inteira de uma pessoa (rosto, cabelo e formato da cabeça) pela de uma foto de referência, enquanto o corpo, a roupa, o fundo e as outras pessoas continuam como estavam. A troca de rosto muda só o rosto e mantém o cabelo original. A NanoPocket faz troca de cabeça no navegador para fotos (${HEADSWAP_PRO_NAME} e o modo cabeça do ${FACE_STUDIO_NAME}) e para vídeo (Headswap Best e Headswap Fast no ${FACESTUDIO_V_NAME}). Todos são modelos de difusão. Uma conta nova recebe ${SIGNUP_GRANT_CREDITS} créditos grátis, o suficiente para ${PRO_FREE} trocas de cabeça em foto na resolução original ou uma troca de cabeça em vídeo de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos em 1080p ou 4K.`,
     cta: "Testar a troca de cabeça grátis",

@@ -26,6 +26,8 @@ export interface PtGuide {
   /** Same as the English guide's slug under /blog. */
   slug: string;
   title: string;
+  /** A shorter <title> when `title` (also the page's H1) is over Bing's 70 characters with " | NanoPocket". */
+  metaTitle?: string;
   description: string;
   date: string;
   keywords: string[];
@@ -42,9 +44,10 @@ const FACE_VIDEO_FREE = FACESTUDIO_V_MAX_SECONDS.free;
 export const PT_GUIDES: PtGuide[] = [
   {
     slug: "how-to-head-swap-a-photo-online",
+    metaTitle: "Como trocar a cabeça inteira com o cabelo numa foto",
     title: "Como trocar a cabeça inteira, com o cabelo, em uma foto online",
     description:
-      "Guia passo a passo para trocar a cabeça em uma foto com IA: o que enviar, como escolher uma pessoa em uma foto em grupo, o que deixa o resultado natural e quantos créditos custa.",
+      "Passo a passo para trocar a cabeça em uma foto com IA: o que enviar, como escolher uma pessoa numa foto em grupo, dicas de resultado natural e créditos.",
     date: DATE,
     keywords: [
       "trocar cabeça em foto",
@@ -112,9 +115,10 @@ Todas as ferramentas de troca de cabeça, para foto e vídeo, estão em [/pt-BR/
   },
   {
     slug: "how-to-do-a-video-head-swap",
+    metaTitle: "Como fazer troca de cabeça em vídeo: Best ou Fast",
     title: "Como fazer uma troca de cabeça em vídeo: duração do clipe, Headswap Best ou Fast e créditos",
     description:
-      "Como substituir a cabeça inteira, com o cabelo, em um vídeo: como preparar o clipe, como escolher entre Headswap Best e Fast, a duração máxima, quantos créditos custa e o que fazer se der errado.",
+      "Como trocar a cabeça inteira, com o cabelo, em um vídeo: preparar o clipe, Headswap Best ou Fast, duração máxima, créditos e o que fazer se der errado.",
     date: DATE,
     keywords: [
       "troca de cabeça em vídeo",
@@ -186,7 +190,7 @@ O estúdio pede essa confirmação antes de cada vídeo. Não publique a troca d
     slug: "head-swap-vs-face-swap-which-to-use",
     title: "Troca de cabeça ou troca de rosto: qual usar?",
     description:
-      "A troca de rosto muda o rosto e mantém o cabelo; a troca de cabeça muda o rosto, o cabelo e o formato da cabeça. Como escolher entre as duas em fotos e vídeos, com os limites e os créditos de cada uma.",
+      "A troca de rosto muda o rosto e mantém o cabelo; a de cabeça muda rosto, cabelo e formato. Como escolher entre elas em fotos e vídeos, com limites e créditos.",
     date: DATE,
     keywords: [
       "troca de cabeça ou troca de rosto",

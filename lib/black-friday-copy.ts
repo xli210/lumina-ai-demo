@@ -606,7 +606,7 @@ const es: BlackFridayCopy = {
 const ptBR: BlackFridayCopy = {
   pageTitle: "Black Friday na NanoPocket: ofertas até 24 de dezembro",
   pageDescription:
-    "Um mês de ofertas de Black Friday: Nano FaceStudio Pro 1.2 com troca em lote e versão para Mac, o lançamento do Nano FaceStudio V Pro, até 30% de desconto em pacotes de créditos e 30% de desconto nos outros apps para desktop.",
+    "Black Friday até 24/12: Nano FaceStudio Pro 1.2 com lote e versão Mac, lançamento do V Pro, até 30% off em créditos e 30% off nos outros apps para desktop.",
   kicker: "Black Friday · um mês",
   heading: "A Black Friday dura um mês inteiro",
   intro:

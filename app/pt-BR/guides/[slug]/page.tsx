@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
   const url = `https://nanopocket.ai/pt-BR/guides/${guide.slug}`;
   return {
-    title: guide.title,
+    title: guide.metaTitle ?? guide.title,
     description: guide.description,
     keywords: guide.keywords,
     alternates: {
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       url,
-      title: guide.title,
+      title: guide.metaTitle ?? guide.title,
       description: guide.description,
       publishedTime: guide.date,
       locale: "pt_BR",

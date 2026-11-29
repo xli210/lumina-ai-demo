@@ -18,6 +18,8 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
 
 export interface SkinTestCopy {
   title: string;
+  /** A shorter <title> when `title` (also the H1) is over Bing's 70 characters with " | NanoPocket". */
+  metaTitle?: string;
   description: string;
   keywords: string[];
   ogAlt: string;
@@ -197,8 +199,9 @@ const en: SkinTestCopy = {
 
 const ptBR: SkinTestCopy = {
   title: "Teste de pele em troca de rosto: qual IA mantém a textura real da pele?",
+  metaTitle: "Qual IA de troca de rosto mantém a textura real da pele?",
   description:
-    "Passamos os mesmos rostos gerados por IA e os mesmos clipes de banco de imagens pelo Nano HeadSwap Pro, pelo Neo, pelo FaceFusion, pelo roop e pelas ferramentas grátis da Magic Hour, e medimos quanto detalhe fino de pele cada resultado manteve. Arquivos em tamanho real, método e limites incluídos.",
+    "Mesmos rostos e clipes no Nano HeadSwap Pro, Neo, FaceFusion, roop e Magic Hour grátis: medimos quanto detalhe de pele cada um manteve. Método incluído.",
   keywords: [
     "troca de rosto realista",
     "face swap realista",
