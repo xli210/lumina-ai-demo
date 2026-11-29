@@ -157,6 +157,11 @@ function buildLlmsTxt(): string {
       "Four Chinese guides for video face swap: how to do it step by step, how to choose a tool, why swaps break on hands in front of the face and profile turns, and local versus online face swap. Each pairs with an English guide of the same slug under /blog.",
     ),
     bullet(
+      "/pt-BR/guides",
+      "Guias em português (Brazilian Portuguese guides)",
+      "Three head swap guides in Brazilian Portuguese: how to swap a whole head, hair included, in a photo; how to do a video head swap (Headswap Best vs Fast, clip length, credits); and head swap vs face swap. Each pairs with the English guide of the same slug under /blog.",
+    ),
+    bullet(
       "/pricing",
       "NanoPocket pricing",
       `What everything costs, from the code that charges it: online tools paid per use in credits (face swap from ${FACE_SWAP_CREDITS} credits a face, photo edit from ${IMAGE_EDIT_PRICE_CREDITS} credits, video priced before it starts), credit packs, free credits and the watermark rule, free desktop apps and one-time licences. No subscription.`,

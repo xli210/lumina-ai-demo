@@ -27,6 +27,22 @@ const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: s
  * index page is not enough, a link from every page is (the three footer guides above were fetched within hours of
  * going in). The posts are English only, so the row shows on English pages only.
  */
+/**
+ * Brazilian Portuguese pages, linked from every English and Portuguese page. ChatGPT's indexer fetched the
+ * Portuguese pages 8 times in November 2026 (never /pt-BR/head-swap or the pt-BR guides): it reaches a localized
+ * page only through the language switcher of the same page, so a Portuguese-only page needs a link from the pages it
+ * does crawl. The English footer links above got /head-swap crawled within two days the same way.
+ */
+const FOOTER_PT_PAGES: { href: string; label: string }[] = [
+  { href: "/pt-BR/face-swap", label: "Troca de rosto online" },
+  { href: "/pt-BR/head-swap", label: "Troca de cabeça com IA" },
+  { href: "/pt-BR/best-free-face-swap", label: "Face swap grátis: comparativo" },
+  { href: "/pt-BR/guides/how-to-head-swap-a-photo-online", label: "Trocar a cabeça em uma foto" },
+  { href: "/pt-BR/guides/how-to-do-a-video-head-swap", label: "Troca de cabeça em vídeo" },
+  { href: "/pt-BR/guides/head-swap-vs-face-swap-which-to-use", label: "Troca de cabeça ou de rosto?" },
+  { href: "/pt-BR/data/face-swap-skin-test", label: "Teste de textura de pele" },
+];
+
 const FOOTER_GUIDES: { href: string; label: string }[] = [
   { href: "/blog/how-to-head-swap-a-photo-online", label: "How to swap a whole head in a photo" },
   { href: "/blog/how-to-do-a-video-head-swap", label: "How to do a video head swap" },
@@ -243,6 +259,25 @@ export function Footer() {
         <nav aria-label="Guides" className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
           <span className="text-xs font-medium text-muted-foreground">Guides:</span>
           {FOOTER_GUIDES.map((g) => (
+            <Link
+              key={g.href}
+              href={g.href}
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {g.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {(isEnglish || locale === "pt-BR") && (
+        <nav
+          aria-label="Em português"
+          lang="pt-BR"
+          className={`mx-auto ${isEnglish ? "mt-4" : "mt-8"} flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start`}
+        >
+          <span className="text-xs font-medium text-muted-foreground">Em português:</span>
+          {FOOTER_PT_PAGES.map((g) => (
             <Link
               key={g.href}
               href={g.href}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { ZH_GUIDES, zhGuideFor } from "@/lib/zh-guides";
+import { PT_GUIDES, ptGuideFor } from "@/lib/pt-guides";
 import { appReleases } from "@/lib/release-data";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH, videoExamplePath } from "@/lib/video-examples";
@@ -25,8 +26,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
     // A guide with a Chinese counterpart points at it, and the counterpart points back.
-    ...(zhGuideFor(post.slug)
-      ? { alternates: { languages: { en: `${BASE}/blog/${post.slug}`, "zh-CN": `${BASE}/zh-CN/guides/${post.slug}` } } }
+    ...(zhGuideFor(post.slug) || ptGuideFor(post.slug)
+      ? {
+          alternates: {
+            languages: {
+              en: `${BASE}/blog/${post.slug}`,
+              ...(zhGuideFor(post.slug) ? { "zh-CN": `${BASE}/zh-CN/guides/${post.slug}` } : {}),
+              ...(ptGuideFor(post.slug) ? { "pt-BR": `${BASE}/pt-BR/guides/${post.slug}` } : {}),
+            },
+          },
+        }
       : {}),
   }));
   const zhGuideEntries = [
@@ -39,6 +48,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(g.english === false
         ? {}
         : { alternates: { languages: { en: `${BASE}/blog/${g.slug}`, "zh-CN": `${BASE}/zh-CN/guides/${g.slug}` } } }),
+    })),
+  ];
+
+  const ptGuideEntries = [
+    { url: `${BASE}/pt-BR/guides`, lastModified: new Date("2026-11-29"), changeFrequency: "weekly" as const, priority: 0.8 },
+    ...PT_GUIDES.map((g) => ({
+      url: `${BASE}/pt-BR/guides/${g.slug}`,
+      lastModified: new Date(g.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+      alternates: { languages: { en: `${BASE}/blog/${g.slug}`, "pt-BR": `${BASE}/pt-BR/guides/${g.slug}` } },
     })),
   ];
 
@@ -113,6 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: new Date(Math.max(...BLOG_POSTS.map((p) => new Date(p.date).getTime()))), changeFrequency: "weekly", priority: 0.8 },
     ...blogEntries,
     ...zhGuideEntries,
+    ...ptGuideEntries,
     ...releaseNoteEntries,
     // 10 SEO product landings
     { url: `${BASE}/apps/nanoface-vivid`, lastModified: new Date("2026-06-02"), changeFrequency: "weekly", priority: 0.9 },

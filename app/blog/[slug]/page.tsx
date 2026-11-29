@@ -6,6 +6,7 @@ import { Navbar } from "../../components/navbar";
 import { Footer } from "../../components/footer";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { zhGuideFor } from "@/lib/zh-guides";
+import { ptGuideFor } from "@/lib/pt-guides";
 import { renderMarkdown } from "../../components/markdown-content";
 
 interface Props {
@@ -26,8 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.keywords,
     alternates: {
       canonical: `/blog/${post.slug}`,
-      ...(zhGuideFor(post.slug)
-        ? { languages: { en: `https://nanopocket.ai/blog/${post.slug}`, "zh-CN": `https://nanopocket.ai/zh-CN/guides/${post.slug}` } }
+      // A guide with a Chinese or Portuguese counterpart points at it, and the counterpart points back.
+      ...(zhGuideFor(post.slug) || ptGuideFor(post.slug)
+        ? {
+            languages: {
+              en: `https://nanopocket.ai/blog/${post.slug}`,
+              ...(zhGuideFor(post.slug) ? { "zh-CN": `https://nanopocket.ai/zh-CN/guides/${post.slug}` } : {}),
+              ...(ptGuideFor(post.slug) ? { "pt-BR": `https://nanopocket.ai/pt-BR/guides/${post.slug}` } : {}),
+            },
+          }
         : {}),
     },
     openGraph: {

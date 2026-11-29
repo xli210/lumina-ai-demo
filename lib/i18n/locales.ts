@@ -159,6 +159,8 @@ const ENGLISH_COUNTERPART: Array<[RegExp, string]> = [
 
 /** Pages that exist only in Chinese, outside app/[locale] (app/zh-CN). */
 const ZH_ONLY = /^\/(faq|guides)(\/|$)/;
+/** Brazilian Portuguese guides (app/pt-BR/guides, lib/pt-guides.ts): pages of their own, not translations of a /guides page. */
+const PT_ONLY = /^\/guides(\/|$)/;
 
 /**
  * Where an address with a language prefix goes when that language has no such page: the English page it
@@ -173,6 +175,7 @@ export function untranslatedLocaleRedirect(pathname: string): string | null {
   const rest = (m[2] ?? "/").replace(/\/+$/, "") || "/";
   if (rest === "/") return null;
   if (locale === "zh-CN" && ZH_ONLY.test(rest)) return null;
+  if (locale === "pt-BR" && PT_ONLY.test(rest)) return null;
   const translated = Object.entries(TRANSLATED_PAGES).some(
     ([p, locales]) => locales.includes(locale) && p !== "/" && (rest === p || rest.startsWith(`${p}/`)),
   );
