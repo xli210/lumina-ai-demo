@@ -34,7 +34,16 @@ export async function startCheckoutSession(productId: string, invoice = false) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  console.log('[Stripe] User:', user?.id || 'anonymous', user?.email || 'no email')
+  // Signed in only (owner, 2026-11-29). Middleware already sends a signed-out
+  // visitor from /checkout to the login page; this guards the server action,
+  // which can be called directly. Without an account the webhook can only guess
+  // the owner from the payment email, and on 11/28 that guess failed.
+  if (!user) {
+    console.error('[Stripe] Refusing signed-out checkout for product:', productId)
+    throw new Error('Please sign in to buy this app.')
+  }
+
+  console.log('[Stripe] User:', user.id)
 
   const headersList = await headers()
   const cookieStore = await cookies()
@@ -42,7 +51,7 @@ export async function startCheckoutSession(productId: string, invoice = false) {
 
   console.log('[Stripe] Origin for return_url:', origin)
 
-  if (user) await recordFirstTouch(user.id)
+  await recordFirstTouch(user.id)
   const firstTouch = await firstTouchMetadata()
 
   try {
@@ -67,7 +76,7 @@ export async function startCheckoutSession(productId: string, invoice = false) {
       ...(invoice ? invoiceCheckoutParams(product.name, false) : {}),
       metadata: {
         product_id: product.id,
-        ...(user ? { supabase_user_id: user.id } : {}),
+        supabase_user_id: user.id,
         ...firstTouch,
         ...(invoice ? { invoice: '1' } : {}),
       },

@@ -19,6 +19,11 @@ const PROTECTED_PATH_PREFIXES = [
   // ledger routes authenticate themselves and return a JSON 401, while
   // /api/credits/packs is a public price list the pricing page reads.
   '/credits',
+  // App licence checkout (and its success page). Owner, 2026-11-29: an app can
+  // only be bought signed in, so the licence always lands on the buyer's
+  // account. A V Pro bought signed out on 11/28 was stored with no account
+  // because the payment email did not match the one the buyer signs in with.
+  '/checkout',
   // The Nano FaceStudio Online console and its static assets. Note the trailing slash:
   // it covers /face-studio/launch and /face-studio/index.html but NOT the
   // bare /face-studio landing page, which must stay crawlable — an
@@ -104,7 +109,8 @@ function redirectToLogin(request: NextRequest): NextResponse {
   }
   const url = request.nextUrl.clone()
   url.pathname = '/auth/login'
-  url.searchParams.set('next', request.nextUrl.pathname)
+  // Keep the query: /checkout?product=... must come back to the same product.
+  url.searchParams.set('next', request.nextUrl.pathname + request.nextUrl.search)
   return NextResponse.redirect(url)
 }
 
