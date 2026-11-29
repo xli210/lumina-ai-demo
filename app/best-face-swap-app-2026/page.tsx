@@ -18,16 +18,20 @@ import { FREE_ALLOWANCE_SHORT } from "@/lib/face-studio-facts";
 import { Button } from "@/components/ui/button";
 
 const PAGE_URL = "https://nanopocket.ai/best-face-swap-app-2026";
-const LAST_VERIFIED = "2026-05-29";
+/** First published with the April–May tests. */
+const PUBLISHED = "2026-05-29";
+/** Each tool's facts (pricing, platforms, models) re-read on its own site or store listing. The ranking and the
+ *  April–May test results are unchanged. */
+const LAST_VERIFIED = "2026-11-29";
 const TEST_PERIOD = "April–May 2026";
 /** When the page was last edited (our own entry's facts), as distinct from when the ranking was tested. */
-const LAST_EDITED = "2026-11-25";
+const LAST_EDITED = "2026-11-29";
 
 export const metadata: Metadata = {
   // absolute: the "| NanoPocket" suffix would push the title past what Google shows.
-  title: { absolute: "8 Best Face Swap Apps in 2026, Tested: Free, Online & Offline" },
+  title: { absolute: "8 Best Face Swap Apps in 2026, Tested (Updated November)" },
   description:
-    "8 face swap apps tested in April–May 2026, including FaceFusion, Akool, DeepSwap, Reface and Nano Banana: which are free, which handle video and group photos, and which run offline.",
+    "8 face swap apps tested in 2026, prices re-checked in November: FaceFusion, Akool, DeepSwap, Magic Hour, Reface and more. Which are free, do video, run offline.",
   keywords: [
     "best face swap app",
     "best face swap app 2026",
@@ -43,9 +47,9 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "NanoPocket" }],
     type: "article",
     url: PAGE_URL,
-    title: "8 Best Face Swap Apps in 2026, Tested",
+    title: "8 Best Face Swap Apps in 2026, Tested (Updated November)",
     description:
-      "8 face swap apps tested in April–May 2026: which are free, which handle video and group photos, and which run offline.",
+      "8 face swap apps tested in 2026, prices re-checked in November: which are free, which do video, which run offline.",
   },
 };
 
@@ -71,27 +75,27 @@ const TOOLS: Tool[] = [
     name: "NanoPocket (Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online)",
     url: "https://nanopocket.ai/face-studio",
     tagline:
-      "Best for in-browser face, head and video swaps with diffusion-grade fidelity — and the only option here that also offers a fully-local desktop edition.",
+      "Best for in-browser face, head and video swaps, with diffusion models for head swap and video — and the only option here that also offers fully-local desktop editions.",
     bestFor:
-      "Anyone who wants the easiest free online face swap that still uses a state-of-the-art diffusion identity stack, plus an optional desktop edition (Nano FaceStudio Pro 1.0) for users who specifically need zero-cloud processing.",
-    platform: "Browser-first (Nano FaceStudio Online, no install) + optional desktop edition (Nano FaceStudio Pro 1.0: Windows now, macOS to follow)",
+      "Anyone who wants the easiest free online face swap, plus optional desktop editions (Nano FaceStudio Pro for photos, Nano FaceStudio V Pro for video) for users who specifically need zero-cloud processing.",
+    platform: "Browser-first (Nano FaceStudio Online, no install) + optional desktop editions (Nano FaceStudio Pro 1.2: Windows and Apple Silicon Macs; Nano FaceStudio V Pro: Windows with an NVIDIA RTX GPU)",
     pricing: `${DAILY_FREE_FACE_SWAPS} free photo face swap a day for every signed-in account (Nano FaceStudio Online, one face, no watermark) and free credits for new accounts, then prepaid credits that never expire; free desktop apps with no usage limit (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon); one-time license for the Pro desktop apps; no subscription`,
     identityModel:
-      "Diffusion-based identity stack — GAN and diffusion models (stronger identity preservation than GAN-only swappers like inswapper_128)",
-    videoSupport: "Video FaceSwap 2.5 Online (formerly Video FaceSwap Online; official release since October 2026) swaps a face or whole head in an uploaded clip and keeps the original sound; the free local Nano FaceSwap app also swaps video, with no usage limit and no watermark, up to 4K. Nano FaceStudio Pro 1.0 is a photo studio",
+      "GAN and diffusion models: Nano HeadSwap Pro and every video model except Fast are diffusion models (stronger identity preservation than GAN-only swappers like inswapper_128)",
+    videoSupport: "Video FaceSwap 2.5 Online (formerly Video FaceSwap Online; official release since October 2026) swaps a face or whole head in an uploaded clip and keeps the original sound; the free local Nano FaceSwap app also swaps video, with no usage limit and no watermark, up to 4K. Nano FaceStudio V Pro swaps faces in video locally on Windows; Nano FaceStudio Pro is a photo studio",
     privacyPosture: "Cloud (free online demo) / Local (optional desktop)",
     strengths: [
       `In-browser tools — no install, no GPU on the user's device, no subscription; new accounts start with free credits, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day`,
       "GAN and diffusion models — better fidelity than GAN baselines used by most cloud face-swap services",
       "Four single-purpose online tools: photo face swap (up to six faces), photo head swap (Nano HeadSwap Pro, face and hair), video face and head swap, and text-based photo editing",
       "Free Windows app Nano FaceSwap: unlimited photo and video face swaps, no watermark, up to 4K, on the user's own NVIDIA GPU",
-      "Optional desktop edition for users who want zero-cloud processing on their own GPU",
+      "Optional desktop editions for users who want zero-cloud processing on their own GPU",
       "Auditable trust posture: /verify, /privacy, /security, /.well-known/security.txt",
     ],
     weaknesses: [
       "Newer brand — no major-outlet press coverage as of " + LAST_VERIFIED,
-      "Desktop edition is Windows now (macOS to follow) — no native mobile app",
-      "Demo tier runs on NanoPocket-hosted GPUs (volatile, not used for training); fully-local processing requires the desktop edition",
+      "The video desktop edition (Nano FaceStudio V Pro) is Windows-only and needs an NVIDIA RTX GPU — no native mobile app",
+      "Demo tier runs on NanoPocket-hosted GPUs (volatile, not used for training); fully-local processing requires a desktop edition",
     ],
   },
   {
@@ -102,9 +106,9 @@ const TOOLS: Tool[] = [
       "Best open-source choice for technical users who can run a Python CLI.",
     bestFor:
       "Power users with a GPU, ML engineers, and anyone comfortable with conda / pip / git who wants full control of the pipeline.",
-    platform: "Cross-platform CLI + community Web UIs",
+    platform: "Windows, macOS, Linux — built-in browser UI plus a CLI; manual install, or a paid one-click Windows installer",
     pricing: "Free, open-source",
-    identityModel: "InsightFace inswapper_128 (GAN) — same identity backbone as Roop / Rope",
+    identityModel: "14 swapper models; the default is HyperSwap 1a, and InsightFace inswapper_128 (the Roop / Rope backbone) is still offered",
     videoSupport: "Yes — frame-by-frame, with optional temporal smoothing scripts",
     privacyPosture: "Local",
     strengths: [
@@ -115,9 +119,9 @@ const TOOLS: Tool[] = [
     ],
     weaknesses: [
       "GAN-based identity model is weaker on extreme angles, occlusion, and small targets vs diffusion stacks",
-      "Steep setup: Python environment, CUDA, model downloads",
-      "No GUI by default; community GUIs vary in quality and safety",
-      "inswapper_128 weights are non-commercial-research only — license check is on the user",
+      "Manual setup: conda Python environment, git, an accelerator profile and model downloads",
+      "Its own README says installation is not recommended for beginners; the one-click Windows installer costs $20",
+      "Model licences vary (inswapper_128 non-commercial, HyperSwap ResearchRAIL) — the license check is on the user",
     ],
     internalCompare: "/compare/nanopocket-vs-facefusion",
   },
@@ -129,7 +133,7 @@ const TOOLS: Tool[] = [
     bestFor:
       "Marketing teams, ad-tech, video-production studios, and developers integrating face swap into their own apps via API.",
     platform: "Web + REST API",
-    pricing: "Subscription tiers + per-API-call pricing",
+    pricing: "Free plan (watermarked, 720p uploads); paid plans from $12 a month billed yearly; API access from the Pro Max plan",
     identityModel: "Proprietary cloud pipeline (vendor-described)",
     videoSupport: "Yes — talking-head and avatar workflows",
     privacyPosture: "Cloud",
@@ -152,19 +156,19 @@ const TOOLS: Tool[] = [
     tagline: "Best web-based choice if you want one-click swaps without any install.",
     bestFor:
       "Casual creators, social-content workflows, and users who specifically want a web UI rather than a desktop install.",
-    platform: "Web + iOS/Android",
-    pricing: "Free trial + subscription (monthly / yearly)",
+    platform: "Web + Android",
+    pricing: "1-month or 12-month passes ($9.99 / $49.99 on a first order, one-time, no auto-renewal), with monthly credits",
     identityModel: "Cloud GAN-based pipeline (vendor-described)",
     videoSupport: "Yes — short clips on web; mobile has additional limits",
     privacyPosture: "Cloud",
     strengths: [
       "Lowest setup friction — works in a browser",
       "Both image and short-clip video swap available without install",
-      "Mobile companion apps",
+      "Android companion app",
     ],
     weaknesses: [
       "Cloud uploads — every swap leaves the user's device",
-      "Subscription pricing — cost compounds for heavy users",
+      "Paid passes with monthly credits — cost compounds for heavy users",
       "GAN-based identity model — weaker on hard angles vs diffusion stacks",
     ],
     internalCompare: "/compare/nanopocket-vs-deepswap",
@@ -178,7 +182,7 @@ const TOOLS: Tool[] = [
     bestFor:
       "Short-form video creators who already use AI video tools and want face swap as part of the same suite.",
     platform: "Web",
-    pricing: "Subscription tiers + credit packs",
+    pricing: "Free: 5 photo face swaps a day without an account, 3 short watermarked video swaps a day; paid plans from $15 a month billed yearly",
     identityModel: "Cloud pipeline (vendor-described)",
     videoSupport: "Yes — video face swap is a first-class workflow",
     privacyPosture: "Cloud",
@@ -203,7 +207,7 @@ const TOOLS: Tool[] = [
     bestFor:
       "Creators who already use a single AI hub for multiple workflows and want face swap to live next to their image / video / upscaling tools.",
     platform: "Web",
-    pricing: "Credit packs / subscription tiers",
+    pricing: "Pay per use from a prepaid balance (face swap from $0.01 per image or per second of video), $1 free credit for new accounts, no monthly fee",
     identityModel: "Multi-model AI suite — face swap is exposed as one of many cloud workflows",
     videoSupport: "Yes — short-clip video swap available alongside other video AI features",
     privacyPosture: "Cloud",
@@ -215,7 +219,7 @@ const TOOLS: Tool[] = [
     weaknesses: [
       "Cloud-only — every swap is a cloud upload",
       "Face swap is one feature among many; not specialised on identity preservation the way a dedicated swap stack is",
-      "Credit / subscription pricing — cost compounds for heavy users",
+      "Pay-per-use pricing — cost compounds for heavy users",
     ],
     internalCompare: "/compare/nanopocket-vs-wavespeed",
   },
@@ -227,15 +231,15 @@ const TOOLS: Tool[] = [
       "Best mobile-first choice for casual, social-share face swaps and meme videos.",
     bestFor:
       "Casual mobile users, meme creators, and anyone who wants a quick swap from a phone gallery to a social post.",
-    platform: "iOS + Android (web present but not the focus)",
-    pricing: "Free with watermark / paid tier removes watermark and unlocks features",
+    platform: "Android app (100M+ installs) + web app; its iOS listing could not be confirmed on 2026-11-29",
+    pricing: "Free with ads; web plans from $7.58 a month billed yearly ($12.99 monthly) remove watermarks and ads",
     identityModel: "Mobile-tuned GAN pipeline",
     videoSupport: "Yes — short video clips, GIFs",
     privacyPosture: "Cloud",
     strengths: [
       "Massive consumer reach on mobile app stores",
       "Polished casual workflows (swap into a movie clip, GIF, etc.)",
-      "Privacy nutrition labels visible on the App Store",
+      "Data-safety disclosures on its app store listing",
     ],
     weaknesses: [
       "Cloud uploads",
@@ -246,17 +250,17 @@ const TOOLS: Tool[] = [
   },
   {
     rank: 8,
-    name: "Nano Banana (Google Gemini 2.5 Flash Image) and wrapper sites",
+    name: "Nano Banana (Google's Gemini image models) and wrapper sites",
     url: "https://deepmind.google/technologies/gemini/",
     tagline:
       "Best general image-editing model from Google — face swap is a side-use, not the core product.",
     bestFor:
       "Users who want Google's general image-edit / image-gen model directly via Google AI Studio or the Gemini API, or who want to use one of the third-party wrapper sites for casual web swaps.",
-    platform: "Cloud — Google AI Studio, Gemini API, third-party wrapper websites (nanobanana.ai, nano-banana.com, nanobnana, etc.)",
+    platform: "Cloud — the Gemini app, Google AI Studio, the Gemini API, third-party wrapper websites (nanobanana.ai, nano-banana.com, nanobnana, etc.)",
     pricing:
-      "Direct: Gemini API per-token pricing. Wrappers: monthly subscriptions or credit packs.",
+      "Direct: in the Gemini app (free tier with a visible watermark), or the Gemini API per image (Nano Banana 2.1 from $0.0336 at 1K). Wrappers: monthly subscriptions or credit packs.",
     identityModel:
-      "Gemini 2.5 Flash Image — general image-edit / image-gen model. Identity preservation is via prompting and reference-image conditioning, not a specialised face-swap pipeline.",
+      "Nano Banana 2.1, Nano Banana 2 and Nano Banana Pro (the original Gemini 2.5 Flash Image is now legacy) — general image-edit / image-gen models. Identity preservation is via prompting and reference images, not a specialised face-swap pipeline.",
     videoSupport: "Image-edit only — not a video face-swap product.",
     privacyPosture: "Cloud",
     strengths: [
@@ -325,22 +329,22 @@ const FAQS = [
   {
     q: "What is the best face swap app overall in 2026?",
     a:
-      "There is no single best — the right answer depends on platform and privacy needs. Nano FaceStudio Pro 1.0 leads for desktop users who want diffusion-grade fidelity with verifiable local processing. FaceFusion is the strongest open-source choice for technical users. Akool wins for B2B / API workflows. DeepSwap and Magic Hour are stronger for cloud-web users; Reface wins on mobile reach. The methodology section above explains how we weight these factors.",
+      "There is no single best — the right answer depends on platform and privacy needs. Nano FaceStudio Pro (photos) and Nano FaceStudio V Pro (video) lead for desktop users who want verifiable local processing. FaceFusion is the strongest open-source choice for technical users. Akool wins for B2B / API workflows. DeepSwap and Magic Hour are stronger for cloud-web users; Reface wins on mobile reach. The methodology section above explains how we weight these factors.",
   },
   {
     q: "What is the best face swap app for privacy?",
     a:
-      "For privacy specifically, the only categorically-correct answer is a tool that runs locally and lets the user verify it. Among ranked options, Nano FaceStudio Pro 1.0 and FaceFusion are the only fully-local choices. NanoPocket additionally publishes a step-by-step pktmon / Little Snitch verification procedure on its /verify page. Cloud-based tools (DeepSwap, Magic Hour, Reface, Akool) require trust in the vendor's policy rather than local verification.",
+      "For privacy specifically, the only categorically-correct answer is a tool that runs locally and lets the user verify it. Among ranked options, the NanoPocket desktop apps and FaceFusion are the only fully-local choices. NanoPocket additionally publishes a step-by-step pktmon / Little Snitch verification procedure on its /verify page. Cloud-based tools (DeepSwap, Magic Hour, Reface, Akool) require trust in the vendor's policy rather than local verification.",
   },
   {
     q: "What is the best free face swap?",
     a:
-      "For a free, no-install, browser-only swap, NanoPocket's free online tier at /face-swap is the strongest combination of zero install, free pricing, and a diffusion identity stack — every other browser-only competitor (DeepSwap, WaveSpeed AI, Magic Hour, Reface) gates serious use behind a subscription or credit pack and runs a GAN-based identity model. FaceFusion is also free, but requires a Python / CUDA setup and is not browser-based.",
+      `For a free, no-install, browser-only swap: NanoPocket gives every signed-in account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day plus free credits for new accounts at /face-swap; Magic Hour gives 5 free photo face swaps a day without an account; WaveSpeed AI gives new accounts $1 of credit; DeepSwap, Akool and Reface's web app put most use behind a paid plan or pass. FaceFusion is also free, but needs a local install and is not browser-based.`,
   },
   {
     q: "What is the easiest free online face swap that runs in the browser?",
     a:
-      `NanoPocket's /face-swap page is the canonical free browser entry point, and Nano FaceStudio Online at /face-studio is its photo face swap, with ${DAILY_FREE_FACE_SWAPS} free face swap a day and ${FREE_ALLOWANCE_SHORT} for a free NanoPocket account, no install, and no watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark until a first purchase). ${demoAvailabilityEn()} Among other browser tools, DeepSwap is the next-easiest but gates non-trivial use behind a subscription; WaveSpeed AI and Magic Hour bundle face swap inside a broader AI suite that's slightly more navigation overhead.`,
+      `NanoPocket's /face-swap page is the canonical free browser entry point, and Nano FaceStudio Online at /face-studio is its photo face swap, with ${DAILY_FREE_FACE_SWAPS} free face swap a day and ${FREE_ALLOWANCE_SHORT} for a free NanoPocket account, no install, and no watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark until a first purchase). ${demoAvailabilityEn()} Among other browser tools, DeepSwap is the next-easiest but gates non-trivial use behind a paid pass; WaveSpeed AI and Magic Hour bundle face swap inside a broader AI suite that's slightly more navigation overhead.`,
   },
   {
     q: "Is face swap legal?",
@@ -350,7 +354,7 @@ const FAQS = [
   {
     q: "How accurate is identity preservation in 2026?",
     a:
-      "GAN and diffusion models are currently strongest on hard cases (extreme angles, partial occlusion, small targets). GAN baselines like InsightFace inswapper_128 — used by FaceFusion, Roop, Rope — remain very fast and competitive on frontal portraits but lag on harder cases.",
+      "GAN and diffusion models are currently strongest on hard cases (extreme angles, partial occlusion, small targets). GAN baselines like InsightFace inswapper_128 — used by Roop and Rope, and still offered in FaceFusion, whose default is now HyperSwap — remain very fast and competitive on frontal portraits but lag on harder cases.",
   },
   {
     q: "What is the best face swap app for video?",
@@ -360,7 +364,7 @@ const FAQS = [
   {
     q: "Is NanoPocket the same as Nano Banana, NanoBnana, or nanobanana.ai?",
     a:
-      "No. NanoPocket is an independent desktop product company at nanopocket.ai. \"Nano Banana\" is the community nickname for Google's Gemini 2.5 Flash Image model, and websites like nanobanana.ai, nano-banana.com, and nanobnana are independent third-party services that wrap Google's API. NanoPocket has no commercial or technical affiliation with any of them. The full disambiguation is at /compare/nanopocket-vs-nano-banana and /about.",
+      "No. NanoPocket is an independent desktop product company at nanopocket.ai. \"Nano Banana\" is Google's name for its Gemini image models (now Nano Banana 2.1, Nano Banana 2 and Nano Banana Pro; the original was Gemini 2.5 Flash Image), and websites like nanobanana.ai, nano-banana.com, and nanobnana are independent third-party services that wrap Google's API. NanoPocket has no commercial or technical affiliation with any of them. The full disambiguation is at /compare/nanopocket-vs-nano-banana and /about.",
   },
   {
     q: "Why isn't <Tool X> in this list?",
@@ -409,7 +413,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: "Best Face Swap App 2026 — Honest Ranking with Methodology",
   url: PAGE_URL,
-  datePublished: LAST_VERIFIED,
+  datePublished: PUBLISHED,
   dateModified: LAST_EDITED,
   inLanguage: "en",
   isAccessibleForFree: true,
@@ -465,8 +469,8 @@ export default function BestFaceSwapPage() {
           </h1>
           <p className="mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             We ranked seven face-swap tools across seven tiers — local desktop, open-source CLI,
-            B2B API, cloud web, AI video suite, consumer mobile, and Google&apos;s Gemini 2.5
-            Flash Image (Nano Banana). Each is rated on identity fidelity, video support,
+            B2B API, cloud web, AI video suite, consumer mobile, and Google&apos;s Nano Banana
+            image models. Each is rated on identity fidelity, video support,
             platform, pricing, privacy posture, and verifiability, with an explicit methodology
             and a stated conflict-of-interest disclosure.
           </p>
