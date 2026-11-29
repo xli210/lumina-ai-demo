@@ -10,7 +10,7 @@ import {
   FREE_VIDEO_HEAD_SWAP_SECONDS,
   PHOTO_FACE_SWAP_MAX_SIZE,
 } from "@/lib/free-tier";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
  * Three how-to guides for head swap, written 2026-11-28 when /head-swap had become ChatGPT's second landing page
@@ -104,6 +104,7 @@ ${HEADSWAP_PRO_NAME} changes one person per swap. To change several people in on
 ## What it costs
 
 - ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image. The ${SIGNUP_GRANT_CREDITS} free sign-up credits cover ${PRO_FREE} head swaps.
+- The same head in many photos: once an account has bought credits, [Batch](/headswap-pro/batch.html) puts it into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a row, at the same ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per photo.
 - A swap that fails costs nothing.
 - Results from an account that has never bought credits carry a small NanoPocket.ai watermark. Buy credits once and later results are clean, whatever your balance.
 

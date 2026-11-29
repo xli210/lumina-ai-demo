@@ -9,7 +9,7 @@ import {
   FREE_VIDEO_HEAD_SWAP_SECONDS,
   PHOTO_FACE_SWAP_MAX_SIZE,
 } from "@/lib/free-tier";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
  * Brazilian Portuguese versions of the three head swap guides (lib/blog-posts-head-swap-guides.ts), at
@@ -100,6 +100,7 @@ O ${HEADSWAP_PRO_NAME} troca uma pessoa por vez. Para trocar várias pessoas em 
 ## Quanto custa
 
 - ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem. Os ${SIGNUP_GRANT_CREDITS} créditos grátis do cadastro dão para ${PRO_FREE} trocas de cabeça.
+- A mesma cabeça em várias fotos: depois que a conta compra créditos, o [modo em lote](/headswap-pro/batch.html) coloca a cabeça em até ${HEADSWAP_PRO_BATCH_MAX} fotos seguidas, pelos mesmos ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por foto.
 - Uma troca que falha não custa nada.
 - Os resultados de uma conta que nunca comprou créditos levam uma pequena marca d'água da NanoPocket.ai. Compre créditos uma vez e os resultados seguintes saem sem marca d'água, qualquer que seja o seu saldo.
 

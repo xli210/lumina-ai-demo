@@ -12,7 +12,7 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_STUDIO_NAME, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import {
   FREE_VIDEO_HEAD_SWAP_BEST_CREDITS,
   FREE_VIDEO_HEAD_SWAP_FAST_CREDITS,
@@ -21,7 +21,7 @@ import {
 } from "@/lib/free-tier";
 
 export const HEAD_SWAP_PATH = "/head-swap";
-export const HEAD_SWAP_MODIFIED = "2026-11-16";
+export const HEAD_SWAP_MODIFIED = "2026-11-29";
 /** Longest video head swap on an account that has topped up. */
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12;
 
@@ -80,7 +80,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         href: "/headswap-pro",
         kind: "Photo",
         bestFor: "One head in a portrait or a group photo: click the person to change",
-        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run; ${PRO_FREE} free with the sign-up credits`,
+        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run; ${PRO_FREE} free with the sign-up credits; batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at a time, same price per photo (accounts that have bought credits)`,
         output: "The photo's own resolution",
       },
       {
@@ -148,6 +148,10 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         a: `Yes. ${HEADSWAP_PRO_NAME} finds everyone in the photo and you click the person to change; only that head changes. To change several faces in one render, ${FACE_STUDIO_NAME} takes up to ${FACESTUDIO_MAX_FACES} faces in one photo, each with its own reference.`,
       },
       {
+        q: "Can I put the same head into many photos at once?",
+        a: `Yes, with ${HEADSWAP_PRO_NAME} Batch (/headswap-pro/batch.html): one new head goes into up to ${HEADSWAP_PRO_BATCH_MAX} photos, one after another, at the same ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per photo, and a photo that fails costs nothing. Batch is open to accounts that have bought credits at least once; keep the page open until it is done. Every result is saved to My images.`,
+      },
+      {
         q: "How long can a video head swap be?",
         a: `Up to ${VIDEO_HEAD_SWAP_MAX_SECONDS} seconds on an account that has topped up, and ${FREE_VIDEO_HEAD_SWAP_SECONDS} seconds on one that has not. For longer videos, a video face swap runs up to 60 seconds and keeps the original hair.`,
       },
@@ -174,7 +178,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         href: "/headswap-pro",
         kind: "Foto",
         bestFor: "Uma cabeça num retrato ou numa foto em grupo: clique na pessoa que quer mudar",
-        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem, até ${HEADSWAP_PRO_MAX_VARIATIONS} variações por vez; ${PRO_FREE} grátis com os créditos do cadastro`,
+        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem, até ${HEADSWAP_PRO_MAX_VARIATIONS} variações por vez; ${PRO_FREE} grátis com os créditos do cadastro; em lote: uma cabeça em até ${HEADSWAP_PRO_BATCH_MAX} fotos de uma vez, mesmo preço por foto (contas que já compraram créditos)`,
         output: "A resolução original da foto",
       },
       {
@@ -242,6 +246,10 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         a: `Sim. O ${HEADSWAP_PRO_NAME} encontra todas as pessoas da foto e você clica em quem quer mudar; só essa cabeça muda. Para mudar vários rostos de uma vez, o ${FACE_STUDIO_NAME} aceita até ${FACESTUDIO_MAX_FACES} rostos numa foto, cada um com sua referência.`,
       },
       {
+        q: "Dá para colocar a mesma cabeça em várias fotos de uma vez?",
+        a: `Sim, com o modo em lote do ${HEADSWAP_PRO_NAME} (/headswap-pro/batch.html): uma nova cabeça entra em até ${HEADSWAP_PRO_BATCH_MAX} fotos, uma depois da outra, pelos mesmos ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por foto, e uma foto que falhar não custa nada. O lote está disponível para contas que já compraram créditos pelo menos uma vez; deixe a página aberta até o lote terminar. Todos os resultados ficam salvos em Minhas imagens.`,
+      },
+      {
         q: "Qual a duração máxima de uma troca de cabeça em vídeo?",
         a: `Até ${VIDEO_HEAD_SWAP_MAX_SECONDS} segundos numa conta que já recarregou e ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos numa que ainda não. Para vídeos mais longos, a troca de rosto em vídeo vai até 60 segundos e mantém o cabelo original.`,
       },
@@ -268,7 +276,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         href: "/headswap-pro",
         kind: "Foto",
         bestFor: "Una cabeza en un retrato o una foto de grupo: haz clic en la persona que quieres cambiar",
-        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagen, hasta ${HEADSWAP_PRO_MAX_VARIATIONS} variaciones por generación; ${PRO_FREE} gratis con los créditos de registro`,
+        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagen, hasta ${HEADSWAP_PRO_MAX_VARIATIONS} variaciones por generación; ${PRO_FREE} gratis con los créditos de registro; por lotes: una cabeza en hasta ${HEADSWAP_PRO_BATCH_MAX} fotos a la vez, mismo precio por foto (cuentas que han comprado créditos)`,
         output: "La resolución original de la foto",
       },
       {
@@ -336,6 +344,10 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         a: `Sí. ${HEADSWAP_PRO_NAME} encuentra a todas las personas de la foto y haces clic en la que quieres cambiar; solo cambia esa cabeza. Para cambiar varias caras en una sola generación, ${FACE_STUDIO_NAME} admite hasta ${FACESTUDIO_MAX_FACES} caras en una foto, cada una con su propia referencia.`,
       },
       {
+        q: "¿Puedo poner la misma cabeza en muchas fotos a la vez?",
+        a: `Sí, con el modo por lotes de ${HEADSWAP_PRO_NAME} (/headswap-pro/batch.html): una nueva cabeza entra en hasta ${HEADSWAP_PRO_BATCH_MAX} fotos, una tras otra, a los mismos ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por foto, y una foto que falla no cuesta nada. Está disponible para cuentas que han comprado créditos al menos una vez; deja la página abierta hasta que termine el lote. Todos los resultados se guardan en Mis imágenes.`,
+      },
+      {
         q: "¿Cuánto puede durar un cambio de cabeza en vídeo?",
         a: `Hasta ${VIDEO_HEAD_SWAP_MAX_SECONDS} segundos si tu cuenta ya ha hecho alguna recarga, y ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos si todavía no. Para vídeos más largos, el cambio de cara en vídeo llega hasta 60 segundos y mantiene el pelo original.`,
       },
@@ -362,7 +374,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         href: "/headswap-pro",
         kind: "Foto",
         bestFor: "Ein Kopf im Porträt oder Gruppenfoto: Klicke auf die Person, die du ändern willst",
-        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} Credits pro Bild, bis zu ${HEADSWAP_PRO_MAX_VARIATIONS} Varianten pro Durchgang; ${PRO_FREE} gratis mit den Credits zur Anmeldung`,
+        price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} Credits pro Bild, bis zu ${HEADSWAP_PRO_MAX_VARIATIONS} Varianten pro Durchgang; ${PRO_FREE} gratis mit den Credits zur Anmeldung; im Stapel: ein Kopf in bis zu ${HEADSWAP_PRO_BATCH_MAX} Fotos auf einmal, gleicher Preis pro Foto (Konten, die Credits gekauft haben)`,
         output: "Die Originalauflösung des Fotos",
       },
       {
@@ -430,6 +442,10 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         a: `Ja. ${HEADSWAP_PRO_NAME} findet alle Personen auf dem Foto, und du klickst auf die Person, die du ändern willst; nur dieser Kopf ändert sich. Um mehrere Gesichter in einem Durchgang zu ändern, verarbeitet ${FACE_STUDIO_NAME} bis zu ${FACESTUDIO_MAX_FACES} Gesichter pro Foto, jedes mit eigener Referenz.`,
       },
       {
+        q: "Kann ich denselben Kopf auf einmal in viele Fotos setzen?",
+        a: `Ja, mit dem Stapelmodus von ${HEADSWAP_PRO_NAME} (/headswap-pro/batch.html): Ein neuer Kopf kommt nacheinander in bis zu ${HEADSWAP_PRO_BATCH_MAX} Fotos, zu denselben ${HEADSWAP_PRO_CREDITS_PER_IMAGE} Credits pro Foto, und ein Foto, das fehlschlägt, kostet nichts. Er steht Konten offen, die mindestens einmal Credits gekauft haben; lass die Seite offen, bis der Stapel fertig ist. Alle Ergebnisse landen unter Meine Bilder.`,
+      },
+      {
         q: "Wie lang darf ein Kopftausch im Video sein?",
         a: `Bis zu ${VIDEO_HEAD_SWAP_MAX_SECONDS} Sekunden bei einem Konto, das schon einmal Credits aufgeladen hat, sonst ${FREE_VIDEO_HEAD_SWAP_SECONDS} Sekunden. Für längere Videos gibt es den Video-Face-Swap: bis zu 60 Sekunden, die Originalhaare bleiben erhalten.`,
       },
@@ -456,7 +472,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         href: "/headswap-pro",
         kind: "写真",
         bestFor: "ポートレートや集合写真の一人だけを入れ替え（対象の人をクリック）",
-        price: `1枚 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} クレジット、1回で最大 ${HEADSWAP_PRO_MAX_VARIATIONS} パターン。登録時のクレジットで ${PRO_FREE} 枚無料`,
+        price: `1枚 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} クレジット、1回で最大 ${HEADSWAP_PRO_MAX_VARIATIONS} パターン。登録時のクレジットで ${PRO_FREE} 枚無料。バッチなら同じ頭を一度に最大 ${HEADSWAP_PRO_BATCH_MAX} 枚へ、1枚あたり同じ料金（クレジット購入済みのアカウント）`,
         output: "元の写真の解像度のまま",
       },
       {
@@ -522,6 +538,10 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       {
         q: "集合写真の中の一人だけ頭を入れ替えられますか？",
         a: `はい。${HEADSWAP_PRO_NAME} が写真に写る全員を検出するので、入れ替えたい人をクリックするだけです。変わるのはその人の頭だけです。複数の顔を1回で変えたいときは、${FACE_STUDIO_NAME} なら1枚の写真で最大 ${FACESTUDIO_MAX_FACES} 人まで、それぞれ別の参照写真で入れ替えられます。`,
+      },
+      {
+        q: "同じ頭をたくさんの写真にまとめて入れられますか？",
+        a: `はい。${HEADSWAP_PRO_NAME} のバッチ（/headswap-pro/batch.html）で、ひとつの新しい頭を最大${HEADSWAP_PRO_BATCH_MAX}枚の写真に1枚ずつ順番に入れられます。1枚あたり${HEADSWAP_PRO_CREDITS_PER_IMAGE}クレジットのままで、失敗した写真は無料です。一度でもクレジットを購入したアカウントで使えます。終わるまでページを開いたままにしてください。結果はすべて「マイ画像」に保存されます。`,
       },
       {
         q: "動画のヘッドスワップは何秒までできますか？",

@@ -24,7 +24,7 @@ import {
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { facestudioProPrice } from "@/lib/facestudio-pro-price";
 import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import {
   IMAGEEDIT_CREDITS_PER_EDIT,
   IMAGEEDIT_MAX_MP,
@@ -69,6 +69,7 @@ const HEADSWAP_PRO_POINTS = [
   "The whole head: face, hair and head shape",
   "Group photos: click the one person to swap",
   `Up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations in one run`,
+  `Batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos (accounts that have bought credits)`,
   "Full resolution; one top-up removes the watermark",
 ];
 

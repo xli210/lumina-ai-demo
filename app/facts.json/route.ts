@@ -14,7 +14,7 @@ import {
 } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES, FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, FREE_TOPUP_CREDITS, memberFaceSwapPriceOn } from "@/lib/facestudio";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_MIN_CREDITS, FACESTUDIO_V_MODES, FACESTUDIO_V_PRICE_LINE } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_NAME, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_NAME, HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
@@ -166,6 +166,13 @@ function buildFacts() {
         model_type: "diffusion",
         price_credits_per_image: HEADSWAP_PRO_CREDITS_PER_IMAGE,
         max_variations_per_job: HEADSWAP_PRO_MAX_VARIATIONS,
+        batch: {
+          url: `${BASE}/headswap-pro/batch.html`,
+          does: "One new head into many photos, one photo after another.",
+          max_photos: HEADSWAP_PRO_BATCH_MAX,
+          price_credits_per_photo: HEADSWAP_PRO_CREDITS_PER_IMAGE,
+          open_to: "accounts that have bought credits at least once",
+        },
       },
       {
         name: FACE_STUDIO_NAME,

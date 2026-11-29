@@ -22,7 +22,7 @@ import {
   FREE_PHOTO_MAX_SIDE,
 } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
  * One page that states what NanoPocket costs. Every figure is read from the code
@@ -181,7 +181,7 @@ export default function PricingPage() {
                   <td className={td}>
                     {HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image delivered.
                   </td>
-                  <td className={td}>Swaps the whole head: face, hair and head shape. Up to {HEADSWAP_PRO_MAX_VARIATIONS} variations a run; each costs the same, and a failed swap costs nothing.</td>
+                  <td className={td}>Swaps the whole head: face, hair and head shape. Up to {HEADSWAP_PRO_MAX_VARIATIONS} variations a run; each costs the same, and a failed swap costs nothing. <Link href="/headswap-pro/batch.html" className={textLink}>Batch</Link>: one head into up to {HEADSWAP_PRO_BATCH_MAX} photos at a time, at the same price per photo, for accounts that have bought credits.</td>
                 </tr>
                 <tr className="border-b border-border">
                   <td className={td}><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link></td>

@@ -9,7 +9,7 @@ import { useScrolledPast } from "./use-scrolled-past";
 import { trackEvent } from "@/lib/analytics";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 
 /**
@@ -60,7 +60,7 @@ const NEW_TOOLS = [
     icon: UserRoundCog,
     name: HEADSWAP_PRO_NAME,
     badge: "New",
-    what: "Put any head in any photo, group photos too.",
+    what: `Put any head in any photo, group photos too. Batch: up to ${HEADSWAP_PRO_BATCH_MAX} photos at once.`,
   },
 ];
 

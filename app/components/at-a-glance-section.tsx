@@ -11,7 +11,7 @@ import {
 } from "@/lib/face-studio-facts";
 import { FREE_TOPUP_CREDITS } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { IMAGEEDIT_CREDITS_PER_EDIT, IMAGEEDIT_NAME } from "@/lib/imageedit";
 
@@ -33,7 +33,7 @@ const TOOLS = [
   {
     name: HEADSWAP_PRO_NAME,
     href: "/headswap-pro",
-    what: "Photo head swap. Puts a whole new head, face and hair, into a photo. Pick one person in a group photo; works at steep angles.",
+    what: `Photo head swap. Puts a whole new head, face and hair, into a photo. Pick one person in a group photo; works at steep angles. Batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at a time, for accounts that have bought credits.`,
     price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image`,
   },
   {
