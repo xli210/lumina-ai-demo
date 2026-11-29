@@ -674,7 +674,8 @@ function todo() { return S.items.filter((x) => x.state === "ready" || x.state ==
 function update() {
   const pending = S.items.filter((x) => ["reading", "uploading", "finding"].includes(x.state)).length;
   const n = todo().length;
-  const ready = !S.running && S.paid !== false && S.headKey && n > 0 && $("rightsOk").checked;
+  // not while photos are still being checked: an early press would swap only the ready ones and leave the rest waiting
+  const ready = !S.running && S.paid !== false && S.headKey && n > 0 && !pending && $("rightsOk").checked;
   $("go").disabled = !ready && !S.running;
   $("go").classList.toggle("processing", S.running);
   $("goLabel").innerHTML = S.running ? `<span class="spinner"></span> Swapping…` : (n === 1 ? `Swap 1 photo · ${PRICE} credits` : n ? `Swap ${n} photos · ${PRICE * n} credits` : "Swap all");
