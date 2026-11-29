@@ -535,7 +535,7 @@ function PaidTable({ summary }: { summary: LicenseSummary }) {
                 <span className="text-foreground">
                   {p.display_name || (
                     <span className="italic text-muted-foreground">
-                      deleted account
+                      {p.user_id ? "deleted account" : "bought signed out, no account"}
                     </span>
                   )}
                 </span>
@@ -545,7 +545,7 @@ function PaidTable({ summary }: { summary: LicenseSummary }) {
                   </span>
                 )}
                 <span className="mt-0.5 block font-mono text-[11px] text-muted-foreground">
-                  {p.user_id.slice(0, 8)}
+                  {p.user_id ? p.user_id.slice(0, 8) : "no account linked"}
                 </span>
               </td>
               <td className="px-5 py-3 text-muted-foreground">
@@ -606,12 +606,12 @@ function TrialTable({ summary }: { summary: LicenseSummary }) {
                   <span className="text-foreground">
                     {t.display_name || (
                       <span className="italic text-muted-foreground">
-                        deleted account
+                        {t.user_id ? "deleted account" : "bought signed out, no account"}
                       </span>
                     )}
                   </span>
                   <span className="mt-0.5 block font-mono text-[11px] text-muted-foreground">
-                    {t.user_id.slice(0, 8)}
+                    {t.user_id ? t.user_id.slice(0, 8) : "no account linked"}
                   </span>
                 </td>
                 <td className="px-5 py-3 text-muted-foreground">

@@ -247,12 +247,29 @@ async function handleLicenseCheckout(
   if (metadataUserId) {
     userId = metadataUserId;
   } else if (customerEmail) {
-    // Fallback: scan users by email (slower, only if metadata missing)
-    const { data } = await supabase.auth.admin.listUsers();
-    const match = data?.users?.find((u) => u.email === customerEmail);
-    if (match) userId = match.id;
+    // Fallback for a checkout started signed out: find the account by the
+    // email the buyer typed into Stripe. listUsers() returns one page (50 by
+    // default), so page through all of them. Until 2026-11-29 only the first
+    // page was read, and a paid V Pro licence bought signed out by an account
+    // from October was stored with no user_id: the buyer could not see the key
+    // and /admin/licenses crashed on the null.
+    const wanted = customerEmail.trim().toLowerCase();
+    for (let page = 1; page <= 50 && !userId; page++) {
+      const { data, error } = await supabase.auth.admin.listUsers({
+        page,
+        perPage: 1000,
+      });
+      if (error) {
+        console.error("Webhook: listUsers failed during email lookup:", error.message);
+        break;
+      }
+      const users = data?.users ?? [];
+      const match = users.find((u) => u.email?.trim().toLowerCase() === wanted);
+      if (match) userId = match.id;
+      if (users.length < 1000) break;
+    }
     console.warn(
-      "Webhook: supabase_user_id missing from metadata, fell back to email scan"
+      `Webhook: supabase_user_id missing from metadata, email lookup ${userId ? "matched" : "found no account"}`
     );
   }
 

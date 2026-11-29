@@ -72,7 +72,8 @@ export interface LicenseProductRow {
 export interface PaidLicenseRow {
   license_key: string;
   product_id: string;
-  user_id: string;
+  /** Null when the buyer checked out signed out and no account matched. */
+  user_id: string | null;
   display_name: string | null;
   stripe_payment_intent_id: string;
   is_revoked: boolean | null;
@@ -82,7 +83,7 @@ export interface PaidLicenseRow {
 export interface OpenTrialRow {
   license_key: string;
   product_id: string;
-  user_id: string;
+  user_id: string | null;
   display_name: string | null;
   trial_ends_at: string;
   created_at: string;
