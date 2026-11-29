@@ -211,7 +211,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 </style>
 <style>
 /* batch page only */
-.batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
+.batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
 .bcard { position: relative; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .bcard .frame { display: block; }
 .bcard .frame img { max-height: 220px; width: 100%; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,.03); }
@@ -321,7 +321,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
       </div>
     </section>
     <div class="batch-sum" id="sum"></div>
-    <div style="text-align:center"><button class="btn-line" id="zip" hidden>Download all (.zip)</button></div>
+    <div style="text-align:center"><button class="btn-line" id="zip" hidden>Download all</button></div>
   </section>
 </main>
 
@@ -672,13 +672,14 @@ function update() {
   const ready = !S.running && S.headKey && n > 0 && $("rightsOk").checked;
   $("go").disabled = !ready && !S.running;
   $("go").classList.toggle("processing", S.running);
-  $("goLabel").innerHTML = S.running ? `<span class="spinner"></span> Swapping…` : `Swap ${n || ""} photo${n === 1 ? "" : "s"} · ${PRICE * n} credits`;
+  $("goLabel").innerHTML = S.running ? `<span class="spinner"></span> Swapping…` : (n ? `Swap ${n} photo${n === 1 ? "" : "s"} · ${PRICE * n} credits` : "Swap all");
   $("stop").hidden = !S.running;
   $("stop").disabled = S.stopAsked;
   $("hint").textContent = S.running ? "One photo at a time, about 30–40 s each; after a quiet period the GPU needs about a minute to start."
     : !S.head ? "Add the new head." : !S.headKey ? "Uploading the new head…"
     : !S.items.length ? "Add some photos."
     : pending ? `Finding people in ${pending} photo${pending === 1 ? "" : "s"}…` + (n ? ` ${n} ready.` : "")
+    : !n && S.items.some((x) => x.state === "done") ? "All done. Add more photos to swap them with the same head."
     : !n ? "None of these photos can be swapped." : !$("rightsOk").checked ? "Confirm you have the right to use these faces."
     : (typeof S.available === "number" && S.available < PRICE * n) ? `You have ${S.available} credits: enough for ${Math.floor(S.available / PRICE)} of the ${n} photos. The batch stops when they run out.`
     : "Ready.";
@@ -782,39 +783,23 @@ async function runOne(it, k, total) {
   return false;
 }
 
-// ---------- all results in one .zip (JSZip, loaded the first time)
-const JSZIP = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
-let zipLib = null;
-function loadZip() {
-  return zipLib || (zipLib = new Promise((ok, no) => {
-    const s = document.createElement("script"); s.src = JSZIP; s.async = true;
-    s.onload = () => (window.JSZip ? ok() : no(new Error("JSZip did not load")));
-    s.onerror = () => { zipLib = null; no(new Error("JSZip could not be fetched")); };
-    document.head.appendChild(s);
-  }));
-}
+// ---------- all results, one download each
+// The results live in storage on another address that does not let this page read them (CORS), so they cannot be packed
+// into one .zip here. Each download link is served as an attachment, so it saves without leaving the page: one hidden
+// frame per image, a little apart (the browser may ask once to allow several downloads).
 $("zip").onclick = async () => {
   const done = S.items.filter((x) => x.state === "done" && x.results && x.results[0]);
   if (!done.length) return;
   const b = $("zip"); b.disabled = true; const label = b.textContent;
-  try {
-    await loadZip();
-    const zip = new window.JSZip();
-    let i = 0, missed = 0;
-    for (const it of done) {
-      b.textContent = `Packing ${++i} of ${done.length}…`;
-      const r = it.results[0];
-      try {
-        const res = await fetch(abs(r.download_url || r.url));
-        if (!res.ok) throw new Error(String(res.status));
-        zip.file(`nanopocket-head-swap-${String(it.id).padStart(2, "0")}.png`, await res.blob());
-      } catch (e) { missed++; report("zip fetch", e, { job: it.job }); }
-    }
-    const blob = await zip.generateAsync({ type: "blob" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nanopocket-head-swaps.zip";
-    document.body.appendChild(a); a.click(); a.remove();
-    if (missed) showError(`${missed} image${missed === 1 ? "" : "s"} could not be packed: use their own Download buttons.`);
-  } catch (e) { showError("The .zip could not be made here: use each photo's Download button."); report("zip", e); }
+  let i = 0;
+  for (const it of done) {
+    b.textContent = `Downloading ${++i} of ${done.length}…`;
+    const r = it.results[0];
+    const f = document.createElement("iframe"); f.hidden = true; f.src = abs(r.download_url || r.url);
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 60000);
+    await sleep(700);
+  }
   b.textContent = label; b.disabled = false;
 };
 update();
