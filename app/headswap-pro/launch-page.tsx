@@ -111,6 +111,8 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
     },
   ];
 
+  const faq = [...c.faq, { q: c.batch.q, a: c.batch.a }];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -127,7 +129,7 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       inLanguage: locale,
-      mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ];
 
@@ -258,6 +260,22 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
         </div>
       </section>
 
+      {/* 5b. Batch: one head into many photos (public/headswap-pro/batch.html), for accounts that have bought credits */}
+      <section className="border-t border-white/10 px-6 py-24 text-center">
+        <Reveal>
+          <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.5em] text-white/55">{c.batch.kicker}</p>
+          <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+            {c.batch.titleA} <span className="text-white/45">{c.batch.titleB}</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65">{c.batch.body}</p>
+          {open && (
+            <a href="/headswap-pro/batch.html" className="mt-8 inline-block rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-black">
+              {c.batch.cta}
+            </a>
+          )}
+        </Reveal>
+      </section>
+
       {/* 6. How it works */}
       <section className="border-t border-white/10 px-6 py-24">
         <div className="mx-auto max-w-5xl">
@@ -293,7 +311,7 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-10 text-center text-sm font-medium uppercase tracking-[0.4em] text-white/60">{c.faqHeading}</h2>
           <div className="space-y-7">
-            {c.faq.map((f) => (
+            {faq.map((f) => (
               <div key={f.q}>
                 <h3 className="text-base font-semibold text-white">{f.q}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/65">{f.a}</p>

@@ -552,6 +552,15 @@
         "title": "Un corro, visto desde abajo",
         "note": "Una cámara baja que mira hacia arriba a cinco cabezas, todas en un ángulo pronunciado. El hombre de la camisa roja recibe la cabeza nueva con la misma inclinación y la misma sonrisa, y las cuatro personas que lo rodean quedan exactamente como en la toma."
       }
+    },
+    "batch": {
+      "kicker": "Nuevo · Lote",
+      "titleA": "Una cabeza.",
+      "titleB": "Hasta {batch} fotos.",
+      "body": "Sube hasta {batch} fotos y la nueva cabeza entra en cada una, una foto tras otra. Cada una cuesta los mismos {credits} créditos, una que falla no cuesta nada y todos los resultados se guardan en Mis imágenes. Para cuentas que han comprado créditos.",
+      "cta": "Cambiar un lote",
+      "q": "¿Puedo cambiar muchas fotos a la vez?",
+      "a": "Sí. El modo por lotes pone una nueva cabeza en hasta {batch} fotos seguidas, a los mismos {credits} créditos por foto. Está disponible para cuentas que han comprado créditos al menos una vez; deja la página abierta hasta que termine el lote."
     }
   },
   "pro": {

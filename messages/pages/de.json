@@ -552,6 +552,15 @@
         "title": "Eine Gruppe im Kreis, von unten gesehen",
         "note": "Eine tiefe Kamera blickt direkt nach oben auf fünf Köpfe, jeder in einem steilen Winkel. Der Mann im roten Hemd bekommt den neuen Kopf in derselben Neigung und mit demselben Grinsen, und die vier Personen um ihn herum bleiben genau wie aufgenommen."
       }
+    },
+    "batch": {
+      "kicker": "Neu · Stapel",
+      "titleA": "Ein Kopf.",
+      "titleB": "Bis zu {batch} Fotos.",
+      "body": "Lege bis zu {batch} Fotos ab, und der neue Kopf kommt in jedes davon, ein Foto nach dem anderen. Jedes kostet dieselben {credits} Credits, ein fehlgeschlagenes kostet nichts, und alle Ergebnisse landen unter Meine Bilder. Für Konten, die schon Credits gekauft haben.",
+      "cta": "Stapel tauschen",
+      "q": "Kann ich viele Fotos auf einmal tauschen?",
+      "a": "Ja. Der Stapelmodus setzt einen neuen Kopf nacheinander in bis zu {batch} Fotos, zu denselben {credits} Credits pro Foto. Er steht Konten offen, die mindestens einmal Credits gekauft haben; lass die Seite offen, bis der Stapel fertig ist."
     }
   },
   "pro": {

@@ -552,6 +552,15 @@
         "title": "Un cercle de têtes, vu d'en bas",
         "note": "Une caméra basse, dirigée droit vers le haut sur cinq têtes, toutes sous un angle marqué. L'homme à la chemise rouge reçoit la nouvelle tête, avec la même inclinaison et le même sourire, et les quatre personnes autour de lui restent exactement telles que photographiées."
       }
+    },
+    "batch": {
+      "kicker": "Nouveau · Lot",
+      "titleA": "Une tête.",
+      "titleB": "Jusqu’à {batch} photos.",
+      "body": "Déposez jusqu’à {batch} photos et la nouvelle tête entre dans chacune d’elles, une photo après l’autre. Chacune coûte les mêmes {credits} crédits, une photo qui échoue ne coûte rien et tous les résultats sont enregistrés dans Mes images. Pour les comptes qui ont déjà acheté des crédits.",
+      "cta": "Échanger un lot",
+      "q": "Puis-je échanger beaucoup de photos à la fois ?",
+      "a": "Oui. Le mode lot place une nouvelle tête dans jusqu’à {batch} photos à la suite, aux mêmes {credits} crédits par photo. Il est ouvert aux comptes qui ont acheté des crédits au moins une fois ; gardez la page ouverte jusqu’à la fin du lot."
     }
   },
   "pro": {

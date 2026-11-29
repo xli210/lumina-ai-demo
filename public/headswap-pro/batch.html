@@ -242,7 +242,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 <header class="site-header">
   <div class="logo">
     <a href="https://nanopocket.ai/" target="_blank" rel="noopener"><img src="logo.png" alt="NanoPocket.ai" class="logo-img"></a>
-    <h1>Nano HeadSwap Pro <span class="test-tag">Batch · beta</span></h1>
+    <h1>Nano HeadSwap Pro <span class="test-tag">Batch</span></h1>
   </div>
   <p class="site-subtitle">One new head, many photos: every photo gets the same person.
     <a href="/headswap-pro/index.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">One photo at a time</a>
@@ -256,7 +256,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
   </div>
   <div class="info-notice" id="wmNotice" hidden>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-    <span>Free version: results carry a <strong>NanoPocket.ai</strong> watermark. <a id="wmLink" href="/credits?pack=starter" target="_blank" rel="noopener">Buy credits</a> once and every result is watermark-free.</span>
+    <span><span>Batch is for accounts that have bought credits.</span> <span>Buy credits once, then swap up to 20 photos at a time, watermark-free.</span> <a id="wmLink" href="/credits?pack=starter" target="_blank" rel="noopener">Buy credits</a> · <a href="/headswap-pro/index.html">One photo at a time</a></span>
   </div>
 
   <!-- Step 1: the new head -->
@@ -285,7 +285,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
     <div class="v5-step-head">
       <span class="v5-step-num">2</span>
       <h2>The photos</h2>
-      <p>Add up to <span id="maxN">20</span> photos. People are found automatically; in a group photo, click the person to swap.</p>
+      <p>Add up to 20 photos. People are found automatically; in a group photo, click the person to swap.</p>
     </div>
     <div class="upload-zone multi-drop" id="photosDrop" tabindex="0" role="button" aria-label="Add photos">
       <input type="file" id="photosInput" accept="image/*,.heic,.heif" multiple>
@@ -317,7 +317,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
       <div class="v5-progress-card">
         <div class="v5-progress-bar-wrap"><div class="v5-progress-bar" id="bar"></div></div>
         <div class="v5-progress-meta"><span class="desc" id="progDesc">Starting…</span><span id="progTime">0 s</span></div>
-        <p class="v5-progress-leave">Keep this page open until the batch is done. Photos already swapped are in <a href="/my-images" target="_blank" rel="noopener">My images</a>.</p>
+        <p class="v5-progress-leave"><span>Keep this page open until the batch is done.</span> <a href="/my-images" target="_blank" rel="noopener">Photos already swapped are in My images.</a></p>
       </div>
     </section>
     <div class="batch-sum" id="sum"></div>
@@ -349,7 +349,6 @@ const MAX_PHOTOS = 20;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const S = { head: null, headKey: null, items: [], running: false, stopAsked: false, available: null, hold: null, t0: 0 };
 let nextId = 1;
-$("maxN").textContent = MAX_PHOTOS;
 if (window.HS_PRICING_URL) $("wmLink").href = window.HS_PRICING_URL;
 
 // ---------- the calls (as index.html)
@@ -488,7 +487,10 @@ function clearError() { $("errorBox").hidden = true; }
   $("authNotice").hidden = signedIn;
   if (signedIn) {
     try { const b = await (await fetch("/api/credits/balance", { credentials: "include" })).json(); showCredits(b.available); } catch (e) { showCredits(); }
-    try { const e = await apiRetry("/api/entitlement"); $("wmNotice").hidden = !e.watermark; } catch (e) {}
+    // Batch is for accounts that have bought credits: the gateway's answer (watermark = never bought) decides, as for the watermark.
+    try { const e = await apiRetry("/api/entitlement"); S.paid = !e.watermark; } catch (e) { S.paid = null; }
+    $("wmNotice").hidden = S.paid !== false;
+    update();
   } else showCredits();
 })();
 
@@ -581,11 +583,14 @@ async function detect(it) {
       await sleep(1000);
     }
     if (!alive(it)) return;
-    it.photo = d; it.face = d.faces.length ? d.default_face : null;
+    // checked again (its first check expired): keep the person chosen before when the same people are found
+    const keep = it.photo && it.photo.faces.length === d.faces.length ? it.face : null;
+    it.photo = d; it.face = d.faces.length ? (keep ?? d.default_face) : null;
     setItem(it, d.faces.length ? "ready" : "noface");
   } catch (err) {
     if (!alive(it)) return;
-    it.error = err.message; setItem(it, "bad");
+    it.error = err.status === 429 ? "Too many photos checked this hour. Remove this one and add it again later." : err.message;
+    setItem(it, "bad");
   }
   update();
 }
@@ -638,7 +643,7 @@ function setItem(it, state, extra) {
     ready: n === 1 ? "<b>1 person</b> · ready" : `<b>${n} people</b> · swapping <b>${(it.face ?? 0) + 1}</b> (click a face to change)`,
     noface: "No face found: this photo will be skipped.", bad: escapeHtml(it.error || "Could not read this photo."),
     queued: "In line", swapping: escapeHtml(extra || "Swapping…"), done: "Done", failed: escapeHtml(it.error || "Failed: no charge."),
-    skipped: "Not swapped",
+    skipped: "Not swapped", unknown: escapeHtml(it.error || ""),
   }[state];
   st.innerHTML = msg;
   if (state === "noface" || state === "bad" || state === "failed") st.classList.add("err");
@@ -669,22 +674,30 @@ function todo() { return S.items.filter((x) => x.state === "ready" || x.state ==
 function update() {
   const pending = S.items.filter((x) => ["reading", "uploading", "finding"].includes(x.state)).length;
   const n = todo().length;
-  const ready = !S.running && S.headKey && n > 0 && $("rightsOk").checked;
+  const ready = !S.running && S.paid !== false && S.headKey && n > 0 && $("rightsOk").checked;
   $("go").disabled = !ready && !S.running;
   $("go").classList.toggle("processing", S.running);
-  $("goLabel").innerHTML = S.running ? `<span class="spinner"></span> Swapping…` : (n ? `Swap ${n} photo${n === 1 ? "" : "s"} · ${PRICE * n} credits` : "Swap all");
+  $("goLabel").innerHTML = S.running ? `<span class="spinner"></span> Swapping…` : (n === 1 ? `Swap 1 photo · ${PRICE} credits` : n ? `Swap ${n} photos · ${PRICE * n} credits` : "Swap all");
   $("stop").hidden = !S.running;
   $("stop").disabled = S.stopAsked;
   $("hint").textContent = S.running ? "One photo at a time, about 30–40 s each; after a quiet period the GPU needs about a minute to start."
+    : S.paid === false ? "Batch is for accounts that have bought credits."
     : !S.head ? "Add the new head." : !S.headKey ? "Uploading the new head…"
     : !S.items.length ? "Add some photos."
-    : pending ? `Finding people in ${pending} photo${pending === 1 ? "" : "s"}…` + (n ? ` ${n} ready.` : "")
+    : pending ? `Finding people… ${S.items.length - pending} of ${S.items.length} checked.`
     : !n && S.items.some((x) => x.state === "done") ? "All done. Add more photos to swap them with the same head."
     : !n ? "None of these photos can be swapped." : !$("rightsOk").checked ? "Confirm you have the right to use these faces."
     : (typeof S.available === "number" && S.available < PRICE * n) ? `You have ${S.available} credits: enough for ${Math.floor(S.available / PRICE)} of the ${n} photos. The batch stops when they run out.`
     : "Ready.";
   const done = S.items.filter((x) => x.state === "done").length, failed = S.items.filter((x) => x.state === "failed").length;
-  $("sum").textContent = done || failed ? `${done} done` + (failed ? ` · ${failed} failed (not charged)` : "") + (done ? ` · ${done * PRICE} credits` : "") : "";
+  const lost = S.items.filter((x) => x.state === "unknown").length;
+  // pieces of their own, so each is translated on its own (public/i18n/tools.js)
+  const parts = [];
+  if (done || failed || lost) parts.push(`${done} done`);
+  if (failed) parts.push(`${failed} failed (not charged)`);
+  if (lost) parts.push(`${lost} not confirmed (see My images)`);
+  if (done) parts.push(`${done * PRICE} credits`);
+  $("sum").innerHTML = parts.map((x) => `<span>${escapeHtml(x)}</span>`).join(" · ");
   $("zip").hidden = S.running || done < 1;
   S.items.forEach((it) => { if (it.card) it.card.querySelector(".bx").hidden = S.running; });
 }
@@ -711,17 +724,19 @@ $("go").onclick = async () => {
   $("progress").hidden = true;
   update();
 };
-function progress(desc, frac) {
+function progress(k, total, label, frac) {
   $("progress").hidden = false;
-  $("progDesc").textContent = desc;
+  $("progDesc").innerHTML = `<span>${escapeHtml(`Photo ${k} of ${total}`)}</span> · <span>${escapeHtml(label)}</span>`;
   $("progTime").textContent = Math.round((Date.now() - S.t0) / 1000) + " s";
   $("bar").style.width = Math.max(3, Math.round(100 * Math.min(1, frac))) + "%";
 }
+// The connection to a swap was lost for minutes: the GPU goes on without the page and the server settles it, so it may well be made.
+const LOST = "Lost the connection to this swap. If it was made, it is in My images and charged; if not, it costs nothing.";
 // One photo: reserve, start, attach, poll, settle. Returns true when the batch must stop (no credits, signed out).
 async function runOne(it, k, total) {
   const base = (k - 1) / total;
   setItem(it, "swapping", "Reserving credits…"); setBar(it, 0.02);
-  progress(`Photo ${k} of ${total} · reserving credits`, base);
+  progress(k, total, "Reserving credits…", base);
   let hold = null;
   try {
     hold = await site("/api/headswap/hold", { variations: 1 });
@@ -744,6 +759,14 @@ async function runOne(it, k, total) {
     if (err.status === 409) { setItem(it, "queued"); showError(err.message + " The batch stopped: press Swap all again to go on."); return true; }
     // the gateway's hourly limit per connection: stop instead of failing every photo left
     if (err.status === 429) { setItem(it, "queued"); showError("You have reached the hourly limit of swaps. The batch stopped: wait a while, then press Swap all again to go on."); return true; }
+    // the gateway no longer has this photo (kept 3 hours; also lost when it restarts): check it again once, then swap
+    if (err.status === 404 && !it.rechecked) {
+      it.rechecked = true;
+      await detect(it);
+      if (it.state === "ready") return runOne(it, k, total);
+      if (it.state === "noface") { it.error = "No face found any more: not swapped."; setItem(it, "failed"); }
+      return false;
+    }
     it.error = err.message + (err.requestId ? ` (ref ${err.requestId})` : ""); setItem(it, "failed");
     return false;
   }
@@ -754,9 +777,9 @@ async function runOne(it, k, total) {
     try { j = await api(`/api/job/${it.job}`); }
     catch (err) {
       if (err.status === 0 && ++blips <= 40) { await sleep(3000); continue; }
-      it.error = err.message; break;
+      it.error = LOST; break;
     }
-    if (!j || typeof j !== "object" || !j.status) { if (++blips <= 40) { await sleep(2000); continue; } it.error = "Could not read the progress: if it finished, it is in My images."; break; }
+    if (!j || typeof j !== "object" || !j.status) { if (++blips <= 40) { await sleep(2000); continue; } it.error = LOST; break; }
     blips = 0;
     let frac = 0.03, label = "Waiting for the GPU…";
     if (j.status === "running") {
@@ -766,7 +789,7 @@ async function runOne(it, k, total) {
     }
     if (j.status === "queued" || j.status === "running") {
       setItem(it, "swapping", label); setBar(it, frac);
-      progress(`Photo ${k} of ${total} · ${label.replace(/…$/, "")}`, base + frac / total);
+      progress(k, total, label, base + frac / total);
       await sleep(1000); continue;
     }
     if (j.status === "done") {
@@ -779,7 +802,7 @@ async function runOne(it, k, total) {
     await sleep(1000);
   }
   await settle(hold.hold_id); S.hold = null;
-  setItem(it, "failed"); update();
+  setItem(it, it.error === LOST ? "unknown" : "failed"); update();
   return false;
 }
 

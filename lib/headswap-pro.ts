@@ -16,6 +16,8 @@ export const HEADSWAP_PRO_SERVICE = "headswap-pro";
 /** Credits for one delivered image (1 credit = $0.01). */
 export const HEADSWAP_PRO_CREDITS_PER_IMAGE = 20;
 export const HEADSWAP_PRO_MAX_VARIATIONS = 4;
+/** Photos in one batch (public/headswap-pro/batch.html, MAX_PHOTOS, says the same: change both). Batch is for accounts that have bought credits. */
+export const HEADSWAP_PRO_BATCH_MAX = 20;
 export const HEADSWAP_PRO_HOLD_TTL_SECONDS = 60 * 60;
 /** Reservations an account may have open at once: each one is a GPU job. An account that has never bought credits gets one, so a few accounts cannot hold the line. */
 export const HEADSWAP_PRO_MAX_OPEN_FREE = 1;

@@ -1,4 +1,4 @@
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE as CREDITS, HEADSWAP_PRO_MAX_VARIATIONS as MAX, HEADSWAP_PRO_NAME as NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX as BATCH, HEADSWAP_PRO_CREDITS_PER_IMAGE as CREDITS, HEADSWAP_PRO_MAX_VARIATIONS as MAX, HEADSWAP_PRO_NAME as NAME } from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { fillCopy } from "@/lib/i18n/page-copy";
 import de from "@/messages/pages/de.json";
@@ -87,6 +87,8 @@ export interface HsCopy {
   footerEnd: string;
   /** Said on translated pages: the tool's own screens are in English. Empty in English. */
   toolNote: string;
+  /** Batch mode (public/headswap-pro/batch.html): a section after the facts and one more question. */
+  batch: { kicker: string; titleA: string; titleB: string; body: string; cta: string; q: string; a: string };
   compare: CompareLabels;
   examples: { occlusion: Example; studio: Example; fiveFriends: Example; huddle: Example };
 }
@@ -168,6 +170,15 @@ const en: HsCopy = {
   footerDesktop: "desktop apps",
   footerEnd: ".",
   toolNote: "",
+  batch: {
+    kicker: `New · Batch`,
+    titleA: `One head.`,
+    titleB: `Up to ${BATCH} photos.`,
+    body: `Drop in up to ${BATCH} photos and the new head goes into every one of them, one photo after another. Each costs the same ${CREDITS} credits, a failed one costs nothing, and every result is saved to My images. For accounts that have bought credits.`,
+    cta: `Swap a batch`,
+    q: `Can I swap many photos at once?`,
+    a: `Yes. Batch puts one new head into up to ${BATCH} photos in a row, at the same ${CREDITS} credits per photo. It is open to accounts that have bought credits at least once; keep the page open until the batch is done.`,
+  },
   compare: {
     vsEarlier: "vs earlier head swap",
     vsOriginal: "vs original photo",
@@ -277,6 +288,15 @@ const zhCN: HsCopy = {
   footerDesktop: "桌面版软件",
   footerEnd: "。",
   toolNote: "",
+  batch: {
+    kicker: `新功能 · 批量`,
+    titleA: `一个头。`,
+    titleB: `最多 ${BATCH} 张照片。`,
+    body: `一次拖入最多 ${BATCH} 张照片，新头会一张接一张地换进每一张。每张同样 ${CREDITS} 积分，失败不扣费，所有结果都保存在“我的图片”。仅限买过积分的账号使用。`,
+    cta: `批量换头`,
+    q: `可以一次换很多张照片吗？`,
+    a: `可以。批量模式把同一个新头依次换进最多 ${BATCH} 张照片，每张同样 ${CREDITS} 积分。买过一次积分的账号即可使用；批量完成前请保持页面打开。`,
+  },
   compare: {
     vsEarlier: "对比之前的换头",
     vsOriginal: "对比原图",
@@ -386,6 +406,15 @@ const ja: HsCopy = {
   footerDesktop: "デスクトップアプリ",
   footerEnd: "をご覧ください。",
   toolNote: "",
+  batch: {
+    kicker: `新機能 · バッチ`,
+    titleA: `ひとつの頭。`,
+    titleB: `写真は最大${BATCH}枚。`,
+    body: `写真を最大${BATCH}枚まとめて入れると、新しい頭が1枚ずつ順番にすべての写真に入ります。料金は1枚${CREDITS}クレジットのまま、失敗した写真は無料で、結果はすべて「マイ画像」に保存されます。クレジットを購入したことのあるアカウント向けです。`,
+    cta: `バッチで入れ替える`,
+    q: `たくさんの写真を一度に入れ替えられますか？`,
+    a: `はい。バッチでは、ひとつの新しい頭を最大${BATCH}枚の写真に順番に入れます。1枚あたり${CREDITS}クレジットで変わりません。一度でもクレジットを購入したアカウントで使えます。終わるまでページを開いたままにしてください。`,
+  },
   compare: {
     vsEarlier: "以前のヘッドスワップと比較",
     vsOriginal: "元の写真と比較",
@@ -422,7 +451,7 @@ const ja: HsCopy = {
 };
 
 const fromFile = (copy: unknown) =>
-  fillCopy(copy as HsCopy, { name: NAME, credits: CREDITS, max: MAX, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS });
+  fillCopy(copy as HsCopy, { name: NAME, credits: CREDITS, max: MAX, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS, batch: BATCH });
 
 export const HS_COPY: Record<HsLocale, HsCopy> = {
   en,

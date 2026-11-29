@@ -552,6 +552,15 @@
         "title": "Uma roda vista de baixo",
         "note": "Uma câmera baixa olhando direto para cima, para cinco cabeças, todas em ângulo extremo. O homem de camisa vermelha recebe a nova cabeça com a mesma inclinação e o mesmo sorriso, e as quatro pessoas ao redor dele ficam exatamente como foram fotografadas."
       }
+    },
+    "batch": {
+      "kicker": "Novo · Lote",
+      "titleA": "Uma cabeça.",
+      "titleB": "Até {batch} fotos.",
+      "body": "Envie até {batch} fotos e a nova cabeça entra em cada uma delas, uma foto depois da outra. Cada uma custa os mesmos {credits} créditos, uma que falhar não custa nada e todos os resultados ficam salvos em Minhas imagens. Para contas que já compraram créditos.",
+      "cta": "Trocar em lote",
+      "q": "Posso trocar muitas fotos de uma vez?",
+      "a": "Sim. O modo em lote coloca uma nova cabeça em até {batch} fotos seguidas, pelos mesmos {credits} créditos por foto. Está disponível para contas que já compraram créditos pelo menos uma vez; deixe a página aberta até o lote terminar."
     }
   },
   "pro": {
