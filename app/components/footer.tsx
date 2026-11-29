@@ -28,6 +28,32 @@ const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: s
  * going in). The posts are English only, so the row shows on English pages only.
  */
 /**
+ * Every desktop app page and the photo-editing guides, on English pages. ChatGPT's indexer fetched /apps 123 times
+ * from 2026-11-15 to 11-29 but its app pages almost never: Nano FaceStudio V Pro twice, FacialEdit, ImageEdit,
+ * ImageTryon, VideoEnhance and VideoGen not at all, while /apps/nanoface-vivid, linked from this footer, was fetched
+ * 74 times. The SpotEdit guides and /use-cases were not fetched either.
+ */
+const FOOTER_APPS: { href: string; label: string }[] = [
+  { href: "/apps/nano-facestudio-v-pro", label: "FaceStudio V Pro: video face swap app" },
+  { href: "/apps/nano-facestudio-pro", label: "FaceStudio Pro: photo face swap app" },
+  { href: "/apps/nano-faceswap", label: "FaceSwap: free face swap app" },
+  { href: "/apps/nano-facialedit", label: "FacialEdit: free portrait editor" },
+  { href: "/apps/nano-imagetryon", label: "ImageTryon: free virtual try-on" },
+  { href: "/apps/nano-imageedit", label: "ImageEdit: local image generator" },
+  { href: "/apps/nano-imageenh-pro", label: "ImageEnh Pro: image upscaler" },
+  { href: "/apps/nano-videoenhance", label: "VideoEnhance: video upscaler" },
+  { href: "/apps/nano-videogen", label: "VideoGen: local video generator" },
+];
+
+const FOOTER_PHOTO_EDITING: { href: string; label: string }[] = [
+  { href: "/blog/remove-objects-from-photos-with-ai", label: "Remove an object from a photo" },
+  { href: "/blog/replace-objects-in-photos-with-ai", label: "Replace an object in a photo" },
+  { href: "/blog/change-text-in-photos-with-ai", label: "Change the text on a sign" },
+  { href: "/blog/ai-retouching-vs-photoshop", label: "AI retouching vs Photoshop" },
+  { href: "/use-cases", label: "Photo editing use cases" },
+];
+
+/**
  * Brazilian Portuguese pages, linked from every English and Portuguese page. ChatGPT's indexer fetched the
  * Portuguese pages 8 times in November 2026 (never /pt-BR/head-swap or the pt-BR guides): it reaches a localized
  * page only through the language switcher of the same page, so a Portuguese-only page needs a link from the pages it
@@ -268,6 +294,27 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+      )}
+
+      {isEnglish && (
+        <>
+          <nav aria-label="Desktop apps" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
+            <span className="text-xs font-medium text-muted-foreground">Desktop apps:</span>
+            {FOOTER_APPS.map((g) => (
+              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                {g.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Photo editing" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
+            <span className="text-xs font-medium text-muted-foreground">Photo editing:</span>
+            {FOOTER_PHOTO_EDITING.map((g) => (
+              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                {g.label}
+              </Link>
+            ))}
+          </nav>
+        </>
       )}
 
       {(isEnglish || locale === "pt-BR") && (
