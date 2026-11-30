@@ -1077,7 +1077,16 @@
     "Our flagship desktop studio": "Our flagship desktop studio",
     "Local image generator and editor": "Local image generator and editor",
     "Local virtual try-on": "Local virtual try-on",
-    "Free facial editing": "Free facial editing"
+    "Free facial editing": "Free facial editing",
+    "What's new in 1.0.3": "What's new in 1.0.3",
+    "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.": "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.",
+    "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.": "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.",
+    "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.": "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.",
+    "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting": "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting",
+    "Eyes stay sharp and the mouth still follows speech": "Eyes stay sharp and the mouth still follows speech",
+    "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)",
+    "The app does not update itself yet: download 1.0.3 from the download page to get this change": "The app does not update itself yet: download 1.0.3 from the download page to get this change",
+    "Video face swap on your own GPU": "Video face swap on your own GPU"
   },
   "tools": [
     "Best single-face or multi-face swap app.",

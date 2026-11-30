@@ -1048,6 +1048,15 @@
     "Our flagship desktop studio": "대표 데스크톱 스튜디오",
     "Local image generator and editor": "로컬 이미지 생성 및 편집",
     "Local virtual try-on": "로컬 가상 피팅",
-    "Free facial editing": "무료 얼굴 편집"
+    "Free facial editing": "무료 얼굴 편집",
+    "What's new in 1.0.3": "1.0.3 새로운 기능",
+    "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.": "얼굴 교체 결과가 내 사진과 더 닮았습니다. 이전 버전에서는 교체된 얼굴에 원래 인물의 눈, 얼굴형, 피부가 너무 많이 남아, 내 사진 속 인물이 아니라 영상 속 인물처럼 보일 수 있었습니다.",
+    "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.": "1.0.3은 사진 속 인물의 특징을 그대로 유지하고 얼굴 가장자리의 피부 톤만 자연스럽게 섞어, 영상의 조명과 어울리게 합니다. 눈은 선명하게 유지되고 입 모양도 말에 맞춰 움직입니다.",
+    "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.": "업데이트 방법: 이 페이지에서 1.0.3을 다운로드해 현재 버전 위에 설치하세요. 라이선스, 설정, 영상은 그대로 유지되며, 첫 실행 시 작은 업데이트(약 3 MB)만 다운로드합니다. 앱이 아직 자동으로 업데이트되지 않으므로, 이번 개선을 받으려면 1.0.3을 직접 설치해야 합니다.",
+    "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting": "얼굴 교체 결과가 내 사진과 더 닮음: 인물의 특징은 사진에서 가져오고, 얼굴 가장자리의 피부 톤만 섞어 영상의 조명과 맞춥니다",
+    "Eyes stay sharp and the mouth still follows speech": "눈은 선명하게 유지되고 입 모양도 말에 맞춰 움직입니다",
+    "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "현재 버전 위에 설치: 라이선스, 설정, 영상은 그대로 유지되며, 첫 실행 시 작은 업데이트(약 3 MB)만 다운로드합니다",
+    "The app does not update itself yet: download 1.0.3 from the download page to get this change": "앱이 아직 자동으로 업데이트되지 않습니다: 이번 개선을 받으려면 다운로드 페이지에서 1.0.3을 받으세요",
+    "Video face swap on your own GPU": "내 GPU에서 하는 영상 얼굴 교체"
   }
 }

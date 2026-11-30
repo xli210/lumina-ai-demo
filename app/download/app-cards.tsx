@@ -56,6 +56,8 @@ interface AppInfo {
   proPageHref?: string;
   /** Short call-to-action label for the Pro page link, e.g. "What's new in 3.0" */
   proPageLabel?: string;
+  /** What the latest version changed, told on the card itself; each line goes through the page's translations. */
+  whatsNew?: { title: string; paragraphs: string[] };
   platforms: PlatformDownload[];
 }
 
@@ -105,18 +107,26 @@ const apps: AppInfo[] = [
     description:
       "Swap a person's face in a video, enhance it, or lip-sync it, in Fast or Best quality with 1080p or 4K MP4 output and the original sound kept. Everything runs locally on Windows with an NVIDIA RTX GPU; the first start downloads about 14.6 GB.",
     icon: Video,
-    version: "1.0.2",
+    version: "1.0.3",
     gradient: "from-primary to-blue-400",
     shadowColor: "shadow-primary/25",
     badge: "New",
     proPageHref: "/apps/nano-facestudio-v-pro",
     proPageLabel: "See what it does",
+    whatsNew: {
+      title: "What's new in 1.0.3",
+      paragraphs: [
+        "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.",
+        "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.",
+        "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.",
+      ],
+    },
     platforms: [
       {
         platform: "Windows",
         icon: Monitor,
-        fileName: "NanoFaceStudio-V-Pro-Setup-1.0.2.exe",
-        downloadUrl: "/api/downloads/NanoFaceStudio-V-Pro-Setup-1.0.2.exe",
+        fileName: "NanoFaceStudio-V-Pro-Setup-1.0.3.exe",
+        downloadUrl: "/api/downloads/NanoFaceStudio-V-Pro-Setup-1.0.3.exe",
         size: "189.0 MB",
       },
     ],
@@ -489,6 +499,17 @@ export function AppCards({ strings, locale }: { strings: Strings; locale: AppLoc
                       <p className="text-muted-foreground max-w-xl">
                         {t(app.description)}
                       </p>
+                      {app.whatsNew && (
+                        <div className="mt-3 max-w-xl rounded-xl border border-sky-500/30 bg-sky-500/5 p-3 text-sm leading-relaxed text-muted-foreground">
+                          <p className="mb-1 flex items-center gap-1.5 font-semibold text-foreground">
+                            <Sparkles className="h-3.5 w-3.5 text-sky-500" />
+                            {t(app.whatsNew.title)}
+                          </p>
+                          {app.whatsNew.paragraphs.map((p) => (
+                            <p key={p} className="mt-1.5">{t(p)}</p>
+                          ))}
+                        </div>
+                      )}
                       {app.proPageHref && (
                         <Link
                           href={translatedOrEnglish(app.proPageHref, locale)}

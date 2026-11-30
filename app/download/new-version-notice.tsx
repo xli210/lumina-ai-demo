@@ -14,6 +14,7 @@ import { tr, type Strings } from "@/lib/i18n/strings";
 
 /** In the order they should be seen: the flagship first. */
 const FEATURED = [
+  { slug: "nano-facestudio-v-pro", note: "Video face swap on your own GPU" },
   { slug: "nano-facestudio-pro", note: "Our flagship desktop studio" },
   { slug: "nano-imageedit", note: "Local image generator and editor" },
   { slug: "nano-imagetryon", note: "Local virtual try-on" },
@@ -64,7 +65,7 @@ export function NewVersionNotice({ strings }: { strings: Strings }) {
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
                 {c.latest.changes.slice(0, HIGHLIGHTS).map((ch) => (
-                  <li key={ch.text}>{ch.text}</li>
+                  <li key={ch.text}>{tr(strings, ch.text)}</li>
                 ))}
               </ul>
               <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">

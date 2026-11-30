@@ -729,6 +729,15 @@
     "Our flagship desktop studio": "我们的旗舰桌面工作室",
     "Local image generator and editor": "本地图像生成与编辑",
     "Local virtual try-on": "本地虚拟试穿",
-    "Free facial editing": "免费人脸编辑"
+    "Free facial editing": "免费人脸编辑",
+    "What's new in 1.0.3": "1.0.3 版更新内容",
+    "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.": "换脸结果更像你的照片。旧版本换上的脸保留了太多原视频人物的眼睛、脸型和皮肤，结果可能更像视频里的人，而不像你照片里的人。",
+    "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.": "1.0.3 保留你照片里的人物特征，只在脸部边缘融合肤色，让换脸与视频的光线一致。眼睛依然清晰，嘴型仍然跟着说话动。",
+    "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.": "如何更新：在本页下载 1.0.3，直接覆盖安装到当前版本上。你的许可证、设置和视频都会保留，首次启动只下载一个小更新（约 3 MB）。软件暂时还不会自动更新，所以需要你自己安装 1.0.3 才能获得这次改进。",
+    "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting": "换脸结果更像你的照片：人物特征来自你的照片，只在脸部边缘融合肤色，让换脸与视频的光线一致",
+    "Eyes stay sharp and the mouth still follows speech": "眼睛依然清晰，嘴型仍然跟着说话动",
+    "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "直接覆盖安装到当前版本上：许可证、设置和视频都会保留，首次启动只下载一个小更新（约 3 MB）",
+    "The app does not update itself yet: download 1.0.3 from the download page to get this change": "软件暂时还不会自动更新：请在下载页下载 1.0.3 以获得这次改进",
+    "Video face swap on your own GPU": "在你自己的 GPU 上做视频换脸"
   }
 }

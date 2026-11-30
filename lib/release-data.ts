@@ -70,9 +70,27 @@ export const appReleases: AppRelease[] = [
     gradient: "from-primary to-blue-400",
     releases: [
       {
+        version: "1.0.3",
+        date: "November 30, 2026",
+        tag: "Latest",
+        changes: [
+          { type: "improvement", text: "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting" },
+          { type: "improvement", text: "Eyes stay sharp and the mouth still follows speech" },
+          { type: "improvement", text: "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)" },
+          { type: "improvement", text: "The app does not update itself yet: download 1.0.3 from the download page to get this change" },
+        ],
+      },
+      {
+        version: "1.0.2",
+        date: "November 25, 2026",
+        changes: [
+          { type: "improvement", text: "NVIDIA RTX 50-series cards (such as the RTX 5070, 5080 and 5090) now run; 1.0.1 did not support them" },
+          { type: "improvement", text: "Installer and app code-signed by NanoPocket AI LLC" },
+        ],
+      },
+      {
         version: "1.0.1",
         date: "November 23, 2026",
-        tag: "Latest",
         changes: [
           { type: "feature", text: "First public release: video face swap on your own NVIDIA GPU, in Fast or Best quality, output in 1080p or 4K MP4 with the original sound" },
           { type: "feature", text: "Enhance only (no swap), optional lip sync to an audio file, up to 5 photos of the face, and a batch queue of up to 50 videos" },

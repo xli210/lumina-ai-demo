@@ -1048,6 +1048,15 @@
     "Our flagship desktop studio": "Nosso principal estúdio para desktop",
     "Local image generator and editor": "Gerador e editor de imagens local",
     "Local virtual try-on": "Provador virtual local",
-    "Free facial editing": "Edição facial grátis"
+    "Free facial editing": "Edição facial grátis",
+    "What's new in 1.0.3": "Novidades da 1.0.3",
+    "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.": "As trocas de rosto ficam mais parecidas com a sua foto. Nas versões anteriores, o rosto trocado mantinha demais os olhos, o formato do rosto e a pele da pessoa original, então o resultado podia parecer a pessoa do vídeo em vez da pessoa da sua foto.",
+    "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.": "A 1.0.3 mantém a identidade da sua foto e só mistura o tom de pele na borda do rosto, para a troca combinar com a iluminação do vídeo. Os olhos continuam nítidos e a boca continua acompanhando a fala.",
+    "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.": "Como atualizar: baixe a 1.0.3 nesta página e instale por cima da sua versão atual. Sua licença, suas configurações e seus vídeos são mantidos, e a primeira abertura baixa só uma pequena atualização (cerca de 3 MB). O app ainda não se atualiza sozinho, então você precisa instalar a 1.0.3 para receber a mudança.",
+    "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting": "As trocas de rosto ficam mais parecidas com a sua foto: a identidade vem da sua foto, e só o tom de pele na borda do rosto é misturado, para combinar com a iluminação do vídeo",
+    "Eyes stay sharp and the mouth still follows speech": "Os olhos continuam nítidos e a boca continua acompanhando a fala",
+    "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "Instale por cima da sua versão atual: sua licença, suas configurações e seus vídeos são mantidos, e a primeira abertura baixa só uma pequena atualização (cerca de 3 MB)",
+    "The app does not update itself yet: download 1.0.3 from the download page to get this change": "O app ainda não se atualiza sozinho: baixe a 1.0.3 na página de download para receber esta mudança",
+    "Video face swap on your own GPU": "Troca de rosto em vídeo na sua própria GPU"
   }
 }

@@ -42,7 +42,8 @@ import { VProLaunchCountdown } from "./launch-countdown";
 import { BeforeAfterVideo } from "./before-after-video";
 
 /**
- * Nano FaceStudio V Pro 1.0.2: product introduction (English only for now).
+ * Nano FaceStudio V Pro 1.0.3: product introduction (English only for now).
+ * 1.0.3 (2026-11-30): the swapped face keeps the identity from the user's photo; only the skin tone at the edge is blended.
  * 1.0.2 ships a CUDA 12.8 runtime, so RTX 50-series (Blackwell) cards run; 1.0.1 failed on them. No speed is claimed
  * for those cards: only an RTX 4080 SUPER has been measured. The media and screenshots are still from 1.0.1 (MEDIA_VERSION).
  *
@@ -71,7 +72,7 @@ const CHECKOUT_HREF = `/checkout?product=${PRODUCT_ID}`;
 const DOWNLOAD_HREF = `/download#${PRODUCT_ID}`;
 const ONLINE_HREF = "/facestudio-v";
 const BLACK_FRIDAY_HREF = "/black-friday";
-const SOFTWARE_VERSION = "1.0.2";
+const SOFTWARE_VERSION = "1.0.3";
 /** The build the clips and screenshots on this page were made with. */
 const MEDIA_VERSION = "1.0.1";
 
@@ -180,7 +181,11 @@ const faqs = (p: Pricing): { q: string; a: string }[] => [
   },
   {
     q: "Does it work on RTX 50-series (Blackwell) cards?",
-    a: "Yes, from version 1.0.2. Version 1.0.1 did not support them; if you installed 1.0.1, download 1.0.2 from the download page and install it over the old one. Only the AI runtime (about 5.5 GB) is downloaded again.",
+    a: "Yes, from version 1.0.2. Version 1.0.1 did not support them; if you installed 1.0.1, download the current version from the download page and install it over the old one.",
+  },
+  {
+    q: "What changed in version 1.0.3?",
+    a: "Face swaps look more like your photo. Earlier versions kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video. 1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting; eyes stay sharp and the mouth still follows speech. The app does not update itself yet: download 1.0.3 from the download page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB).",
   },
   {
     q: "Does it run on a Mac, an AMD or Intel GPU, or Windows 10?",

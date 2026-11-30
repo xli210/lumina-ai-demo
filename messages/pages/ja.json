@@ -912,6 +912,15 @@
     "Our flagship desktop studio": "当社の主力デスクトップスタジオ",
     "Local image generator and editor": "ローカル画像生成・編集",
     "Local virtual try-on": "ローカルのバーチャル試着",
-    "Free facial editing": "無料の顔編集"
+    "Free facial editing": "無料の顔編集",
+    "What's new in 1.0.3": "1.0.3 の新機能",
+    "Face swaps look more like your photo. In earlier versions the swapped face kept too much of the original person's eyes, face shape and skin, so results could look like the person in the video rather than the person in your photo.": "顔の入れ替え結果が、あなたの写真により近くなりました。以前のバージョンでは、入れ替えた顔に元の人物の目、顔の形、肌が残りすぎ、写真の人物ではなく動画の人物に見えることがありました。",
+    "1.0.3 keeps the identity from your photo and only blends the skin tone at the edge of the face, so the swap matches the video's lighting. Eyes stay sharp and the mouth still follows speech.": "1.0.3 では写真の人物の特徴をそのまま保ち、顔の輪郭部分だけ肌の色をなじませるため、動画の照明に合った仕上がりになります。目はくっきりしたまま、口の動きも話し声に合わせて動きます。",
+    "How to update: download 1.0.3 from this page and install it over your current version. Your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB). The app does not update itself yet, so you need to install 1.0.3 yourself to get the change.": "アップデート方法：このページから 1.0.3 をダウンロードし、今のバージョンに上書きインストールしてください。ライセンス、設定、動画はそのまま残り、初回起動時は小さな更新（約 3 MB）だけをダウンロードします。アプリはまだ自動更新されないため、この改善を受けるには 1.0.3 をご自身でインストールする必要があります。",
+    "Face swaps look more like your photo: the identity comes from your photo, and only the skin tone at the edge of the face is blended, so the swap matches the video's lighting": "顔の入れ替え結果が写真により近く：人物の特徴は写真から取り、顔の輪郭部分だけ肌の色をなじませて動画の照明に合わせます",
+    "Eyes stay sharp and the mouth still follows speech": "目はくっきりしたまま、口の動きも話し声に合わせて動きます",
+    "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "今のバージョンに上書きインストール：ライセンス、設定、動画はそのまま残り、初回起動時は小さな更新（約 3 MB）だけをダウンロードします",
+    "The app does not update itself yet: download 1.0.3 from the download page to get this change": "アプリはまだ自動更新されません：この改善を受けるにはダウンロードページから 1.0.3 を入手してください",
+    "Video face swap on your own GPU": "自分の GPU で動画の顔入れ替え"
   }
 }
