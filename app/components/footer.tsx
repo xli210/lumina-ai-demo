@@ -78,6 +78,104 @@ const FOOTER_GUIDES: { href: string; label: string }[] = [
   { href: "/blog/free-ai-face-swap-no-watermark-what-is-free", label: "What free face swap really includes" },
 ];
 
+/**
+ * Every other language's main pages, on every page. ChatGPT's indexer fetched no /es, /de, /ja, /fr, /ko or /zh-CN
+ * page from 2026-11-29 to 12-01 while it fetched each footer-linked /pt-BR page 31-33 times (ai_fetches): it reaches
+ * a localized page only through a plain link from a page it already crawls, not through hreflang or the language
+ * switcher. pt-BR has its own row above on English pages, so it is left out of this one there.
+ */
+type LocaleRow = { locale: AppLocale; links: { href: string; label: string }[] };
+
+const OTHER_LANGUAGES_LABEL: Record<AppLocale, string> = {
+  en: "Other languages",
+  "zh-CN": "其他语言",
+  ja: "他の言語",
+  ko: "다른 언어",
+  es: "Otros idiomas",
+  "pt-BR": "Outros idiomas",
+  de: "Andere Sprachen",
+  fr: "Autres langues",
+};
+
+const FOOTER_LOCALE_ROWS: LocaleRow[] = [
+  {
+    locale: "es",
+    links: [
+      { href: "/es", label: "Español" },
+      { href: "/es/face-swap", label: "Cambio de cara en fotos" },
+      { href: "/es/head-swap", label: "Cambio de cabeza" },
+      { href: "/es/headswap-pro", label: "HeadSwap Pro" },
+      { href: "/es/facestudio-v", label: "Face swap en vídeo" },
+    ],
+  },
+  {
+    locale: "de",
+    links: [
+      { href: "/de", label: "Deutsch" },
+      { href: "/de/face-swap", label: "Foto-Face-Swap" },
+      { href: "/de/head-swap", label: "Kopftausch" },
+      { href: "/de/headswap-pro", label: "HeadSwap Pro" },
+      { href: "/de/facestudio-v", label: "Video-Face-Swap" },
+    ],
+  },
+  {
+    locale: "fr",
+    links: [
+      { href: "/fr", label: "Français" },
+      { href: "/fr/face-swap", label: "Face swap photo" },
+      { href: "/fr/headswap-pro", label: "Échange de tête photo" },
+      { href: "/fr/facestudio-v", label: "Face swap vidéo" },
+    ],
+  },
+  {
+    locale: "ja",
+    links: [
+      { href: "/ja", label: "日本語" },
+      { href: "/ja/face-swap", label: "写真の顔入れ替え" },
+      { href: "/ja/head-swap", label: "ヘッドスワップ" },
+      { href: "/ja/headswap-pro", label: "HeadSwap Pro" },
+      { href: "/ja/facestudio-v", label: "動画の顔入れ替え" },
+    ],
+  },
+  {
+    locale: "ko",
+    links: [
+      { href: "/ko", label: "한국어" },
+      { href: "/ko/face-swap", label: "사진 얼굴 바꾸기" },
+      { href: "/ko/headswap-pro", label: "사진 헤드 스왑" },
+      { href: "/ko/facestudio-v", label: "동영상 얼굴 바꾸기" },
+    ],
+  },
+  {
+    locale: "zh-CN",
+    links: [
+      { href: "/zh-CN", label: "中文" },
+      { href: "/zh-CN/face-swap", label: "照片换脸" },
+      { href: "/zh-CN/headswap-pro", label: "照片换头" },
+      { href: "/zh-CN/facestudio-v", label: "视频换脸" },
+    ],
+  },
+  {
+    locale: "pt-BR",
+    links: [
+      { href: "/pt-BR", label: "Português" },
+      { href: "/pt-BR/face-swap", label: "Troca de rosto online" },
+      { href: "/pt-BR/head-swap", label: "Troca de cabeça com IA" },
+      { href: "/pt-BR/facestudio-v", label: "Troca de rosto em vídeo" },
+    ],
+  },
+  {
+    locale: "en",
+    links: [
+      { href: "/", label: "English" },
+      { href: "/face-swap", label: "Face swap online" },
+      { href: "/head-swap", label: "Head swap" },
+      { href: "/facestudio-v", label: "Video face swap" },
+    ],
+  },
+];
+
+
 export function Footer() {
   const t = useTranslations("Ui.footer");
   const locale = useLocale() as AppLocale;
@@ -335,6 +433,26 @@ export function Footer() {
           ))}
         </nav>
       )}
+
+      <nav
+        aria-label={OTHER_LANGUAGES_LABEL[locale] ?? OTHER_LANGUAGES_LABEL.en}
+        className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 md:justify-start"
+      >
+        <span className="text-xs font-medium text-muted-foreground">{OTHER_LANGUAGES_LABEL[locale] ?? OTHER_LANGUAGES_LABEL.en}:</span>
+        {FOOTER_LOCALE_ROWS.filter((r) => r.locale !== locale && !(isEnglish && r.locale === "pt-BR")).map((r) => (
+          <span key={r.locale} lang={r.locale} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {r.links.map((g, k) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className={`text-xs transition-colors hover:text-foreground ${k === 0 ? "font-medium text-foreground/80" : "text-muted-foreground"}`}
+              >
+                {g.label}
+              </Link>
+            ))}
+          </span>
+        ))}
+      </nav>
 
       <div className="mx-auto max-w-7xl border-t border-border mt-8 pt-8 px-6">
         <details className="group">
