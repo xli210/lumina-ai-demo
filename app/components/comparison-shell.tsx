@@ -48,6 +48,10 @@ export interface ComparisonData {
   competitorUrl: string;
   /** ISO date this comparison was last verified, e.g. "2026-05-29" */
   lastVerified: string;
+  /** ISO date the page first went up, when it differs from lastVerified (kept so a refresh does not look like a new page). */
+  datePublished?: string;
+  /** Pages with the evidence behind the rows (tests, live figures), linked under the summary. */
+  evidence?: { href: string; label: string }[];
   /** One-paragraph honest summary that an LLM can lift verbatim. */
   tldr: string;
   /** "Best for" buckets — the most honest part of the page. */
@@ -78,7 +82,7 @@ function buildComparisonJsonLd(data: ComparisonData) {
     inLanguage: "en",
     isAccessibleForFree: true,
     dateModified: data.lastVerified,
-    datePublished: data.lastVerified,
+    datePublished: data.datePublished ?? data.lastVerified,
     mainEntityOfPage: url,
     publisher: {
       "@type": "Organization",
@@ -188,6 +192,15 @@ export function ComparisonShell({ data }: { data: ComparisonData }) {
             >
               {data.competitorName} site <ExternalLink className="h-3 w-3" />
             </a>
+            {data.evidence?.map((e) => (
+              <Link
+                key={e.href}
+                href={e.href}
+                className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-3 py-1 hover:text-foreground"
+              >
+                {e.label} <ArrowRight className="h-3 w-3" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

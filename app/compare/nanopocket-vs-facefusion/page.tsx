@@ -1,18 +1,34 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import {
+  NP_DIFFUSION,
+  NP_ENTRY_PRICE,
+  NP_FREE_TIER,
+  NP_HEAD_SWAP,
+  NP_LOCAL_OPTION,
+  NP_NUM,
+  NP_PRICING_MODEL,
+  NP_VIDEO_LIMITS,
+  SKIN_TEST,
+} from "@/lib/compare-facts";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-facefusion";
 
+/**
+ * FaceFusion facts read on 2026-12-01 from facefusion.io and github.com/facefusion/facefusion/releases (3.9.2,
+ * 2026-10-26). Our skin test (2026-11-25) ran FaceFusion 3.3.2 with HyperSwap 1b 256 in a community Hugging Face Space;
+ * the page says so wherever the figures appear.
+ */
 export const metadata: Metadata = {
   title: "NanoPocket vs FaceFusion — Honest 2026 Comparison",
   description:
-    "Nano FaceStudio Pro 1.0 (diffusion stack, GUI, local) vs FaceFusion (open-source GAN CLI). Identity fidelity, install friction, license, video, and verifiability compared dimension by dimension.",
+    "NanoPocket vs FaceFusion, checked December 2026: skin detail measured on the same photos, whole-head swap vs inner-face swap, setup and hardware, privacy, cost, and where free, open-source FaceFusion is the better pick.",
   keywords: [
     "nanopocket vs facefusion",
     "facefusion alternative",
-    "facefusion gui",
-    "best face swap diffusion vs gan",
-    "inswapper alternative",
+    "facefusion online",
+    "facefusion head swap",
+    "hyperswap vs diffusion",
   ],
   alternates: { canonical: "/compare/nanopocket-vs-facefusion" },
   openGraph: {
@@ -21,158 +37,140 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "NanoPocket vs FaceFusion",
     description:
-      "Diffusion identity GUI vs open-source GAN CLI — fidelity vs install friction, license, and reproducibility.",
+      "Diffusion head swap with measured skin detail, in a browser, vs free open-source face swap that runs on your own GPU.",
   },
 };
 
 const data: ComparisonData = {
   competitorName: "FaceFusion",
   slug: "facefusion",
-  competitorUrl: "https://github.com/facefusion/facefusion",
-  lastVerified: "2026-05-29",
+  competitorUrl: "https://facefusion.io",
+  lastVerified: "2026-12-01",
+  datePublished: "2026-05-29",
+  evidence: [SKIN_TEST, { href: "/blog/diffusion-head-swap-vs-gan-face-swap", label: "Diffusion vs GAN face swap" }],
   tldr:
-    "FaceFusion is the leading open-source face-swap project, built on InsightFace's inswapper_128 GAN. Nano FaceStudio Pro 1.0 uses a diffusion identity stack (InstantID + PuLID + IP-Adapter FaceID) inside a desktop GUI with a one-time license. Pick FaceFusion if you want fully-free, fully-open code that you can read line by line; pick NanoPocket if you want stronger identity preservation, no Python setup, and a maintained product with support.",
+    "FaceFusion is the best-known open-source face swapper: free code that runs on your own computer, with many models and settings, and paid one-click installers. NanoPocket runs in the browser with no setup, paid in prepaid credits, and also has desktop apps. The main difference is how the face is made: FaceFusion's swap models generate the inner face at a fixed small size (128 to 512 pixels, depending on the model) and keep the original hair, while NanoPocket's head swap and best video modes are diffusion models that redraw the whole head at full resolution. In our side-by-side test, Nano HeadSwap Pro kept two to four times more fine skin detail than FaceFusion's HyperSwap. Pick FaceFusion if you want free, private and fully configurable on your own GPU; pick NanoPocket for realistic skin and whole-head swaps without installing anything.",
   pickIf: {
     nanopocket: [
-      "You want a desktop GUI with no Python / CUDA / git setup.",
-      "You need diffusion-grade identity preservation, not GAN-baseline fidelity.",
-      "You want vendor accountability — security disclosure, signed builds, support email — not a community-best-effort repo.",
-      "You want the inswapper_128 non-commercial-license question taken off the table (NanoPocket's stack uses Apache-2.0 / open-license diffusion components for its identity layer).",
-      "You'd pay once for an installer that just works rather than pay zero in cash and an unbounded amount in time on environment setup.",
+      "You want realistic skin: pores, stubble, wrinkles and freckles, not the smooth look of a small face scaled up.",
+      "You want the whole head swapped, hair and head shape included, not only the inner face.",
+      "You don't have a strong NVIDIA GPU, or don't want to install Python, CUDA and models.",
+      "You want to work from a phone or any browser.",
     ],
     competitor: [
-      "You're comfortable with conda, pip, and git, and reading the code yourself is a feature.",
-      "You're a researcher or ML engineer who wants direct access to the underlying weights and inference graph.",
-      "Free with no license is non-negotiable.",
-      "You actively prefer a CLI workflow — scripting batch runs, integrating into a pipeline.",
-      "You want to fork and modify the project.",
+      "Free matters most, and you have a capable GPU.",
+      "Everything must stay on your own machine.",
+      "You want to choose models, masks and enhancers, script batch runs, or read and change the code.",
+      "Your videos are long: there is no length limit and no per-video cost.",
     ],
   },
   rows: [
     {
-      dimension: "Pricing & licensing",
-      nanopocket: "One-time commercial license. Free desktop trial + free-to-start in-browser tools.",
+      dimension: "What it is",
+      nanopocket: "Online face swap, head swap and video face swap paid in credits, plus desktop apps.",
       competitor:
-        "Free, MIT-licensed code. Note that the inswapper_128 weights it depends on are released for non-commercial research only — the user is responsible for checking that.",
+        "Open-source face swap and face editing that you run on your own computer through a local web interface. Current release 3.9.2 (October 2026).",
       winner: "even",
     },
     {
-      dimension: "Identity model",
+      dimension: "Skin detail (same photos)",
       nanopocket:
-        "Diffusion stack — GAN and diffusion models. Stronger on hard angles, occlusion, and small targets.",
+        "Nano HeadSwap Pro averaged 21.0, 21.0 and 23.6 on our skin-detail measure across three photo pairs, carrying the new person's stubble, wrinkles and freckles.",
       competitor:
-        "InsightFace inswapper_128 GAN — fast and battle-tested on frontal portraits, weaker on hard cases. Same backbone as Roop / Rope / Reactor.",
+        "HyperSwap 1b 256 averaged 9.7, 5.0 and 8.4 on the same patches: smoother skin, most fine lines gone. (roop's inswapper_128 with GFPGAN: 3.9, 3.1 and 5.9.)",
       winner: "nanopocket",
-      source: "Identity-model comparison referenced from the open-weight model cards.",
+      source: `FaceFusion 3.3.2 in a community Hugging Face Space, its recommended model, no face enhancer, one run: ${SKIN_TEST.label}. Other versions, models or enhancers can look different.`,
     },
     {
-      dimension: "Install friction",
-      nanopocket: "Download, install, activate.",
+      dimension: "How the face is made",
+      nanopocket: NP_DIFFUSION,
       competitor:
-        "Python environment + CUDA + model downloads + occasional dependency conflicts. Difficulty depends on the user's ML setup experience.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "User interface",
-      nanopocket: "Desktop GUI with image and video workflows.",
-      competitor:
-        "CLI by default. Multiple community-built GUIs exist; their quality and safety vary.",
+        "Swap models generate the inner face at a fixed size, 128 to 512 px depending on the model (128 for inswapper_128, 256 for HyperSwap), scaled up to the photo, optionally with a face enhancer such as GFPGAN.",
       winner: "nanopocket",
     },
     {
-      dimension: "Code transparency",
-      nanopocket:
-        "Closed application code; the model layer (GAN and diffusion models, etc.) is open and documented on /verify with upstream Hugging Face / GitHub links.",
+      dimension: "What gets replaced",
+      nanopocket: NP_HEAD_SWAP,
+      competitor: "The inner face; the original hair and head shape stay.",
+      winner: "nanopocket",
+    },
+    {
+      dimension: "Setup and hardware",
+      nanopocket: "Nothing to install for the online tools; works in any browser, including on a phone.",
       competitor:
-        "Fully open code, fully readable. The user can audit every line of the swap pipeline.",
+        "Clone the code and install Python, Conda and FFmpeg, or buy the installer ($20 Windows, $30 macOS one-time). A good GPU makes it practical.",
+      winner: "nanopocket",
+      source: "facefusion.io, read 2026-12-01.",
+    },
+    {
+      dimension: "Cost",
+      nanopocket: `${NP_PRICING_MODEL} The Nano FaceSwap desktop app is free.`,
+      competitor: "Free code; optional paid installers and membership. No per-video cost once it runs.",
       winner: "competitor",
     },
     {
-      dimension: "Vendor accountability",
-      nanopocket:
-        "Security disclosure policy, support email, published SHA-256 checksums.",
-      competitor:
-        "Community-best-effort. There is no SLA, no support contract, no signed installer; bug reports compete with everyone else's PRs.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "Video face swap",
-      nanopocket: "First-class temporal-consistent swap on uploaded clips.",
-      competitor:
-        "Frame-by-frame supported; temporal smoothing requires user-side scripting or community add-ons.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "Hardware requirements",
-      nanopocket:
-        "RTX-class GPU recommended for the diffusion stack; M-series Mac supported.",
-      competitor:
-        "Lower floor — inswapper_128 runs on modest GPUs and even on CPU (slowly).",
+      dimension: "Free tier",
+      nanopocket: NP_FREE_TIER,
+      competitor: "Everything is free if you install it yourself; no watermark.",
       winner: "competitor",
     },
     {
-      dimension: "Update / maintenance",
-      nanopocket: "Versioned releases with changelog, signed updates, support contact.",
-      competitor:
-        "Active git history; updates are pulled by the user. No formal release SLA.",
-      winner: "nanopocket",
+      dimension: "Privacy",
+      nanopocket: `Online uploads are processed on NanoPocket's cloud GPUs. ${NP_LOCAL_OPTION}`,
+      competitor: "Everything runs on your machine; nothing is uploaded.",
+      winner: "competitor",
     },
     {
-      dimension: "Suitability for commercial use",
-      nanopocket:
-        "Commercial license included with purchase; AUP at /terms.",
-      competitor:
-        "Code is permissively licensed, but the most common identity weights (inswapper_128) are non-commercial research only. Users targeting commercial output need to substitute weights themselves.",
-      winner: "nanopocket",
+      dimension: "Control",
+      nanopocket: "A few choices per tool (mode, size, variations); tuned defaults.",
+      competitor: "Many swap models, masks, enhancers and frame processors; scriptable and open to change.",
+      winner: "competitor",
+    },
+    {
+      dimension: "Video length",
+      nanopocket: NP_VIDEO_LIMITS,
+      competitor: "No limit; speed depends on your GPU.",
+      winner: "competitor",
+    },
+    {
+      dimension: "Community",
+      nanopocket: "A young product; its job numbers are public on the live statistics page.",
+      competitor: "30,500+ GitHub stars and 41,000+ Discord members.",
+      winner: "competitor",
+      source: "facefusion.io, read 2026-12-01.",
     },
   ],
   verdicts: {
     nanopocket: {
-      label: "Best paid desktop choice",
-      detail:
-        "Stronger identity preservation, no Python setup, vendor support, commercial licensing clarity. The right pick when the user's time is more valuable than the license fee.",
+      label: "Best for realistic skin and whole-head swaps",
+      detail: `Wins when the result has to hold up at full size: in our test HeadSwap Pro kept two to four times FaceFusion's fine skin detail, and it swaps the hair and head shape too. It runs in a browser from ${NP_ENTRY_PRICE}, but it costs credits per job, videos stop at ${NP_NUM.videoMaxSeconds} seconds, and the online tools upload your files.`,
     },
     competitor: {
-      label: "Best free open-source choice",
+      label: "Best free, private and configurable",
       detail:
-        "Fully open code, free, and the most-cited face-swap project on GitHub. The right pick when the user actively wants a hackable CLI, is willing to handle environment setup, and is operating in research / non-commercial scope.",
+        "Wins when you have a capable GPU and want free, unlimited, fully local face swaps with every setting in reach. Its swap models work on a small, fixed-size face, so skin comes out smoother, and the hair is never swapped.",
     },
   },
   faqs: [
     {
-      q: "Is FaceFusion really free?",
-      a:
-        "The code is free and MIT-licensed. The default identity weights (InsightFace inswapper_128) are released for non-commercial research only, so commercial use requires substituting weights. NanoPocket bundles the licensing with the product so the user doesn't have to manage it.",
+      q: "Why does FaceFusion skin look smooth?",
+      a: "Its swap models make the new face at a fixed size: 128 pixels for inswapper_128, 256 for HyperSwap, at most 512 for the largest. On a face that fills a big photo, that face is scaled up to fit the photo and often passed through a face enhancer, which invents clean, even skin. Diffusion models such as Nano HeadSwap Pro draw the face again at the photo's resolution, so pores, stubble and wrinkles are part of the drawing.",
     },
     {
-      q: "Why is diffusion better than GAN for face swap?",
-      a:
-        "Diffusion identity stacks like GAN and diffusion models condition the diffusion process on a face embedding, which lets the model preserve identity across pose, lighting, and occlusion changes more reliably than a GAN that learned a fixed swap mapping. The cost is more compute. NanoPocket prioritises fidelity; FaceFusion prioritises portability and speed.",
+      q: "Which version of FaceFusion did you test?",
+      a: "FaceFusion 3.3.2 with HyperSwap 1b 256, its recommended model, without a face enhancer, in a community Hugging Face Space, on 2026-11-25. The current release is 3.9.2. Installed locally with other models or an enhancer, results can look different; every input and output is on the test page so you can compare.",
     },
     {
-      q: "Can I run NanoPocket from the command line?",
-      a:
-        "The current product is GUI-first. If you specifically need a CLI for batch automation, FaceFusion fits that use case better today.",
+      q: "Can FaceFusion swap the whole head with the hair?",
+      a: `No: it replaces the inner face and keeps the original hair and head shape. NanoPocket's Nano HeadSwap Pro (photos) and Headswap Fast and Headswap Best (videos up to ${NP_NUM.headMaxSeconds} seconds) replace the face, hair and head shape.`,
     },
     {
-      q: "Are the underlying NanoPocket models open?",
-      a:
-        "Yes. The model layer is documented on /verify with upstream Hugging Face / GitHub links for each model. The application code (UI, license server, update channel) is closed.",
+      q: "Is there a FaceFusion online version?",
+      a: "FaceFusion itself runs on your computer; community Hugging Face Spaces host copies with their own limits. NanoPocket is an online alternative with nothing to install.",
     },
     {
-      q: "If I'm a researcher, which should I use?",
-      a:
-        "Probably FaceFusion, because you'll want to read and modify the inference graph. NanoPocket is engineered for end-users, not for code archaeology. We do publish exact model citations on /verify so research output can correctly attribute methods.",
-    },
-    {
-      q: "Does FaceFusion have a vulnerability disclosure process?",
-      a:
-        "It's an open-source project — issues are filed on GitHub and addressed by maintainers and contributors at their discretion. NanoPocket runs a formal disclosure policy at /security with response SLAs.",
-    },
-    {
-      q: "Which has better video temporal consistency?",
-      a:
-        "NanoPocket Video FaceSwap 2.5 Online ships a built-in temporal-consistency pass. FaceFusion supports frame-by-frame video and has community scripts for smoothing; quality depends on what the user assembles.",
+      q: "Is NanoPocket free like FaceFusion?",
+      a: `Partly. New accounts get ${NP_NUM.signupCredits} free credits and ${NP_NUM.dailyFree} free photo face swap a day online, and the Nano FaceSwap desktop app is free with no usage limit. The online tools are otherwise paid in credits; FaceFusion's code is free.`,
     },
   ],
 };

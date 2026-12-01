@@ -1,18 +1,35 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import {
+  NP_DIFFUSION,
+  NP_ENTRY_PRICE,
+  NP_FREE_TIER,
+  NP_HEAD_SWAP,
+  NP_LOCAL_OPTION,
+  NP_NUM,
+  NP_PRICING_MODEL,
+  NP_RESOLUTION,
+  NP_VIDEO_FAST_PER_MIN,
+  NP_VIDEO_LIMITS,
+  SKIN_TEST,
+} from "@/lib/compare-facts";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-akool";
 
+/**
+ * Akool facts read on 2026-12-01 from akool.com/pricing and akool.com/apps/faceswap. We have not run Akool on our
+ * test inputs, so this page makes no quality claim against it.
+ */
 export const metadata: Metadata = {
   title: "NanoPocket vs Akool — Honest 2026 Comparison",
   description:
-    "Nano FaceStudio Pro 1.0 (creator desktop, one-time license) vs Akool (B2B / API, subscription + per-call). Pricing, video workflows, identity model, and platform compared dimension by dimension.",
+    "NanoPocket vs Akool, checked December 2026: free tiers, credits vs per-seat plans, video length and resolution, head swap, real-time and API, and which one fits a creator or a business.",
   keywords: [
     "nanopocket vs akool",
     "akool alternative",
-    "akool api alternative",
-    "best face swap api",
-    "face swap for business",
+    "akool face swap",
+    "akool head swap",
+    "ai video face swap",
   ],
   alternates: { canonical: "/compare/nanopocket-vs-akool" },
   openGraph: {
@@ -21,7 +38,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "NanoPocket vs Akool",
     description:
-      "Creator-first desktop app vs B2B API platform — pricing, workflows, and integration trade-offs.",
+      "Pay-as-you-go face and head swap for creators vs a per-seat AI video platform with real-time swap, API and long videos.",
   },
 };
 
@@ -29,146 +46,126 @@ const data: ComparisonData = {
   competitorName: "Akool",
   slug: "akool",
   competitorUrl: "https://akool.com",
-  lastVerified: "2026-05-29",
+  lastVerified: "2026-12-01",
+  datePublished: "2026-05-29",
+  evidence: [SKIN_TEST, { href: "/data/face-swap-stats", label: "Live job statistics" }],
   tldr:
-    "Akool is a cloud B2B platform with a REST API, talking-avatar workflows, and enterprise contracts. Nano FaceStudio Pro 1.0 is a creator-focused desktop app with a one-time license and local processing. Pick Akool if you're integrating face swap into another product or generating at scale via API; pick NanoPocket if you're a creator who wants to do the work on your own machine without a subscription.",
+    `Akool is an AI video platform for creators and companies: face swap and head swap alongside real-time face swap, video translation, a Video Agent and an API, sold as per-seat monthly plans. NanoPocket is built for one person making face and head swaps: online tools paid in prepaid credits that never expire, from ${NP_ENTRY_PRICE}, plus optional desktop apps that run on your own PC. Akool handles much longer videos and has real-time and API features NanoPocket does not have. NanoPocket's head swap and best video modes are diffusion models, measured for skin detail in a published test; we have not run Akool on the same inputs, so this page makes no quality claim either way.`,
   pickIf: {
     nanopocket: [
-      "You're a single creator or a small team, not an integration partner.",
-      "You want a one-time license, not a recurring subscription with per-call charges.",
-      "You want local desktop processing instead of cloud round-trips.",
-      "You don't need an API surface — you're using the tool directly, not embedding it.",
-      "You want diffusion-grade fidelity for one-off creative work, not avatar / lipsync pipelines.",
+      "You make face or head swaps now and then and don't want a monthly per-seat plan.",
+      "You want 4K video on any account, free ones included.",
+      "Realistic skin texture matters, and you want to see the test inputs and outputs before you pay.",
+      "You may want to run face swaps on your own PC later, with nothing uploaded.",
     ],
     competitor: [
-      "You're integrating face swap into your own product and need a REST API.",
-      "Your use case is talking avatars, lip-sync, or B2B video pipelines, not pure face swap.",
-      "You need enterprise contracts, SLAs, or volume billing.",
-      "Your team generates at scale (thousands of jobs / month) and per-call cost is acceptable.",
-      "You don't have desktop GPUs available across your team.",
+      "Your videos run several minutes.",
+      "You need real-time (live) face swap, an API, or team seats.",
+      "Face swap is part of a wider workflow with video translation or marketing video.",
+      "You want a longer free trial clip (30 seconds on Akool's free plan).",
     ],
   },
   rows: [
     {
-      dimension: "Primary buyer",
-      nanopocket: "Individual creators, content producers, prosumers.",
-      competitor: "Marketing teams, ad-tech, B2B video, enterprise.",
+      dimension: "What it is",
+      nanopocket: "Face swap, head swap and video face swap for individuals, online and as desktop apps, plus SpotEdit photo retouching.",
+      competitor:
+        "An AI video platform: face swap and head swap, real-time face swap, video translation, a Video Agent and an API, with team and enterprise plans.",
       winner: "even",
     },
     {
-      dimension: "Delivery model",
-      nanopocket: "Desktop application + free-to-start in-browser tools.",
-      competitor: "Cloud platform + REST API + web app.",
-      winner: "even",
+      dimension: "Free tier",
+      nanopocket: NP_FREE_TIER,
+      competitor: "A free plan with face swap videos of up to 30 seconds (150 MB); paid plans remove the watermark.",
+      winner: "competitor",
+      source: "Akool face swap page, read 2026-12-01.",
     },
     {
       dimension: "Pricing model",
-      nanopocket: "One-time license. No subscription, no per-call charges.",
+      nanopocket: NP_PRICING_MODEL,
       competitor:
-        "Subscription tiers + per-API-call pricing. Cost scales with volume.",
+        "Per-seat monthly plans: Starter $12 a seat a month billed yearly ($144) with 200 credits a month; Pro and team plans above it; extra credit packs on top.",
       winner: "nanopocket",
+      source: "Akool pricing page, read 2026-12-01.",
     },
     {
-      dimension: "API for integration",
-      nanopocket: "No public API at this time.",
-      competitor: "Mature REST API with SDKs and webhooks.",
-      winner: "competitor",
-    },
-    {
-      dimension: "Workflow breadth",
-      nanopocket:
-        "Specialised on face swap (image and video). Not a talking-avatar / lip-sync platform.",
-      competitor:
-        "Broader B2B suite — face swap + talking avatars + lip-sync + video translation.",
-      winner: "competitor",
-    },
-    {
-      dimension: "Identity fidelity",
-      nanopocket:
-        "GAN and diffusion models. Strong on hard cases.",
-      competitor: "Proprietary cloud pipeline (vendor-described).",
+      dimension: "Video price per minute",
+      nanopocket: `${NP_VIDEO_FAST_PER_MIN[0].toUpperCase()}${NP_VIDEO_FAST_PER_MIN.slice(1)}. Neo and head swap cost more; the price is shown before you start.`,
+      competitor: "Credits per video depend on the model and length; the face swap tool shows 2+ credits per job.",
       winner: "even",
     },
     {
-      dimension: "Privacy posture",
-      nanopocket:
-        "Local desktop processing. Documented offline-execution verification on /verify.",
-      competitor:
-        "Cloud — uploads leave the customer's device. Enterprise contracts can include data-handling addenda.",
-      winner: "nanopocket",
+      dimension: "Video length",
+      nanopocket: NP_VIDEO_LIMITS,
+      competitor: "Face swap videos of up to 5 minutes on paid plans (30 seconds free).",
+      winner: "competitor",
+      source: "Akool face swap page, read 2026-12-01.",
     },
     {
-      dimension: "Verifiability of trust claims",
-      nanopocket:
-        "Published SHA-256 checksums, model provenance, security disclosure policy on /security.",
-      competitor:
-        "Enterprise-style trust posture — typically NDAs and customer-specific DPAs rather than public artefacts.",
+      dimension: "Output resolution",
+      nanopocket: NP_RESOLUTION,
+      competitor: "Up to 1080p on Starter and up to 4K on Pro; the face swap page mentions 4K and 8K output.",
       winner: "nanopocket",
+      source: "Akool pricing and face swap pages, read 2026-12-01.",
     },
     {
-      dimension: "Volume / scaling",
-      nanopocket:
-        "Bound by the user's local GPU. No built-in horizontal scaling.",
+      dimension: "How the face is made",
+      nanopocket: `${NP_DIFFUSION} Measured for skin detail against FaceFusion, roop and Magic Hour's free tools in a published test.`,
       competitor:
-        "Designed for high volume — auto-scales on the cloud side.",
+        "Several face swap models (Starter has access to all of them); Akool says they handle fast motion, occlusion and lighting changes. Not tested by us.",
+      winner: "even",
+    },
+    {
+      dimension: "Head swap",
+      nanopocket: NP_HEAD_SWAP,
+      competitor: "A head swap that replaces the entire head and keeps pose and lighting.",
+      winner: "even",
+    },
+    {
+      dimension: "Real-time, API and teams",
+      nanopocket: "None of these: NanoPocket is made for one person at a browser or PC.",
+      competitor: "Real-time face swap, a public API, team seats and enterprise plans.",
       winner: "competitor",
     },
     {
-      dimension: "Reviewer / support track",
-      nanopocket:
-        "Free reviewer keys on request via press@nanopocket.ai. Support email for licensees.",
-      competitor:
-        "Enterprise sales motion with account managers and contract-level SLAs.",
-      winner: "competitor",
+      dimension: "Run it on your own computer",
+      nanopocket: NP_LOCAL_OPTION,
+      competitor: "Web app and API in Akool's cloud.",
+      winner: "nanopocket",
     },
   ],
   verdicts: {
     nanopocket: {
-      label: "Best for individual creators",
+      label: "Best for individuals who pay as they go",
       detail:
-        "Wins on pricing model (no subscription), privacy posture (local), and verifiability. Not the right tool when face swap is a building block inside a larger product or when scale is a hard requirement.",
+        `Wins for a person making face and head swaps without a subscription: ${NP_ENTRY_PRICE} gets started, credits never expire, every account gets 4K, and the diffusion modes' skin detail is published with the test files. It stops at ${NP_NUM.videoMaxSeconds}-second videos and has no real-time swap or API.`,
     },
     competitor: {
-      label: "Best for B2B / API integration",
+      label: "Best for long videos, live swap and teams",
       detail:
-        "Wins when face swap is a feature inside someone else's product, when scale or talking-avatar workflows are needed, or when an enterprise procurement track is required.",
+        "Wins when videos run for minutes, when you need real-time face swap or an API, or when a team shares the work. You pay per seat every month, and resolution depends on the plan.",
     },
   },
   faqs: [
     {
-      q: "Does NanoPocket offer an API?",
-      a:
-        "Not at this time. NanoPocket is a desktop application plus an in-browser demo; programmatic access via REST API is not on the public roadmap. Akool fits that use case better today.",
+      q: "Is NanoPocket better quality than Akool?",
+      a: "We don't know yet, and we won't claim it: we have not run Akool on our test inputs. What we have published is a side-by-side skin test of Nano HeadSwap Pro and Neo against FaceFusion, roop and Magic Hour's free tools, with every input and output at full size. If you are choosing between the two, try the same short clip on both free tiers.",
     },
     {
-      q: "Can a small business use NanoPocket commercially?",
-      a:
-        "Yes. The license includes commercial use. AUP and refund / chargeback rules are at /terms. For high-volume programmatic generation you'll need a different tool — see Akool.",
+      q: "Is Akool free?",
+      a: `Akool has a free plan with face swap videos of up to 30 seconds; paid plans remove the watermark and allow up to 5 minutes. NanoPocket gives ${NP_NUM.signupCredits} free credits on sign-up and ${NP_NUM.dailyFree} free photo face swap a day; its free videos are up to ${NP_NUM.freeVideoSeconds} seconds (${NP_NUM.freeHeadSeconds} for head swaps) with a watermark until the first top-up.`,
     },
     {
-      q: "Does Akool support local processing?",
-      a:
-        "Akool is a cloud platform. If your requirement is local processing (e.g. internal data that can't leave the network), NanoPocket fits better.",
+      q: "Which is cheaper for occasional use?",
+      a: `NanoPocket, because there is no subscription: the smallest pack is ${NP_ENTRY_PRICE} and the credits never expire. Akool's entry plan is $12 a seat a month billed yearly ($144 up front).`,
     },
     {
-      q: "Which is cheaper for ~1,000 swaps per month?",
-      a:
-        "It depends on hardware. NanoPocket is one license + your existing GPU; if you already have a desktop GPU, this is the cheaper path. Akool's per-call pricing scales linearly; for very high volume the cloud path is the only option but the bill grows with usage.",
+      q: "Does NanoPocket have an API or real-time face swap?",
+      a: "No. If you need either, Akool is the better fit.",
     },
     {
-      q: "Does Akool offer talking-avatar / lip-sync workflows?",
-      a:
-        "Yes — it's a substantial part of Akool's product suite. NanoPocket is specialised on face swap (image and video) and does not currently ship a talking-avatar workflow.",
-    },
-    {
-      q: "How do data-handling commitments compare?",
-      a:
-        "NanoPocket runs locally and publishes a verifiable offline-execution procedure. Akool runs in the cloud; enterprise customers typically negotiate DPAs and data-residency commitments. NanoPocket's posture is publicly auditable; Akool's posture is contractually negotiated per customer.",
-    },
-    {
-      q: "Can I switch from Akool to NanoPocket without changing my pipeline?",
-      a:
-        "Probably not directly — Akool is API-driven, NanoPocket is GUI-driven. You'd be changing the integration model. If part of your team works on individual creative pieces, that subset can move; high-volume programmatic generation has to stay on a B2B API platform like Akool.",
+      q: "Can I swap a whole head, hair included?",
+      a: `Both do it. NanoPocket's Nano HeadSwap Pro does photos at the photo's own resolution, and Headswap Fast and Headswap Best do clips of up to ${NP_NUM.headMaxSeconds} seconds.`,
     },
   ],
 };

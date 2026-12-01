@@ -45,9 +45,9 @@ const COMPARES: CompareLink[] = [
   {
     slug: "facefusion",
     name: "FaceFusion",
-    category: "Open-source / CLI",
+    category: "Open source / local",
     oneLiner:
-      "Open-source GAN pipeline (inswapper_128) vs NanoPocket's diffusion stack — install friction vs identity fidelity.",
+      "Free, local, configurable open source vs diffusion head swap in a browser: 2-4x the fine skin detail on the same photos, hair included.",
     competitorUrl: "https://github.com/facefusion/facefusion",
   },
   {
@@ -71,7 +71,7 @@ const COMPARES: CompareLink[] = [
     name: "Akool",
     category: "B2B / API",
     oneLiner:
-      "API-first B2B platform with avatar workflows vs creator-first desktop tool with no per-call fees.",
+      "Per-seat AI video platform with long videos, real-time swap and an API vs pay-as-you-go credits with 4K on every account.",
     competitorUrl: "https://akool.com",
   },
   {
@@ -79,7 +79,7 @@ const COMPARES: CompareLink[] = [
     name: "Magic Hour",
     category: "AI video suite",
     oneLiner:
-      "Multi-tool AI video suite (face swap as one feature) vs identity-specialised desktop pipeline.",
+      "Broad AI-video suite with a no-sign-up free head swap vs face and head swap with measured, realistic skin detail.",
     competitorUrl: "https://magichour.ai",
   },
   {

@@ -247,17 +247,17 @@ function buildLlmsTxt(): string {
     bullet(
       "/compare/nanopocket-vs-facefusion",
       "NanoPocket vs FaceFusion",
-      "Diffusion identity stack vs FaceFusion's default inswapper_128 pipeline; consumer UX vs CLI/Gradio.",
+      "Checked 2026-12-01. Diffusion head swap (measured 2-4x the fine skin detail of FaceFusion HyperSwap on the same photos, whole head with hair) in a browser vs free, open-source, fully local and configurable FaceFusion.",
     ),
     bullet(
       "/compare/nanopocket-vs-akool",
       "NanoPocket vs Akool",
-      "Consumer browser tool with desktop option vs B2B API platform.",
+      "Checked 2026-12-01. Pay-as-you-go credits, 4K on every account, desktop option vs per-seat plans with longer videos, real-time swap and an API. No quality test against Akool yet.",
     ),
     bullet(
       "/compare/nanopocket-vs-magic-hour",
       "NanoPocket vs Magic Hour",
-      "Free sign-up credits then pay per use, no subscription, vs 5-free-per-day with watermarked video.",
+      "Checked 2026-12-01. Measured skin detail (HeadSwap Pro, Neo) vs Magic Hour's free 640 px tools; credits vs subscriptions; Magic Hour wins on suite breadth and a no-sign-up free head swap.",
     ),
     bullet(
       "/compare/nanopocket-vs-wavespeed",

@@ -1,18 +1,35 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import {
+  NP_DIFFUSION,
+  NP_ENTRY_PRICE,
+  NP_FREE_TIER,
+  NP_HEAD_SWAP,
+  NP_LOCAL_OPTION,
+  NP_NUM,
+  NP_PRICING_MODEL,
+  NP_RESOLUTION,
+  NP_VIDEO_FAST_PER_MIN,
+  NP_VIDEO_LIMITS,
+  SKIN_TEST,
+} from "@/lib/compare-facts";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-magic-hour";
 
+/**
+ * Magic Hour facts read on 2026-12-01 from magichour.ai/pricing, /products/head-swap and /products/face-swap/video.
+ * Quality figures are from our skin test (2026-11-25) against Magic Hour's free, no-sign-up tier only.
+ */
 export const metadata: Metadata = {
   title: "NanoPocket vs Magic Hour — Honest 2026 Comparison",
   description:
-    "Nano FaceStudio Pro 1.0 (specialised desktop face-swap stack, one-time license) vs Magic Hour (cloud AI video suite, subscription). Suite breadth, identity model, privacy, and pricing compared dimension by dimension.",
+    "NanoPocket vs Magic Hour, checked December 2026: skin detail measured on the same photos and clips, head swap, 1080p/4K output, free tiers, credits vs subscription, and where Magic Hour's bigger AI-video suite is the better pick.",
   keywords: [
     "nanopocket vs magic hour",
     "magic hour alternative",
-    "ai video face swap",
     "magic hour face swap",
-    "ai video tools 2026",
+    "magic hour head swap",
+    "ai video face swap",
   ],
   alternates: { canonical: "/compare/nanopocket-vs-magic-hour" },
   openGraph: {
@@ -21,7 +38,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "NanoPocket vs Magic Hour",
     description:
-      "Specialised face-swap desktop stack vs cloud AI video suite — depth vs breadth.",
+      "Face and head swap depth with measured skin detail vs a broad AI-video suite with a no-sign-up free tier.",
   },
 };
 
@@ -29,141 +46,157 @@ const data: ComparisonData = {
   competitorName: "Magic Hour",
   slug: "magic-hour",
   competitorUrl: "https://magichour.ai",
-  lastVerified: "2026-05-29",
+  lastVerified: "2026-12-01",
+  datePublished: "2026-05-29",
+  evidence: [SKIN_TEST, { href: "/data/face-swap-stats", label: "Live job statistics" }],
   tldr:
-    "Magic Hour is a cloud AI-video suite where face swap is one feature among lip-sync, avatars, image-to-video, and more. Nano FaceStudio Pro 1.0 is a specialised desktop face-swap pipeline with diffusion identity preservation and a one-time license. Pick Magic Hour if you need the full AI-video toolbox in one subscription; pick NanoPocket if face swap is your primary need and you care about fidelity and local processing.",
+    "Magic Hour is a broad AI video, image and audio suite where face swap and head swap are a few tools among many, with a free photo head swap that needs no sign-up. NanoPocket is built around face swap and head swap only: online tools paid in prepaid credits, plus optional desktop apps. In our side-by-side skin test, NanoPocket's diffusion head swap and its Neo video mode kept far more pores, stubble and wrinkles than Magic Hour's free tools, which returned 640-pixel results; Magic Hour's paid plans, which we did not test, give larger outputs. Pick Magic Hour for breadth and the easiest free try; pick NanoPocket when the face has to look like real skin at full size.",
   pickIf: {
     nanopocket: [
-      "Face swap is your primary use case, not a side feature.",
-      "You want the strongest identity preservation possible on hard cases.",
-      "You'd rather pay once than maintain another monthly subscription.",
-      "You want local processing — no cloud uploads.",
-      "You already have other AI-video tools and don't need a bundled suite.",
+      "Realistic skin matters: pores, stubble, wrinkles and freckles that survive the swap, not a smooth, airbrushed face.",
+      "You want a whole-head swap (face, hair and head shape) in photos or in short videos.",
+      "You want 1080p or 4K video on any account, including a free one.",
+      "You'd rather pay for what you use with credits that never expire than keep a monthly plan.",
+      "You may want to run face swaps on your own PC later, with nothing uploaded.",
     ],
     competitor: [
-      "You need a bundled AI-video suite (face swap + lip-sync + avatar + image-to-video).",
-      "You're a video creator who already runs a subscription-based tool stack.",
-      "You don't have a desktop GPU that can run a diffusion identity stack locally.",
-      "You want a polished web UI rather than a desktop install.",
+      "You need many AI-video tools in one place: lip sync, talking photos, image-to-video, upscaling, text-to-video.",
+      "You want to try a head swap right now with no account at all.",
+      `Your videos run longer than ${NP_NUM.videoMaxSeconds} seconds.`,
+      "A well-known brand with a large creator community matters to you.",
     ],
   },
   rows: [
     {
-      dimension: "Product positioning",
-      nanopocket: "Specialised face-swap product — image + video.",
-      competitor: "AI-video suite — face swap is one workflow among many.",
+      dimension: "What it is",
+      nanopocket:
+        "Face swap, head swap and video face swap, online and as desktop apps, plus SpotEdit photo retouching. Nothing else.",
+      competitor:
+        "A wide AI suite: face swap and head swap alongside lip sync, talking photo, image-to-video, text-to-video, upscaling, audio and image tools.",
       winner: "even",
     },
     {
-      dimension: "Identity model",
+      dimension: "Skin detail, photo head swap",
       nanopocket:
-        "GAN and diffusion models. Strong on hard cases.",
-      competitor: "Cloud pipeline (vendor-described); not specialised on identity preservation.",
+        "Nano HeadSwap Pro kept 21.0 on our skin-detail measure for the same cheek and forehead patches (the photo before the swap: 30.6), with the new person's stubble drawn hair by hair.",
+      competitor:
+        "The free, no-sign-up head swap returned a 640×344 image for a 2816-pixel input and scored 1.3 at the same size. Paid plans give larger outputs; we did not test them.",
       winner: "nanopocket",
+      source: `Same inputs, default settings, one run each: ${SKIN_TEST.label}.`,
     },
     {
-      dimension: "Suite breadth",
-      nanopocket: "Face swap only.",
+      dimension: "Skin detail, video",
+      nanopocket:
+        "Neo, the Best quality video mode, kept about as much skin detail as the original clips (clip 1 cheeks 7.0 and 4.3 vs 5.8 and 2.7 in the original), at 1080p.",
       competitor:
-        "Face swap + lip-sync + AI avatar + image-to-video + style transfer in one platform.",
+        "The free video face swap returned 640×360 with a Magic Hour watermark (1.8 and 1.1 on the same clip). Paid plans give 1024 px to 4K; not tested.",
+      winner: "nanopocket",
+      source: `Two 4-second stock clips, every 8th frame measured: ${SKIN_TEST.label}.`,
+    },
+    {
+      dimension: "How the face is made",
+      nanopocket: NP_DIFFUSION,
+      competitor: "Not published.",
+      winner: "even",
+    },
+    {
+      dimension: "Head swap",
+      nanopocket: NP_HEAD_SWAP,
+      competitor: "A free photo head swap that replaces the whole head, hair included, with no sign-up and no watermark.",
+      winner: "even",
+    },
+    {
+      dimension: "Output resolution",
+      nanopocket: NP_RESOLUTION,
+      competitor:
+        "Set by plan: 1024 px on Creator, 1472 px on Pro, 4K on Business ($99 a month, or $66 a month billed yearly).",
+      winner: "nanopocket",
+      source: "Magic Hour pricing page, read 2026-12-01.",
+    },
+    {
+      dimension: "Free tier",
+      nanopocket: NP_FREE_TIER,
+      competitor:
+        "Photo head swap with no account and no watermark, at a small size; a free video face swap with a watermark; more free use after sign-up.",
       winner: "competitor",
+      source: "Magic Hour head swap and video face swap pages, read 2026-12-01.",
     },
     {
       dimension: "Pricing model",
-      nanopocket: "One-time license + free trial + free-to-start in-browser tools.",
+      nanopocket: NP_PRICING_MODEL,
       competitor:
-        "Subscription tiers + credit packs. Heavy users can outpace included quota.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "Where processing happens",
-      nanopocket:
-        "Local desktop. Documented offline-execution verification on /verify.",
-      competitor: "Cloud — uploads required.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "Video face swap workflow",
-      nanopocket: "First-class temporal-consistent swap on uploaded clips.",
-      competitor: "First-class — strong polish, integrates with the suite's other workflows.",
+        "Subscriptions from $24 a month ($15 a month billed yearly, 180,000 credits up front, about 2.1 hours of video a year), or credit packs from $10 (about 2.8 minutes of video) that never expire.",
       winner: "even",
     },
     {
-      dimension: "Polished web UI",
-      nanopocket: "In-browser tools, free to start with sign-up credits; full feature set is on desktop.",
-      competitor: "Polished web app is the primary surface.",
+      dimension: "Video price per minute",
+      nanopocket: `${NP_VIDEO_FAST_PER_MIN[0].toUpperCase()}${NP_VIDEO_FAST_PER_MIN.slice(1)}. Neo and head swap cost more; the price is shown before you start.`,
+      competitor:
+        "About $1.43 a minute on Creator billed yearly ($180 for about 2.1 hours), about $3.57 a minute with the $10 pack.",
+      winner: "even",
+      source: "Magic Hour pricing page, read 2026-12-01.",
+    },
+    {
+      dimension: "Video length",
+      nanopocket: NP_VIDEO_LIMITS,
+      competitor: "Plans are sized in hours of video; suited to longer edits.",
       winner: "competitor",
     },
     {
-      dimension: "Verifiability of trust claims",
-      nanopocket:
-        "Published SHA-256 checksums, offline-execution recipe, model provenance.",
-      competitor:
-        "Standard cloud-platform trust posture; users rely on the vendor's stated policy.",
-      winner: "nanopocket",
-    },
-    {
-      dimension: "Brand maturity",
-      nanopocket: "New brand. No major-outlet press coverage as of 2026-05-29 (disclosed on /community).",
-      competitor:
-        "Established AI-video brand with strong creator following and funded marketing.",
+      dimension: "Tools beyond face swap",
+      nanopocket: "SpotEdit photo retouching, and desktop apps for image editing, upscaling and video generation, each sold on its own.",
+      competitor: "Dozens of AI video, image and audio tools in one account.",
       winner: "competitor",
     },
     {
-      dimension: "Cost predictability",
-      nanopocket: "Predictable — pay once.",
-      competitor:
-        "Subscription is predictable; credit-based extras can spike at the end of the month.",
+      dimension: "Run it on your own computer",
+      nanopocket: NP_LOCAL_OPTION,
+      competitor: "Cloud only (web app and API).",
       winner: "nanopocket",
+    },
+    {
+      dimension: "Brand and community",
+      nanopocket: "A young brand; its numbers are public on the live job statistics page.",
+      competitor: "An established AI-video brand with a large creator following.",
+      winner: "competitor",
     },
   ],
   verdicts: {
     nanopocket: {
-      label: "Best for face-swap depth",
+      label: "Best when the face must look real",
       detail:
-        "Wins when the user's primary need is identity-preserving face swap and they value local processing + one-time pricing. Not the right tool when the workflow needs lip-sync, avatars, or image-to-video in the same package.",
+        `Wins for face and head swaps that will be seen at full size: in our test it kept real skin texture where Magic Hour's free tools came back small and soft, and every account gets 1080p or 4K video. It is narrower: no lip sync, avatars or image-to-video, and videos stop at ${NP_NUM.videoMaxSeconds} seconds.`,
     },
     competitor: {
-      label: "Best for video-suite breadth",
+      label: "Best for breadth and a no-account try",
       detail:
-        "Wins when face swap is one tool among several and the user wants everything in one place. Pays the cloud / subscription / fidelity-trade-off tax in exchange for breadth.",
+        "Wins when face swap is one step among many AI-video jobs, or when you want to try a head swap without making an account. Its free results are 640 px; for full-size, realistic skin you would need a paid plan, which we have not tested.",
     },
   },
   faqs: [
     {
-      q: "Does Magic Hour have face swap?",
-      a:
-        "Yes — it's one of several AI-video workflows on the platform. The trade-off vs NanoPocket is breadth-vs-depth: Magic Hour is wider, NanoPocket is deeper on identity preservation.",
+      q: "Which keeps more realistic skin, NanoPocket or Magic Hour?",
+      a: "In our test on the same photos and clips (published with every input and output at full size), Nano HeadSwap Pro and Neo kept pores, stubble and wrinkles, while Magic Hour's free, no-sign-up tools returned 640-pixel results that look soft at the same size. We tested Magic Hour's free tier only, because that is what most people try first; its paid plans give 1024 px to 4K and may look different. We make NanoPocket, so check the full-size files on the test page yourself.",
     },
     {
-      q: "Is NanoPocket also a full AI-video suite?",
-      a:
-        "Not in one package, but NanoPocket ships separate desktop apps for video generation (Nano VideoGen), video enhancement (Nano VideoEnhance), and image editing (Nano ImageEdit). They are sold individually.",
+      q: "Is Magic Hour's head swap free?",
+      a: "Yes: Magic Hour's photo head swap works with no sign-up and no watermark, and it changes the hair too. The free result is small (640×344 in our test for a 2816-pixel photo). NanoPocket needs an email sign-up, then the free credits cover several head swaps at the photo's own resolution, with a watermark until the first top-up.",
     },
     {
-      q: "Why does specialisation matter here?",
-      a:
-        "Face swap is highly identity-sensitive — small changes in identity embedding, control net weights, or sampler choices change perceived likeness. A specialised pipeline can tune those choices; a general suite typically uses a more conservative default.",
+      q: "Can NanoPocket swap a whole head in a video?",
+      a: `Yes. Headswap Fast and Headswap Best in Video FaceSwap Online replace the face, hair and head shape for clips of up to ${NP_NUM.headMaxSeconds} seconds, and keep the body, clothes, background and sound.`,
     },
     {
-      q: "Which is cheaper for a regular face-swap user?",
-      a:
-        "NanoPocket if face swap is your main use. A one-time license vs ongoing subscription is the same TCO equation as the DeepSwap comparison: monthly subscriptions become more expensive than a one-time license once they cross the license price.",
+      q: "Which is cheaper?",
+      a: `It depends on how much you make. For a few videos, NanoPocket's smallest pack is ${NP_ENTRY_PRICE} and the credits never expire; Magic Hour's smallest pack is $10. For hours of video every month, Magic Hour's yearly plans come out at about $1.43 a minute, close to NanoPocket's Fast mode with its largest pack; NanoPocket's Neo and head swap modes cost more per minute.`,
     },
     {
-      q: "Does Magic Hour offer offline / local processing?",
-      a:
-        "It's a cloud platform — local processing isn't available. NanoPocket runs locally and documents how to verify that.",
+      q: "Does NanoPocket do lip sync, avatars or image-to-video like Magic Hour?",
+      a: "No. NanoPocket only does face swap, head swap and photo retouching. If you need those other tools in the same account, Magic Hour is the better fit.",
     },
     {
-      q: "Does NanoPocket offer lip-sync and AI avatars like Magic Hour?",
-      a:
-        "Not today. If those are core to your workflow, Magic Hour fits the suite-of-tools requirement better.",
-    },
-    {
-      q: "Is the visual quality really different?",
-      a:
-        "On easy cases (frontal portrait, similar lighting) the difference is small. On harder cases — three-quarter angles, partial occlusion, small targets, mismatched lighting — the diffusion identity stack typically holds identity more reliably. The /verify page documents how to reproduce the model layer with open weights so this can be checked.",
+      q: "Can either run offline?",
+      a: "Magic Hour is cloud only. NanoPocket's online tools run in the cloud too, but its desktop apps (Nano FaceStudio Pro, Nano FaceStudio V Pro and the free Nano FaceSwap) run on your own PC with nothing uploaded.",
     },
   ],
 };
