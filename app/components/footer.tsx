@@ -76,6 +76,29 @@ const FOOTER_GUIDES: { href: string; label: string }[] = [
   { href: "/blog/how-to-swap-a-face-in-a-video", label: "How to swap a face in a video" },
   { href: "/blog/best-video-face-swap-tools-2026-how-to-choose", label: "Choosing a video face swap tool" },
   { href: "/blog/free-ai-face-swap-no-watermark-what-is-free", label: "What free face swap really includes" },
+  { href: "/video-face-swap-test-results", label: "Video face swap test results" },
+];
+
+/**
+ * Translated pages that only their own language links to. ChatGPT's indexer fetched none of the translated app pages,
+ * /<locale>/face-studio or the Chinese guides in the 14 days to 2026-12-01 (ai_fetches). Product names stay in English.
+ */
+const LOCALE_APP_PAGES: { path: string; label: string }[] = [
+  { path: "/face-studio", label: "Nano FaceStudio Online" },
+  { path: "/apps/nano-facestudio-pro", label: "Nano FaceStudio Pro" },
+  { path: "/apps/nano-faceswap", label: "Nano FaceSwap" },
+  { path: "/apps/nano-facialedit", label: "Nano FacialEdit" },
+  { path: "/apps/nano-imagetryon", label: "Nano ImageTryon" },
+];
+
+const FOOTER_ZH_GUIDES: { href: string; label: string }[] = [
+  { href: "/zh-CN/guides/how-to-swap-a-face-in-a-video", label: "视频怎么换脸" },
+  { href: "/zh-CN/guides/best-video-face-swap-tools-2026-how-to-choose", label: "视频换脸工具怎么选" },
+  { href: "/zh-CN/guides/how-to-make-a-face-swap-video-on-your-phone", label: "手机做换脸视频" },
+  { href: "/zh-CN/guides/how-to-swap-faces-in-a-group-photo", label: "合照怎么换脸" },
+  { href: "/zh-CN/guides/why-face-swaps-break-on-hands-profile-turns-and-low-light", label: "换脸为什么会出问题" },
+  { href: "/zh-CN/guides/local-vs-online-face-swap-privacy-cost-quality", label: "本地还是在线换脸" },
+  { href: "/zh-CN/faq", label: "常见问题" },
 ];
 
 /**
@@ -153,6 +176,7 @@ const FOOTER_LOCALE_ROWS: LocaleRow[] = [
       { href: "/zh-CN/face-swap", label: "照片换脸" },
       { href: "/zh-CN/headswap-pro", label: "照片换头" },
       { href: "/zh-CN/facestudio-v", label: "视频换脸" },
+      { href: "/zh-CN/guides", label: "换脸指南" },
     ],
   },
   {
@@ -216,10 +240,16 @@ export function Footer() {
             {t("apps")}
           </Link>
           <Link
-            href="/pricing"
+            href={translatedOrEnglish("/pricing", locale)}
             className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
           >
             {t("pricing")}
+          </Link>
+          <Link
+            href={translatedOrEnglish("/neo", locale)}
+            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+          >
+            Neo
           </Link>
           {isEnglish && (
             <Link href="/#faq" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
@@ -352,6 +382,11 @@ export function Footer() {
           >
             {t("security")}
           </Link>
+          {isEnglish && (
+            <Link href="/business" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
+              Business
+            </Link>
+          )}
           <Link
             href="/contact"
             className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
@@ -413,6 +448,28 @@ export function Footer() {
             ))}
           </nav>
         </>
+      )}
+
+      {!isEnglish && (
+        <nav aria-label={t("apps")} className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
+          <span className="text-xs font-medium text-muted-foreground">{t("apps")}:</span>
+          {LOCALE_APP_PAGES.map((g) => (
+            <Link key={g.path} href={translatedOrEnglish(g.path, locale)} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+              {g.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {locale === "zh-CN" && (
+        <nav aria-label="换脸指南" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
+          <span className="text-xs font-medium text-muted-foreground">换脸指南:</span>
+          {FOOTER_ZH_GUIDES.map((g) => (
+            <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+              {g.label}
+            </Link>
+          ))}
+        </nav>
       )}
 
       {(isEnglish || locale === "pt-BR") && (
