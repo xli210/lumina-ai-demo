@@ -45,6 +45,16 @@ const FOOTER_APPS: { href: string; label: string }[] = [
   { href: "/apps/nano-videogen", label: "VideoGen: local video generator" },
 ];
 
+/**
+ * Comparisons re-checked on 2026-12-01. ChatGPT's indexer fetched /compare 92 times in the 14 days to 12/1 but each
+ * comparison only once; a link from every page is what gets a page re-read (see the rows above).
+ */
+const FOOTER_COMPARE: { href: string; label: string }[] = [
+  { href: "/compare/nanopocket-vs-magic-hour", label: "NanoPocket vs Magic Hour" },
+  { href: "/compare/nanopocket-vs-akool", label: "NanoPocket vs Akool" },
+  { href: "/compare/nanopocket-vs-facefusion", label: "NanoPocket vs FaceFusion" },
+];
+
 const FOOTER_PHOTO_EDITING: { href: string; label: string }[] = [
   { href: "/blog/remove-objects-from-photos-with-ai", label: "Remove an object from a photo" },
   { href: "/blog/replace-objects-in-photos-with-ai", label: "Replace an object in a photo" },
@@ -434,6 +444,14 @@ export function Footer() {
           <nav aria-label="Desktop apps" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
             <span className="text-xs font-medium text-muted-foreground">Desktop apps:</span>
             {FOOTER_APPS.map((g) => (
+              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                {g.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Compare" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
+            <span className="text-xs font-medium text-muted-foreground">Compare:</span>
+            {FOOTER_COMPARE.map((g) => (
               <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
                 {g.label}
               </Link>
