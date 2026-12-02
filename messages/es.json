@@ -89,12 +89,12 @@
     "diffusion": {
       "heading": "Por qué los resultados se ven mejor aquí",
       "p1": "La mayoría de webs de face swap en la nube usan una base de identidad GAN (normalmente InsightFace inswapper_128 o un derivado). Es rápida y barata, pero pierde detalle con ángulos difíciles, oclusiones y caras pequeñas. NanoPocket combina modelos GAN y de difusión, lo más avanzado en 2026 para conservar la identidad.",
-      "p2": "La versión de escritorio Nano FaceStudio Pro 1.0 usa la misma tecnología de identidad, pero funciona entera en tu propia GPU."
+      "p2": "La versión de escritorio Nano FaceStudio Pro usa la misma tecnología de identidad, pero funciona entera en tu propia GPU."
     },
     "offline": {
       "heading": "Si lo quieres totalmente offline",
       "body": "Las herramientas online cubren casi todos los usos personales y profesionales. Si tu trabajo exige no subir nada a la nube (contenido regulado o proyectos bajo NDA), la versión de escritorio opcional ejecuta la misma tecnología en tu propia GPU.",
-      "ctaDesktop": "Ver Nano FaceStudio Pro 1.0 (escritorio)",
+      "ctaDesktop": "Ver Nano FaceStudio Pro (escritorio)",
       "ctaVerify": "Afirmaciones verificables"
     },
     "faq": {
@@ -110,7 +110,7 @@
         },
         {
           "q": "¿Necesito una GPU?",
-          "a": "No. Las herramientas online se ejecutan en las GPU de NanoPocket en la nube; sirve cualquier dispositivo con un navegador moderno (portátil, ordenador o tablet). Si quieres procesar en tu propia GPU, usa la versión de escritorio Nano FaceStudio Pro 1.0."
+          "a": "No. Las herramientas online se ejecutan en las GPU de NanoPocket en la nube; sirve cualquier dispositivo con un navegador moderno (portátil, ordenador o tablet). Si quieres procesar en tu propia GPU, usa la versión de escritorio Nano FaceStudio Pro."
         },
         {
           "q": "¿Qué pasa con mis fotos y vídeos?",

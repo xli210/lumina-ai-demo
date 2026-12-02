@@ -601,7 +601,7 @@ export default function FaceStudioLandingPage() {
           <div className="rounded-3xl border border-border/70 p-7">
             <h2 className="text-xl font-bold text-foreground">Online, or on your own GPU?</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {FACE_STUDIO_FULL_NAME} runs on our GPUs and is paid per face in credits. Nano FaceStudio Pro 1.0 is the
+              {FACE_STUDIO_FULL_NAME} runs on our GPUs and is paid per face in credits. Nano FaceStudio Pro is the
               desktop edition: a one-time license that runs offline on your own NVIDIA GPU, with no metering. They are
               bought separately.{" "}
               <Link href="/apps/nano-facestudio-pro" className={textLink}>

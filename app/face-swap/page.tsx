@@ -207,7 +207,7 @@ const FAQS = [
   { q: BEST_FREE_COPY.en.faq[0].q, a: `${BEST_FREE_COPY.en.faq[0].a} The full comparison, with sources: /best-free-face-swap.` },
   {
     q: "Is the online face swap really free?",
-    a: `Free to start: ${FREE_OFFER_EN}. No card is needed. Nano FaceStudio Online, the photo face swap, renders the free swaps with no watermark at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, with a small nanopocket.ai mark in one corner; one purchase of credits gives full resolution without the mark. Face detection is always free. Past that it is ${FACE_SWAP_CREDITS} credits per face replaced — one pass runs per face, so faces you leave alone are free — prepaid in credits that never expire, with no subscription and no auto-renewal. A render that fails is refunded in full automatically. Nano FaceStudio Pro 1.0, the local desktop version, is a separate, optional, one-time-purchase product; buying credits does not affect a desktop license and owning one does not consume credits.`,
+    a: `Free to start: ${FREE_OFFER_EN}. No card is needed. Nano FaceStudio Online, the photo face swap, renders the free swaps with no watermark at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, with a small nanopocket.ai mark in one corner; one purchase of credits gives full resolution without the mark. Face detection is always free. Past that it is ${FACE_SWAP_CREDITS} credits per face replaced — one pass runs per face, so faces you leave alone are free — prepaid in credits that never expire, with no subscription and no auto-renewal. A render that fails is refunded in full automatically. Nano FaceStudio Pro, the local desktop version, is a separate, optional, one-time-purchase product; buying credits does not affect a desktop license and owning one does not consume credits.`,
   },
   {
     q: "Do I need an account?",
@@ -227,11 +227,11 @@ const FAQS = [
   },
   {
     q: "Do I need a GPU on my machine?",
-    a: "No. The online demos run on NanoPocket's GPUs in the cloud. Anything that can open a browser — laptop, desktop, tablet — can use them. Nano FaceStudio Pro 1.0, the desktop version (a separate product), is the option for users who specifically want local-only processing on their own GPU.",
+    a: "No. The online demos run on NanoPocket's GPUs in the cloud. Anything that can open a browser — laptop, desktop, tablet — can use them. Nano FaceStudio Pro, the desktop version (a separate product), is the option for users who specifically want local-only processing on their own GPU.",
   },
   {
     q: "How does the privacy work for the online demos?",
-    a: "The source files are sent to NanoPocket's GPU only for the duration of the swap, processed in volatile memory, and discarded. They are not used for training. The full data-handling policy is at /privacy and the verifiable claims hub is at /verify. If you specifically want zero-cloud processing, the Nano FaceStudio Pro 1.0 is the right product — it runs entirely on your own machine.",
+    a: "The source files are sent to NanoPocket's GPU only for the duration of the swap, processed in volatile memory, and discarded. They are not used for training. The full data-handling policy is at /privacy and the verifiable claims hub is at /verify. If you specifically want zero-cloud processing, Nano FaceStudio Pro is the right product — it runs entirely on your own machine.",
   },
   {
     q: "How does this compare to DeepSwap or Reface?",
@@ -688,7 +688,7 @@ export default function FaceSwapPage() {
             state of the art for identity preservation in 2026.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            The same stack powers the desktop Nano FaceStudio Pro 1.0, so
+            The same stack powers the desktop Nano FaceStudio Pro, so
             the browser demos and the desktop app run the same identity
             models.
           </p>
@@ -706,13 +706,13 @@ export default function FaceSwapPage() {
             The free browser demos cover the vast majority of casual and
             professional use cases. If your use case specifically requires
             zero cloud upload — regulated content, signed legal media, NDA
-            work — the optional desktop Nano FaceStudio Pro 1.0 runs the same identity
+            work — the optional desktop Nano FaceStudio Pro runs the same identity
             stack entirely on your own GPU.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="outline" className="rounded-full">
               <Link href="/apps/nano-facestudio-pro">
-                See Nano FaceStudio Pro 1.0 (desktop) <ArrowRight className="ml-2 h-4 w-4" />
+                See Nano FaceStudio Pro (desktop) <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild variant="ghost" className="rounded-full">

@@ -227,10 +227,10 @@ const data: ProductLandingData = {
       index: "04",
       eyebrow: "Portrait swap",
       title: "Built-in face swap for portraits.",
-      lead: "A face-swap mode is bundled inside the same desktop app for portrait scenarios, sharing the diffusion identity backbone with Nano FaceStudio Pro 1.0 so the same identity quality applies to single-subject portrait work without launching a second tool.",
+      lead: "A face-swap mode is bundled inside the same desktop app for portrait scenarios, sharing the diffusion identity backbone with Nano FaceStudio Pro so the same identity quality applies to single-subject portrait work without launching a second tool.",
       bullets: [
         "Single-subject portrait face swap inside the app",
-        "Shared identity backbone with Nano FaceStudio Pro 1.0",
+        "Shared identity backbone with Nano FaceStudio Pro",
         "No separate install required",
         "Same accessory-preservation behavior",
       ],
@@ -302,7 +302,7 @@ const data: ProductLandingData = {
     body: "Identity-preserving expression edits, slider-driven control over smile, brow, and eyes, and a portrait-grade face swap in the same app. Local NVIDIA GPU, free license.",
     primaryCta: { label: "Download for Windows", href: "/download" },
     secondaryCta: {
-      label: "See Nano FaceStudio Pro 1.0",
+      label: "See Nano FaceStudio Pro",
       href: "/apps/nano-facestudio-pro",
       variant: "secondary",
     },

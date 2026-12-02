@@ -202,7 +202,7 @@ const SECTIONS: Section[] = [
       "NanoFace Vivid is an identity-locked face-detail restorer.",
       "It is designed to fix the 'plastic' or 'wax' look that AI portrait pipelines leave on faces. The most common upstream causes are: Gemini 2.5 Flash Image (also known as Nano Banana), Adobe Firefly, Roop or FaceFusion with GFPGAN at high fidelity, and most cloud face-swap services.",
       "Vivid only restores skin texture and lighting. It never changes the face. The identity-lock constraint is enforced by re-conditioning on the InstantID embedding extracted from the input.",
-      "Vivid's online demo is temporarily offline while it moves onto NanoPocket's own GPUs. The same restoration model is built into the desktop Nano FaceStudio Pro 1.0 as its Face Vivid tool.",
+      "Vivid's online demo is temporarily offline while it moves onto NanoPocket's own GPUs. The same restoration model is built into the desktop Nano FaceStudio Pro as its Face Vivid tool.",
     ],
   },
   {
@@ -259,7 +259,7 @@ const SECTIONS: Section[] = [
     id: "disclosure",
     title: "Disclosure",
     paragraphs: [
-      "We are NanoPocket. The pipeline described above is the one that powers our /face-swap demos and the desktop Nano FaceStudio Pro 1.0.",
+      "We are NanoPocket. The pipeline described above is the one that powers our /face-swap demos and the desktop Nano FaceStudio Pro.",
       "All third-party components named on this page are open-weight and openly published. The links above are to the original authors' canonical surfaces, not to NanoPocket-controlled mirrors.",
       "If a claim on this page is inaccurate, please file an issue or email tech@nanopocket.ai. We will date-stamp the correction.",
     ],

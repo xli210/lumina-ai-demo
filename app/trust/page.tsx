@@ -1010,8 +1010,8 @@ export default function TrustPage() {
                 key={k.title}
                 className="rounded-2xl border border-amber-500/30 bg-amber-500/[0.04] p-5"
               >
-                <div className="flex items-start gap-4">
-                  <div className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.16em] text-amber-500">
+                <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+                  <div className="mt-1 inline-flex items-center gap-1 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.16em] text-amber-500 sm:max-w-[240px] sm:shrink-0">
                     {k.product}
                   </div>
                   <div className="flex-1">

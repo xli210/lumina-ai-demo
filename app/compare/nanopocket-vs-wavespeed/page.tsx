@@ -158,7 +158,7 @@ const data: ComparisonData = {
     {
       q: "Can I move from the browser demo to local processing on NanoPocket?",
       a:
-        "Yes — the desktop Nano FaceStudio Pro 1.0 runs the same diffusion identity stack as the browser edition, on the user's own GPU. WaveSpeed AI is cloud-only, so the move from cloud to local is not available within that product.",
+        "Yes — the desktop Nano FaceStudio Pro runs the same diffusion identity stack as the browser edition, on the user's own GPU. WaveSpeed AI is cloud-only, so the move from cloud to local is not available within that product.",
     },
     {
       q: "Which one has more independent reviews?",

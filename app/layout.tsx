@@ -253,7 +253,7 @@ export default async function RootLayout({
                   },
                   {
                     "@type": "Offer",
-                    name: "Nano FaceStudio Pro 1.0",
+                    name: "Nano FaceStudio Pro",
                     url: "https://nanopocket.ai/apps/nano-facestudio-pro",
                   },
                   {
@@ -396,7 +396,7 @@ export default async function RootLayout({
                   url: "https://nanopocket.ai/apps/nanoface-vivid",
                   dateModified: "2026-06-02",
                   description:
-                    "Identity-locked face-detail restorer that fixes the plastic look left by Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. Available as an online demo and as the Face Vivid tool in Nano FaceStudio Pro 1.0.",
+                    "Identity-locked face-detail restorer that fixes the plastic look left by Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. Available as an online demo and as the Face Vivid tool in Nano FaceStudio Pro.",
                 },
                 {
                   "@type": "WebPage",

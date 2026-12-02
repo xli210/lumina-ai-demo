@@ -212,7 +212,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/apps/nanoface-vivid",
       "NanoFace Vivid",
-      `Identity-locked face-detail restorer. Fixes the over-smoothed plastic look left by Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. ${demoStatusEn("vivid")} Integrated into Nano FaceStudio Pro 1.0 desktop soon.`,
+      `Identity-locked face-detail restorer. Fixes the over-smoothed plastic look left by Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. ${demoStatusEn("vivid")} Built into the Nano FaceStudio Pro desktop app as Face Vivid.`,
     ),
     bullet(
       "/apps/nano-imageenh-pro",
@@ -224,7 +224,7 @@ function buildLlmsTxt(): string {
     bullet("/apps/nano-imageedit", "Nano ImageEdit", "Local AI image editor."),
     bullet("/apps/nano-facialedit", "Nano FacialEdit (free desktop app, no usage limit)", "Free Windows portrait editor: expression, smile, eyes, skin retouch and a portrait face swap, on the user's NVIDIA GPU."),
     bullet("/apps/nano-imagetryon", "Nano ImageTryon (free desktop app, no usage limit)", "Free Windows virtual try-on: a garment from any photo onto a person, keeping body shape, pose and lighting, on the user's NVIDIA GPU."),
-    bullet("/apps/nano-faceswap", "Nano FaceSwap (free desktop app, unlimited, no watermark)", "Free Windows face swap for photos and videos: no daily cap, no clip-length cap, no watermark, files stay on the PC. Needs an NVIDIA GPU with 6 GB or more and a free account for the licence key. Output in HD, up to 4K. Nano FaceStudio Pro 1.0 is the paid app with more tools."),
+    bullet("/apps/nano-faceswap", "Nano FaceSwap (free desktop app, unlimited, no watermark)", "Free Windows face swap for photos and videos: no daily cap, no clip-length cap, no watermark, files stay on the PC. Needs an NVIDIA GPU with 6 GB or more and a free account for the licence key. Output in HD, up to 4K. Nano FaceStudio Pro is the paid app with more tools."),
   ]);
 
   const comparisons = section("Comparisons & rankings", [

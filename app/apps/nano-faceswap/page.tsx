@@ -79,7 +79,7 @@ const data: ProductLandingData = {
       { name: "Data handling", value: "100% local; no upload of source media" },
       { name: "Network requirement", value: "Only for license activation" },
       { name: "License model", value: "Free, machine-bound license key; no per-minute or per-frame fees" },
-      { name: "Pro upgrade", value: "Nano FaceStudio Pro 1.0 — GAN and diffusion models" },
+      { name: "Pro upgrade", value: "Nano FaceStudio Pro — GAN and diffusion models" },
     ],
   },
   documentation: {
@@ -105,7 +105,7 @@ const data: ProductLandingData = {
       {
         title: "Profile angles beyond 75° yaw",
         detail:
-          "Identity-similarity drops on near-profile shots because the face model is trained on frontal-to-three-quarter views. Re-shoot at ≤60° yaw or move to the diffusion stack in Nano FaceStudio Pro 1.0.",
+          "Identity-similarity drops on near-profile shots because the face model is trained on frontal-to-three-quarter views. Re-shoot at ≤60° yaw or move to the diffusion stack in Nano FaceStudio Pro.",
       },
       {
         title: "Strong motion blur on video",
@@ -165,7 +165,7 @@ const data: ProductLandingData = {
     ],
     primaryCta: { label: "Download for Windows", href: "/download" },
     secondaryCta: {
-      label: "See Nano FaceStudio Pro 1.0",
+      label: "See Nano FaceStudio Pro",
       href: "/apps/nano-facestudio-pro",
       variant: "secondary",
     },
@@ -245,13 +245,13 @@ const data: ProductLandingData = {
     {
       index: "06",
       eyebrow: "Path to Nano FaceStudio Pro",
-      title: "The diffusion upgrade is Nano FaceStudio Pro 1.0.",
-      lead: "Nano FaceSwap (this app) ships a GAN-class identity swap. Nano FaceStudio Pro 1.0 ships GAN and diffusion models with multi-face swap, mask edit, identity-preserving expression editing, Face Vivid, upscale, light adjust, and crop in one app.",
+      title: "The diffusion upgrade is Nano FaceStudio Pro.",
+      lead: "Nano FaceSwap (this app) ships a GAN-class identity swap. Nano FaceStudio Pro ships GAN and diffusion models with multi-face swap, mask edit, identity-preserving expression editing, Face Vivid, upscale, light adjust, and crop in one app.",
       bullets: [
-        "Nano FaceStudio Pro 1.0 adds a diffusion identity stack",
-        "Nano FaceStudio Pro 1.0 adds multi-face swap with per-region protection",
-        "Nano FaceStudio Pro 1.0 adds mask edit and identity-preserving expression editing",
-        "Nano FaceStudio Pro 1.0 adds Face Vivid, upscale, light adjust, and crop",
+        "Nano FaceStudio Pro adds a diffusion identity stack",
+        "Nano FaceStudio Pro adds multi-face swap with per-region protection",
+        "Nano FaceStudio Pro adds mask edit and identity-preserving expression editing",
+        "Nano FaceStudio Pro adds Face Vivid, upscale, light adjust, and crop",
       ],
       hint: "Try the browser edition: Nano FaceStudio Online",
     },
@@ -278,8 +278,8 @@ const data: ProductLandingData = {
       a: "Roop, Roop-Unleashed, FaceFusion, Rope, Rope-Live, and Reactor ship as Gradio scripts that wrap the InsightFace inswapper_128 GAN — they require a Python environment, a pip/conda setup, and per-machine recompilation. Nano FaceSwap ships as a single Windows installer with a desktop UI and a free license key. No Python required.",
     },
     {
-      q: "Should I get this or Nano FaceStudio Pro 1.0?",
-      a: `Nano FaceSwap (this app) is the free desktop face swap: photos and videos up to 4K, no usage limit and no watermark. Nano FaceStudio Pro 1.0 is the diffusion upgrade, with multi-face swap, mask edit, expression editing, Face Vivid, upscale, light adjust, and crop in one app. Nano FaceStudio Online, its browser edition, gives every signed-in NanoPocket account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day and new accounts ${FREE_ALLOWANCE_SHORT}; free photos have no watermark and come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark.`,
+      q: "Should I get this or Nano FaceStudio Pro?",
+      a: `Nano FaceSwap (this app) is the free desktop face swap: photos and videos up to 4K, no usage limit and no watermark. Nano FaceStudio Pro is the diffusion upgrade, with multi-face swap, mask edit, expression editing, Face Vivid, upscale, light adjust, and crop in one app. Nano FaceStudio Online, its browser edition, gives every signed-in NanoPocket account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day and new accounts ${FREE_ALLOWANCE_SHORT}; free photos have no watermark and come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark.`,
     },
     {
       q: "Do my photos and videos stay private?",
@@ -295,7 +295,7 @@ const data: ProductLandingData = {
     body: "Local desktop face swap for photos and videos on a single NVIDIA GPU. Free, no per-minute fees, source media stays on your disk.",
     primaryCta: { label: "Download for Windows", href: "/download" },
     secondaryCta: {
-      label: "See Nano FaceStudio Pro 1.0",
+      label: "See Nano FaceStudio Pro",
       href: "/apps/nano-facestudio-pro",
       variant: "secondary",
     },

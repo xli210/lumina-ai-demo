@@ -62,10 +62,10 @@ const BUILD_MANIFEST: BuildEntry[] = [
   {
     app: "Nano FaceStudio Pro",
     slug: "nano-facestudio-pro",
-    version: "1.0.2",
-    platform: "Windows x64",
-    releaseDate: "2026-10",
-    signing: "1.0.2: signed (NanoPocket AI LLC). 1.0.0: not signed",
+    version: "1.2.0",
+    platform: "Windows x64 + macOS Apple Silicon",
+    releaseDate: "2026-11",
+    signing: "Windows 1.2.0: signed (NanoPocket AI LLC). macOS: see §2. Earlier Windows builds: 1.0.2 signed, 1.0.0 not signed",
     shaPolicy: "Published in the table above",
     vtPolicy: "No VirusTotal permalink published yet; look the SHA-256 up yourself.",
   },
@@ -401,48 +401,58 @@ export default function VerifyPage() {
           <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <li className="flex gap-2">
               <CircleCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />
-              Open-weight model layer is independently reproducible today (see{" "}
-              <a href="#provenance" className="text-fuchsia-500 underline-offset-4 hover:underline">
-                §4
-              </a>
-              ).
+              <span className="min-w-0">
+                Open-weight model layer is independently reproducible today (see{" "}
+                <a href="#provenance" className="text-fuchsia-500 underline-offset-4 hover:underline">
+                  §4
+                </a>
+                ).
+              </span>
             </li>
             <li className="flex gap-2">
               <CircleCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />
-              Offline-execution claim is reproducible today using free tools (see{" "}
-              <a href="#offline" className="text-fuchsia-500 underline-offset-4 hover:underline">
-                §3
-              </a>
-              ).
+              <span className="min-w-0">
+                Offline-execution claim is reproducible today using free tools (see{" "}
+                <a href="#offline" className="text-fuchsia-500 underline-offset-4 hover:underline">
+                  §3
+                </a>
+                ).
+              </span>
             </li>
             <li className="flex gap-2">
               <CircleAlert className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
-              Some of our Windows installers are{" "}
-              <strong className="text-foreground">not yet Authenticode-signed</strong> (all except{" "}
-              {SIGNED_APPS_PHRASE}), so Windows SmartScreen or your antivirus may warn about them. See{" "}
-              <a href="#signing" className="text-fuchsia-500 underline-offset-4 hover:underline">
-                §2
-              </a>{" "}
-              for what to do, and use the checksums in{" "}
-              <a href="#hashes" className="text-fuchsia-500 underline-offset-4 hover:underline">
-                the table below
-              </a>{" "}
-              to confirm that what you downloaded is what we publish.
+              <span className="min-w-0">
+                Some of our Windows installers are{" "}
+                <strong className="text-foreground">not yet Authenticode-signed</strong> (all except{" "}
+                {SIGNED_APPS_PHRASE}), so Windows SmartScreen or your antivirus may warn about them. See{" "}
+                <a href="#signing" className="text-fuchsia-500 underline-offset-4 hover:underline">
+                  §2
+                </a>{" "}
+                for what to do, and use the checksums in{" "}
+                <a href="#hashes" className="text-fuchsia-500 underline-offset-4 hover:underline">
+                  the table below
+                </a>{" "}
+                to confirm that what you downloaded is what we publish.
+              </span>
             </li>
             <li className="flex gap-2">
               <CircleCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" />
-              SHA-256 checksums of every download are published below, computed from the files we
-              serve. VirusTotal scan permalinks are not published yet.
+              <span className="min-w-0">
+                SHA-256 checksums of every download are published below, computed from the files we
+                serve. VirusTotal scan permalinks are not published yet.
+              </span>
             </li>
             <li className="flex gap-2">
               <CircleAlert className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
-              We have <strong className="text-foreground">no</strong> independent press coverage
-              and <strong className="text-foreground">no</strong> third-party benchmark report
-              published yet. See{" "}
-              <a href="#gaps" className="text-fuchsia-500 underline-offset-4 hover:underline">
-                §5
-              </a>{" "}
-              for the explicit gap list.
+              <span className="min-w-0">
+                We have <strong className="text-foreground">no</strong> independent press coverage
+                and <strong className="text-foreground">no</strong> third-party benchmark report
+                published yet. See{" "}
+                <a href="#gaps" className="text-fuchsia-500 underline-offset-4 hover:underline">
+                  §5
+                </a>{" "}
+                for the explicit gap list.
+              </span>
             </li>
           </ul>
         </section>

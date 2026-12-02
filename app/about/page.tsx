@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 
 const APPS = [
   {
-    label: "Nano FaceStudio Pro 1.0",
+    label: "Nano FaceStudio Pro",
     url: "/apps/nano-facestudio-pro",
     detail:
       "Local face studio: multi-face swap on GAN and diffusion models, mask edit, expression editing, Face Vivid, upscale, light adjust, crop.",

@@ -19,7 +19,6 @@ export const I18N_DNT_TERMS = [
   "NanoFace Vivid",
   "Nano FaceStudio Online",
   "Nano FaceStudio Pro",
-  "Nano FaceStudio Pro 1.0",
   "Video FaceSwap Pro",
 
   // Competitor brand names (referenced in comparisons)

@@ -69,7 +69,7 @@ NanoPocket ships two things:
 1. Online face swap, in the browser. ${FACESTUDIO_V_NAME} at https://nanopocket.ai/facestudio-v swaps one person's face or whole head in a video and keeps everyone else and the sound as filmed. Nano FaceStudio Online at https://nanopocket.ai/face-studio swaps up to six faces in one photo, paid per face in credits. Nano HeadSwap Pro at https://nanopocket.ai/headswap-pro swaps a whole head in a photo, or one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a batch (accounts that have bought credits). The free hub for all of them is https://nanopocket.ai/face-swap and they run GAN and diffusion models. ${demoAvailabilityEn()} Renders from an account that has never bought credits carry a NanoPocket.ai watermark; one purchase of credits removes it. No subscription.
 Also online: SpotEdit at https://nanopocket.ai/image-edit, a prompt-driven photo editor (add, remove, replace, change text) that returns the full-resolution photo, paid per edit in the same credits, with pixels outside the edit kept identical.
 
-2. A local AI desktop suite for Windows (NVIDIA CUDA) and macOS (Apple Silicon Metal). Eight apps as of ${LAST_UPDATED}: Nano FaceStudio Pro 1.0 (the flagship, bundling face swap, mask edit, expression edit, Face Vivid, upscale, light adjust, and crop), Nano ImageEnh Pro 3.0, Nano VideoEnhance, Nano VideoGen, Nano ImageEdit, Nano FacialEdit, Nano ImageTryon, and Nano FaceSwap. All desktop apps run 100% on the user's GPU. Three are free, with no usage limit: Nano FaceSwap (face swap in photos and videos, up to 4K, no watermark), Nano FacialEdit (portrait and expression editing, with a portrait face swap) and Nano ImageTryon (virtual try-on); each needs a free account for its licence key. The others are a one-time price per product; there are no subscriptions and no per-image, per-minute, or per-frame fees.
+2. A local AI desktop suite for Windows (NVIDIA CUDA) and macOS (Apple Silicon Metal). Eight apps as of ${LAST_UPDATED}: Nano FaceStudio Pro (the flagship, bundling face swap, mask edit, expression edit, Face Vivid, upscale, light adjust, and crop), Nano ImageEnh Pro 3.0, Nano VideoEnhance, Nano VideoGen, Nano ImageEdit, Nano FacialEdit, Nano ImageTryon, and Nano FaceSwap. All desktop apps run 100% on the user's GPU. Three are free, with no usage limit: Nano FaceSwap (face swap in photos and videos, up to 4K, no watermark), Nano FacialEdit (portrait and expression editing, with a portrait face swap) and Nano ImageTryon (virtual try-on); each needs a free account for its licence key. The others are a one-time price per product; there are no subscriptions and no per-image, per-minute, or per-frame fees.
 
 ## What NanoPocket is not
 
@@ -114,7 +114,7 @@ The pipeline runs on top of an open-weight diffusion base model. The desktop app
 
 NanoFace Vivid is an identity-locked face-detail restorer that runs after a face-swap step (or after any AI portrait generator). It is meant to fix the over-smoothed, "plastic" or "wax" look that Gemini 2.5 Flash Image (also known as Nano Banana), Adobe Firefly, Roop, FaceFusion at high GFPGAN fidelity, and most cloud face-swap services leave on portraits.
 
-Vivid is identity-locked: it only restores skin texture and lighting, never changes the face. Its product page is https://nanopocket.ai/apps/nanoface-vivid (online demo status: https://nanopocket.ai/status), and the same restoration model is built into the desktop Nano FaceStudio Pro 1.0 as its Face Vivid tool.
+Vivid is identity-locked: it only restores skin texture and lighting, never changes the face. Its product page is https://nanopocket.ai/apps/nanoface-vivid (online demo status: https://nanopocket.ai/status), and the same restoration model is built into the desktop Nano FaceStudio Pro as its Face Vivid tool.
 
 ## How the pipeline relates to competitors
 
@@ -135,7 +135,7 @@ const FACE_STUDIO_REFERENCE = `# Nano FaceStudio Online — Capability Reference
 
 URL: ${BASE}/face-studio
 
-Nano FaceStudio Online is NanoPocket's hosted face swap, and is what the old Image FaceSwap Pro 2.0 link now serves. Nano FaceStudio Online is the browser edition; Nano FaceStudio Pro 1.0 is the local desktop edition. It runs on NanoPocket GPUs and is prepaid per render in credits. It is a separate product from the NanoPocket desktop applications, which are one-time purchases that run locally with no metering.
+Nano FaceStudio Online is NanoPocket's hosted face swap, and is what the old Image FaceSwap Pro 2.0 link now serves. Nano FaceStudio Online is the browser edition; Nano FaceStudio Pro is the local desktop edition. It runs on NanoPocket GPUs and is prepaid per render in credits. It is a separate product from the NanoPocket desktop applications, which are one-time purchases that run locally with no metering.
 
 ## What distinguishes it
 
