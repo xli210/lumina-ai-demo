@@ -672,7 +672,7 @@
     "headswapPay": "{credits} crédits par image livrée.",
     "headswapNote": "Échange la tête entière : visage, cheveux et forme de la tête. Jusqu'à {variations} variantes par lancement ; chacune coûte le même prix, et un échange raté ne coûte rien.",
     "videoPay": "Prix calculé par vidéo selon le mode, la taille de sortie, la durée du clip et le nombre de personnes, et affiché avant de commencer.",
-    "videoNote": "Un clip de 10 secondes en 1080p en mode rapide coûte environ 20 crédits. Les demandes sont placées en file d'attente.",
+    "videoNote": "Un clip de 10 secondes en 1080p en mode rapide coûte environ 25 crédits. Les demandes sont placées en file d'attente.",
     "imageEditPay": "{edit} crédits par retouche.",
     "imageEditNote": "PNG sans perte en pleine résolution. Les comptes qui n'ont jamais acheté de crédits reçoivent un filigrane. Chaque pixel hors de la retouche reste identique.",
     "packsHeading": "Packs de crédits",

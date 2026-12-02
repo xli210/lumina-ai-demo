@@ -96,7 +96,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "需要安装软件吗？需要 GPU 吗？",
-    a: "在线演示不需要安装任何软件，也不需要本地 GPU。模型运行在 NanoPocket 的云端 GPU 上。任何能打开浏览器的设备（笔记本、台式机、平板）都可以使用。如果你专门需要 100% 本地处理（比如不允许上传的素材），桌面版 Nano FaceStudio Pro 1.0 是另一个选项 — Windows 版现已推出，macOS 版随后推出。",
+    a: "在线演示不需要安装任何软件，也不需要本地 GPU。模型运行在 NanoPocket 的云端 GPU 上。任何能打开浏览器的设备（笔记本、台式机、平板）都可以使用。如果你专门需要 100% 本地处理（比如不允许上传的素材），桌面版 Nano FaceStudio Pro 是另一个选项，支持 Windows（NVIDIA 显卡）和 Apple 芯片的 Mac。",
   },
   {
     q: "换脸出来的图片有水印吗？",
@@ -131,8 +131,8 @@ const FAQS: FaqItem[] = [
     a: "支持。Video FaceSwap 2.5 Online是在线视频换脸：只替换你选的那个人，其他人和原声保持不变。需要登录 NanoPocket 账号，按积分计费，开始前会显示价格，失败的视频自动退款；从未充值的账号生成的视频会带移动水印，充值一次即可去除。中文介绍：nanopocket.ai/zh-CN/facestudio-v。",
   },
   {
-    q: "本地桌面版 Nano FaceStudio Pro 1.0 什么时候发布？",
-    a: "本地桌面版（Windows + macOS Apple Silicon）正在开发中，发布时间安排在在线演示稳定运行后。本地版与在线演示使用相同的扩散身份栈，但功能更全：更高的最大输出分辨率、批处理、无每日次数限制、暴露高级参数（身份强度、保真度权重、人脸检测器、随机种子）、NanoFace Vivid 复原步骤内嵌在同一流水线中。本地版定价为一次性买断、无订阅。当前阶段在线演示是体验该流水线的唯一途径，且在线演示是有意做成预览版而非完整功能版。",
+    q: "本地桌面版 Nano FaceStudio Pro 发布了吗？支持 Mac 吗？",
+    a: "已经发布，当前是 1.2 版，支持 Windows 10/11（NVIDIA 显卡，至少 8 GB 显存）和 Apple 芯片的 Mac（M1 或更新，macOS 14 或更新，至少 16 GB 内存），不支持 Intel Mac。它包含换脸、蒙版编辑、表情编辑、Face Vivid 面部细节复原、放大、光线调整和裁剪七个工具，1.2 版加入了批量换脸。一次性买断，没有订阅，一份授权包含 Windows 和 Mac 两个平台。下载：nanopocket.ai/download。",
   },
   {
     q: "NanoPocket 的 AI 换脸服务对国内用户友好吗？",

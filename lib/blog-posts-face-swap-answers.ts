@@ -42,6 +42,7 @@ export const FACE_SWAP_ANSWER_POSTS: BlogPost[] = [
     description:
       "Which face swap tools run on your own computer instead of a website? The open-source options, the free NanoPocket desktop app, what each needs, and when the browser is the better choice.",
     date: DATE,
+    updated: "2026-12-02",
     keywords: [
       "face swap software for pc",
       "offline face swap",
@@ -68,27 +69,29 @@ Yes, several face swap tools run on your own PC with no upload. They fall into t
 
 ## What "runs locally" means
 
-The swap itself is computed on your graphics card, so your photos and videos never leave your computer. Some apps still make one network call to check a licence key. NanoPocket's desktop apps work that way: activating the licence is the only network handshake, and the swap itself runs offline.
+The swap itself is computed on your graphics card, so your photos and videos never leave your computer. Some apps still make one network call to check a licence key. NanoPocket's desktop apps work that way: activating the licence is the only network handshake, and the swap itself runs offline. Nano FaceStudio V Pro also downloads its engine (about 14.6 GB) the first time it starts.
 
 ## The options
 
-| | Open-source projects (FaceFusion, Roop, Rope, DeepFaceLab) | Nano FaceSwap | Nano FaceStudio Pro |
-|---|---|---|---|
-| Cost | Free | Free licence key | One-time ${proPrice} licence |
-| Setup | You install and configure it yourself, usually with Python | One Windows installer | One Windows installer |
-| Media | Photos and video, depending on the project | Photos and video | Photos (image only) |
-| Faces per image | Varies | Single and multi-face | Up to 16 |
-| Minimum GPU memory | Varies by project and settings | 6 GB | 8 GB |
+| | Open-source projects (FaceFusion, Roop, Rope, DeepFaceLab) | Nano FaceSwap | Nano FaceStudio Pro | Nano FaceStudio V Pro |
+|---|---|---|---|---|
+| Cost | Free | Free licence key | One-time licence, ${proPrice} regular price | One-time licence ([current price](/apps/nano-facestudio-v-pro)) |
+| System | Varies by project | Windows | Windows and Apple Silicon Mac | Windows |
+| Setup | You install and configure it yourself, usually with Python | One Windows installer | One installer | One Windows installer |
+| Media | Photos and video, depending on the project | Photos and video | Photos (image only) | Video and photos |
+| Faces | Varies | Single and multi-face | Up to 16 per image | Replaces a person in the video |
+| Minimum GPU memory | Varies by project and settings | 6 GB | 8 GB (Mac: 16 GB of memory) | 8 GB (6 GB runs Fast at 1080p only) |
 
 - **Open-source projects** are a good fit if you are comfortable with a command line, want to change the code or the models, and do not mind keeping an environment working. You are on your own for support.
 - **[Nano FaceSwap](/apps/nano-faceswap)** is the quick way to a local swap on Windows: a free licence key, no per-clip fees, and no Python to maintain.
-- **[Nano FaceStudio Pro](/apps/nano-facestudio-pro)** is the larger toolkit for photos: face swap, mask edit, expression editing, Face Vivid, upscale, light adjust and crop in one app. Its licence also covers macOS on Apple Silicon, which is still to follow.
+- **[Nano FaceStudio Pro](/apps/nano-facestudio-pro)** is the larger toolkit for photos: face swap, mask edit, expression editing, Face Vivid, upscale, light adjust and crop in one app. One licence covers Windows and macOS on Apple Silicon.
+- **[Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro)** is the video app: it replaces a person in a video on your own NVIDIA card, in Fast or Best quality at 1080p or 4K. It has no head swap, and there is no Mac version.
 
 ## What it needs
 
-- **Windows 10 or 11** and an **NVIDIA graphics card**. Nano FaceSwap lists a 6 GB minimum, with GTX 1660 and RTX 30, 40 and 50 series cards tested. Nano FaceStudio Pro lists 8 GB.
+- **On a PC: Windows and an NVIDIA graphics card.** Nano FaceSwap and Nano FaceStudio Pro run on Windows 10 or 11; Nano FaceStudio V Pro is tested on Windows 11. Nano FaceSwap lists a 6 GB minimum, with GTX 1660 and RTX 30, 40 and 50 series cards tested. Nano FaceStudio Pro lists 8 GB. Nano FaceStudio V Pro needs an RTX 20, 30, 40 or 50 series card with 8 GB, or 6 GB for Fast at 1080p only.
+- **On a Mac: Apple Silicon.** Nano FaceStudio Pro runs on an M1 or newer with macOS 14 or newer and at least 16 GB of memory. Intel Macs are not supported, and neither Nano FaceSwap nor Nano FaceStudio V Pro has a Mac version.
 - Integrated graphics (Intel UHD, AMD Radeon Graphics) are not supported by the NanoPocket desktop apps.
-- Apple Silicon is not supported by Nano FaceSwap. Nano FaceStudio Pro ships for it later.
 
 Not sure your card is enough? [Can my GPU run AI face swap?](/blog/can-my-gpu-run-face-swap-rtx-3070-8gb-vram) lists every minimum.
 
@@ -106,7 +109,7 @@ Use a face only if you have the right to. NanoPocket asks you to confirm it on t
     description:
       "How much graphics memory face swap needs. The minimum for each NanoPocket desktop app, why an 8 GB card such as the RTX 3070 is enough for face swap, how to check your own card, and what to do if it is not.",
     date: DATE,
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     keywords: [
       "can my gpu run face swap",
       "face swap rtx 3070",
@@ -129,7 +132,7 @@ Use a face only if you have the right to. NanoPocket asks you to confirm it on t
     },
     content: `## The short answer
 
-**Yes: an 8 GB card such as the RTX 3070 is enough for face swap.** The NanoPocket desktop face swap apps ask for 6 GB (Nano FaceSwap) or 8 GB (Nano FaceStudio Pro) of graphics memory, and the RTX 30 series is in the range they are tested on. A 3070 has 8 GB, so it meets both. What the apps need is the **memory on the card (VRAM)**, not a particular model name.
+**Yes: an 8 GB card such as the RTX 3070 is enough for face swap.** The NanoPocket desktop face swap apps ask for 6 GB (Nano FaceSwap) or 8 GB (Nano FaceStudio Pro, and Nano FaceStudio V Pro for video) of graphics memory, and the RTX 30 series is in the range they support. A 3070 has 8 GB, so it meets all three. What the apps need is the **memory on the card (VRAM)**, not a particular model name.
 
 We have not published a benchmark for the RTX 3070 itself. The published speed measurements are from an RTX 4060 (8 GB) and an RTX 4070 (12 GB), both on Windows 11. If you run into trouble on a card that meets the minimum, tell us on the [contact page](/contact): we treat that as a bug and will help you debug it.
 
@@ -138,7 +141,8 @@ We have not published a benchmark for the RTX 3070 itself. The published speed m
 | App | Graphics memory | Notes |
 |---|---|---|
 | [Nano FaceSwap](/apps/nano-faceswap) | 6 GB minimum | GTX 1660 and RTX 30 / 40 / 50 series tested |
-| [Nano FaceStudio Pro](/apps/nano-facestudio-pro) | 8 GB minimum | RTX 30 / 40 / 50 series tested; macOS on Apple Silicon to follow |
+| [Nano FaceStudio Pro](/apps/nano-facestudio-pro) | 8 GB minimum | RTX 30 / 40 / 50 series tested; also on Apple Silicon Macs (M1 or newer, 16 GB of memory) |
+| [Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro) | 8 GB minimum | Video; RTX 20 / 30 / 40 / 50 series; a 6 GB card runs Fast at 1080p only; Windows only |
 | Nano FacialEdit | 8 GB minimum | |
 | Nano ImageTryon | 8 GB minimum | |
 | Nano ImageEdit | 12 GB recommended | 8 GB through the streaming path |
@@ -157,7 +161,7 @@ You can also run \`nvidia-smi\` in a terminal, which prints the card name and it
 ## What is not supported
 
 - **AMD and Intel graphics**, including integrated graphics (Intel UHD, AMD Radeon Graphics): the desktop apps need an NVIDIA card.
-- **Macs**: Nano FaceSwap does not run on them, and Nano FaceStudio Pro for Apple Silicon is still to follow.
+- **Intel Macs**: no NanoPocket desktop face swap app runs on them. On Apple Silicon Macs Nano FaceStudio Pro runs (photos); Nano FaceSwap and Nano FaceStudio V Pro are Windows only.
 
 ## If your card is not enough
 

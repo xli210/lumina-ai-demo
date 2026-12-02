@@ -704,7 +704,7 @@
     "headswapPay": "{credits} credits per image delivered.",
     "headswapNote": "Swaps the whole head: face, hair and head shape. Up to {variations} variations a run; each costs the same, and a failed swap costs nothing.",
     "videoPay": "Priced per video from the mode, output size, clip length and number of people, and shown before you start.",
-    "videoNote": "A 10-second 1080p clip in Fast mode is about 20 credits. Requests are queued.",
+    "videoNote": "A 10-second 1080p clip in Fast mode is about 25 credits. Requests are queued.",
     "imageEditPay": "{edit} credits per edit.",
     "imageEditNote": "Lossless PNG at full resolution. Accounts that have never bought credits get a watermark. Every pixel outside the edit stays identical.",
     "packsHeading": "Credit packs",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
-import { FACESTUDIO_V_NAME, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
+import { FACESTUDIO_V_MIN_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
 
 /**
  * What we measured on Video FaceSwap Online, how, and what it does not show.
@@ -85,7 +85,7 @@ const FAQ = [
   },
   {
     q: "Can I check it myself?",
-    a: "Yes. A new account gets free credits, and a short Fast-mode clip costs about 20 credits at 1080p, so you can run your own footage. Use a front-facing reference photo, and score the result with any face-recognition model you trust. If you test it against other tools and publish the result, tell us through the contact form.",
+    a: `Yes. A new account gets free credits, and a short Fast-mode clip costs from ${FACESTUDIO_V_MIN_CREDITS} credits at 1080p, so you can run your own footage. Use a front-facing reference photo, and score the result with any face-recognition model you trust. If you test it against other tools and publish the result, tell us through the contact form.`,
   },
 ];
 

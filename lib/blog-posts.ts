@@ -438,7 +438,7 @@ Three workflows where it makes the difference:
 
 ## What is coming
 
-The same Vivid model is built into Nano FaceStudio Pro 1.0 for Windows as its Face Vivid tool, with macOS to follow. Run a swapped portrait through Face Vivid locally — no cloud, no copy-paste between tools.
+The same Vivid model is built into Nano FaceStudio Pro, for Windows and Apple Silicon Macs, as its Face Vivid tool. Run a swapped portrait through Face Vivid locally — no cloud, no copy-paste between tools.
 
 ## Try it
 

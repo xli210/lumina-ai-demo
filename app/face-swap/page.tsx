@@ -243,7 +243,7 @@ const FAQS = [
   },
   {
     q: "Is there a desktop version?",
-    a: "Yes — Nano FaceStudio Pro 1.0 is available now for Windows, with the macOS build to follow. It uses the same diffusion identity stack as Nano FaceStudio Online and adds six more tools, including Face Vivid (the NanoFace Vivid restoration). It is a separate, optional one-time purchase for users who want fully-local processing. The online tools are free to start either way.",
+    a: "Yes — Nano FaceStudio Pro is available for Windows (NVIDIA, 8 GB) and Apple Silicon Macs (M1 or newer). It uses the same swap engine as Nano FaceStudio Online and adds six more tools, including Face Vivid (the NanoFace Vivid restoration). It is a separate, optional one-time purchase for users who want fully-local processing. The online tools are free to start either way.",
   },
 ];
 

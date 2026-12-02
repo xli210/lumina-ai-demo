@@ -120,7 +120,7 @@ const data: ProductLandingData = {
       {
         title: "Apple Silicon is not supported",
         detail:
-          "v1.0.6 is Windows + NVIDIA CUDA only. Mac users can use Nano FaceStudio Online in the browser until the macOS build of Nano FaceStudio Pro 1.0 ships.",
+          "v1.0.6 is Windows + NVIDIA CUDA only. On an Apple Silicon Mac, Nano FaceStudio Pro swaps faces in photos locally (a paid app); Nano FaceStudio Online runs in any browser.",
       },
       {
         title: "Group photos > 6 faces",

@@ -84,11 +84,11 @@ const SYSTEM_REQS: SystemReq[] = [
     status: "Stable",
   },
   {
-    product: "Nano FaceStudio Pro 1.0 (desktop)",
+    product: "Nano FaceStudio Pro (desktop)",
     href: "/apps/nano-facestudio-pro",
-    os: "Windows 10/11 now; macOS Apple Silicon (M2/M3/M4/M5) to follow",
-    gpu: "NVIDIA CUDA (Win) or Apple Silicon Metal (Mac, to follow)",
-    vram: "8 GB minimum",
+    os: "Windows 10/11; macOS 14 or newer on Apple Silicon (M1 or newer, native arm64)",
+    gpu: "NVIDIA CUDA (Win) or Apple Silicon Metal (Mac)",
+    vram: "8 GB minimum (Win); 16 GB memory minimum (Mac)",
     status: "Stable",
   },
   {
@@ -545,10 +545,10 @@ const KNOWN_ISSUES: KnownIssue[] = [
     href: "/trust#sysreqs",
   },
   {
-    title: "Nano FaceStudio Pro 1.0 is Windows-only for now",
-    product: "Nano FaceStudio Pro 1.0",
+    title: "Nano FaceStudio Pro does not run on Intel Macs",
+    product: "Nano FaceStudio Pro",
     detail:
-      "The 100% local desktop app is available now for Windows (NVIDIA CUDA). The macOS Apple Silicon build is still to come, and the same license will cover it. Nano FaceStudio Online runs in any browser in the meantime.",
+      "The 100% local desktop app runs on Windows (NVIDIA CUDA) and on Apple Silicon Macs (M1 or newer, macOS 14 or newer), under one license. Intel Macs are not supported; Nano FaceStudio Online runs in any browser.",
     href: "/apps/nano-facestudio-pro",
   },
   {
@@ -707,7 +707,7 @@ const trustFaqJsonLd = {
       name: "Which products are stable vs. coming soon?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Stable today: Nano ImageEnh Pro 3.0, VideoEnhance, VideoGen, ImageEdit, FacialEdit, ImageTryon, FaceSwap (FaceSwap, FacialEdit and ImageTryon are free), and Nano FaceStudio Pro 1.0 (Windows now, macOS to follow), plus four online tools: Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and SpotEdit. Apple Silicon ports for VideoEnhance, VideoGen, ImageEdit, FacialEdit, and ImageTryon are on the roadmap.",
+        text: "Stable today: Nano ImageEnh Pro 3.0, VideoEnhance, VideoGen, ImageEdit, FacialEdit, ImageTryon, FaceSwap (FaceSwap, FacialEdit and ImageTryon are free), and Nano FaceStudio Pro (Windows and Apple Silicon Mac), plus four online tools: Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and SpotEdit. Apple Silicon ports for VideoEnhance, VideoGen, ImageEdit, FacialEdit, and ImageTryon are on the roadmap.",
       },
     },
     {

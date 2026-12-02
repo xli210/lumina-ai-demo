@@ -121,7 +121,7 @@ const SECTIONS: Section[] = [
     title: "Summary",
     paragraphs: [
       "NanoPocket runs a diffusion identity stack for face swap. The stack composes three identity adapters on a Flux diffusion base: InstantID, PuLID, and IP-Adapter FaceID.",
-      "The stack is used both in NanoPocket's free-to-start in-browser tools at /face-swap and in the desktop Nano FaceStudio Pro 1.0, available for Windows with macOS to follow.",
+      "The stack is used both in NanoPocket's free-to-start in-browser tools at /face-swap and in the desktop Nano FaceStudio Pro, available for Windows and Apple Silicon Macs.",
       "This document describes the components, how they compose, the failure modes the stack is designed to address, and the differences from a GAN-based pipeline.",
     ],
   },

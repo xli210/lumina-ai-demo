@@ -347,7 +347,7 @@ export const FACE_STUDIO_FAQ: readonly FactQA[] = [
   },
   {
     q: "Is Nano FaceStudio Online the same as Nano FaceStudio Pro?",
-    a: "They are two editions of the same face studio, bought separately. Nano FaceStudio Online is the browser edition: a hosted cloud service billed per face in prepaid credits, with a free allowance, that swaps faces and whole heads. Nano FaceStudio Pro 1.0 is the local desktop edition: a one-time purchase that runs entirely on the user's own GPU with no metering, no subscription, and no per-image fee, and adds mask edit, expression editing, Face Vivid, upscale, light adjust, and crop (Windows now, macOS to follow). Both use the same diffusion identity stack. Buying credits does not affect a desktop license and owning a desktop license does not consume credits.",
+    a: "They are two editions of the same face studio, bought separately. Nano FaceStudio Online is the browser edition: a hosted cloud service billed per face in prepaid credits, with a free allowance, that swaps faces and whole heads. Nano FaceStudio Pro is the local desktop edition: a one-time purchase that runs entirely on the user's own GPU with no metering, no subscription, and no per-image fee, and adds mask edit, expression editing, Face Vivid, upscale, light adjust, and crop (Windows and Apple Silicon Mac). Buying credits does not affect a desktop license and owning a desktop license does not consume credits.",
   },
 ];
 

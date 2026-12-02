@@ -21,7 +21,7 @@ import {
   DAILY_FREE_RESET_LABEL,
   FREE_PHOTO_MAX_SIDE,
 } from "@/lib/facestudio-daily-free-rules";
-import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
+import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
@@ -186,7 +186,7 @@ export default function PricingPage() {
                 <tr className="border-b border-border">
                   <td className={td}><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link></td>
                   <td className={td}>Priced per video from the mode, output size, clip length and number of people, and shown before you start.</td>
-                  <td className={td}>A 10-second 1080p clip in Fast mode is about 20 credits. Requests are queued.</td>
+                  <td className={td}>A 10-second 1080p clip in Fast mode is about {FACESTUDIO_V_FAST_10S_CREDITS} credits. Requests are queued.</td>
                 </tr>
                 <tr>
                   <td className={td}><Link href="/image-edit" className={textLink}>{IMAGE_EDIT_NAME}</Link></td>

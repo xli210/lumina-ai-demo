@@ -41,7 +41,7 @@ export const ZH_GUIDES: ZhGuide[] = [
     slug: "how-to-swap-a-face-in-a-video",
     title: "视频怎么换脸?2026 年分步教程(在线,无需安装)",
     description:
-      "在浏览器里用一张参考照片给视频换脸,无需安装:上传视频、添加参考人脸、点选要换的人三个步骤。讲清换脸和换头的区别、按积分计费的费用(10 秒 1080p Fast 约 20 积分)、水印规则,以及怎样得到干净的结果。",
+      "在浏览器里用一张参考照片给视频换脸,无需安装:上传视频、添加参考人脸、点选要换的人三个步骤。讲清换脸和换头的区别、按积分计费的费用(10 秒 1080p Fast 约 25 积分)、水印规则,以及怎样得到干净的结果。",
     date: DATE,
     keywords: ["视频换脸", "视频换脸教程", "AI视频换脸软件", "在线视频换脸", "怎么给视频换脸", "视频换脸怎么做"],
     cta,
@@ -75,7 +75,7 @@ export const ZH_GUIDES: ZhGuide[] = [
 
 ## 费用
 
-每个视频按积分计费(100 积分 = 1 美元)。价格由模式、输出尺寸、视频时长和要换的人数决定,开始前就会显示给你。一段 10 秒、1080p、Fast 模式的视频大约 20 积分,约 0.2 美元。
+每个视频按积分计费(100 积分 = 1 美元)。价格由模式、输出尺寸、视频时长和要换的人数决定,开始前就会显示给你。一段 10 秒、1080p、Fast 模式的视频大约 25 积分。
 
 视频失败、被取消或你离开排队,积分都会退还。请求会排队,所以视频可能要等 GPU 轮到它。
 
@@ -279,12 +279,12 @@ export const ZH_GUIDES: ZhGuide[] = [
 
 | | 本地(桌面应用) | 在线(浏览器) |
 |---|---|---|
-| 在哪里运行 | 你自己的 NVIDIA 显卡,Windows | NanoPocket 的 GPU |
+| 在哪里运行 | Windows 上用你自己的 NVIDIA 显卡;Nano FaceStudio Pro 也支持 Apple 芯片的 Mac | NanoPocket 的 GPU |
 | 你的文件 | 留在你的电脑上,不上传源素材 | 上传并在服务器上处理 |
-| 费用 | Nano FaceSwap、Nano FacialEdit、Nano ImageTryon 免费;Nano FaceStudio Pro 是一次性授权 | 按照片或视频用积分计费,价格先显示;新账号有免费积分 |
+| 费用 | Nano FaceSwap、Nano FacialEdit、Nano ImageTryon 免费;Nano FaceStudio Pro(照片)和 Nano FaceStudio V Pro(视频)是一次性授权 | 按照片或视频用积分计费,价格先显示;新账号有免费积分 |
 | 订阅 | 没有 | 没有 |
 | 安装 | 下载、安装、激活授权 | 无需安装 |
-| 硬件 | 需要 NVIDIA 显卡 | 有浏览器的设备都行 |
+| 硬件 | 需要 NVIDIA 显卡;Nano FaceStudio Pro 也可用 Apple 芯片的 Mac | 有浏览器的设备都行 |
 | 等待 | 用你自己的 GPU,不排队 | 请求在共享 GPU 上排队 |
 
 ## 隐私
@@ -295,7 +295,7 @@ export const ZH_GUIDES: ZhGuide[] = [
 
 ## 成本
 
-订阅不管你这个月换没换都要收费。积分按结果计费:在我们的在线视频工作室,一段 10 秒、1080p、Fast 模式的视频大约 20 积分,约 0.2 美元,开始前显示,失败退还。本地应用装好之后每次结果都没有费用,但你需要硬件:一块合适的 NVIDIA 显卡,才是本地的真正门槛。
+订阅不管你这个月换没换都要收费。积分按结果计费:在我们的在线视频工作室,一段 10 秒、1080p、Fast 模式的视频大约 25 积分,开始前显示,失败退还。本地应用装好之后每次结果都没有费用,但你需要硬件:一块合适的 NVIDIA 显卡,或用于 Nano FaceStudio Pro 的 Apple 芯片 Mac,才是本地的真正门槛。
 
 ## 效果和便利
 
@@ -304,8 +304,10 @@ export const ZH_GUIDES: ZhGuide[] = [
 ## 你该选哪个?
 
 - **有 NVIDIA 电脑,在意隐私:** 先用免费的本地应用:换脸用 [Nano FaceSwap](/apps/nano-faceswap),人像编辑用 [Nano FacialEdit](/apps/nano-facialedit),虚拟试穿用 [Nano ImageTryon](/apps/nano-imagetryon)。
+- **在自己的电脑上经常给视频换脸:** [Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro) 是付费的 Windows 视频应用,有 Fast 和 Best 两种质量,最高 4K。它不含换头。
 - **想要最强的工作室、很少使用:** 用 [Video FaceSwap 2.5 Online](/facestudio-v),按视频付费。
-- **用手机或 Mac:** 在线工具在任何浏览器里都能用;桌面应用目前需要 Windows 和 NVIDIA 显卡。
+- **用 Mac:** [Nano FaceStudio Pro](/apps/nano-facestudio-pro) 可以在 Apple 芯片的 Mac(M1 或更新)上本地给照片换脸;视频请用在线工具。
+- **用手机:** 在线工具在任何浏览器里都能用。
 - **两个都想要:** 很多人先在线试做,最后的私密工作放在本地。
 
 ## 还要知道一点
@@ -349,7 +351,7 @@ export const ZH_GUIDES: ZhGuide[] = [
 2. **上传视频**:点上传,从相册选视频。系统会找到并跟踪画面里的每一张脸。
 3. **添加参考人脸**:选那张正面照片,勾选确认你有权使用这张脸。
 4. **点选要换的人**:多人视频里点一下要换的那个人。两个人同样显眼时,工作室会让你选,不会乱猜。
-5. **看价格,开始**:例如 10 秒 1080p 的快速模式大约 20 积分。做好后下载保存。
+5. **看价格,开始**:例如 10 秒 1080p 的快速模式大约 25 积分。做好后下载保存。
 
 ## 想要更好的效果
 

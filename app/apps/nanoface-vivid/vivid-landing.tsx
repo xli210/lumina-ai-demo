@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: "Is NanoFace Vivid included in Nano FaceStudio Pro 1.0?",
-    a: "Yes. Nano FaceStudio Pro 1.0 includes Face Vivid, built on the same restoration model as the Vivid online demo, as one of its seven tools, and it runs locally on your GPU. The online demo (try at the URL on this page) is served through a Cloudflare tunnel; /status shows whether it is online right now, and the desktop tool works either way. Nano FaceStudio Pro 1.0 is available now for Windows, with macOS to follow.",
+    a: "Yes. Nano FaceStudio Pro 1.0 includes Face Vivid, built on the same restoration model as the Vivid online demo, as one of its seven tools, and it runs locally on your GPU. The online demo (try at the URL on this page) is served through a Cloudflare tunnel; /status shows whether it is online right now, and the desktop tool works either way. Nano FaceStudio Pro is available for Windows and Apple Silicon Macs.",
   },
   {
     q: "How is this different from Topaz Sharpen AI or Magnific?",
@@ -100,7 +100,7 @@ const articleJsonLd = {
   about: {
     "@type": "SoftwareApplication",
     name: "NanoFace Vivid",
-    operatingSystem: "Web demo; Windows desktop via Face Vivid in Nano FaceStudio Pro 1.0 (macOS to follow)",
+    operatingSystem: "Web demo; Windows and macOS (Apple Silicon) desktop via Face Vivid in Nano FaceStudio Pro",
     applicationCategory: "MultimediaApplication",
     offers: { "@type": "Offer", availability: "https://schema.org/InStock" },
   },
@@ -209,8 +209,8 @@ export function VividLanding() {
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             The Vivid online demo runs the same restoration model that ships
-            as the Face Vivid tool inside Nano FaceStudio Pro 1.0, available
-            now for Windows with macOS to follow. Run a swapped portrait
+            as the Face Vivid tool inside Nano FaceStudio Pro, available
+            for Windows and Apple Silicon Macs. Run a swapped portrait
             through Face Vivid locally — no cloud, no extra subscription, no
             upload — alongside the other six tools in the same app.
           </p>
@@ -332,8 +332,8 @@ export function VividLanding() {
             <p className="leading-relaxed">
               Identity-locked, frequency-targeted, drop-in post-processor for
               any face-swap or AI-portrait pipeline. Available as an online
-              demo and as the Face Vivid tool inside Nano FaceStudio Pro 1.0
-              (Windows now, macOS to follow).
+              demo and as the Face Vivid tool inside Nano FaceStudio Pro
+              (Windows and Apple Silicon Macs).
             </p>
           </div>
         </div>
@@ -378,7 +378,7 @@ export function VividLanding() {
               On extremely low-resolution inputs (under ~256 px face crop) the recovery is limited because the original signal is missing. Vivid is most effective on 512–2048 px face crops.
             </li>
             <li>
-              Face Vivid in Nano FaceStudio Pro 1.0 is available now for Windows; the macOS build is still to come. The online demo is a separate, free service and can be offline at times — see /status.
+              Face Vivid in Nano FaceStudio Pro is available for Windows and Apple Silicon Macs; Intel Macs are not supported. The online demo is a separate, free service and can be offline at times — see /status.
             </li>
           </ul>
         </div>

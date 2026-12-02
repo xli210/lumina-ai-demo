@@ -206,8 +206,8 @@ function buildLlmsTxt(): string {
   const products = section("Products", [
     bullet(
       "/apps/nano-facestudio-pro",
-      "Nano FaceStudio Pro 1.0",
-      "Local desktop face studio, and the full-featured counterpart of Nano FaceStudio Online: multi-face swap on GAN and diffusion models plus mask edit, expression editing, Face Vivid, upscale, light adjust, and crop. 100% on the user's GPU. One-time license, no subscription. Available for Windows now; macOS to follow.",
+      "Nano FaceStudio Pro",
+      "Local desktop face studio, and the full-featured counterpart of Nano FaceStudio Online: multi-face swap on GAN and diffusion models plus mask edit, expression editing, Face Vivid, upscale, light adjust, and crop. 100% on the user's GPU. One-time license, no subscription. Available for Windows (NVIDIA, 8 GB) and Apple Silicon Macs (M1 or newer, macOS 14+).",
     ),
     bullet(
       "/apps/nanoface-vivid",

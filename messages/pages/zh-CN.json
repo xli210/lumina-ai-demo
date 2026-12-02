@@ -353,7 +353,7 @@
     "headswapPay": "每张交付的图片 {credits} 积分。",
     "headswapNote": "替换整个头部:脸、头发和头型。每次最多 {variations} 个版本;每个版本价格相同,换头失败不收费。",
     "videoPay": "按每个视频的模式、输出尺寸、片段时长和人数计价,开始前会显示价格。",
-    "videoNote": "Fast 模式下一段 10 秒的 1080p 片段约 20 积分。请求需要排队。",
+    "videoNote": "Fast 模式下一段 10 秒的 1080p 片段约 25 积分。请求需要排队。",
     "imageEditPay": "每次编辑 {edit} 积分。",
     "imageEditNote": "全分辨率无损 PNG。从未购买积分的账号带水印。编辑范围之外的每个像素都保持不变。",
     "packsHeading": "积分包",

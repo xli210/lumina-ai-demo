@@ -1,5 +1,5 @@
 import type { BlogPost } from "@/lib/blog-posts";
-import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
+import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
 
 /**
  * Four guides for the searches people (and AI assistants) answer about video
@@ -25,7 +25,7 @@ const cta = {
   label: `Open ${FACESTUDIO_V_NAME}`,
 };
 
-const COST = `Each video is paid for in credits. The studio works out the price from the mode, the output size, the length of the clip and how many people are swapped, and shows it before you start. A 10-second 1080p clip in Fast mode is about 20 credits.`;
+const COST = `Each video is paid for in credits. The studio works out the price from the mode, the output size, the length of the clip and how many people are swapped, and shows it before you start. A 10-second 1080p clip in Fast mode is about ${FACESTUDIO_V_FAST_10S_CREDITS} credits.`;
 
 const WATERMARK = `Videos made on an account that has never topped up credits carry a slowly moving NanoPocket mark. Topping up once removes it from the videos you make afterwards, and keeps your finished videos for 7 days instead of 24 hours; free sign-up credits do not count.`;
 
@@ -298,6 +298,7 @@ Footage and reference photos for the five clips are from Pexels (free to use). T
     description:
       "Should you swap faces on your own PC or in the browser? How privacy, cost, hardware and convenience compare, and when each one is the right choice.",
     date: DATE,
+    updated: "2026-12-02",
     keywords: [
       "local face swap",
       "offline face swap",
@@ -326,12 +327,12 @@ Choose **local** when the photos or videos must stay on your computer, when you 
 
 | | Local (desktop app) | Online (in the browser) |
 |---|---|---|
-| Where it runs | Your own NVIDIA GPU, on Windows | NanoPocket's GPUs |
+| Where it runs | Your own NVIDIA GPU on Windows; Nano FaceStudio Pro also on Apple Silicon Macs | NanoPocket's GPUs |
 | Your files | Stay on your computer; no cloud upload of source media | Uploaded and processed on a server |
-| Cost | Nano FaceSwap, Nano FacialEdit and Nano ImageTryon are free; Nano FaceStudio Pro is a one-time licence | Paid in credits per photo or video, price shown first; new accounts start with free credits |
+| Cost | Nano FaceSwap, Nano FacialEdit and Nano ImageTryon are free; Nano FaceStudio Pro (photos) and Nano FaceStudio V Pro (video) are one-time licences | Paid in credits per photo or video, price shown first; new accounts start with free credits |
 | Subscription | None | None |
 | Setup | Download, install, activate a licence | Nothing to install |
-| Hardware | Needs an NVIDIA graphics card | Any device with a browser |
+| Hardware | Needs an NVIDIA graphics card, or an Apple Silicon Mac for Nano FaceStudio Pro | Any device with a browser |
 | Waiting | Your own GPU, no queue | Requests are queued on shared GPUs |
 
 ## Privacy
@@ -342,7 +343,7 @@ With an online tool your file is uploaded, processed on someone else's machine, 
 
 ## Cost
 
-A subscription charges you whether or not you swap anything this month. Credits charge per result: on our online video studio a 10-second 1080p clip in Fast mode is about 20 credits, shown before you start, and refunded if it fails. A local app has no per-result cost at all once it is installed, but you need the hardware: a suitable NVIDIA graphics card is the real price of going local.
+A subscription charges you whether or not you swap anything this month. Credits charge per result: on our online video studio a 10-second 1080p clip in Fast mode is about ${FACESTUDIO_V_FAST_10S_CREDITS} credits, shown before you start, and refunded if it fails. A local app has no per-result cost at all once it is installed, but you need the hardware: a suitable NVIDIA graphics card, or an Apple Silicon Mac for Nano FaceStudio Pro, is the real price of going local.
 
 ## Quality and convenience
 
@@ -351,8 +352,10 @@ The online studio is where we run our heaviest pipeline, including head swap and
 ## Which should you choose?
 
 - **You have an NVIDIA PC and care about privacy:** start with the free local apps: [Nano FaceSwap](/apps/nano-faceswap) for face swap, [Nano FacialEdit](/apps/nano-facialedit) for portrait editing, and [Nano ImageTryon](/apps/nano-imagetryon) for virtual try-on.
+- **You swap faces in many videos on your own PC:** [Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro) is the paid Windows video app, with Fast and Best quality modes up to 4K. It has no head swap.
 - **You want the most capable studio and run it rarely:** use [${FACESTUDIO_V_NAME}](/facestudio-v) and pay per video.
-- **You are on a phone or a Mac:** the online tools work in any browser; the desktop apps currently need Windows and an NVIDIA GPU.
+- **You are on a Mac:** [Nano FaceStudio Pro](/apps/nano-facestudio-pro) swaps faces in photos locally on Apple Silicon (M1 or newer). For video, use the online tools.
+- **You are on a phone:** the online tools work in any browser.
 - **You want both:** many people prototype online and keep the final, private work local.
 
 ## One limit worth knowing
