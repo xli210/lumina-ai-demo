@@ -11,8 +11,9 @@ import { promises as dns } from "node:dns";
  * our users' domains (60 accounts, no purchase) through mail.wabblywabble.com/mail.wallywatts.com.
  *
  * `mailProviderOf` turns an email domain into a provider key:
- *   - the registrable domain of its main MX host ("google.com", "wabblywabble.com"), or
- *   - "ip:<address>" when the domain runs its own mail server (mail.<domain>), because then the
+ *   - the registrable domain of its main MX host ("google.com", "wabblywabble.com"),
+ *     also for a big provider's own addresses (qq.com), or
+ *   - "ip:<address>" when any other domain runs its own mail server (mail.<domain>), because then the
  *     host name changes with every domain but the machine does not.
  *
  * lib/free-claim.ts refuses the free credits when that key is a known temp-mail provider, and
@@ -99,7 +100,11 @@ export async function mailProviderOf(emailDomain: string): Promise<string | null
     const main = mx.sort((a, b) => a.priority - b.priority)[0]?.exchange?.toLowerCase().replace(/\.$/, "");
     if (main) {
       const provider = registrableDomain(main);
-      if (provider === registrableDomain(domain)) {
+      if (MAJOR_MAIL_PROVIDERS.has(provider)) {
+        // Before the self-hosted case: qq.com and outlook.com also take their mail on their own domain, and as an
+        // "ip:" key they were treated as a small company's server (from 2026-11-28 the third address a week was refused).
+        key = provider;
+      } else if (provider === registrableDomain(domain)) {
         // Self-hosted: the machine is the fingerprint.
         const ips = await withTimeout(resolver.resolve4(main), 3000).catch(() => [] as string[]);
         key = ips.length ? `ip:${[...ips].sort()[0]}` : null;
