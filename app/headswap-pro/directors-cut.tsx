@@ -133,14 +133,9 @@ export function DirectorsCut({ copy: c, open }: { copy: CutCopy; open: boolean }
       <header className={s.intro}>
         <p className={s.eyebrow}>
           <span className={s.dot} />
-          {c.eyebrow}
+          {V1} → {V2}
         </p>
-        <h2 className={s.wordmark}>
-          HeadSwap
-          <br />
-          Pro <span className={s.two}>2.0</span>
-        </h2>
-        <p className={s.cut}>{c.cut}</p>
+        <h2 className={s.cutTitle}>{c.cut}</h2>
         <p className={s.lede}>{withModels(c.lede)}</p>
         <nav className={s.chips}>
           {c.chapters.map((ch, i) => (

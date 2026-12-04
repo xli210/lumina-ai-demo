@@ -32,6 +32,9 @@ export interface CutChapter {
 }
 
 export interface CutCopy {
+  /** the page's opening (launch-page.tsx): the line under "Starring you." and the link down to this section */
+  heroLine: string;
+  heroCompare: string;
   eyebrow: string;
   cut: string;
   lede: string;
@@ -53,6 +56,8 @@ export interface CutCopy {
 }
 
 const en: CutCopy = {
+  heroLine: "Put any head in any photo, portrait or group shot. Version 2.0 keeps more of the face you cast, blends into group photos without a seam and takes on the light of your scene.",
+  heroCompare: "See 1.0 vs 2.0",
   eyebrow: "New · Nano HeadSwap Pro 2.0",
   cut: "The Director's Cut",
   lede: "A new model behind the same button. Same photo, same new head, one run each, no retouching: scroll to watch {v1} turn into {v2}.",
@@ -167,6 +172,8 @@ const en: CutCopy = {
 };
 
 const zhCN: CutCopy = {
+  heroLine: "把任何头换进任何照片，人像或合影都可以。2.0 更像你选的那个人，在合照里无缝融合，还会跟随你照片里的光线。",
+  heroCompare: "看 1.0 和 2.0 对比",
   eyebrow: "全新 · Nano HeadSwap Pro 2.0",
   cut: "导演剪辑版",
   lede: "同一个按钮，背后是全新的模型。同一张照片、同一个新头像，每个结果只生成一次，没有任何修图：向下滚动，看 {v1} 如何变成 {v2}。",
@@ -281,6 +288,8 @@ const zhCN: CutCopy = {
 };
 
 const ja: CutCopy = {
+  heroLine: "どんな写真にも、どんな頭を。ポートレートでも集合写真でも。2.0 は選んだ人の顔をより忠実に再現し、集合写真にも継ぎ目なくなじみ、あなたの写真の光をまといます。",
+  heroCompare: "1.0 と 2.0 を比べる",
   eyebrow: "新登場 · Nano HeadSwap Pro 2.0",
   cut: "ディレクターズ・カット",
   lede: "同じボタンの奥に、新しいモデル。同じ写真、同じ新しい頭、それぞれ1回だけ生成してレタッチなし。スクロールして、{v1} が {v2} に変わる様子をご覧ください。",
@@ -395,6 +404,8 @@ const ja: CutCopy = {
 };
 
 const ko: CutCopy = {
+  heroLine: "어떤 사진에든 어떤 얼굴이든, 인물 사진도 단체 사진도. 2.0은 고른 사람의 얼굴을 더 닮게 담고, 단체 사진에도 이음매 없이 어울리며, 내 사진의 빛을 그대로 입습니다.",
+  heroCompare: "1.0과 2.0 비교하기",
   eyebrow: "신규 · Nano HeadSwap Pro 2.0",
   cut: "디렉터스 컷",
   lede: "같은 버튼 뒤의 새로운 모델. 같은 사진, 같은 새 얼굴, 각각 한 번만 생성하고 보정은 하지 않았습니다. 스크롤하면 {v1}이 {v2}으로 바뀌는 모습을 볼 수 있습니다.",
@@ -509,6 +520,8 @@ const ko: CutCopy = {
 };
 
 const es: CutCopy = {
+  heroLine: "Pon cualquier cabeza en cualquier foto, retrato o de grupo. La versión 2.0 conserva más de la cara que eliges, se integra sin costuras en las fotos de grupo y toma la luz de tu escena.",
+  heroCompare: "Compara 1.0 y 2.0",
   eyebrow: "Nuevo · Nano HeadSwap Pro 2.0",
   cut: "El montaje del director",
   lede: "Un modelo nuevo detrás del mismo botón. La misma foto, la misma cabeza nueva, una sola pasada y sin retoques: desplázate para ver cómo {v1} se convierte en {v2}.",
@@ -623,6 +636,8 @@ const es: CutCopy = {
 };
 
 const ptBR: CutCopy = {
+  heroLine: "Coloque qualquer cabeça em qualquer foto, retrato ou de grupo. A versão 2.0 preserva mais do rosto que você escolheu, se integra sem emendas em fotos de grupo e assume a luz da sua cena.",
+  heroCompare: "Compare 1.0 e 2.0",
   eyebrow: "Novo · Nano HeadSwap Pro 2.0",
   cut: "A versão do diretor",
   lede: "Um modelo novo por trás do mesmo botão. A mesma foto, a mesma cabeça nova, uma única geração e sem retoques: role a página para ver {v1} virar {v2}.",
@@ -737,6 +752,8 @@ const ptBR: CutCopy = {
 };
 
 const de: CutCopy = {
+  heroLine: "Setze jeden Kopf in jedes Foto, Porträt oder Gruppenbild. Version 2.0 übernimmt mehr vom Gesicht, das du besetzt, fügt sich nahtlos in Gruppenfotos ein und nimmt das Licht deiner Szene an.",
+  heroCompare: "1.0 und 2.0 vergleichen",
   eyebrow: "Neu · Nano HeadSwap Pro 2.0",
   cut: "Der Director's Cut",
   lede: "Ein neues Modell hinter demselben Knopf. Dasselbe Foto, derselbe neue Kopf, je ein Durchlauf, keine Retusche: Scrolle und sieh zu, wie aus {v1} {v2} wird.",
@@ -851,6 +868,8 @@ const de: CutCopy = {
 };
 
 const fr: CutCopy = {
+  heroLine: "Mettez n'importe quelle tête dans n'importe quelle photo, portrait ou photo de groupe. La version 2.0 garde davantage le visage choisi, se fond sans raccord dans les photos de groupe et prend la lumière de votre scène.",
+  heroCompare: "Comparer 1.0 et 2.0",
   eyebrow: "Nouveau · Nano HeadSwap Pro 2.0",
   cut: "La version du réalisateur",
   lede: "Un nouveau modèle derrière le même bouton. La même photo, la même nouvelle tête, un seul rendu chacun, sans retouche : faites défiler pour voir {v1} devenir {v2}.",
