@@ -57,7 +57,7 @@ function YouTubeMark() {
 
 function Cta({ open, label, soon, className = "" }: { open: boolean; label: string; soon: string; className?: string }) {
   return open ? (
-    <a href="/headswap-pro/index.html" className={`inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold uppercase tracking-widest text-black transition hover:bg-white/90 ${className}`}>
+    <a href="/headswap-pro/index.html?model=v2" className={`inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold uppercase tracking-widest text-black transition hover:bg-white/90 ${className}`}>
       {label} <ArrowRight className="h-4 w-4" />
     </a>
   ) : (
@@ -67,6 +67,7 @@ function Cta({ open, label, soon, className = "" }: { open: boolean; label: stri
 
 export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
   const c = HS_COPY[locale];
+  const cut = CUT_COPY[locale];
   const open = unavailableReason() === null;
 
   const faq = [...c.faq, { q: c.batch.q, a: c.batch.a }];
@@ -98,18 +99,25 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
       ))}
       <Navbar />
 
-      {/* 1. The opening */}
+      {/* 1. The opening: the 2.0 launch */}
       <section className="relative flex min-h-[78svh] items-center justify-center overflow-hidden px-6 pb-16 text-center">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(120,160,255,0.22),transparent_60%)]" />
         <div className="relative mx-auto max-w-5xl pt-24">
-          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.5em] text-white/65">{c.kicker}</p>
+          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.5em] text-white/65">
+            <span className="mr-3 inline-block h-1.5 w-1.5 rounded-full bg-white align-middle shadow-[0_0_0_4px_rgba(255,255,255,0.12)]" />
+            {cut.eyebrow}
+          </p>
           <h1 className="text-balance text-6xl font-extrabold uppercase leading-[0.92] tracking-tight sm:text-8xl lg:text-9xl">
-            Head<span className="text-white/45">Swap</span> Pro
+            Head<span className="text-white/45">Swap</span> Pro{" "}
+            <span className="inline-block whitespace-nowrap rounded-[0.14em] bg-gradient-to-b from-white to-[#d9d6ce] px-[0.12em] text-black">2.0</span>
           </h1>
           <p className="mt-8 text-2xl font-light tracking-[0.4em] text-white/90 sm:text-3xl">{c.tagline.toUpperCase()}</p>
-          <p className="mx-auto mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/75 sm:text-lg">{c.heroLine}</p>
+          <p className="mx-auto mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/75 sm:text-lg">{cut.heroLine}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <Cta open={open} label={c.ctaOpen} soon={c.ctaSoon} />
+            <a href="#pro2" className="text-sm text-white/80 underline underline-offset-4 hover:text-white">
+              {cut.heroCompare} ↓
+            </a>
             <a href={FILM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline">
               <YouTubeMark /> {c.watchFilm}
             </a>
