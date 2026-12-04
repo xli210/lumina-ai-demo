@@ -3,7 +3,8 @@
  * so the rules can be tested on their own (scripts/check-headswap-pro.mjs).
  *
  * How a swap is paid for (the same reserve-then-settle model as every other hosted tool):
- *   1. the page asks /api/headswap/hold for n images: credits are reserved and a signed ticket comes back;
+ *   1. the page asks /api/headswap/hold for n images (variations, x people for a group swap): credits are reserved and a
+ *      signed ticket comes back;
  *   2. the page sends the swap to the gateway with that ticket (the gateway refuses a swap without one);
  *   3. /api/headswap/settle asks the gateway how the job ended and charges what was delivered, or gives it all back.
  */
@@ -16,6 +17,8 @@ export const HEADSWAP_PRO_SERVICE = "headswap-pro";
 /** Credits for one delivered image (1 credit = $0.01). */
 export const HEADSWAP_PRO_CREDITS_PER_IMAGE = 20;
 export const HEADSWAP_PRO_MAX_VARIATIONS = 4;
+/** People given a new head in one group swap (public/headswap-pro/group.html). The gateway's HS_GROUP_MAX_PEOPLE must be the same. */
+export const HEADSWAP_PRO_MAX_PEOPLE = 6;
 /** Photos in one batch (public/headswap-pro/batch.html, MAX_PHOTOS, says the same: change both). Batch is for accounts that have bought credits. */
 export const HEADSWAP_PRO_BATCH_MAX = 20;
 export const HEADSWAP_PRO_HOLD_TTL_SECONDS = 60 * 60;
@@ -40,6 +43,12 @@ export function creditsFor(images: number): number {
 /** The variation count from a request, or null when it is not 1 to 4. */
 export function parseVariations(v: unknown): number | null {
   return typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= HEADSWAP_PRO_MAX_VARIATIONS ? v : null;
+}
+
+/** The number of people from a request: 1 when it is not given (a one-person swap), null when it is not 1 to HEADSWAP_PRO_MAX_PEOPLE. */
+export function parsePeople(v: unknown): number | null {
+  if (v === undefined || v === null) return 1;
+  return typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= HEADSWAP_PRO_MAX_PEOPLE ? v : null;
 }
 
 /** A RunPod job id as the gateway returns it, checked before it is stored or put in a URL. */

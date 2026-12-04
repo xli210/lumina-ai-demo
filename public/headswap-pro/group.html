@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/i18n/tools.js?v=4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano HeadSwap Pro · Group recast</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nanopocket.ai/headswap-pro">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same look as the Nano HeadSwap Pro 2.0 page: black, white accents, glass cards, Outfit */
+:root {
+  --bg: #000; --card: rgba(18,18,18,.8); --line: rgba(255,255,255,.12); --line2: rgba(255,255,255,.22);
+  --text: #fff; --text2: #ccc; --mute: #888; --blue: #60a5fa; --danger: #f87171;
+  --font: 'Outfit', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --t: .25s cubic-bezier(.4,0,.2,1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70vh; pointer-events: none; z-index: -1;
+  background: radial-gradient(60% 60% at 50% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%); }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+.site-header { padding: 48px 24px 26px; text-align: center; }
+.logo { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.logo-img { width: 48px; height: 48px; object-fit: contain; }
+.logo h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; }
+.logo-brand { font-weight: 400; font-size: 1.4rem; color: #aaa; text-decoration: none; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 10px; border-radius: 999px; vertical-align: 6px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: #000; background: linear-gradient(180deg, #fff, #d9d6ce); }
+.badge i { width: 6px; height: 6px; border-radius: 50%; background: #000; }
+.site-subtitle { margin-top: 8px; color: var(--mute); font-size: .9rem; }
+.site-subtitle a { text-underline-offset: 3px; }
+.tabs { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.tabs a { padding: 7px 18px; border-radius: 999px; white-space: nowrap; font-size: .88rem; color: var(--mute); text-decoration: none; transition: var(--t); }
+.tabs a.on { background: #fff; color: #000; font-weight: 600; }
+.tabs a:not(.on):hover { color: #fff; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
+.notice { display: flex; align-items: center; gap: 10px; margin: 0 auto 6px; max-width: 760px; padding: 12px 18px; border-radius: 10px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); font-size: .86rem; color: var(--text2); }
+.notice a { color: #fff; }
+
+.step { margin-top: 22px; padding: 26px 28px 28px; border: 1px solid var(--line); border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015)); box-shadow: 0 4px 24px rgba(0,0,0,.5); }
+.step-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 18px; }
+.step-num { grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-weight: 700; }
+.step-head h2 { font-size: 1.3rem; font-weight: 600; }
+.step-head p { grid-column: 2; margin-top: 2px; color: var(--mute); font-size: .88rem; }
+
+/* ---- the set: photo + cast list */
+.set { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 22px; align-items: start; }
+.stage-box { position: relative; border-radius: 20px; background: rgba(10,10,10,.6); border: 2px dashed rgba(255,255,255,.16);
+  min-height: 420px; display: grid; place-items: center; overflow: hidden; transition: var(--t); }
+.stage-box.empty { cursor: pointer; }
+.stage-box.empty:hover, .stage-box.dragover { border-color: #ddd; background: rgba(28,28,28,.9); }
+.stage-box.filled { border-style: solid; border-color: var(--line); padding: 14px; }
+.ph { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px; text-align: center; }
+.ph svg { width: 54px; height: 54px; color: var(--mute); }
+.ph b { font-size: 1.05rem; } .ph span { font-size: .82rem; color: var(--mute); }
+.frame { position: relative; display: inline-block; line-height: 0; max-width: 100%; }
+.frame > img { max-width: 100%; max-height: 64vh; display: block; border-radius: 14px; }
+.busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); color: var(--text2); font-size: .9rem; line-height: 1.4; z-index: 4; text-align: center; }
+.spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+.busy .spinner { display: block; margin: 0 auto 8px; width: 22px; height: 22px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.replace-btn { position: absolute; top: 22px; right: 22px; z-index: 5; height: 32px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: rgba(0,0,0,.65); color: #fff; font-size: .8rem; cursor: pointer; backdrop-filter: blur(4px); }
+.face { position: absolute; border: 2px solid rgba(255,255,255,.75); border-radius: 10px; cursor: pointer; padding: 0; background: transparent;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.45); transition: border-color .15s, box-shadow .15s; }
+.face:hover { border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 0 0 4px rgba(255,255,255,.2); }
+.face.cast { border-color: #fff; border-style: solid; }
+.face.active { border-color: var(--blue); box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 0 20px rgba(96,165,250,.55); }
+.face .num { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); min-width: 24px; height: 24px; padding: 0 7px;
+  font: 600 12px/24px var(--font); text-align: center; border-radius: 12px; background: rgba(0,0,0,.85); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+.face.active .num { background: var(--blue); color: #000; }
+.face .ava { position: absolute; right: -14px; bottom: -14px; width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+  border: 2px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.6); background: #222; }
+.face .plus { position: absolute; right: -11px; bottom: -11px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #000; font: 700 16px/1 var(--font); opacity: 0; transition: opacity .15s; }
+.face:hover .plus, .face.active .plus { opacity: 1; }
+.stage-hint { margin-top: 10px; text-align: center; font-size: .84rem; color: var(--mute); min-height: 1.4em; }
+.stage-hint b { color: #fff; } .stage-hint.error { color: var(--danger); }
+
+.cast { border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.02); overflow: hidden; }
+.cast-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 18px 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.cast-head b { font-size: 1rem; } .cast-head span { font-size: .8rem; color: var(--mute); }
+.cast-empty { padding: 34px 22px; text-align: center; color: var(--mute); font-size: .88rem; line-height: 1.6; }
+.rows { max-height: 64vh; overflow: auto; }
+.row { display: grid; grid-template-columns: 48px 18px 48px 1fr; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,.06); transition: background var(--t); }
+.row:hover { background: rgba(255,255,255,.035); }
+.row.active { background: rgba(96,165,250,.08); box-shadow: inset 3px 0 0 var(--blue); }
+.row .crop, .row .ref { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #151515; border: 1px solid var(--line); }
+.row .ref.none { display: grid; place-items: center; border-style: dashed; color: var(--mute); font-size: 20px; }
+.row .arrow { color: var(--mute); text-align: center; font-size: 14px; }
+.row .who b { display: block; font-size: .92rem; font-weight: 600; }
+.row .who span { font-size: .78rem; color: var(--mute); }
+.row .who span.ok { color: #fff; }
+.row .acts { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 2px; }
+.row .acts button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: #ddd; font-size: .8rem; cursor: pointer; transition: var(--t); }
+.row .acts button:hover { border-color: #fff; color: #fff; }
+.row .acts button.primary { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+.row .acts button.danger:hover { border-color: var(--danger); color: var(--danger); }
+.drop { grid-column: 1 / -1; margin-top: 4px; padding: 16px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.25); text-align: center;
+  color: var(--mute); font-size: .82rem; cursor: pointer; transition: var(--t); }
+.drop:hover, .drop.dragover { border-color: #fff; color: #fff; background: rgba(255,255,255,.04); }
+.drop b { display: block; color: #fff; font-size: .9rem; margin-bottom: 2px; }
+.cast-foot { padding: 12px 18px 16px; font-size: .78rem; color: var(--mute); }
+
+/* ---- step 2 */
+.model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.model-note { text-align: center; font-size: .8rem; color: var(--mute); }
+.model-note a { color: var(--text2); text-underline-offset: 3px; }
+.model-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; text-align: left; cursor: pointer; padding: 16px 18px 16px 52px; border-radius: 18px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.025); transition: var(--t); }
+.model-card:hover { border-color: rgba(255,255,255,.35); }
+.model-card::before { content: ""; position: absolute; left: 19px; top: 19px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); }
+.model-card.on { border-color: #fff; background: rgba(255,255,255,.07); box-shadow: 0 0 0 1px #fff; }
+.model-card.on::before { border-color: #fff; background: radial-gradient(circle, #fff 0 4px, transparent 5px); }
+.model-card .name { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.pill { font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); color: var(--text2); }
+.pill.new { background: #fff; color: #000; border-color: #fff; }
+.model-card .desc { display: block; margin-top: 4px; font-size: .84rem; color: var(--mute); line-height: 1.5; }
+.opts { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.opts .lbl { color: var(--text2); font-size: .9rem; }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.seg button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; cursor: pointer; color: var(--mute); font-weight: 500; transition: var(--t); }
+.seg button.on { background: #fff; color: #000; }
+.bill { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px auto 0; padding: 14px 18px;
+  max-width: 620px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: .95rem; color: var(--text2); }
+.bill .eq { color: var(--mute); }
+.bill b { color: #fff; font-weight: 600; }
+.bill .total { padding: 4px 12px; border-radius: 999px; background: #fff; color: #000; font-weight: 700; }
+.action { margin-top: 20px; text-align: center; }
+.rights { display: flex; gap: 8px; align-items: flex-start; margin: 0 auto 14px; max-width: 520px; font-size: 13px; line-height: 1.45; text-align: left; opacity: .85; cursor: pointer; }
+.rights input { margin-top: 2px; width: 16px; height: 16px; flex-shrink: 0; }
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 260px; padding: 16px 44px; font-size: 1.08rem; font-weight: 600;
+  border: none; border-radius: 50px; cursor: pointer; background: #fff; color: #000; box-shadow: 0 4px 20px rgba(255,255,255,.15); transition: var(--t); }
+.go:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(255,255,255,.25); }
+.go:disabled { opacity: .45; cursor: not-allowed; }
+.go.processing { background: var(--card); color: #fff; border: 1px solid rgba(255,255,255,.5); opacity: 1; cursor: default; }
+.hint { margin-top: 10px; font-size: .82rem; color: var(--mute); }
+.error-box { margin-top: 20px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(248,113,113,.4); background: rgba(248,113,113,.08); color: #fecaca; font-size: .9rem; text-align: center; }
+
+/* ---- progress: one row per take, one dot per person */
+.progress { margin-top: 22px; padding: 18px 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #60a5fa, #fff); transition: width .4s; }
+.pmeta { display: flex; justify-content: space-between; margin-top: 10px; font-size: .85rem; color: var(--mute); }
+.pmeta .desc { color: #fff; }
+.takes { margin-top: 14px; display: grid; gap: 8px; }
+.take { display: flex; align-items: center; gap: 12px; font-size: .84rem; color: var(--mute); }
+.take b { width: 64px; color: var(--text2); font-weight: 500; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; border: 1px solid var(--line); }
+.dot img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; opacity: .5; }
+.dot.run { border-color: #fff; color: #fff; animation: glow 1.6s ease-in-out infinite; }
+.dot.run img, .dot.done img { opacity: 1; }
+.dot.done { border-color: rgba(255,255,255,.4); color: #fff; }
+.dot.err { border-color: var(--danger); color: var(--danger); }
+@keyframes glow { 50% { box-shadow: 0 0 14px rgba(255,255,255,.35); } }
+
+/* ---- result */
+.result { margin-top: 40px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.5); animation: up .5s ease; }
+@keyframes up { from { opacity: 0; transform: translateY(20px); } }
+.rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.rhead h2 { font-size: 1.2rem; font-weight: 600; }
+.rmodel { margin-left: 10px; padding: 2px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: #fff; color: #000; vertical-align: 2px; }
+.rmodel.v1 { background: rgba(255,255,255,.12); color: #fff; }
+.racts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rtime { font-size: .82rem; color: var(--mute); }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; font-size: .85rem; font-weight: 500; color: #fff; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.2); border-radius: 50px; text-decoration: none; cursor: pointer; transition: var(--t); }
+.btn:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+.btn.white { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: wait; }
+.rstage { padding: 16px; display: grid; place-items: center; }
+.compare { position: relative; display: inline-block; line-height: 0; user-select: none; touch-action: none; max-width: 100%; cursor: ew-resize; }
+.compare img { display: block; max-width: 100%; max-height: 72vh; border-radius: 14px; }
+.compare .before { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.compare .before img { width: 100%; height: 100%; }
+.compare .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; }
+.compare .knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #000; box-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.compare .lb { position: absolute; top: 12px; font: 600 .72rem/1 var(--font); padding: 6px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; background: rgba(0,0,0,.6); color: #fff; }
+.compare .lb.l { left: 12px; } .compare .lb.r { right: 12px; }
+.thumbs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 0 16px 18px; }
+.thumbs:empty { display: none; }
+.thumbs button { border: 1px solid var(--line); padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; width: 120px; height: 84px; position: relative; background: #111; }
+.thumbs button.on { border: 2px solid #fff; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs span { position: absolute; left: 6px; bottom: 6px; font: 600 11px/1 var(--font); background: rgba(0,0,0,.75); padding: 4px 6px; border-radius: 6px; }
+.reuse-bar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 0 16px 22px; font-size: .85rem; color: var(--mute); }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 60; max-width: 92vw; padding: 12px 20px; border-radius: 999px;
+  background: #fff; color: #000; font-size: .9rem; font-weight: 500; box-shadow: 0 10px 40px rgba(0,0,0,.6); transition: all .3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.site-footer { text-align: center; padding: 32px 24px; color: var(--mute); font-size: .8rem; }
+.legal { max-width: 720px; margin: 16px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); font-size: .72rem; line-height: 1.7; }
+@media (max-width: 900px) {
+  .set { grid-template-columns: 1fr; }
+  .step { padding: 20px 16px 22px; border-radius: 18px; }
+  .model-grid { grid-template-columns: 1fr; }
+  .logo h1 { font-size: 1.6rem; } .go { width: 100%; }
+  .stage-box { min-height: 280px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <a href="https://nanopocket.ai/" target="_blank" rel="noopener"><img src="logo.png" alt="NanoPocket.ai" class="logo-img"></a>
+    <h1>Nano HeadSwap Pro <span class="badge"><i></i>Group</span> <a href="https://nanopocket.ai/" target="_blank" rel="noopener" class="logo-brand">- NanoPocket.ai</a></h1>
+  </div>
+  <p class="site-subtitle">Recast a whole group photo: give each person their own new head, and everyone else stays exactly as shot.
+    <a href="/headswap-pro">How it works and pricing</a> · <a href="/my-images">My images</a></p>
+  <nav class="tabs" aria-label="Mode"><a href="index.html">One person</a><a class="on" href="group.html" aria-current="page">Group</a><a href="batch.html">Batch</a></nav>
+</header>
+
+<main>
+  <div class="notice" id="authNotice" hidden><span id="authText">Sign in to NanoPocket.ai to recast a group photo. New accounts get free credits.</span></div>
+
+  <!-- Step 1: the model -->
+  <section class="step">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h2>Choose the model</h2>
+      <p>Two models, one price. Nano HeadSwap Pro 2.0 is our newest; 1.0 is still here if you prefer it.</p>
+    </div>
+    <div class="model-grid" id="modelPick" role="radiogroup" aria-label="Model">
+      <button type="button" class="model-card" data-model="v2" role="radio" aria-checked="true"><span class="name">Nano HeadSwap Pro 2.0 <span class="pill new">New</span><span class="pill">Default</span></span>
+        <span class="desc">Truer likeness, seamless in group photos, natural skin and the light of your photo.</span></button>
+      <button type="button" class="model-card" data-model="v1" role="radio" aria-checked="false"><span class="name">Nano HeadSwap Pro 1.0 <span class="pill">Classic</span></span>
+        <span class="desc">Our first model. Choose it to match results you made before.</span></button>
+    </div>
+    <p class="model-note">Both models cost the same: 20 credits for each new head. <a href="/headswap-pro#pro2" target="_blank" rel="noopener">See them side by side</a></p>
+  </section>
+
+  <!-- Step 2: the photo and the cast -->
+  <section class="step">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h2>Upload a group photo and cast each person</h2>
+      <p>Everyone is found automatically. Click a face, give it a new head, then click the next one. People you leave out keep their own face.</p>
+    </div>
+    <div class="set">
+      <div>
+        <div class="stage-box empty" id="stageBox" tabindex="0" role="button" aria-label="Upload the group photo">
+          <input type="file" id="photoInput" accept="image/*,.heic,.heif" hidden>
+          <div class="ph" id="photoEmpty">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="17" r="5"/><circle cx="33" cy="17" r="5"/><circle cx="24" cy="14" r="5"/><path d="M5 40c1-7 5-11 10-11s9 4 10 11M23 40c1-7 5-11 10-11s9 4 10 11M14 33c2-5 6-8 10-8s8 3 10 8"/></svg>
+            <b>Group photo</b><span>Drag &amp; drop, paste or click to upload · JPG, PNG, WebP or HEIC</span>
+          </div>
+        </div>
+        <p class="stage-hint" id="stageHint">Upload a group photo to find everyone in it.</p>
+      </div>
+      <aside class="cast" aria-label="Cast">
+        <div class="cast-head"><b>Cast</b><span id="castCount">0 new heads</span></div>
+        <div class="cast-empty" id="castEmpty">The people in your photo will be listed here.<br>Click a face, or a row, to give that person a new head.</div>
+        <div class="rows" id="rows"></div>
+        <div class="cast-foot" id="castFoot" hidden>A clear, front-facing photo works best for each new head. The hair comes along with the face.</div>
+        <input type="file" id="headInput" accept="image/*,.heic,.heif" hidden>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Step 3: takes, price -->
+  <section class="step">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h2>Choose how many takes</h2>
+      <p>Each take is a different version of the whole photo: every cast person is swapped in it, one after another.</p>
+    </div>
+    <div class="opts"><span class="lbl">Takes</span>
+      <div class="seg" id="seg" role="radiogroup" aria-label="Number of takes"><button class="on" data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+    </div>
+    <div class="bill" id="bill"></div>
+    <div class="action">
+      <label class="rights"><input type="checkbox" id="rightsOk"><span>I have the right to use the faces in these photos: they are my own, or the people in them have agreed. <a href="/terms#aup" target="_blank" rel="noopener">Acceptable use</a></span></label>
+      <button class="go" id="go" disabled><span id="goLabel">Recast</span></button>
+      <p class="hint" id="hint"></p>
+      <p class="hint" id="credits"></p>
+    </div>
+    <div class="error-box" id="errorBox" hidden></div>
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="pmeta"><span class="desc" id="progDesc">Starting…</span><span id="progTime">0 s</span></div>
+      <div class="takes" id="takes"></div>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="rhead">
+      <h2>Result<span class="rmodel" id="rmodel"></span></h2>
+      <div class="racts"><span class="rtime" id="meta"></span>
+        <button type="button" class="btn white" id="reuse">↻ Use as new photo</button>
+        <a class="btn" id="download" download>↓ Download</a></div>
+    </div>
+    <div class="rstage" id="rstage"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="reuse-bar"><span>Missed someone, or want another head on this picture?</span><button type="button" class="btn" id="reuse2">Edit this result again</button></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <p>Nano HeadSwap Pro &mdash; Powered by <a href="https://nanopocket.ai/" target="_blank" rel="noopener">NanoPocket.ai</a></p>
+  <div class="legal"><p><strong>Disclaimer:</strong> Only use photos of people who have agreed to it. Users are responsible for ensuring their use of this technology complies with applicable laws and the rights of third parties.</p></div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const API = (window.HS_API_BASE || new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "");
+const abs = (u) => (u && u.startsWith("/") ? API + u : u);
+const PRICE = Number(window.HS_CREDITS_PER_IMAGE || 20);
+const MODELS = { v2: "Pro 2.0", v1: "Pro 1.0" }, MODEL_KEY = "nanopocket_headswap_model";
+const MAX_PEOPLE = 6;                       // the gateway's HS_GROUP_MAX_PEOPLE and the site's HEADSWAP_PRO_MAX_PEOPLE
+const LAST_KEY = "nanopocket_headswap_group_last", ID_RE = /^[A-Za-z0-9-]{8,80}$/;
+// G.cast: face index -> { file, url (preview), key (uploaded), err }
+const G = { photo: null, img: null, crops: [], cast: new Map(), active: null, n: 1, model: "v2", job: null, hold: null, results: [], before: null, sel: 0, t0: 0, reusing: false };
+try { const q = (new URLSearchParams(location.search).get("model") || "").toLowerCase(), s = localStorage.getItem(MODEL_KEY); G.model = MODELS[q] ? q : MODELS[s] ? s : "v2"; } catch (e) {}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// ---------- API plumbing (the same contract as the one-person page)
+let _ent = null, _entAt = 0;
+async function entitlement() {
+  if (typeof window.HS_GET_ENTITLEMENT === "function") {
+    if (_ent !== null && Date.now() - _entAt < 300000) return _ent;
+    try { _ent = (await window.HS_GET_ENTITLEMENT()) || ""; _entAt = Date.now(); } catch (e) { _ent = ""; }
+    return _ent;
+  }
+  return window.HS_ENTITLEMENT || "";
+}
+function report(where, err, extra) {
+  try { fetch(API + "/api/client-log", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    body: JSON.stringify({ where, message: String(err && err.message || err), page: location.href.split("?")[0], ...(extra || {}) }) }).catch(() => {}); } catch (e) {}
+}
+class ApiError extends Error { constructor(m, s, rid) { super(m); this.status = s; this.requestId = rid; } }
+async function api(url, opts = {}) {
+  const t = await entitlement();
+  let r;
+  try { r = await fetch(API + url, { ...opts, headers: { ...(opts.headers || {}), ...(t ? { "X-HS-Entitlement": t } : {}) } }); }
+  catch (e) { throw new ApiError("Can't reach the server. Check your connection and try again.", 0, null); }
+  let b = null; try { b = await r.json(); } catch (e) {}
+  if (!r.ok) throw new ApiError((b && b.detail) || `Request failed (${r.status})`, r.status, (b && b.request_id) || r.headers.get("X-Request-ID"));
+  return b;
+}
+async function apiRetry(url, opts) { for (let i = 0; ; i++) { try { return await api(url, opts); } catch (e) { if (e.status !== 0 || i === 2) throw e; await sleep(1500 * (i + 1)); } } }
+async function site(url, body) {
+  let r; try { r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); }
+  catch (e) { throw new ApiError("Can't reach the server. Check your connection and try again.", 0, null); }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const err = new ApiError((j && j.detail) || `Request failed (${r.status})`, r.status, null); err.body = j || {}; throw err; }
+  return j;
+}
+function showCredits(av) { if (typeof av === "number") G.available = av;
+  $("credits").textContent = (typeof G.available === "number" ? `You have ${G.available} credits. ` : "") + `Each new head in each take costs ${PRICE} credits; a failed take costs nothing.`; }
+async function settle(hold, abandon) {
+  if (!hold) return;
+  for (let i = 0; i < 5; i++) { try { const r = await site("/api/headswap/settle", abandon ? { hold_id: hold, abandon: true } : { hold_id: hold }); if (r.status !== "held") { showCredits(r.available); return; } } catch (e) {} await sleep(1500); }
+}
+addEventListener("pagehide", () => { if (G.hold) try { navigator.sendBeacon("/api/headswap/settle", new Blob([JSON.stringify({ hold_id: G.hold })], { type: "application/json" })); } catch (e) {} });
+function isHeic(f) { return /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name || ""); }
+function isImage(f) { return f.type.startsWith("image/") || isHeic(f); }
+async function uploadable(file) {          // HEIC -> JPEG where the browser can decode it (the one-person page also loads heic2any)
+  if (!isHeic(file)) return file;
+  try { const b = await createImageBitmap(file), c = document.createElement("canvas"); c.width = b.width; c.height = b.height; c.getContext("2d").drawImage(b, 0, 0);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", .92)); if (blob) return new File([blob], "photo.jpg", { type: "image/jpeg" }); } catch (e) {}
+  throw new ApiError("We could not read this HEIC photo. Please save it as a JPEG and try again.", 400, null);
+}
+async function uploadFile(file, kind) {
+  const ct = ["image/jpeg", "image/png", "image/webp"].includes(file.type) ? file.type : null;
+  if (!ct) throw new ApiError("Please use a JPEG, PNG or WebP image.", 400, null);
+  const u = await apiRetry("/api/upload-url", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, content_type: ct, size: file.size }) });
+  let r; try { r = await fetch(abs(u.url), { method: "PUT", headers: u.headers, body: file }); } catch (e) { throw new ApiError("The upload could not reach our storage. Check your connection and try again.", 0, null); }
+  if (!r.ok) throw new ApiError(`The upload failed (${r.status}). Please try again.`, r.status, null);
+  return u.key;
+}
+function showError(msg, rid) { const b = $("errorBox"); b.innerHTML = escapeHtml(msg) + (rid ? `<br><small>Reference: <code>${escapeHtml(rid)}</code></small>` : ""); b.hidden = false; }
+function clearError() { $("errorBox").hidden = true; }
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 4200); }
+
+(async () => {
+  if (!API) { showError("Nano HeadSwap Pro is not open yet. Please check back soon."); return; }
+  const signedIn = !!(await entitlement());
+  $("authNotice").hidden = signedIn;
+  if (signedIn) { try { const b = await (await fetch("/api/credits/balance", { credentials: "include" })).json(); showCredits(b.available); } catch (e) { showCredits(); } }
+  else showCredits();
+})();
+
+// ---------- the group photo
+const order = () => G.photo ? G.photo.faces.map((f, i) => i).sort((a, b) => G.photo.faces[a].box[0] - G.photo.faces[b].box[0]) : [];
+const label = (i) => `Person ${order().indexOf(i) + 1}`;      // numbered left to right, as shown on the photo
+function hint(html, cls) { const h = $("stageHint"); h.className = "stage-hint" + (cls ? " " + cls : ""); h.innerHTML = html; }
+const box = $("stageBox");
+box.addEventListener("click", (e) => { if (box.classList.contains("empty") || e.target.closest(".replace-btn")) $("photoInput").click(); });
+box.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && box.classList.contains("empty")) { e.preventDefault(); $("photoInput").click(); } });
+$("photoInput").addEventListener("change", () => { const f = $("photoInput").files[0]; $("photoInput").value = ""; if (f) onPhoto(f); });
+["dragenter", "dragover"].forEach((ev) => box.addEventListener(ev, (e) => { e.preventDefault(); box.classList.add("dragover"); }));
+["dragleave", "drop"].forEach((ev) => box.addEventListener(ev, (e) => { e.preventDefault(); box.classList.remove("dragover"); }));
+box.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f && isImage(f)) onPhoto(f); });
+document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find(isImage); if (!f) return;
+  if (!G.photo) onPhoto(f); else if (G.active !== null) setHead(G.active, f); });
+
+async function onPhoto(file) {
+  const token = (G.token = {});
+  G.photo = null; G.cast.clear(); G.active = null; G.results = []; G.crops = [];
+  $("result").hidden = true; clearError(); renderCast(); update();
+  box.className = "stage-box filled"; box.querySelectorAll(".frame,.busy,.replace-btn").forEach((n) => n.remove()); $("photoEmpty").hidden = true;
+  const frame = document.createElement("div"); frame.className = "frame"; frame.innerHTML = `<img alt="Group photo">`; box.appendChild(frame);
+  const busy = document.createElement("div"); busy.className = "busy"; busy.innerHTML = `<div><div class="spinner"></div>Uploading…</div>`; box.appendChild(busy);
+  hint("Finding everyone…");
+  try {
+    file = await uploadable(file); if (token !== G.token) return;
+    const img = frame.querySelector("img"); img.src = URL.createObjectURL(file); G.img = img;
+    const key = await uploadFile(file, "photo"); if (token !== G.token) return;
+    busy.innerHTML = `<div><div class="spinner"></div>Finding everyone…</div>`;
+    const fd = new FormData(); fd.append("key", key);
+    const { id } = await apiRetry("/api/photo", { method: "POST", body: fd });
+    let d; for (;;) { if (token !== G.token) return; d = await apiRetry(`/api/photo/${id}`); if (d.status === "done") break;
+      if (d.status === "error") throw new ApiError(d.error || "The photo could not be checked.", 200, d.request_id); await sleep(1000); }
+    if (token !== G.token) return;
+    G.photo = d; busy.remove();
+    if (!img.complete) await new Promise((r) => (img.onload = r));
+    makeCrops(); drawFaces();
+    if (!d.faces.length) hint("No face found. Try a photo where faces are clearly visible.", "error");
+    else if (d.faces.length === 1) hint(`<b>1 person</b> found. For one person the <a href="index.html">one-person page</a> is quicker, but this works too.`);
+    else hint(`<b>${d.faces.length} people</b> found. Click a face to give that person a new head.`);
+    if (d.faces.length) select(order()[0]);
+  } catch (err) { if (token !== G.token) return; busy.remove(); hint(escapeHtml(err.message), "error"); }
+  const rep = document.createElement("button"); rep.className = "replace-btn"; rep.type = "button"; rep.textContent = "Replace photo"; box.appendChild(rep);
+  renderCast(); update();
+}
+function makeCrops() {                    // a small picture of each person's face for the cast list
+  const im = G.img, d = G.photo, sx = im.naturalWidth / d.width, sy = im.naturalHeight / d.height;
+  G.crops = d.faces.map((f) => { const [x0, y0, x1, y1] = f.box, w = (x1 - x0) * sx, h = (y1 - y0) * sy, s = Math.max(w, h) * 1.35;
+    const c = document.createElement("canvas"); c.width = c.height = 96;
+    c.getContext("2d").drawImage(im, (x0 * sx + w / 2) - s / 2, (y0 * sy + h / 2) - s / 2, s, s, 0, 0, 96, 96); return c.toDataURL("image/jpeg", .85); });
+}
+function drawFaces() {
+  const frame = box.querySelector(".frame"); if (!frame || !G.photo) return;
+  frame.querySelectorAll(".face").forEach((n) => n.remove());
+  const d = G.photo;
+  d.faces.forEach((f, i) => {
+    const [x0, y0, x1, y1] = f.box, c = G.cast.get(i);
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "face" + (c ? " cast" : "") + (i === G.active ? " active" : "");
+    Object.assign(b.style, { left: 100 * x0 / d.width + "%", top: 100 * y0 / d.height + "%", width: 100 * (x1 - x0) / d.width + "%", height: 100 * (y1 - y0) / d.height + "%" });
+    b.innerHTML = `<span class="num">${order().indexOf(i) + 1}</span>` + (c ? `<img class="ava" src="${c.url}" alt="">` : `<span class="plus">+</span>`);
+    b.setAttribute("aria-label", `${label(i)}${c ? ", new head chosen" : ""}`);
+    b.onclick = (e) => { e.stopPropagation(); select(i, true); };
+    frame.appendChild(b);
+  });
+}
+function select(i, openPicker) {
+  G.active = i; drawFaces(); renderCast();
+  const row = $("rows").querySelector(`[data-face="${i}"]`); if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (openPicker && !G.cast.has(i) && !G.job && G.cast.size < MAX_PEOPLE) $("headInput").click();
+}
+
+// ---------- the cast list
+$("headInput").addEventListener("change", () => { const f = $("headInput").files[0]; $("headInput").value = ""; if (f && G.active !== null) setHead(G.active, f); });
+async function setHead(i, file) {
+  if (G.job) return;
+  clearError();
+  if (!G.cast.has(i) && G.cast.size >= MAX_PEOPLE) { toast(`Up to ${MAX_PEOPLE} people can get a new head in one go.`); return; }
+  const entry = { file, url: URL.createObjectURL(file), key: null, err: null };
+  G.cast.set(i, entry); drawFaces(); renderCast(); update();
+  try {
+    const f = await uploadable(file); entry.file = f;
+    const key = await uploadFile(f, "head");
+    if (G.cast.get(i) === entry) { entry.key = key; renderCast(); update(); }
+  } catch (err) { if (G.cast.get(i) === entry) { entry.err = err.message; renderCast(); update(); } }
+  const next = order().find((j) => !G.cast.has(j));   // move on to the next person without a head
+  if (next !== undefined && G.active === i) { G.active = next; drawFaces(); renderCast(); }
+}
+function removeHead(i) { if (G.job) return; G.cast.delete(i); G.active = i; drawFaces(); renderCast(); update(); }
+function renderCast() {
+  const rows = $("rows"), d = G.photo;
+  $("castEmpty").hidden = !!(d && d.faces.length); $("castFoot").hidden = !(d && d.faces.length);
+  const n = [...G.cast.values()].length; $("castCount").textContent = n === 1 ? "1 new head" : `${n} new heads`;
+  if (!d) { rows.innerHTML = ""; return; }
+  rows.innerHTML = "";
+  order().forEach((i) => {
+    const c = G.cast.get(i), on = i === G.active;
+    const r = document.createElement("div"); r.className = "row" + (on ? " active" : ""); r.dataset.face = i;
+    const state = !c ? `<span>Keeps their own face</span>` : c.err ? `<span style="color:var(--danger)">${escapeHtml(c.err)}</span>`
+      : !c.key ? `<span>Uploading the new head…</span>` : `<span class="ok">New head ready</span>`;
+    r.innerHTML = `<img class="crop" src="${G.crops[i] || ""}" alt=""><span class="arrow">→</span>` +
+      (c ? `<img class="ref" src="${c.url}" alt="New head">` : `<span class="ref none">+</span>`) +
+      `<span class="who"><b>${label(i)}</b>${state}</span>`;
+    if (on && !c && G.cast.size >= MAX_PEOPLE) { r.querySelector(".who span").textContent = `Up to ${MAX_PEOPLE} new heads at once`; }
+    else if (on) {
+      const acts = document.createElement("div");
+      if (c) { acts.className = "acts"; acts.innerHTML = `<button class="primary" data-a="replace">Replace head</button><button class="danger" data-a="remove">Remove</button>`; }
+      else { acts.className = "drop"; acts.innerHTML = `<b>Add a new head for ${label(i)}</b>Click, drop or paste a photo`;
+        ["dragenter", "dragover"].forEach((ev) => acts.addEventListener(ev, (e) => { e.preventDefault(); acts.classList.add("dragover"); }));
+        ["dragleave", "drop"].forEach((ev) => acts.addEventListener(ev, (e) => { e.preventDefault(); acts.classList.remove("dragover"); }));
+        acts.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f && isImage(f)) setHead(i, f); }); }
+      acts.addEventListener("click", (e) => { e.stopPropagation(); const a = e.target.closest("[data-a]")?.dataset.a;
+        if (a === "remove") removeHead(i); else if (!G.job) $("headInput").click(); });
+      r.appendChild(acts);
+    }
+    r.onclick = () => select(i);
+    rows.appendChild(r);
+  });
+}
+
+// ---------- model, takes, price
+function setModel(m) { if (!MODELS[m]) return; G.model = m; try { localStorage.setItem(MODEL_KEY, m); } catch (e) {}
+  $("modelPick").querySelectorAll(".model-card").forEach((b) => { const on = b.dataset.model === m; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); update(); }
+$("modelPick").addEventListener("click", (e) => { const b = e.target.closest(".model-card"); if (b && !G.job) setModel(b.dataset.model); });
+$("seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || G.job) return; G.n = +b.dataset.n;
+  $("seg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); update(); });
+const RIGHTS_KEY = "nanopocket_face_rights_ok";
+try { $("rightsOk").checked = localStorage.getItem(RIGHTS_KEY) === "1"; } catch (e) {}
+$("rightsOk").onchange = () => { try { localStorage.setItem(RIGHTS_KEY, $("rightsOk").checked ? "1" : "0"); } catch (e) {} update(); };
+
+function update() {
+  const casts = [...G.cast.values()], people = casts.length, images = people * G.n, cost = images * PRICE;
+  const uploading = casts.some((c) => !c.key && !c.err), broken = casts.some((c) => c.err);
+  $("bill").innerHTML = people ? `<span><b>${people}</b> ${people === 1 ? "person" : "people"}</span><span class="eq">×</span><span><b>${G.n}</b> ${G.n === 1 ? "take" : "takes"}</span>` +
+    `<span class="eq">=</span><span><b>${images}</b> new heads</span><span class="total">${cost} credits</span>`
+    : `<span>Pick at least one person and give them a new head.</span>`;
+  const ready = G.photo && people && !uploading && !broken && !G.job && !G.reusing && $("rightsOk").checked;
+  $("go").disabled = !ready && !G.job; $("go").classList.toggle("processing", !!G.job);
+  $("goLabel").innerHTML = G.job ? `<span class="spinner"></span> Recasting…` : `Recast ${people || ""} ${people === 1 ? "person" : "people"} with ${MODELS[G.model]}${people ? ` · ${cost} credits` : ""}`;
+  $("hint").textContent = G.job ? "Each take swaps the cast one person at a time, about 10–30 s per person. Takes run side by side."
+    : G.reusing ? "Loading your result as the new photo…" : !G.photo ? "Upload a group photo to start."
+    : !people ? "Click a face and add a new head." : uploading ? "Uploading the new heads…" : broken ? "One new head could not be uploaded: replace or remove it."
+    : !$("rightsOk").checked ? "Confirm you have the right to use these faces to enable Recast." : `Ready: ${images} new ${images === 1 ? "head" : "heads"} in ${G.n} ${G.n === 1 ? "take" : "takes"}.`;
+}
+
+// ---------- run
+$("go").onclick = async () => {
+  if (G.job || $("go").disabled) return;
+  clearError();
+  const casts = order().filter((i) => G.cast.has(i)).map((i) => ({ face: i, head_key: G.cast.get(i).key }));
+  G.results = []; G.sel = 0; G.t0 = Date.now(); $("result").hidden = true; $("thumbs").innerHTML = "";
+  G.job = "reserving"; G.casts = casts; update(); progress("Reserving your credits…", 0, null);
+  let hold = null;
+  try {
+    hold = await site("/api/headswap/hold", { variations: G.n, people: casts.length });
+    G.hold = hold.hold_id; showCredits(hold.available);
+    const fd = new FormData(); fd.append("photo_id", G.photo.id); fd.append("model", G.model); fd.append("variations", G.n); fd.append("casts", JSON.stringify(casts));
+    const r = await apiRetry("/api/group-swap", { method: "POST", body: fd, headers: { "X-HS-Ticket": hold.ticket } });
+    G.job = r.job; G.jobModel = r.model_version || G.model; update();
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ job: r.job, hold: hold.hold_id, at: Date.now() })); } catch (e) {}
+    for (let i = 0; i < 4; i++) { try { await site("/api/headswap/job", { hold_id: hold.hold_id, job: r.job }); break; } catch (e) { await sleep(1000 * (i + 1)); } }
+    poll();
+  } catch (err) {
+    if (hold) settle(hold.hold_id, err.status >= 400 && err.status < 500 && err.status !== 409);
+    G.job = null; G.hold = null; update(); $("progress").hidden = true;
+    if (err.status === 402 && err.body && err.body.topup_url) { showError(err.message); $("errorBox").insertAdjacentHTML("beforeend", ` <a href="${escapeHtml(err.body.topup_url)}">Buy credits</a>`); }
+    else if (err.status === 402) showError(err.message + " Buy credits, then come back and try again.");
+    else showError(err.message, err.requestId);
+  }
+};
+async function poll() {
+  let j;
+  try { j = await api(`/api/job/${G.job}`); } catch (err) { if (err.status === 0) return setTimeout(poll, 3000);
+    settle(G.hold); G.hold = null; G.job = null; update(); $("progress").hidden = true; return showError(err.message, err.requestId); }
+  if (!j || !Array.isArray(j.progress)) return setTimeout(poll, 2000);          // not a job answer (a blip): ask again
+  const steps = j.progress.reduce((a, p) => a + p.steps, 0), done = j.progress.reduce((a, p) => a + (p.status === "done" ? p.steps : p.step), 0);
+  const run = j.progress.find((p) => p.status === "running");
+  progress(run ? `Take ${run.variation} of ${j.n} · person ${Math.min(run.step + 1, run.steps)} of ${run.steps}` : j.status === "queued" ? "Waiting for a GPU…" : "Finishing…",
+    steps ? done / steps : 0, j.progress);
+  if (j.results.length !== G.results.length) { G.results = j.results; G.before = j.before; G.lastJob = G.job; renderResult(Math.min(G.sel, G.results.length - 1)); renderThumbs(); }
+  if (j.status === "running" || j.status === "queued") return setTimeout(poll, 1500);
+  settle(G.hold); G.hold = null;
+  const job = G.job; G.job = null; update(); $("progress").hidden = true;
+  if (!G.results.length) return showError("The recast did not work this time, and no credits were charged. " + (j.error || ""), job);
+  const failed = j.progress.filter((p) => p.status === "error").length;
+  $("meta").textContent = `${Math.round((Date.now() - G.t0) / 1000)} s · ${G.results.length} ${G.results.length === 1 ? "take" : "takes"} · ${j.people} new heads each` + (failed ? ` · ${failed} failed (not charged)` : "");
+  const m = MODELS[j.model_version] ? j.model_version : G.jobModel; $("rmodel").textContent = MODELS[m] || ""; $("rmodel").className = "rmodel " + m;
+}
+
+// A group swap outlives the tab: its job is kept in this browser for a day (or comes in the link: ?job=&hold=), so a person who closed the
+// page finds the pictures again; the reservation is settled as always (settle), or by the site's sweep.
+async function recoverJob() {
+  let rec = null;
+  try { const q = new URLSearchParams(location.search); if (ID_RE.test(q.get("job") || "")) rec = { job: q.get("job"), hold: ID_RE.test(q.get("hold") || "") ? q.get("hold") : null }; } catch (e) {}
+  try { const l = JSON.parse(localStorage.getItem(LAST_KEY) || "null"); if (!rec && l && ID_RE.test(l.job) && Date.now() - l.at < 24 * 3600 * 1000) rec = l; } catch (e) {}
+  if (!rec || G.job || G.photo) return;
+  let j; try { j = await api(`/api/job/${rec.job}`); } catch (e) { return; }
+  if (!j || !Array.isArray(j.progress)) return;
+  G.t0 = Date.now(); G.hold = rec.hold;
+  if (j.status === "running" || j.status === "queued") { G.job = rec.job; G.casts = []; update(); progress("Your earlier recast is still being made…", 0.03, null); return poll(); }
+  if (G.hold) { settle(G.hold); G.hold = null; }
+  if (!j.results.length) return;
+  G.results = j.results; G.before = j.before; G.lastJob = rec.job; renderResult(0); renderThumbs();
+  $("meta").textContent = `Your earlier recast · ${j.results.length} ${j.results.length === 1 ? "take" : "takes"} · ${j.people} new heads each`;
+  const m = MODELS[j.model_version] ? j.model_version : null; $("rmodel").textContent = m ? MODELS[m] : ""; $("rmodel").className = "rmodel " + (m || "");
+}
+function progress(desc, frac, rows) {
+  $("progress").hidden = false; $("progDesc").textContent = desc;
+  $("progTime").textContent = Math.round((Date.now() - G.t0) / 1000) + " s"; $("bar").style.width = Math.max(3, Math.round(100 * frac)) + "%";
+  if (!rows) { $("takes").innerHTML = ""; return; }
+  $("takes").innerHTML = rows.map((p) => `<div class="take"><b>Take ${p.variation}</b><div class="dots">` + (G.casts && G.casts.length ? G.casts : Array.from({ length: p.steps }, () => ({ face: -1 }))).map((c, k) => {
+    const st = p.status === "error" && k >= p.step ? "err" : (p.status === "done" || k < p.step) ? "done" : (p.status === "running" && k === p.step) ? "run" : "";
+    const e = G.cast.get(c.face); return `<span class="dot ${st}">${e ? `<img src="${e.url}" alt="">` : ""}${c.face >= 0 ? label(c.face) : `Person ${k + 1}`}${st === "done" ? " ✓" : ""}</span>`; }).join("") + `</div></div>`).join("");
+}
+
+// ---------- result
+function renderThumbs() {
+  const th = $("thumbs"); th.innerHTML = ""; if (G.results.length < 2) return;
+  G.results.forEach((r, i) => { const b = document.createElement("button"); b.className = i === G.sel ? "on" : "";
+    b.innerHTML = `<img src="${abs(r.url)}" alt="Take ${i + 1}"><span>Take ${i + 1}</span>`; b.onclick = () => renderResult(i); th.appendChild(b); });
+}
+function renderResult(i) {
+  G.sel = i; const r = G.results[i]; if (!r) return;
+  $("result").hidden = false;
+  let cmp = $("rstage").querySelector(".compare");
+  if (!cmp) { $("rstage").innerHTML = `<div class="compare"><img class="after" alt="Result"><div class="before"><img alt="Original"></div><div class="line"></div>
+      <div class="knob" tabindex="0" role="slider" aria-label="Compare original and result">⟷</div><span class="lb l">Before</span><span class="lb r">After</span></div>`;
+    cmp = $("rstage").querySelector(".compare"); bindCompare(cmp); }
+  cmp.querySelector(".after").src = abs(r.url); cmp.querySelector(".before img").src = abs(G.before);
+  const a = $("download"); a.href = abs(r.download_url || r.url); a.download = `nanopocket-group-recast-${i + 1}.png`;
+  $("thumbs").querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+}
+function bindCompare(cmp) {
+  const set = (p) => { p = Math.max(0, Math.min(100, p)); cmp.querySelector(".before").style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    cmp.querySelector(".line").style.left = p + "%"; cmp.querySelector(".knob").style.left = p + "%"; cmp._p = p; };
+  const at = (e) => { const r = cmp.getBoundingClientRect(); return 100 * (e.clientX - r.left) / r.width; };
+  let drag = false;
+  cmp.addEventListener("pointerdown", (e) => { drag = true; cmp.setPointerCapture(e.pointerId); set(at(e)); });
+  cmp.addEventListener("pointermove", (e) => { if (drag) set(at(e)); });
+  cmp.addEventListener("pointerup", () => (drag = false));
+  cmp.querySelector(".knob").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") set(cmp._p - 5); if (e.key === "ArrowRight") set(cmp._p + 5); });
+  set(50);
+}
+async function reuse() {
+  const r = G.results[G.sel]; if (!r || G.job) return;
+  G.reusing = true; update(); [$("reuse"), $("reuse2")].forEach((b) => (b.disabled = true));
+  try {
+    let res = null;
+    if (G.lastJob) try { res = await fetch(`${API}/api/result/${encodeURIComponent(G.lastJob)}/${G.sel}`); } catch (e) { res = null; }
+    if (!res || !res.ok) res = await fetch(abs(r.url));
+    if (!res.ok) throw new Error("result " + res.status);
+    const blob = await res.blob(), type = ["image/jpeg", "image/png", "image/webp"].includes(blob.type) ? blob.type : "image/png";
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    await onPhoto(new File([blob], `nanopocket-group-recast.${type.split("/")[1]}`, { type }));
+    toast("Your result is the new photo. Click anyone to recast them.");
+  } catch (err) { report("reuse", err); showError("We could not load the result as a new photo. Download it and upload it again."); }
+  finally { G.reusing = false; update(); [$("reuse"), $("reuse2")].forEach((b) => (b.disabled = false)); }
+}
+$("reuse").onclick = reuse; $("reuse2").onclick = reuse;
+setModel(G.model); renderCast(); update(); recoverJob();
+</script>
+</body>
+</html>

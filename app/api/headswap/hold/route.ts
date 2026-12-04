@@ -5,10 +5,12 @@ import { countOpenHolds, hasEverPurchased, holdCredits } from "@/lib/credits-ser
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
 import {
   HEADSWAP_PRO_HOLD_TTL_SECONDS,
+  HEADSWAP_PRO_MAX_PEOPLE,
   headswapMaxOpen,
   HEADSWAP_PRO_NAME,
   HEADSWAP_PRO_SERVICE,
   creditsFor,
+  parsePeople,
   parseVariations,
 } from "@/lib/headswap-pro";
 import { currentUserId, privateJson, reconcileOpenHolds, swapTicket, unavailableReason } from "@/lib/headswap-pro-server";
@@ -18,7 +20,9 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 /**
- * POST /api/headswap/hold  { variations }  ->  { hold_id, ticket, credits, available, watermark }
+ * POST /api/headswap/hold  { variations, people? }  ->  { hold_id, ticket, credits, available, watermark }
+ *
+ * people (1 when left out) is for a group swap, where every take gives each of them a new head: variations x people images.
  *
  * Reserve the price of the swap before it starts. Nothing is charged yet: /settle charges what was
  * delivered or gives everything back. The ticket is the gateway's proof that credits are reserved:
@@ -42,8 +46,11 @@ export async function POST(req: NextRequest) {
   } catch {
     return privateJson({ detail: "Request body must be JSON." }, 400);
   }
-  const images = parseVariations(body.variations);
-  if (images === null) return privateJson({ detail: "Choose 1 to 4 variations." }, 400);
+  const variations = parseVariations(body.variations);
+  if (variations === null) return privateJson({ detail: "Choose 1 to 4 variations." }, 400);
+  const people = parsePeople(body.people);
+  if (people === null) return privateJson({ detail: `Choose 1 to ${HEADSWAP_PRO_MAX_PEOPLE} people.` }, 400);
+  const images = variations * people;
   const price = creditsFor(images);
 
   try {
@@ -79,7 +86,7 @@ export async function POST(req: NextRequest) {
       amount: price,
       service: HEADSWAP_PRO_SERVICE,
       ttlSeconds: HEADSWAP_PRO_HOLD_TTL_SECONDS,
-      estimate: { mode: "headswap-pro", variations: images, watermark: !paid, price_version: 1 },
+      estimate: { mode: "headswap-pro", variations, people, images, watermark: !paid, price_version: 1 },
     });
     if (!hold.ok || !hold.hold_id) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);
