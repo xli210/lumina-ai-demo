@@ -6,7 +6,9 @@ import { Footer } from "../components/footer";
 import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { unavailableReason } from "@/lib/headswap-pro-server";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
-import { Compare, FilmFacade, Reveal, TeaserVideo, type CompareItem } from "./launch-client";
+import { FilmFacade, Reveal, TeaserVideo } from "./launch-client";
+import { DirectorsCut } from "./directors-cut";
+import { CUT_COPY } from "./cut-copy";
 import { SkinTestNote } from "../components/skin-test-note";
 import { HS_COPY, HS_LOCALES, HS_TRANSLATED, type HsLocale } from "./copy";
 
@@ -66,50 +68,6 @@ function Cta({ open, label, soon, className = "" }: { open: boolean; label: stri
 export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
   const c = HS_COPY[locale];
   const open = unavailableReason() === null;
-
-  // Two of the four examples in the worker team's comparison. The other two use real film posters and are not shown (see docs/headswap-pro.md).
-  const examples: CompareItem[] = [
-    {
-      id: "occlusion",
-      ...c.examples.occlusion,
-      ratio: "3 / 2",
-      original: "/headswap-pro/compare/ex2_body.webp",
-      earlier: "/headswap-pro/compare/ex2_v1.webp",
-      pro: "/headswap-pro/compare/ex2_v2.webp",
-      face: "/headswap-pro/compare/ex2_face.webp",
-    },
-    {
-      id: "studio",
-      ...c.examples.studio,
-      ratio: "3 / 4",
-      original: "/headswap-pro/compare/ex3_body.webp",
-      earlier: "/headswap-pro/compare/ex3_v1.webp",
-      pro: "/headswap-pro/compare/ex3_v2.webp",
-      face: "/headswap-pro/compare/ex3_face.webp",
-    },
-  ];
-
-  // The two group photos from the worker team's newer set. The earlier head swap took one face per photo, so there is no "earlier" result.
-  const groupExamples: CompareItem[] = [
-    {
-      id: "five-friends",
-      ...c.examples.fiveFriends,
-      ratio: "3 / 2",
-      original: "/headswap-pro/compare/grp1_body.webp",
-      pro: "/headswap-pro/compare/grp1_pro.webp",
-      face: "/headswap-pro/compare/grp_face.webp",
-      facePosition: "50% 25%",
-    },
-    {
-      id: "huddle",
-      ...c.examples.huddle,
-      ratio: "3 / 2",
-      original: "/headswap-pro/compare/grp2_body.webp",
-      pro: "/headswap-pro/compare/grp2_pro.webp",
-      face: "/headswap-pro/compare/grp_face.webp",
-      facePosition: "50% 25%",
-    },
-  ];
 
   const faq = [...c.faq, { q: c.batch.q, a: c.batch.a }];
 
@@ -206,45 +164,11 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
         </div>
       </section>
 
-      {/* 3b. Picking one head in a crowd, and steep angles */}
-      <section className="border-t border-white/10 px-6 py-28 sm:py-40">
+      {/* 3b. The Director's Cut: Nano HeadSwap Pro 1.0 next to 2.0 on the same photos (./directors-cut.tsx) */}
+      <DirectorsCut copy={CUT_COPY[locale]} open={open} />
+      <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <p className="mb-5 text-center text-[11px] font-medium uppercase tracking-[0.5em] text-white/55">{c.groupKicker}</p>
-            <h2 className="text-balance text-center text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              {c.groupTitleA} <span className="text-white/45">{c.groupTitleB}</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-white/60 sm:text-lg">{c.groupIntro}</p>
-          </Reveal>
-          <div className="mt-16 space-y-24">
-            {groupExamples.map((ex) => (
-              <Reveal key={ex.id}>
-                <Compare item={ex} labels={c.compare} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The proof */}
-      <section className="border-t border-white/10 px-6 py-28 sm:py-40">
-        <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <h2 className="text-balance text-center text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              {c.proofTitleA} <span className="text-white/45">{c.proofTitleB}</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-white/60 sm:text-lg">{c.proofIntro}</p>
-          </Reveal>
-          <div className="mt-16 space-y-24">
-            {examples.map((ex) => (
-              <Reveal key={ex.id}>
-                <Compare item={ex} labels={c.compare} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-16">
-            <SkinTestNote locale={locale} kind="headswap" dark />
-          </div>
+          <SkinTestNote locale={locale} kind="headswap" dark />
         </div>
       </section>
 

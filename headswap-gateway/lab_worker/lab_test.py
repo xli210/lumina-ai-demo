@@ -1,7 +1,8 @@
 """Test from the lab box, no GPU: put HeadSwap jobs into the queue as the gateway would and follow them.
 
-    docker run --rm --env-file hs0.env --env-file secrets.env -e HS_LAB_PREFIX=... -v lab:/lab -v inputs:/in headswap-studio python3.10 /lab/lab_test.py PHOTO HEAD [variations]
+    docker run --rm --env-file hs0.env --env-file secrets.env -e HS_LAB_PREFIX=... -v lab:/lab -v inputs:/in headswap-studio python3.10 /lab/lab_test.py PHOTO HEAD [variations] [model]
 Images go inline (base64), so nothing is uploaded for the test. Prints each state change and the final output (without links).
+model: v1 or v2 (sent as input.model); the answer's "model" says which one ran (an image without v2 answers without it).
 """
 import base64
 import json
@@ -20,7 +21,7 @@ hb = q.heartbeat()
 print("heartbeat", {k: v for k, v in hb.items() if k != "pipelines"})
 jobs = [("detect", {"action": "detect", "photo": b64(sys.argv[1])}),
         ("swap", {"action": "swap", "photo": b64(sys.argv[1]), "head": b64(sys.argv[2]), "variations": int(sys.argv[3]) if len(sys.argv) > 3 else 1,
-                  "seed": 7, "watermark": False, "request_id": "lab-test"})]
+                  "seed": 7, "watermark": False, "request_id": "lab-test", **({"model": sys.argv[4]} if len(sys.argv) > 4 else {})})]
 for name, inp in jobs:
     t0 = time.time()
     jid = q.submit(inp)

@@ -51,6 +51,19 @@ headswap-gateway/app.py  (Render, one instance)  ──►  RunPod GPU (already 
 - "My images": the gateway files each finished group take as `headswap/output/<group job>/v<take>.png` (+ `before.png`), where the
   list already looks for a swap's pictures.
 
+### The lab card and model 2.0
+
+The lab card's image may not have model 2.0, so `HS_LAB_MODELS` stays `v1` until the card runs an image that has it; 2.0 jobs
+then run on RunPod only. To move the card over without touching live traffic:
+
+1. Pull the new image on the lab box first (the running worker keeps working meanwhile).
+2. Put the object `<HS_LAB_PREFIX>/disabled` in the bucket: the gateway stops offering jobs to the card.
+3. `bash run_gpu0.sh <new tag>`, then `lab_test.py PHOTO HEAD 1 v1` and `lab_test.py PHOTO HEAD 1 v2`: both must finish, the
+   answer's `model` must match, and GPU and host memory must stay within the card's and the host's limits (2.0 keeps a second
+   copy of the transformer on the GPU, about 41 GB at peak).
+4. Delete the `disabled` object, then set `HS_LAB_MODELS=v1,v2` on the gateway.
+5. To go back: `bash run_gpu0.sh <previous tag>` and `HS_LAB_MODELS=v1`.
+
 ## Secrets (come from the GPU maintainer, never committed)
 
 | Where | Variable | Notes |
@@ -96,6 +109,12 @@ headswap-gateway/app.py  (Render, one instance)  ──►  RunPod GPU (already 
 No network; they need fastapi, httpx, boto3, requests, python-multipart. The website side has no automated test yet: the token and ticket format is the one the gateway test builds.
 
 ## Launch page (`/headswap-pro`) and its media
+
+"The Director's Cut" (`app/headswap-pro/directors-cut.tsx`, words in `cut-copy.ts` for every language, pictures in
+`public/headswap-pro/pro2/`) shows 1.0 turning into 2.0 on the same photos: each take is pinned while the page scrolls, wipes
+from the original to 1.0 to 2.0, then zooms. Every example is one run with default settings and no retouching. It replaces the
+earlier "New in HeadSwap Pro" and "Same photos. Better heads." sections. The tool pages are translated by
+`public/i18n/tools-<locale>.json` (bump the `?v=` in `tools.js` and in the pages' script tag when adding words).
 
 Laid out like a product keynote; the weight budget is the constraint because the launch film is long (53 s, 300 MB at 1080p60).
 
