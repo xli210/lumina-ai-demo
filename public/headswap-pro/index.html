@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/tools.js?v=3"></script>
+<script src="/i18n/tools.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nano HeadSwap Pro</title>
 <meta name="robots" content="noindex,follow">
@@ -333,6 +333,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
       <div id="nextTools" hidden></div>
       <div class="stage" id="stage"></div>
       <div class="thumbs" id="thumbs"></div>
+      <div id="usedUp" style="margin:0 24px 20px" hidden></div>
     </div>
   </section>
 </main>
@@ -363,6 +364,19 @@ function updateVideoNudge() {
   $("videoNudge").hidden = !ok;
   if (ok) $("videoNudgeCredits").textContent = `You have ${S.available} credits, enough for a short clip in Fast mode. `;
   if (S.done && window.npNextTools) window.npNextTools($("nextTools"), "head", ["video"]);
+  updateUsedUp();
+}
+// What a purchase gets here, in head swap photos (public/out-of-credits.js).
+const OOC_HEADSWAP = { unitCredits: 20, unitLabel: "head swap photos", perks: ["Batch: one new head into up to 20 photos at once"],
+  more: { href: "/video-head-swap", text: "See head swap in video" } };
+// Under a finished result when the credits left do not cover another image. Most people who use up their free credits never press
+// Swap again, so a card shown only then (showTopUp) was not seen by them.
+function updateUsedUp() {
+  const box = $("usedUp"), show = S.done && typeof S.available === "number" && S.available < PRICE;
+  if (box.hidden === !show) return;
+  box.hidden = !show; box.innerHTML = "";
+  if (show && window.npOutOfCredits) window.npOutOfCredits(box, Object.assign({}, OOC_HEADSWAP, { href: "/credits?pack=starter&from=hs_done",
+    lead: `You have ${S.available} credits left. Another head swap costs ${PRICE}.` }));
 }
 // "How was this result?", stored against this swap's job (public/result-feedback.js)
 function rateResult(j) {
@@ -519,8 +533,7 @@ function showTopUp(msg, path) {
   const href = typeof path === "string" && path.charAt(0) === "/" ? path : "/credits?pack=starter";
   box.innerHTML = escapeHtml(msg) + ' <a href="' + escapeHtml(href) + '" target="_blank" rel="noopener"><strong>Buy credits</strong></a>, then come back and try again.';
   box.hidden = false;
-  // What a purchase gets here, in head swap photos (public/out-of-credits.js).
-  if (window.npOutOfCredits) window.npOutOfCredits(box, { href: href, unitCredits: 20, unitLabel: "head swap photos" });
+  if (window.npOutOfCredits) window.npOutOfCredits(box, Object.assign({}, OOC_HEADSWAP, { href: href }));
 }
 function clearError() { $("errorBox").hidden = true; }
 

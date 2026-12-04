@@ -52,3 +52,48 @@ export function farmVerdict(f: FarmFacts, tempProviders: ReadonlySet<string>, ma
   }
   return { refuse: false, why: null };
 }
+
+/**
+ * The same name with another number at the end.
+ *
+ * 2026-12-03: one person opened three outlook.com accounts in seven hours, the same six letters with a different number behind them,
+ * each time with another device and network, and spent every welcome grant on HeadSwap Pro. A big mail provider is not refused by the
+ * rules above, so nothing stopped it. Over the 40 days before, accounts like that (same domain, same letters, opened close together)
+ * were 5 groups, 11 accounts, none of which ever bought.
+ *
+ * A short name can be two people (michael84, michael91), so how close together depends on its length: LONG_NAME letters or more within
+ * LONG_NAME_WINDOW_DAYS, at least SHORT_NAME letters within SHORT_NAME_WINDOW_HOURS, shorter names never. At least one of the two must
+ * end in a number, so john.smith and johnsmith are left alone.
+ */
+export const SHORT_NAME = 6;
+export const LONG_NAME = 10;
+export const SHORT_NAME_WINDOW_HOURS = 24;
+export const LONG_NAME_WINDOW_DAYS = 7;
+
+function splitName(email: string | null | undefined): { name: string; number: string; domain: string } | null {
+  const address = email?.trim().toLowerCase();
+  if (!address) return null;
+  const at = address.lastIndexOf("@");
+  if (at <= 0 || at === address.length - 1) return null;
+  const local = address.slice(0, at).split("+")[0].replace(/\./g, "");
+  const m = /^(.*?)(\d*)$/.exec(local);
+  const domain = address.slice(at + 1);
+  return m ? { name: m[1], number: m[2], domain: domain === "googlemail.com" ? "gmail.com" : domain } : null;
+}
+
+/** How long before this account another one of the same name counts. 0: this name is too short to say anything. */
+export function numberedNameWindowMs(email: string | null | undefined): number {
+  const address = email && email.includes("@") ? email : `${email ?? ""}@x`;
+  const name = splitName(address)?.name ?? "";
+  if (name.length >= LONG_NAME) return LONG_NAME_WINDOW_DAYS * 86_400_000;
+  if (name.length >= SHORT_NAME) return SHORT_NAME_WINDOW_HOURS * 3_600_000;
+  return 0;
+}
+
+/** Whether `other` is `email`'s name with another number, opened `apartMs` before it and within that name's window. */
+export function sameNameOtherNumber(email: string | null | undefined, other: string | null | undefined, apartMs: number): boolean {
+  const a = splitName(email);
+  const b = splitName(other);
+  if (!a || !b || a.domain !== b.domain || a.name !== b.name || a.number === b.number) return false;
+  return apartMs >= 0 && apartMs <= numberedNameWindowMs(email);
+}

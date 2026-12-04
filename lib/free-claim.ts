@@ -6,6 +6,7 @@ import { DEVICE_COOKIE, isDeviceId } from "@/lib/device-cookie";
 import { emailDomain, isDisposableEmail } from "@/lib/disposable-email";
 import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib/mail-provider";
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
+import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
 import { SMALL_DOMAIN_WINDOW_DAYS, farmVerdict } from "@/lib/farm-rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -23,8 +24,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
  *   - It stops the common case: several accounts made from one browser, or
  *     from one connection, to collect the free credits again.
  *   - It refuses addresses on throwaway-inbox domains (lib/disposable-email.ts),
- *     the usual companion of a VPN when someone farms accounts, and a +tag or
- *     Gmail-dots spelling of a mailbox that already claimed.
+ *     the usual companion of a VPN when someone farms accounts, a +tag or
+ *     Gmail-dots spelling of a mailbox that already claimed, and the same name
+ *     with another number behind it soon after (lib/farm-rules.ts).
  *   - It does not stop someone who changes network *and* clears cookies (a VPN
  *     plus a fresh browser profile). Nothing based on IP and cookies can. The
  *     next steps up are a CAPTCHA at signup (Supabase supports Turnstile) and
@@ -184,6 +186,13 @@ export async function claimFreeCredits(
       } catch (err: unknown) {
         // The device and network checks below still run.
         console.error("[free-claim] alias check failed:", err instanceof Error ? err.message : err);
+      }
+    }
+    if (!refuseEmail) {
+      try {
+        refuseEmail = await numberedNameOfClaimedAccount(supabase, userId, found?.user?.email, found?.user?.created_at);
+      } catch (err: unknown) {
+        console.error("[free-claim] numbered name check failed:", err instanceof Error ? err.message : err);
       }
     }
     if (refuseEmail) {

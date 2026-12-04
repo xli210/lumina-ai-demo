@@ -2,7 +2,7 @@
 //   node --experimental-strip-types --test scripts/test-farm-rules.mjs      (Node 22.6+)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { farmVerdict, MAX_GRANTED_PER_SMALL_DOMAIN } from "../lib/farm-rules.ts";
+import { farmVerdict, MAX_GRANTED_PER_SMALL_DOMAIN, numberedNameWindowMs, sameNameOtherNumber } from "../lib/farm-rules.ts";
 
 const TEMP = new Set(["wabblywabble.com", "ip:159.203.157.224"]);
 const MAJOR = new Set(["google.com", "outlook.com", "qq.com"]);
@@ -48,4 +48,34 @@ test("every refusal says why", () => {
     assert.equal(r.refuse, true);
     assert.ok(r.why && r.why.length > 5);
   }
+});
+
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+
+test("the same name with another number, soon after: refused", () => {
+  assert.equal(sameNameOtherNumber("bakole73@outlook.com", "bakole12@outlook.com", 4.4 * HOUR), true, "three outlook.com accounts on 2026-12-03");
+  assert.equal(sameNameOtherNumber("bakole73@outlook.com", "bakole@outlook.com", HOUR), true, "the first one without a number");
+  assert.equal(sameNameOtherNumber("mariagonzalez88@gmail.com", "maria.gonzalez7@googlemail.com", 6 * DAY), true, "a long name, within a week; Gmail dots");
+  assert.equal(sameNameOtherNumber("Bakole73+x@Outlook.com", "bakole12@outlook.com", HOUR), true);
+});
+
+test("what could be two people is left alone", () => {
+  assert.equal(sameNameOtherNumber("michael84@gmail.com", "michael91@gmail.com", 27 * HOUR), false, "a short name a day later");
+  assert.equal(sameNameOtherNumber("mariagonzalez88@gmail.com", "mariagonzalez7@gmail.com", 8 * DAY), false);
+  assert.equal(sameNameOtherNumber("alex1@gmail.com", "alex2@gmail.com", 60_000), false, "too short to say anything");
+  assert.equal(sameNameOtherNumber("123456789@qq.com", "987654321@qq.com", 60_000), false, "QQ numbers have no letters");
+  assert.equal(sameNameOtherNumber("bakole73@outlook.com", "bakole12@gmail.com", HOUR), false, "another domain");
+  assert.equal(sameNameOtherNumber("john.smith@outlook.com", "johnsmith@outlook.com", HOUR), false, "no number at all");
+  assert.equal(sameNameOtherNumber("bakole73@outlook.com", "bakoly12@outlook.com", HOUR), false);
+  assert.equal(sameNameOtherNumber("bakole73@outlook.com", "bakole12@outlook.com", -HOUR), false, "only accounts opened before");
+  assert.equal(sameNameOtherNumber(null, "bakole12@outlook.com", HOUR), false);
+});
+
+test("the window follows the length of the name", () => {
+  assert.equal(numberedNameWindowMs("alex1@gmail.com"), 0);
+  assert.equal(numberedNameWindowMs("bakole73@outlook.com"), DAY);
+  assert.equal(numberedNameWindowMs("mariagonzalez88@gmail.com"), 7 * DAY);
+  assert.equal(numberedNameWindowMs("x".repeat(64)), 7 * DAY, "the longest window, as lib/free-claim-name.ts asks for it");
+  assert.equal(numberedNameWindowMs(null), 0);
 });

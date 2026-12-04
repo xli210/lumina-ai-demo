@@ -12,6 +12,8 @@
  *     unitCredits,     // what one unit costs this account here, e.g. 20
  *     unitLabel,       // plural noun for the unit, e.g. "head swap photos"
  *     perks,           // optional extra first-top-up lines for this tool
+ *     lead,            // optional first line, e.g. how many credits are left
+ *     more,            // optional { href, text }: a link next to the button
  *   });
  */
 (function () {
@@ -23,7 +25,8 @@
     ".np-ooc b{font-weight:600}.np-ooc ul{margin:6px 0 0;padding-left:18px}.np-ooc li{margin:2px 0}" +
     ".np-ooc .np-ooc-bf{margin-top:6px;color:#d97706;font-weight:600}" +
     ".np-ooc a.np-ooc-btn{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;" +
-    "background:#4f46e5;color:#fff !important;text-decoration:none;font-weight:600}";
+    "background:#4f46e5;color:#fff !important;text-decoration:none;font-weight:600}" +
+    ".np-ooc a.np-ooc-more{color:inherit;text-decoration:underline;white-space:nowrap}";
 
   function addStyle() {
     if (document.getElementById("np-ooc-style")) return;
@@ -78,6 +81,8 @@
       var starter = packs.filter(function (p) { return p.id === "starter"; })[0];
       var neverPaid = balance && balance.lifetime_purchased === 0;
 
+      if (opts.lead) box.appendChild(el("div", null, opts.lead));
+
       if (starter && opts.unitCredits > 0 && opts.unitLabel) {
         var n = Math.floor(starter.total_credits / opts.unitCredits);
         // Separate nodes, so public/i18n/tools.js can translate the words and leave the price in English.
@@ -93,7 +98,7 @@
       if (neverPaid) {
         box.appendChild(el("div", null, "Your first top-up, with any pack, also:"));
         var ul = el("ul");
-        var perks = ["Removes the watermark from your photos and videos"].concat(opts.perks || [], [
+        var perks = ["New photos and videos carry no watermark"].concat(opts.perks || [], [
           "Unlocks videos up to 60 seconds (12 s for head swap) and the front of the video line",
         ]);
         perks.forEach(function (p) { ul.appendChild(el("li", null, p)); });
@@ -116,6 +121,14 @@
       box.appendChild(a);
       box.appendChild(document.createTextNode(" "));
       box.appendChild(el("span", null, "Then come back to this tab and try again."));
+      if (opts.more) {
+        box.appendChild(document.createTextNode(" "));
+        var more = el("a", "np-ooc-more", opts.more.text);
+        more.href = opts.more.href;
+        more.target = "_blank";
+        more.rel = "noopener";
+        box.appendChild(more);
+      }
     });
   };
 })();
