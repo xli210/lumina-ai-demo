@@ -10,15 +10,15 @@ import { Wordmark } from "./wordmark";
  * ~60 pages this footer reaches and had not found /best-free-face-swap, /head-swap or the skin test in 6-9 days
  * (ai_fetches, 2026-11-25). Product and brand names stay in English; the rest is short enough to keep here.
  */
-const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: string; skin: string }> = {
-  en: { free: "Free face swap", head: "Head swap", videoHead: "Video head swap", skin: "Skin texture test" },
-  "zh-CN": { free: "免费换脸", head: "换头", videoHead: "视频换头", skin: "皮肤质感测试" },
-  ja: { free: "無料フェイススワップ", head: "ヘッドスワップ", videoHead: "動画ヘッドスワップ", skin: "肌の質感テスト" },
-  ko: { free: "무료 페이스 스왑", head: "헤드 스왑", videoHead: "동영상 헤드 스왑", skin: "피부 질감 테스트" },
-  es: { free: "Face swap gratis", head: "Cambio de cabeza", videoHead: "Cambio de cabeza en vídeo", skin: "Prueba de textura de piel" },
-  "pt-BR": { free: "Troca de rosto grátis", head: "Troca de cabeça", videoHead: "Troca de cabeça em vídeo", skin: "Teste de textura de pele" },
-  de: { free: "Kostenloser Face Swap", head: "Kopftausch", videoHead: "Kopftausch im Video", skin: "Hauttextur-Test" },
-  fr: { free: "Face swap gratuit", head: "Échange de tête", videoHead: "Échange de tête en vidéo", skin: "Test de texture de peau" },
+const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: string; group: string; skin: string }> = {
+  en: { free: "Free face swap", head: "Head swap", videoHead: "Video head swap", group: "Group photo face swap", skin: "Skin texture test" },
+  "zh-CN": { free: "免费换脸", head: "换头", videoHead: "视频换头", group: "合照换脸", skin: "皮肤质感测试" },
+  ja: { free: "無料フェイススワップ", head: "ヘッドスワップ", videoHead: "動画ヘッドスワップ", group: "グループ写真のフェイススワップ", skin: "肌の質感テスト" },
+  ko: { free: "무료 페이스 스왑", head: "헤드 스왑", videoHead: "동영상 헤드 스왑", group: "단체 사진 페이스 스왑", skin: "피부 질감 테스트" },
+  es: { free: "Face swap gratis", head: "Cambio de cabeza", videoHead: "Cambio de cabeza en vídeo", group: "Face swap en foto de grupo", skin: "Prueba de textura de piel" },
+  "pt-BR": { free: "Troca de rosto grátis", head: "Troca de cabeça", videoHead: "Troca de cabeça em vídeo", group: "Troca de rosto em foto de grupo", skin: "Teste de textura de pele" },
+  de: { free: "Kostenloser Face Swap", head: "Kopftausch", videoHead: "Kopftausch im Video", group: "Face Swap im Gruppenfoto", skin: "Hauttextur-Test" },
+  fr: { free: "Face swap gratuit", head: "Échange de tête", videoHead: "Échange de tête en vidéo", group: "Face swap sur photo de groupe", skin: "Test de texture de peau" },
 };
 
 /**
@@ -343,6 +343,12 @@ export function Footer() {
             className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
           >
             {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).videoHead}
+          </Link>
+          <Link
+            href="/group-face-swap"
+            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+          >
+            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).group}
           </Link>
           <Link
             href={translatedOrEnglish("/data/face-swap-skin-test", locale)}
