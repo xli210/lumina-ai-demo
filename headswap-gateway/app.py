@@ -9,7 +9,7 @@ The page (web/index.html) talks to this server only; the RunPod key and the R2 k
     GET  /api/entitlement           {"watermark": bool, "reason"} for the caller's entitlement token
     POST /api/photo   file          upload the photo -> {"id", "status": "detecting"}; detection runs on the GPU
     GET  /api/photo/<id>            {"status": "queued|running|done|error", "phase", "width", "height", "faces", "default_face"}
-    POST /api/swap    photo_id, face, variations, seed, head (file)  -> {"job", "watermark"}
+    POST /api/swap    photo_id, face, variations, seed, head (file), model ("v1"|"v2")  -> {"job", "watermark", "model_version"}
     GET  /api/job/<id>              {"status": "queued|running|done|error", "phase", "step", "steps", "variation", "n",
                                      "pipeline", "before", "watermarked", "results": [{"url", "download_url", "seconds", "size"}]}
     POST /api/client-log            the page reports its own errors here (JSON)
@@ -56,6 +56,13 @@ Lab card (trial, HS_LAB_WORKER=1): a job may run on a lab GPU that is lent to us
 worker's heartbeat in R2 (HS_LAB_PREFIX, default headswap/labq) is fresh and says it is free; otherwise, and whenever the worker does not take it within HS_LAB_CLAIM_S,
 goes quiet, fails or gives the card back, the same input goes to RunPod (remote_queue.Hybrid, the video studio's hybrid queue). Job ids at the lab start with "q-".
 Off without a deploy: put the object <HS_LAB_PREFIX>/disabled in the bucket (delete it to turn the lab back on). Unset HS_LAB_WORKER: RunPod only, as before.
+
+Two models: "v1" (HeadSwap Pro, unchanged) and "v2" (HeadSwap Pro 2). A worker that supports both takes the choice as
+input.model. POST /api/swap takes the form field "model"; without it HS_DEFAULT_MODEL applies ("v1"
+until the new page is live, so the old page and Batch behave exactly as before). A job only goes to the lab card when its model is in
+HS_LAB_MODELS (default "v1": the lab runs an older image without v2). A finished job whose worker does not confirm the model asked for
+(an old worker ignores input.model) is never delivered: v2 asked, anything else back -> error. "model" in the answers stays MODEL_ID
+(billing); the model version is "model_version".
 """
 import base64
 import contextvars
@@ -102,6 +109,11 @@ UPLOADS_PER_HOUR = int(os.environ.get("HS_UPLOADS_PER_HOUR", 120))
 UPLOAD_TTL = int(os.environ.get("HS_UPLOAD_TTL", 600))     # how long a presigned upload link works
 UPLOAD_TYPES = ("image/jpeg", "image/png", "image/webp")
 MODEL_ID = os.environ.get("HS_MODEL_ID", "headswap-pro")
+MODEL_VERSIONS = ("v1", "v2")
+DEFAULT_MODEL = os.environ.get("HS_DEFAULT_MODEL", "v1").strip().lower()
+if DEFAULT_MODEL not in MODEL_VERSIONS:
+    DEFAULT_MODEL = "v1"
+LAB_MODELS = {m.strip().lower() for m in os.environ.get("HS_LAB_MODELS", "v1").split(",") if m.strip()}
 LINK_TTL = 2 * 3600        # how long the worker may take to fetch an input
 assert WATERMARK_MODE in ("credits", "always", "never"), f"HS_WATERMARK_MODE must be credits/always/never"
 s3 = boto3.client("s3", endpoint_url=os.environ["R2_ENDPOINT"], region_name="auto",
@@ -375,6 +387,8 @@ def rp_run(inp: dict, lab_ok: bool = True) -> str:
     inp = {**inp, "request_id": getattr(_ctx, "rid", None)}
     if getattr(_ctx, "uid", None):
         inp["user"] = _ctx.uid
+    # the lab card runs an older image: a model it does not have (HS_LAB_MODELS) always goes to RunPod
+    lab_ok = lab_ok and str(inp.get("model") or "v1") in LAB_MODELS
     if HYBRID is not None and lab_ok and random.random() < LAB_SHARE:
         # this share of the jobs asks for the lab card, which takes them when its worker is up and free; RunPod otherwise (a warm-up is for RunPod's workers only)
         return HYBRID.submit({**inp, "pipeline": LAB_PIPELINE})
@@ -549,7 +563,8 @@ def health():
         except Exception:  # noqa: BLE001
             lab = {"error": "the bucket could not be read"}
     return {"status": "ready", "endpoint": ENDPOINT, "runpod": h, "lab": lab, "photos": len(PHOTOS), "jobs": len(JOBS),
-            "watermark_mode": WATERMARK_MODE, "entitlement_secret_set": bool(ENTITLEMENT_SECRET), "ticket_required": TICKET_REQUIRED, "file_uploads": ALLOW_FILE_UPLOADS, "model": MODEL_ID}
+            "watermark_mode": WATERMARK_MODE, "entitlement_secret_set": bool(ENTITLEMENT_SECRET), "ticket_required": TICKET_REQUIRED, "file_uploads": ALLOW_FILE_UPLOADS, "model": MODEL_ID,
+            "default_model": DEFAULT_MODEL, "lab_models": sorted(LAB_MODELS)}
 
 
 @app.post("/api/warm")
@@ -678,7 +693,11 @@ def photo_view(pid, st):
 
 @app.post("/api/swap")
 async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0), variations: int = Form(1),
-               seed: int = Form(-1), head: UploadFile | None = File(None), head_key: str | None = Form(None)):
+               seed: int = Form(-1), head: UploadFile | None = File(None), head_key: str | None = Form(None),
+               model: str | None = Form(None)):
+    mv = (model or DEFAULT_MODEL).strip().lower()
+    if mv not in MODEL_VERSIONS:
+        raise HTTPException(400, "Unknown model. Choose HeadSwap Pro 2 or HeadSwap Pro.")
     wm, reason, uid = entitlement(request)
     ticket = None
     if TICKET_REQUIRED:
@@ -711,7 +730,8 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
                 if same is None:
                     raise HTTPException(409, "This swap was already started.")
                 jlog("swap_repeated", job=same, hold=str(ticket["hold"]))
-                return {"job": same, "watermark": JOBS[same]["watermark"], "model": MODEL_ID, "variations": JOBS[same]["n"]}
+                return {"job": same, "watermark": JOBS[same]["watermark"], "model": MODEL_ID, "variations": JOBS[same]["n"],
+                        "model_version": JOBS[same].get("mv", "v1")}
             USED_TICKETS[str(ticket["hold"])] = time.time()
     if head_key:
         head_key = uploaded_key(head_key, "head", uid)
@@ -725,13 +745,13 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
         head_key = put_input(data, "head")
         head_bytes = len(data)
     jid = rp_run({"action": "swap", "photo": link(st["key"]), "head": link(head_key), "face": face,
-                  "variations": n, "seed": seed, "watermark": wm})
+                  "variations": n, "seed": seed, "watermark": wm, "model": mv})
     with LOCK:
         JOBS[jid] = {"t": time.time(), "n": n, "photo": photo_id, "watermark": wm, "uid": uid, "rid": _ctx.rid,
-                     "done": False, "last": None, "hold": (str(ticket["hold"]) if ticket else None)}
+                     "done": False, "last": None, "hold": (str(ticket["hold"]) if ticket else None), "mv": mv}
     jlog("swap_submitted", job=jid, vendor=vendor(jid), photo=photo_id, face=face, faces=len(st["faces"]), variations=n, seed=seed,
-         watermark=wm, watermark_reason=reason, head_bytes=head_bytes, model=MODEL_ID, hold=(str(ticket["hold"]) if ticket else None))
-    return {"job": jid, "watermark": wm, "model": MODEL_ID, "variations": n}
+         watermark=wm, watermark_reason=reason, head_bytes=head_bytes, model=MODEL_ID, model_version=mv, hold=(str(ticket["hold"]) if ticket else None))
+    return {"job": jid, "watermark": wm, "model": MODEL_ID, "variations": n, "model_version": mv}
 
 
 @app.get("/api/job/{jid}")
@@ -742,8 +762,9 @@ def job(jid: str):
     _ctx.uid = j.get("uid")
     _ctx.rid = j["rid"]                # log the job's lines under the id of the request that started it
     s = rp_status(jid)
+    mv = j.get("mv", "v1")
     base = {"id": jid, "n": j["n"], "elapsed": round(time.time() - j["t"], 1), "results": [], "error": None,
-            "step": 0, "steps": 8, "variation": 0, "watermark": j["watermark"]}
+            "step": 0, "steps": 8, "variation": 0, "watermark": j["watermark"], "model_version": mv}
     status = s["status"]
     if status != j.get("last") and status in ("IN_QUEUE", "IN_PROGRESS"):
         j["last"] = status
@@ -770,6 +791,15 @@ def job(jid: str):
                                   "runpod": slim(s)})
             return {**base, "status": "error", "request_id": j["rid"],
                     "error": "The swap could not be finished. Please try again."}
+        if (out.get("model") or "v1") != mv:
+            # the worker did not run the model that was asked for (an older image ignores input.model): never deliver it
+            if first:
+                jlog("model_mismatch", level="critical", job=jid, vendor=vendor(jid), asked=mv, got=out.get("model"), **timing,
+                     worker=out.get("worker"))
+                record("errors", {"kind": "model_mismatch", "job": jid, "asked": mv, "got": out.get("model"),
+                                  "swap_request_id": j["rid"], "runpod": slim(s)})
+            return {**base, "status": "error", "request_id": j["rid"],
+                    "error": "The swap could not be finished. Please try again."}
         results = []
         for i, r in enumerate(out.get("results", [])):
             k = key_from_url(r.get("url", ""))
@@ -777,7 +807,7 @@ def job(jid: str):
                             "download_url": link(k, 86400, f"headswap-pro-{i + 1}.png") if k else r["url"]})
         if first:
             w = out.get("worker") or {}
-            jlog("swap_done", job=jid, vendor=vendor(jid), **timing, model=MODEL_ID, billable_images=len(results), results=len(results),
+            jlog("swap_done", job=jid, vendor=vendor(jid), **timing, model=MODEL_ID, model_version=mv, billable_images=len(results), results=len(results),
                  pipeline=out.get("pipeline"),
                  watermarked=bool(out.get("watermarked")), model_total_s=out.get("total_s"), gpu=w.get("gpu"),
                  worker_job_number=w.get("job_number"), waited_for_startup_s=w.get("waited_for_startup_s"))

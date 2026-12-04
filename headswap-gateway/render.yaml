@@ -33,3 +33,7 @@ services:
         value: "1"
       - key: HS_ADMIN_KEY              # for GET /api/admin/logs
         sync: false
+      - key: HS_DEFAULT_MODEL          # model of a swap that does not name one: v1 (HeadSwap Pro) until the Pro 2 page is live, then v2
+        value: "v1"
+      - key: HS_LAB_MODELS             # models the lab card's image has; others always go to RunPod
+        value: "v1"
