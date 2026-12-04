@@ -115,14 +115,19 @@
 
 @media (max-width: 900px) {
   .take { height: 300vh; }
-  .pin { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; padding-top: 76px; }
-  .copy { min-width: 0; }
-  .stage { height: auto; width: min(100%, calc((100vh - 330px) * 0.8)); margin: 0 auto; }
+  /* the words on top, the picture takes whatever height is left above the buttons */
+  .pin { display: flex; flex-direction: column; gap: 14px; padding: 76px 16px 66px; }
+  .copy { flex: none; min-width: 0; }
+  .stageWrap { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  .stage { height: 100%; width: auto; max-width: 100%; }
   .copy h3 { font-size: 22px; }
   .steps { display: none; }
   .refCard { margin-top: 14px; }
   .try { margin-top: 14px; }
   .switch { bottom: -52px; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  .refCard { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dot, .scrollCue::after { animation: none; }
