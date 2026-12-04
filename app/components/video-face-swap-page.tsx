@@ -1,0 +1,258 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Navbar } from "./navbar";
+import { Footer } from "./footer";
+import { FreeTierBlock } from "./free-tier-block";
+import {
+  VIDEO_FACE_SWAP_COPY,
+  VIDEO_FACE_SWAP_DEMO,
+  VIDEO_FACE_SWAP_MODIFIED,
+  VIDEO_FACE_SWAP_PATH,
+  type VideoFaceSwapLang,
+} from "@/lib/video-face-swap-copy";
+import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib/i18n/locales";
+
+/**
+ * /video-face-swap and /pt-BR/video-face-swap: the same page in each language. Copy is in lib/video-face-swap-copy.ts.
+ * Links go to the page in the same language where one exists.
+ */
+
+const BASE = "https://nanopocket.ai";
+type Lang = VideoFaceSwapLang;
+
+const pageUrl = (lang: Lang) => `${BASE}${lang === "en" ? "" : `/${lang}`}${VIDEO_FACE_SWAP_PATH}`;
+
+export function videoFaceSwapMetadata(lang: Lang): Metadata {
+  const c = VIDEO_FACE_SWAP_COPY[lang];
+  return {
+    title: c.title,
+    description: c.description,
+    keywords: c.keywords,
+    alternates: {
+      canonical: pageUrl(lang),
+      languages: hreflangAlternates(BASE, VIDEO_FACE_SWAP_PATH, TRANSLATED_PAGES[VIDEO_FACE_SWAP_PATH]),
+    },
+    openGraph: {
+      type: "article",
+      url: pageUrl(lang),
+      title: c.title,
+      description: c.description,
+      images: [{ url: VIDEO_FACE_SWAP_DEMO.after.poster, alt: c.h1 }],
+      locale: lang.replace("-", "_"),
+    },
+    other: { "article:modified_time": VIDEO_FACE_SWAP_MODIFIED },
+  };
+}
+
+const MORE_LINKS = [
+  { href: "/facestudio-v", label: "Video FaceSwap 2.5 Online" },
+  { href: "/neo", label: "Neo" },
+  { href: "/video-head-swap", label: "Video head swap" },
+  { href: "/video-face-swap-examples", label: "Video face swap examples" },
+  { href: "/data/face-swap-skin-test", label: "Skin texture test" },
+  { href: "/head-swap", label: "Head swap" },
+  { href: "/best-free-face-swap", label: "Best free face swap" },
+];
+
+const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
+const listItem = "ml-5 text-sm leading-relaxed text-muted-foreground";
+const th = "px-4 py-3 font-medium";
+const td = "px-4 py-3 text-muted-foreground";
+
+export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
+  const c = VIDEO_FACE_SWAP_COPY[lang];
+  const url = pageUrl(lang);
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: c.h1,
+      description: c.description,
+      url,
+      inLanguage: lang,
+      dateModified: VIDEO_FACE_SWAP_MODIFIED,
+      image: `${BASE}${VIDEO_FACE_SWAP_DEMO.after.poster}`,
+      author: { "@id": `${BASE}#organization` },
+      publisher: { "@id": `${BASE}#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: c.demoAfter,
+      description: c.demoCaption,
+      thumbnailUrl: `${BASE}${VIDEO_FACE_SWAP_DEMO.after.poster}`,
+      contentUrl: `${BASE}${VIDEO_FACE_SWAP_DEMO.after.src}`,
+      uploadDate: "2026-11-25",
+      inLanguage: lang,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: c.howHeading,
+      inLanguage: lang,
+      step: c.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: lang,
+      mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+
+  return (
+    <main className="relative min-h-screen">
+      {jsonLd.map((d, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
+      <Navbar />
+      <article className="px-6 pb-8 pt-28">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{c.h1}</h1>
+          <p className="text-base leading-relaxed text-muted-foreground">{c.answer}</p>
+          <Link
+            href="/auth/sign-up"
+            className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
+            {c.cta}
+          </Link>
+
+          <h2 className={h2}>{c.demoHeading}</h2>
+          <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
+            <figure>
+              <video
+                src={VIDEO_FACE_SWAP_DEMO.before.src}
+                poster={VIDEO_FACE_SWAP_DEMO.before.poster}
+                controls
+                muted
+                loop
+                playsInline
+                preload="none"
+                className="w-full rounded-xl border border-border"
+              />
+              <figcaption className="mt-2 text-xs text-muted-foreground">{c.demoBefore}</figcaption>
+            </figure>
+            <figure>
+              <video
+                src={VIDEO_FACE_SWAP_DEMO.after.src}
+                poster={VIDEO_FACE_SWAP_DEMO.after.poster}
+                controls
+                muted
+                loop
+                playsInline
+                preload="none"
+                className="w-full rounded-xl border border-border"
+              />
+              <figcaption className="mt-2 text-xs text-muted-foreground">{c.demoAfter}</figcaption>
+            </figure>
+            <figure className="sm:w-40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={VIDEO_FACE_SWAP_DEMO.reference} alt={c.demoReference} loading="lazy" className="w-full rounded-xl border border-border" />
+              <figcaption className="mt-2 text-xs text-muted-foreground">{c.demoReference}</figcaption>
+            </figure>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.demoCaption}</p>
+
+          <h2 className={h2}>{c.freeHeading}</h2>
+          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className={th}>{c.freeHead.item}</th>
+                  <th className={th}>{c.freeHead.free}</th>
+                  <th className={th}>{c.freeHead.paid}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.freeRows.map((r) => (
+                  <tr key={r.item} className="border-b border-border/50 align-top last:border-0">
+                    <th scope="row" className="px-4 py-3 text-left font-medium text-foreground">{r.item}</th>
+                    <td className={td}>{r.free}</td>
+                    <td className={td}>{r.paid}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className={h2}>{c.modesHeading}</h2>
+          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className={th}>{c.modesHead.mode}</th>
+                  <th className={th}>{c.modesHead.changes}</th>
+                  <th className={th}>{c.modesHead.credits}</th>
+                  <th className={th}>{c.modesHead.note}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.modes.map((m) => (
+                  <tr key={m.name} className="border-b border-border/50 align-top last:border-0">
+                    <th scope="row" className="px-4 py-3 text-left font-medium">
+                      <Link href={translatedOrEnglish(m.href, lang)} className="text-primary hover:underline">{m.name}</Link>
+                    </th>
+                    <td className={td}>{m.changes}</td>
+                    <td className={td}>{m.credits}</td>
+                    <td className={td}>{m.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className={h2}>{c.qualityHeading}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {c.quality}{" "}
+            <Link href={translatedOrEnglish("/data/face-swap-skin-test", lang)} className="font-medium text-primary hover:underline">
+              /data/face-swap-skin-test
+            </Link>
+          </p>
+
+          <h2 className={h2}>{c.howHeading}</h2>
+          <ol className="space-y-2">
+            {c.steps.map((s) => (
+              <li key={s} className={`${listItem} list-decimal`}>{s}</li>
+            ))}
+          </ol>
+
+          <h2 className={h2}>{c.tipsHeading}</h2>
+          <ul className="space-y-2">
+            {c.tips.map((s) => (
+              <li key={s} className={`${listItem} list-disc`}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <FreeTierBlock lang={lang} />
+
+      <section className="px-6 pb-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className={h2}>{c.faqHeading}</h2>
+          <div className="space-y-5">
+            {c.faq.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-base font-semibold text-foreground">{f.q}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              {c.more}{" "}
+              {MORE_LINKS.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && " · "}
+                  <Link href={translatedOrEnglish(l.href, lang)} className="font-medium text-primary hover:underline">{l.label}</Link>
+                </span>
+              ))}
+            </p>
+            <p className="mt-3">{c.consent}</p>
+          </div>
+        </div>
+      </section>
+      <Footer />
+    </main>
+  );
+}

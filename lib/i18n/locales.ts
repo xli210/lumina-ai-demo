@@ -83,6 +83,7 @@ export const TRANSLATED_PAGES: Record<string, readonly AppLocale[]> = {
   "/pricing": ALL_TRANSLATED,
   "/head-swap": ["pt-BR", "es", "de", "ja"],
   "/best-free-face-swap": ["pt-BR"],
+  "/video-face-swap": ["pt-BR"],
 };
 
 /**

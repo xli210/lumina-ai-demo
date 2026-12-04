@@ -4,6 +4,8 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
@@ -460,8 +462,9 @@ export function HeroSection() {
               A whole AI studio, right in your pocket
             </h1>
             <p className="mb-7 hidden max-w-2xl text-balance text-center text-sm text-white/85 sm:block sm:text-base md:text-lg">
-              Face swap and full-resolution photo retouching in your browser, free to start. Or download the
-              desktop apps and run everything offline on your own GPU.
+              Face swap and full-resolution photo retouching in your browser. Free to start: {SIGNUP_GRANT_CREDITS} credits on
+              sign-up (email, no card) and {DAILY_FREE_FACE_SWAPS} free photo face swap a day. Or download the desktop apps and run
+              everything offline on your own GPU.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <Link href="/face-swap">

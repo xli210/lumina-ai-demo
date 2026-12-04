@@ -171,7 +171,7 @@ export default function ZhVideoFaceSwapPage() {
           </h1>
           <p className="mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             上传一段视频和一张人脸照片,点选要换的人。它会在每一帧里替换这个人的脸或整个头,其他人、背景和原声都保持拍摄时的样子。
-            {FACESTUDIO_V_ENGINE_VERSION} 是一次引擎级突破:为跳舞这类高动态视频而生,大仰角、遮挡、高速旋转都能稳住,换脸速度快一倍。注册送 {SIGNUP_GRANT_CREDITS} 免费积分,可以先试一段短视频。
+            {FACESTUDIO_V_ENGINE_VERSION} 是一次引擎级突破:为跳舞这类高动态视频而生,大仰角、遮挡、高速旋转都能稳住,换脸速度快一倍。注册(只需邮箱,不用绑卡)送 {SIGNUP_GRANT_CREDITS} 免费积分,可以做一段 5 秒的 1080p 或 4K 视频,或 3 秒的整头替换;免费视频在首次充值前带一个移动水印。
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="rounded-full bg-foreground text-background">

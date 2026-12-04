@@ -95,7 +95,7 @@ const nextConfig = {
         // /headswap-pro only: /headswap-pro/config.js is read fresh (no-store) on purpose.
         // /status and /data/ are left out on purpose: they show live figures.
         source:
-          "/:path(|about|blog|face-swap|image-edit|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|head-swap|video-head-swap|group-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
+          "/:path(|about|blog|face-swap|image-edit|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
         headers: PUBLIC_PAGE,
       },
       {

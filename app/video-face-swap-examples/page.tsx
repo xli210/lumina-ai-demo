@@ -5,6 +5,7 @@ import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
 import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH, videoExamplePath } from "@/lib/video-examples";
 
@@ -87,7 +88,7 @@ export default function VideoExamplesPage() {
               </Link>
             </Button>
             <p className="self-center text-sm text-muted-foreground">
-              New accounts get {SIGNUP_GRANT_CREDITS} free credits, enough to try a short clip.
+              New accounts get {SIGNUP_GRANT_CREDITS} free credits (email, no card): a {FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K.
             </p>
           </div>
         </div>
