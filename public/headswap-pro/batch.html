@@ -234,6 +234,11 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 .btn-line { display: inline-flex; align-items: center; gap: 6px; margin: 10px 6px 0; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border-card); background: transparent; color: #fff; cursor: pointer; font-size: 0.88rem; text-decoration: none; }
 .btn-line:hover:not(:disabled) { border-color: #fff; }
 .btn-line:disabled { opacity: .45; cursor: not-allowed; }
+.mode-tabs { display: flex; width: max-content; max-width: 100%; gap: 4px; margin: 18px auto 0; padding: 4px; border-radius: 999px;
+  border: 1px solid var(--border-card); background: rgba(255,255,255,.03); }
+.mode-tabs a { padding: 7px 18px; border-radius: 999px; white-space: nowrap; font-size: .88rem; color: var(--text-muted); text-decoration: none; transition: all var(--transition); }
+.mode-tabs a.on { background: #fff; color: #000; font-weight: 600; }
+.mode-tabs a:not(.on):hover { color: #fff; }
 .test-tag { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(96,165,250,.5); color: var(--accent-blue); font-size: .75rem; vertical-align: middle; }
 </style>
 </head>
@@ -244,9 +249,9 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
     <a href="https://nanopocket.ai/" target="_blank" rel="noopener"><img src="logo.png" alt="NanoPocket.ai" class="logo-img"></a>
     <h1>Nano HeadSwap Pro <span class="test-tag">Batch</span></h1>
   </div>
-  <p class="site-subtitle">One new head, many photos: every photo gets the same person.
-    <a href="/headswap-pro/index.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">One photo at a time</a>
+  <p class="site-subtitle">One new head, many photos: every photo gets the same person. Made with Nano HeadSwap Pro 2.0.
     <a href="/my-images" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:10px">My images</a></p>
+  <nav class="mode-tabs" aria-label="Mode"><a href="index.html">One person</a><a href="group.html">Group</a><a class="on" href="batch.html" aria-current="page">Batch</a></nav>
 </header>
 
 <main>
@@ -743,7 +748,7 @@ async function runOne(it, k, total) {
     hold = await site("/api/headswap/hold", { variations: 1 });
     S.hold = hold.hold_id; showCredits(hold.available);
     const fd = new FormData();
-    fd.append("photo_id", it.photo.id); fd.append("face", it.face); fd.append("variations", 1); fd.append("head_key", S.headKey);
+    fd.append("photo_id", it.photo.id); fd.append("face", it.face); fd.append("variations", 1); fd.append("head_key", S.headKey); fd.append("model", "v2");
     const { job } = await apiRetry("/api/swap", { method: "POST", body: fd, headers: { "X-HS-Ticket": hold.ticket } });
     it.job = job;
     for (let i = 0; i < 4; i++) {

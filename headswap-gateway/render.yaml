@@ -33,7 +33,13 @@ services:
         value: "1"
       - key: HS_ADMIN_KEY              # for GET /api/admin/logs
         sync: false
-      - key: HS_DEFAULT_MODEL          # model of a swap that does not name one: v1 (HeadSwap Pro) until the Pro 2 page is live, then v2
+      - key: HS_DEFAULT_MODEL          # model of a swap that does not name one: v1 (Pro 1.0) until the Pro 2.0 page is live, then v2
         value: "v1"
       - key: HS_LAB_MODELS             # models the lab card's image has; others always go to RunPod
         value: "v1"
+      - key: HS_GROUP_ENABLED          # POST /api/group-swap (several people, one new head each); "0" turns it off
+        value: "1"
+      - key: HS_GROUP_MAX_PEOPLE       # the site's HEADSWAP_PRO_MAX_PEOPLE must be the same
+        value: "6"
+      - key: HS_GROUP_PARALLEL         # takes of all groups running at once; the rest wait their turn
+        value: "3"

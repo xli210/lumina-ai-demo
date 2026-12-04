@@ -1,4 +1,4 @@
-"""Checks for the model choice (HeadSwap Pro "v1" / HeadSwap Pro 2 "v2"): python test_model.py
+"""Checks for the model choice (Nano HeadSwap Pro 1.0 "v1" / 2.0 "v2"): python test_model.py
 (needs fastapi, httpx, boto3, requests, python-multipart)
 No network: RunPod, R2 and the lab queue are replaced; tickets are off (test_ticket.py covers them).
 """

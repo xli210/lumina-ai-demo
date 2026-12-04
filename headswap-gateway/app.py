@@ -12,6 +12,11 @@ The page (web/index.html) talks to this server only; the RunPod key and the R2 k
     POST /api/swap    photo_id, face, variations, seed, head (file), model ("v1"|"v2")  -> {"job", "watermark", "model_version"}
     GET  /api/job/<id>              {"status": "queued|running|done|error", "phase", "step", "steps", "variation", "n",
                                      "pipeline", "before", "watermarked", "results": [{"url", "download_url", "seconds", "size"}]}
+    POST /api/group-swap  photo_id, casts (JSON [{"face", "head_key"}]), variations, seed, model  -> {"job", "people", "images"}
+                                    several people in one photo, each with their own new head (see "Group swaps" below);
+                                    its job is read with GET /api/job/<id> like any other
+    GET  /api/result/<id>/<i>       the i-th finished picture of a job (0 = first in "results"), served from here so the page can
+                                    load it back as a new photo ("Use as new photo"; the bucket's links carry no CORS headers)
     POST /api/client-log            the page reports its own errors here (JSON)
     GET  /api/admin/logs            recent log records (header X-HS-Admin-Key: HS_ADMIN_KEY)
     GET  /api/health
@@ -57,12 +62,22 @@ worker's heartbeat in R2 (HS_LAB_PREFIX, default headswap/labq) is fresh and say
 goes quiet, fails or gives the card back, the same input goes to RunPod (remote_queue.Hybrid, the video studio's hybrid queue). Job ids at the lab start with "q-".
 Off without a deploy: put the object <HS_LAB_PREFIX>/disabled in the bucket (delete it to turn the lab back on). Unset HS_LAB_WORKER: RunPod only, as before.
 
-Two models: "v1" (HeadSwap Pro, unchanged) and "v2" (HeadSwap Pro 2). A worker that supports both takes the choice as
+Two models: "v1" (Nano HeadSwap Pro 1.0, unchanged) and "v2" (Nano HeadSwap Pro 2.0). A worker that supports both takes the choice as
 input.model. POST /api/swap takes the form field "model"; without it HS_DEFAULT_MODEL applies ("v1"
 until the new page is live, so the old page and Batch behave exactly as before). A job only goes to the lab card when its model is in
 HS_LAB_MODELS (default "v1": the lab runs an older image without v2). A finished job whose worker does not confirm the model asked for
 (an old worker ignores input.model) is never delivered: v2 asked, anything else back -> error. "model" in the answers stays MODEL_ID
 (billing); the model version is "model_version".
+
+Group swaps (HS_GROUP_ENABLED=1, the default): POST /api/group-swap gives several people in one photo a new head each. Every take
+(variation, its own seed) swaps them one after another, left to right: step i swaps person i into the result of step i-1, as a
+one-image swap job. Before every step after the first the current picture is detected again and the person is found by the box
+they had in the original (best overlap), so a changed head can never shift the numbering. Only the last step of a take is
+watermarked (for a free account), so a mark is never swapped over. A take that fails at any step delivers nothing.
+The ticket pays for people x takes images ("n"); billable_images of a finished group = people x takes delivered.
+Up to HS_GROUP_MAX_PEOPLE people (default 6); at most HS_GROUP_PARALLEL takes (all groups together) run at once, the others
+wait their turn. The steps run in this server's threads: a restart ends the groups that were running, their job id is then
+unknown (404) and the site gives the credits back. Group job ids start with "g-".
 """
 import base64
 import contextvars
@@ -85,7 +100,7 @@ import requests
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 import remote_queue
 
@@ -114,6 +129,13 @@ DEFAULT_MODEL = os.environ.get("HS_DEFAULT_MODEL", "v1").strip().lower()
 if DEFAULT_MODEL not in MODEL_VERSIONS:
     DEFAULT_MODEL = "v1"
 LAB_MODELS = {m.strip().lower() for m in os.environ.get("HS_LAB_MODELS", "v1").split(",") if m.strip()}
+GROUP_ENABLED = os.environ.get("HS_GROUP_ENABLED", "1").strip() == "1"
+GROUP_MAX_PEOPLE = max(1, int(os.environ.get("HS_GROUP_MAX_PEOPLE", 6)))
+GROUP_PARALLEL = max(1, int(os.environ.get("HS_GROUP_PARALLEL", 3)))
+GROUP_STEP_TIMEOUT = int(os.environ.get("HS_GROUP_STEP_TIMEOUT", 900))      # seconds one step (detect or swap) may take, queue included
+GROUP_MARK = "g-"
+MAX_VARIATIONS = 4
+MAX_TICKET_IMAGES = MAX_VARIATIONS * GROUP_MAX_PEOPLE                       # a group ticket pays for people x takes
 LINK_TTL = 2 * 3600        # how long the worker may take to fetch an input
 assert WATERMARK_MODE in ("credits", "always", "never"), f"HS_WATERMARK_MODE must be credits/always/never"
 s3 = boto3.client("s3", endpoint_url=os.environ["R2_ENDPOINT"], region_name="auto",
@@ -130,6 +152,8 @@ UPLOADS = {}       # object key -> {"uid", "kind", "t", "size"}: what this serve
 UPLOAD_KEY = re.compile(r"^%s/\d{8}/([0-9a-f]{32})_([0-9a-f]{24})_(photo|head)$" % re.escape(INPUT_PREFIX))
 USED_TICKETS = {}  # reservation id -> time it was used (a ticket pays for one swap)
 JOBS = {}          # RunPod job id -> {"t", "n", "photo", "watermark", "uid", "rid", "done"}
+GROUPS = {}        # group job id -> {"t", "photo", "casts", "boxes", "mv", "watermark", "takes": [...], "hold", ...} (see group_swap)
+GROUP_SLOTS = threading.Semaphore(GROUP_PARALLEL)
 LOCK = threading.Lock()
 HITS = defaultdict(deque)
 RECENT = deque(maxlen=500)          # recent log records, for /api/admin/logs
@@ -289,7 +313,7 @@ def swap_ticket(request: Request):
         return None, "malformed_ticket"
     if not isinstance(data, dict) or not isinstance(data.get("exp"), (int, float)) or data["exp"] < time.time():
         return None, "expired"
-    if not isinstance(data.get("n"), int) or not 1 <= data["n"] <= 4 or not data.get("hold"):
+    if not isinstance(data.get("n"), int) or not 1 <= data["n"] <= MAX_TICKET_IMAGES or not data.get("hold"):
         return None, "malformed_ticket"
     return data, "ok"
 
@@ -314,6 +338,8 @@ def gc():
             PHOTOS.pop(pid, None)
         for jid in [j for j, v in JOBS.items() if now - v["t"] > 24 * 3600]:
             JOBS.pop(jid, None)
+        for gid in [g for g, v in GROUPS.items() if now - v["t"] > 24 * 3600 and v["finished"]]:
+            GROUPS.pop(gid, None)
         for k in [k for k, v in UPLOADS.items() if now - v["t"] > PHOTO_TTL]:
             UPLOADS.pop(k, None)
         for hid in [h for h, t in USED_TICKETS.items() if now - t > 24 * 3600]:
@@ -564,7 +590,9 @@ def health():
             lab = {"error": "the bucket could not be read"}
     return {"status": "ready", "endpoint": ENDPOINT, "runpod": h, "lab": lab, "photos": len(PHOTOS), "jobs": len(JOBS),
             "watermark_mode": WATERMARK_MODE, "entitlement_secret_set": bool(ENTITLEMENT_SECRET), "ticket_required": TICKET_REQUIRED, "file_uploads": ALLOW_FILE_UPLOADS, "model": MODEL_ID,
-            "default_model": DEFAULT_MODEL, "lab_models": sorted(LAB_MODELS)}
+            "default_model": DEFAULT_MODEL, "lab_models": sorted(LAB_MODELS),
+            "group": {"enabled": GROUP_ENABLED, "max_people": GROUP_MAX_PEOPLE, "parallel": GROUP_PARALLEL,
+                      "running": sum(1 for g in list(GROUPS.values()) if not g["finished"])}}
 
 
 @app.post("/api/warm")
@@ -697,7 +725,7 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
                model: str | None = Form(None)):
     mv = (model or DEFAULT_MODEL).strip().lower()
     if mv not in MODEL_VERSIONS:
-        raise HTTPException(400, "Unknown model. Choose HeadSwap Pro 2 or HeadSwap Pro.")
+        raise HTTPException(400, "Unknown model. Choose Nano HeadSwap Pro 2.0 or 1.0.")
     wm, reason, uid = entitlement(request)
     ticket = None
     if TICKET_REQUIRED:
@@ -756,6 +784,8 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
 
 @app.get("/api/job/{jid}")
 def job(jid: str):
+    if jid.startswith(GROUP_MARK):
+        return group_job(jid)
     j = JOBS.get(jid)
     if j is None:                      # only jobs started through this gateway can be read
         raise HTTPException(404, "Unknown job.")
@@ -801,6 +831,7 @@ def job(jid: str):
             return {**base, "status": "error", "request_id": j["rid"],
                     "error": "The swap could not be finished. Please try again."}
         results = []
+        j["keys"] = [key_from_url(r.get("url", "")) for r in out.get("results", [])]
         for i, r in enumerate(out.get("results", [])):
             k = key_from_url(r.get("url", ""))
             results.append({"url": r["url"], "seconds": r.get("seconds"), "size": r.get("size"),
@@ -832,6 +863,284 @@ def job(jid: str):
             }.get(status, "The GPU ran out of memory. Please try a smaller photo." if code == "gpu_out_of_memory"
                   else "Something went wrong on the GPU. Please try again.")
     return {**base, "status": "error", "request_id": j["rid"], "error": text}
+
+
+# ------------------------------------------------------------------ group swaps: several people, one new head each
+def iou(a, b) -> float:
+    x0, y0, x1, y1 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0, x1 - x0) * max(0, y1 - y0)
+    area = lambda r: max(0, r[2] - r[0]) * max(0, r[3] - r[1])  # noqa: E731
+    return inter / max(1e-6, area(a) + area(b) - inter)
+
+
+class StepFailed(Exception):
+    """One step of a take did not work: `public` is what the page shows, the rest goes to the logs."""
+
+    def __init__(self, public: str, kind: str, **detail):
+        super().__init__(public)
+        self.public, self.kind, self.detail = public, kind, detail
+
+
+def wait_step(jid: str, what: str) -> dict:
+    """Follow one job of a take until it ends; -> its output (COMPLETED and ok), else StepFailed."""
+    t0 = time.time()
+    while True:
+        s = rp_status(jid)
+        st = s.get("status")
+        if st in ("COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT", "LOST"):
+            break
+        if time.time() - t0 > GROUP_STEP_TIMEOUT:
+            raise StepFailed("A step took too long and was stopped.", what + "_timeout", job=jid, status=st)
+        time.sleep(1.5)
+    out = s.get("output") if isinstance(s.get("output"), dict) else {}
+    if st == "COMPLETED" and out.get("ok"):
+        return out
+    if st == "COMPLETED":
+        raise StepFailed(out.get("error_message") or f"The {what} could not be done.", what + "_refused", job=jid,
+                         error_code=out.get("error_code"), runpod=slim(s))
+    code, msg = worker_error(s)
+    raise StepFailed("The GPU ran out of memory. Please try a smaller photo." if code == "gpu_out_of_memory"
+                     else "Something went wrong on the GPU. Please try again.", what + "_failed", job=jid, status=st,
+                     error_code=code, error=msg, runpod=slim(s))
+
+
+def output_link(url: str) -> str:
+    """A fresh link to a worker's result (its own link may be short-lived), or the result's link as it came."""
+    k = key_from_url(url or "")
+    return link(k) if k else url
+
+
+def keep_take(gid: str, k: int, before_url, result_url):
+    """File a finished take where the site's "My images" looks for a swap's pictures: <output prefix>/<group id>/v<take>.png and
+    before.png, copies (inside the bucket) of the last step's result and of the first step's "before". A failed copy only costs
+    the entry in "My images"; the take is delivered all the same."""
+    src, before = key_from_url(result_url or ""), key_from_url(before_url or "")
+    if not src or src.count("/") < 2:
+        return
+    prefix = src.rsplit("/", 2)[0]
+    try:
+        s3.copy_object(Bucket=BUCKET, Key=f"{prefix}/{gid}/v{k + 1}.png", CopySource={"Bucket": BUCKET, "Key": src})
+        g = GROUPS[gid]
+        with LOCK:
+            first = before and not g.get("before_kept")
+            g["before_kept"] = g.get("before_kept") or bool(first)
+        if first:
+            s3.copy_object(Bucket=BUCKET, Key=f"{prefix}/{gid}/before.png", CopySource={"Bucket": BUCKET, "Key": before})
+    except Exception as e:  # noqa: BLE001
+        jlog("group_keep_failed", level="warning", job=gid, take=k + 1, error=repr(e)[:300])
+
+
+def run_take(gid: str, k: int):
+    """One take of a group: every cast person, one after another, each into the result of the one before."""
+    g = GROUPS[gid]
+    t = g["takes"][k]
+    _ctx.rid, _ctx.uid = g["rid"], g["uid"]
+    with GROUP_SLOTS:
+        t.update(status="running", t0=time.time())
+        last = len(g["casts"]) - 1
+        try:
+            photo = link(g["key"])
+            W, H = g["size"]
+            for i, c in enumerate(g["casts"]):
+                t.update(step=i, phase="finding")
+                face = c["face"]
+                if i:
+                    # find the same person in the picture as it is now (a new head may change the detector's order)
+                    d = wait_step(rp_run({"action": "detect", "photo": photo}), "detect")
+                    faces = d.get("faces") or []
+                    sx, sy = (d.get("width") or W) / W, (d.get("height") or H) / H
+                    x0, y0, x1, y1 = g["boxes"][c["face"]]
+                    want = [x0 * sx, y0 * sy, x1 * sx, y1 * sy]
+                    best = max(range(len(faces)), key=lambda j: iou(want, faces[j]["box"]), default=None)
+                    if best is None or iou(want, faces[best]["box"]) < 0.3:
+                        raise StepFailed("A person could not be found again after the swap before.", "person_lost", step=i,
+                                         face=c["face"], faces=len(faces))
+                    face = best
+                t.update(phase="swapping")
+                wm = g["watermark"] and i == last              # only the finished picture carries the mark
+                jid = rp_run({"action": "swap", "photo": photo, "head": link(c["head_key"]), "face": face, "variations": 1,
+                              "seed": t["seed"] + i, "watermark": wm, "model": g["mv"]})
+                t["jobs"].append(jid)
+                out = wait_step(jid, "swap")
+                if (out.get("model") or "v1") != g["mv"]:
+                    raise StepFailed("The swap could not be finished. Please try again.", "model_mismatch", job=jid, vendor=vendor(jid),
+                                     asked=g["mv"], got=out.get("model"))
+                if wm and out.get("watermarked") is not True:
+                    raise StepFailed("The swap could not be finished. Please try again.", "watermark_missing", job=jid, vendor=vendor(jid))
+                res = (out.get("results") or [None])[0]
+                if not res or not res.get("url"):
+                    raise StepFailed("The swap could not be done.", "swap_empty", job=jid)
+                t["gpu_s"] += res.get("seconds") or 0
+                if i == 0:
+                    t["before_url"] = out.get("before_url")
+                photo = output_link(res["url"])
+                t.update(step=i + 1, url=res["url"], size=res.get("size"), watermarked=bool(out.get("watermarked")))
+            k_out = key_from_url(t["url"])
+            t["download_url"] = link(k_out, 86400, f"headswap-pro-group-{k + 1}.png") if k_out else t["url"]
+            keep_take(gid, k, t.get("before_url"), t["url"])
+            t.update(status="done", phase="done")
+            jlog("group_take_done", job=gid, take=k + 1, people=len(g["casts"]), seconds=round(time.time() - t["t0"], 1),
+                 gpu_s=round(t["gpu_s"], 1), model_version=g["mv"], jobs=t["jobs"])
+        except StepFailed as e:
+            t.update(status="error", error=e.public)
+            jlog("group_take_failed", level="error" if e.kind in ("model_mismatch", "watermark_missing") else "warning",
+                 job=gid, take=k + 1, step=t["step"], kind=e.kind, detail={a: b for a, b in e.detail.items() if a != "runpod"})
+            record("errors", {"kind": "group_" + e.kind, "job": gid, "take": k + 1, "step": t["step"], "swap_request_id": g["rid"],
+                              "detail": e.detail})
+        except HTTPException as e:              # RunPod could not be reached or refused the job (rp_run)
+            t.update(status="error", error=str(e.detail))
+            jlog("group_take_failed", level="error", job=gid, take=k + 1, step=t["step"], kind="submit", error=str(e.detail))
+        except Exception as e:  # noqa: BLE001  (a fault here must end the take, never leave it running)
+            t.update(status="error", error="Something went wrong on our side. Please try again.")
+            tb = traceback.format_exc()
+            jlog("group_take_error", level="error", job=gid, take=k + 1, step=t["step"], error=f"{type(e).__name__}: {e}", traceback=tb)
+            record("errors", {"kind": "group_exception", "job": gid, "take": k + 1, "error": f"{type(e).__name__}: {e}", "traceback": tb})
+        finally:
+            if t["status"] not in ("done", "error"):        # whatever happened above, a take never stays "running"
+                t.update(status="error", error="Something went wrong on our side. Please try again.")
+            group_finish(gid)
+
+
+def group_finish(gid: str):
+    """Mark the group finished once every take has ended (its billable images are final from then on)."""
+    g = GROUPS[gid]
+    with LOCK:
+        if g["finished"] or not all(x["status"] in ("done", "error") for x in g["takes"]):
+            return
+        g["finished"] = time.time()
+    done = sum(1 for x in g["takes"] if x["status"] == "done")
+    jlog("group_done", job=gid, people=len(g["casts"]), takes=len(g["takes"]), delivered=done, model=MODEL_ID,
+         model_version=g["mv"], billable_images=done * len(g["casts"]), elapsed_s=round(g["finished"] - g["t"], 1))
+
+
+@app.post("/api/group-swap")
+async def group_swap(request: Request, photo_id: str = Form(...), casts: str = Form(...), variations: int = Form(1),
+                     seed: int = Form(-1), model: str | None = Form(None)):
+    if not GROUP_ENABLED:
+        raise HTTPException(503, "Group swaps are not available right now.")
+    mv = (model or DEFAULT_MODEL).strip().lower()
+    if mv not in MODEL_VERSIONS:
+        raise HTTPException(400, "Unknown model. Choose Nano HeadSwap Pro 2.0 or 1.0.")
+    wm, reason, uid = entitlement(request)
+    ticket = None
+    if TICKET_REQUIRED:
+        ticket, why = swap_ticket(request)
+        if ticket is None:
+            jlog("swap_refused_no_ticket", level="warning", reason=why, ip=client_ip(request), group=True)
+            raise HTTPException(402, "Credits need to be reserved before a swap. Please reload the page and try again.")
+        uid = str(ticket.get("uid") or "")[:64] or uid
+        if WATERMARK_MODE == "credits":
+            wm, reason = (ticket.get("paid") is not True), ("purchased" if ticket.get("paid") is True else "never_purchased")
+    _ctx.uid = uid
+    st = PHOTOS.get(photo_id)
+    if st is None:
+        raise HTTPException(404, "This photo has expired. Please upload it again.")
+    if not st.get("faces"):
+        raise HTTPException(400, "No face was found in the photo." if st.get("faces") == [] else
+                            "The photo is still being checked. Please wait a moment.")
+    try:
+        cast = json.loads(casts)
+        cast = [{"face": c["face"], "head_key": c["head_key"]} for c in cast]
+    except Exception:  # noqa: BLE001
+        raise HTTPException(400, "The list of people is not readable. Please reload the page and try again.")
+    if not cast:
+        raise HTTPException(400, "Choose at least one person and give them a new head.")
+    if len(cast) > GROUP_MAX_PEOPLE:
+        raise HTTPException(400, f"Up to {GROUP_MAX_PEOPLE} people can get a new head in one go.")
+    if any(not isinstance(c["face"], int) or isinstance(c["face"], bool) or not 0 <= c["face"] < len(st["faces"]) for c in cast) \
+            or len({c["face"] for c in cast}) != len(cast):
+        raise HTTPException(400, "Give each chosen person exactly one new head.")
+    limit(request, "swap", SWAPS_PER_HOUR)
+    n = max(1, min(MAX_VARIATIONS, int(variations)))
+    images = n * len(cast)
+    if ticket is not None:
+        if images > ticket["n"]:
+            raise HTTPException(402, "That is more images than were reserved. Please reload the page and try again.")
+        with LOCK:
+            if str(ticket["hold"]) in USED_TICKETS:
+                same = next((g for g, v in GROUPS.items() if v.get("hold") == str(ticket["hold"]) and v.get("photo") == photo_id), None)
+                if same is None:
+                    raise HTTPException(409, "This swap was already started.")
+                jlog("swap_repeated", job=same, hold=str(ticket["hold"]), group=True)
+                v = GROUPS[same]
+                return {"job": same, "watermark": v["watermark"], "model": MODEL_ID, "model_version": v["mv"], "variations": len(v["takes"]),
+                        "people": len(v["casts"]), "images": len(v["takes"]) * len(v["casts"])}
+            USED_TICKETS[str(ticket["hold"])] = time.time()
+    for c in cast:
+        if not isinstance(c["head_key"], str):
+            raise HTTPException(400, "This upload has expired. Please choose the file again.")
+        c["head_key"] = uploaded_key(c["head_key"], "head", uid)
+    # left to right, the order the page numbers people in
+    cast.sort(key=lambda c: st["faces"][c["face"]]["box"][0])
+    base = seed if seed >= 0 else random.randrange(1, 2_000_000_000)
+    gid = GROUP_MARK + uuid.uuid4().hex[:24]
+    g = {"t": time.time(), "photo": photo_id, "key": st["key"], "size": (st["width"], st["height"]), "casts": cast,
+         "boxes": [f["box"] for f in st["faces"]], "mv": mv, "watermark": wm, "uid": uid, "rid": _ctx.rid, "finished": None,
+         "hold": (str(ticket["hold"]) if ticket else None),
+         "takes": [{"seed": (base + 7919 * k) % 2_147_483_647, "status": "queued", "step": 0, "phase": "waiting", "jobs": [], "gpu_s": 0.0,
+                    "url": None, "size": None, "error": None} for k in range(n)]}
+    with LOCK:
+        GROUPS[gid] = g
+    for k in range(n):
+        threading.Thread(target=run_take, args=(gid, k), daemon=True).start()
+    jlog("group_submitted", job=gid, photo=photo_id, people=len(cast), faces=len(st["faces"]), variations=n, images=images, seed=base,
+         watermark=wm, watermark_reason=reason, model=MODEL_ID, model_version=mv, hold=g["hold"])
+    return {"job": gid, "watermark": wm, "model": MODEL_ID, "model_version": mv, "variations": n, "people": len(cast), "images": images}
+
+
+def group_job(gid: str):
+    g = GROUPS.get(gid)
+    if g is None:
+        raise HTTPException(404, "Unknown job.")
+    takes, people = g["takes"], len(g["casts"])
+    done = [t for t in takes if t["status"] == "done"]
+    status = ("running" if any(t["status"] == "running" for t in takes) else "queued") if not g["finished"] \
+        else ("done" if done else "error")
+    steps_done = sum(people if t["status"] == "done" else t["step"] for t in takes)
+    out = {"id": gid, "group": True, "status": status, "n": len(takes), "people": people, "model": MODEL_ID, "model_version": g["mv"],
+           # the same progress as a one-person job: steps per take, the take running and its step
+           "steps": people, "variation": min(len(takes), steps_done // people + 1), "step": steps_done % people, "phase": "",
+           "watermark": g["watermark"], "elapsed": round((g["finished"] or time.time()) - g["t"], 1), "before": link(g["key"]),
+           "progress": [{"variation": k + 1, "status": t["status"], "step": t["step"], "steps": people, "phase": t["phase"],
+                         "error": t["error"]} for k, t in enumerate(takes)],
+           # what is finished so far; credits are settled from billable_images once the whole group has ended
+           "results": [{"url": t["url"], "download_url": t.get("download_url") or t["url"], "seed": t["seed"], "size": t["size"],
+                        "take": k + 1} for k, t in enumerate(takes) if t["status"] == "done"],
+           "error": None}
+    if g["finished"]:
+        out["billable_images"] = len(done) * people
+        out["watermarked"] = bool(done) and all(t.get("watermarked") for t in done)
+        if not done:
+            out["error"] = takes[0]["error"] or "The swap could not be done."
+            out["request_id"] = g["rid"]
+    return out
+
+
+MAX_RESULT_BYTES = 60 << 20
+
+
+@app.get("/api/result/{jid}/{i}")
+def result_file(jid: str, i: int):
+    """A finished picture, by its job and its place in "results". The job id is the key, as for /api/job (which hands out links
+    to the same pictures); only pictures this server delivered can be read."""
+    if jid.startswith(GROUP_MARK):
+        g = GROUPS.get(jid)
+        keys = [key_from_url(t["url"] or "") for t in g["takes"] if t["status"] == "done"] if g else []
+    else:
+        keys = (JOBS.get(jid) or {}).get("keys") or []
+    if not 0 <= i < len(keys) or not keys[i]:
+        raise HTTPException(404, "This picture is no longer available.")
+    try:
+        obj = s3.get_object(Bucket=BUCKET, Key=keys[i])
+        if obj.get("ContentLength", 0) > MAX_RESULT_BYTES:
+            raise HTTPException(413, "This picture is too large to load again.")
+        body = obj["Body"].read()
+    except HTTPException:
+        raise
+    except Exception as e:  # noqa: BLE001
+        jlog("result_read_failed", level="warning", job=jid, index=i, error=repr(e)[:300])
+        raise HTTPException(404, "This picture is no longer available.")
+    return Response(body, media_type=obj.get("ContentType") or "image/png", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.post("/api/client-log")

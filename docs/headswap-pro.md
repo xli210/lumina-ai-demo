@@ -33,6 +33,24 @@ headswap-gateway/app.py  (Render, one instance)  ──►  RunPod GPU (already 
 - Price: `HEADSWAP_PRO_CREDITS_PER_IMAGE = 20` ($0.20).
   It is the same as one head swap in Face Studio; change the constant to reprice.
 
+## Two models, three modes
+
+- Models: **Nano HeadSwap Pro 2.0** (`v2`, the default on the pages) and **Nano HeadSwap Pro 1.0** (`v1`). Same price. The page sends
+  the form field `model`; a swap without it gets the gateway's `HS_DEFAULT_MODEL`. The worker answers with the model it ran, and
+  the gateway never delivers a result made with another model than the one asked for. The lab card only gets the models in
+  `HS_LAB_MODELS` (its image must have them); everything else runs on RunPod.
+- Modes, as tabs on every page: **One person** (`index.html`), **Group** (`group.html`), **Batch** (`batch.html`, always 2.0).
+- Group (`group.html` -> `POST <gateway>/api/group-swap`): a different new head for each chosen person, up to 6
+  (`HEADSWAP_PRO_MAX_PEOPLE` here, `HS_GROUP_MAX_PEOPLE` on the gateway: keep them equal). Each take swaps the people one after
+  another, left to right; only the last step of a take is watermarked. Price: people x takes x 20 credits, reserved by
+  `/api/headswap/hold { variations, people }` (the ticket's `n` is people x takes) and settled from the gateway's
+  `billable_images` (people x takes delivered) like any swap. A take that fails at any step costs nothing.
+  The steps run in the gateway's memory: a gateway restart ends running groups, their job becomes unknown and the credits
+  are given back. Off switch: `HS_GROUP_ENABLED=0` on the gateway (the page then shows the gateway's message).
+- "Use as new photo" reads the result through `GET <gateway>/api/result/<job>/<i>` (R2 links carry no CORS headers).
+- "My images": the gateway files each finished group take as `headswap/output/<group job>/v<take>.png` (+ `before.png`), where the
+  list already looks for a swap's pictures.
+
 ## Secrets (come from the GPU maintainer, never committed)
 
 | Where | Variable | Notes |
@@ -65,12 +83,17 @@ headswap-gateway/app.py  (Render, one instance)  ──►  RunPod GPU (already 
 - [ ] Not enough credits: 402 with a "Buy credits" message, and the button does not start anything.
 - [ ] Group photo: pick another person; a photo with no face: "No face found".
 - [ ] Phone layout.
+- [ ] Model picker: 2.0 is chosen by default, 1.0 can be chosen, the result shows the model it was made with.
+- [ ] "Use as new photo" loads the result back as the photo (one-person and group pages).
+- [ ] Group: 2 people x 2 takes reserves 80 and charges 80; a free account's result has one watermark, not one per person;
+      the result appears in "My images".
 - [ ] `/admin/reliability` lists "Nano HeadSwap Pro" with its renders and failures.
 
 ## Tests
 
-`headswap-gateway/test_ticket.py` (27 checks on the ticket rules and the direct-upload flow, no network; needs fastapi, httpx, boto3, requests,
-python-multipart). The website side has no automated test yet: the token and ticket format is the one the gateway test builds.
+`headswap-gateway/test_ticket.py` (the ticket rules and the direct-upload flow), `test_model.py` (the model choice) and
+`test_group.py` (group swaps: order, re-finding people, watermark on the last step only, billing, failures, the result endpoint).
+No network; they need fastapi, httpx, boto3, requests, python-multipart. The website side has no automated test yet: the token and ticket format is the one the gateway test builds.
 
 ## Launch page (`/headswap-pro`) and its media
 
