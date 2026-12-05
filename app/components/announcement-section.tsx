@@ -252,13 +252,14 @@ function ProductCard({
 }
 
 /**
- * One of the launch page's 1.0 vs 2.0 takes (The Director's Cut, public/headswap-pro/pro2/): the same group photo and the
- * same new head, one run on each model, no retouching.
+ * One of the launch page's 1.0 vs 2.0 takes (The Director's Cut, public/headswap-pro/pro2/, take 06): the same photo and
+ * the same new head (a daylight headshot), one run on each model, no retouching. Chosen because the difference shows at
+ * thumbnail size.
  */
 function HeadSwapProComparePair() {
   const pics = [
-    { src: "/headswap-pro/pro2/blend1_v1.webp", label: "Pro 1.0", note: "a trace of the old hair on the wall" },
-    { src: "/headswap-pro/pro2/blend1_v2.webp", label: "Pro 2.0", note: "the wall rebuilt behind the new head" },
+    { src: "/headswap-pro/pro2/light2_v1.webp", label: "Pro 1.0", note: "the teal light washes out on the new face" },
+    { src: "/headswap-pro/pro2/light2_v2.webp", label: "Pro 2.0", note: "the face takes the teal light, like the hand" },
   ];
   return (
     <Link href={HEADSWAP_PRO_COMPARE_URL} className="group mt-5 block" aria-label="See Nano HeadSwap Pro 1.0 vs 2.0 on the same photos">
@@ -268,12 +269,12 @@ function HeadSwapProComparePair() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={p.src}
-              alt={`Group photo, the man on the right with a new head made by Nano HeadSwap ${p.label}: ${p.note}`}
-              width={1064}
-              height={1330}
+              alt={`Studio portrait under teal and red lights with a new head made by Nano HeadSwap ${p.label}: ${p.note}`}
+              width={1200}
+              height={1500}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] h-auto w-full object-cover object-[60%_12%] transition-transform duration-500 group-hover:scale-[1.02]"
+              className="aspect-[4/3] h-auto w-full object-cover object-[50%_18%] transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <figcaption className="px-2.5 py-2 text-[11px] leading-snug text-muted-foreground">
               <span className="font-semibold text-foreground">{p.label}</span> · {p.note}
@@ -281,7 +282,7 @@ function HeadSwapProComparePair() {
           </figure>
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-muted-foreground">Same photo, same new head, one run each, no retouching.</p>
+      <p className="mt-2 text-[11px] text-muted-foreground">Same photo, same new head from a daylight headshot, one run each, no retouching.</p>
     </Link>
   );
 }
