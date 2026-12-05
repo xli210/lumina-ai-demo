@@ -436,7 +436,7 @@
     "ctaOpen": "Ab ans Set",
     "ctaSoon": "Öffnet bald",
     "watchFilm": "Film auf YouTube ansehen",
-    "heroNote": "{credits} Credits pro Bild · neue Konten erhalten kostenlose Credits",
+    "heroNote": "{credits} Credits pro Bild · {free} Kopftausche gratis bei der Anmeldung",
     "teaserAlt": "Ein Standbild aus dem Launch-Film von HeadSwap Pro: ein Studioporträt vor und nach dem Tausch",
     "statementA": "Ein neuer Kopf.",
     "statementB": "Jedes Foto.",
@@ -461,8 +461,8 @@
         "v": "Gesicht, Haare und Kopfform kommen alle vom neuen Kopf, nicht nur das Gesicht."
       },
       {
-        "k": "Einen Kopf aus der Menge wählen",
-        "v": "Klicke auf die Person, die du neu besetzen möchtest. Alle anderen und die ganze Szene bleiben genau, wie sie sind. Unser früherer Kopftausch schaffte ein Gesicht pro Foto."
+        "k": "Ein Kopf oder bis zu {people}",
+        "v": "Klicke auf die eine Person, die du neu besetzen möchtest, oder öffne die Gruppenseite und gib bis zu {people} Personen in einem Foto in einem Durchgang je einen neuen Kopf. Alle, die du nicht auswählst, und die ganze Szene bleiben genau, wie sie sind."
       },
       {
         "k": "Jeder Winkel",
@@ -492,7 +492,7 @@
         "body": "Wähle 1 bis {max} Varianten und drücke auf Tauschen. Ein Porträt dauert etwa 40 Sekunden. Zieh den Regler, um Vorher und Nachher zu vergleichen."
       }
     ],
-    "closeBody": "{credits} Credits pro Bild. Neue Konten erhalten kostenlose Credits.",
+    "closeBody": "{credits} Credits pro Bild. Neue Konten erhalten {grant} kostenlose Credits, genug für {free} Kopftausche.",
     "packsLink": "Credit-Pakete ansehen",
     "wantInLink": "Sag uns, dass du dabei sein willst",
     "faqHeading": "Bevor die Kamera läuft",

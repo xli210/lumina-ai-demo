@@ -110,7 +110,7 @@ const en: HsCopy = {
   ctaOpen: "Step on set",
   ctaSoon: "Opening soon",
   watchFilm: "Watch the film on YouTube",
-  heroNote: `${CREDITS} credits an image · new accounts get free credits · a failed swap costs nothing`,
+  heroNote: `${CREDITS} credits an image · ${FREE_HEADS} free head swaps when you sign up · a failed swap costs nothing`,
   teaserAlt: "A still from the HeadSwap Pro launch film: a studio portrait before and after the swap",
   statementA: "One new head.",
   statementB: "Any photo.",
@@ -134,7 +134,7 @@ const en: HsCopy = {
     "Each result is a single run with default settings and no retouching. Drag the slider, and switch between our earlier head swap and the original photo.",
   facts: [
     { k: "The whole head", v: "Face, hair and head shape all come from the new head, not just the face." },
-    { k: "Pick one head in a crowd", v: "Click the person to recast. Everyone else, and the whole scene, stay exactly as they are. Our earlier head swap took one face per photo." },
+    { k: `One head, or up to ${PEOPLE}`, v: `Click the one person to recast, or open the group page and give up to ${PEOPLE} people in one photo a new head each, in one go. Everyone you did not pick, and the whole scene, stay exactly as they are.` },
     { k: "Any angle", v: "The new head is rebuilt in the pose of the head it replaces: turned to the side, tilted back, even seen from below." },
     { k: "Several takes", v: `Ask for up to ${MAX} variations in one go and pick the best.` },
     { k: "Full size", v: "The result keeps your photo's resolution. Drop in a big image, get a big image back." },
@@ -145,14 +145,14 @@ const en: HsCopy = {
     { title: "Cast the lead", body: "Upload the new head: a clear, front-facing photo works best. Its face and its hairstyle come along." },
     { title: "Roll", body: `Choose 1 to ${MAX} variations and press Swap. A portrait takes about 40 seconds. Drag the slider to compare before and after.` },
   ],
-  closeBody: `${CREDITS} credits an image. New accounts get free credits, and a swap that fails costs nothing.`,
+  closeBody: `${CREDITS} credits an image. New accounts get ${SIGNUP_GRANT_CREDITS} free credits, enough for ${FREE_HEADS} head swaps, and a swap that fails costs nothing.`,
   packsLink: "See credit packs",
   wantInLink: "Tell us you want in",
   faqHeading: "Before you roll",
   faq: [
     {
       q: "What does it cost?",
-      a: `${CREDITS} credits per image. Four variations cost four times as much. The price is shown on the button before you press it, and a swap that fails costs nothing. New accounts get free credits.`,
+      a: `${CREDITS} credits per image. Four variations cost four times as much. The price is shown on the button before you press it, and a swap that fails costs nothing. New accounts get ${SIGNUP_GRANT_CREDITS} free credits, enough for ${FREE_HEADS} head swaps.`,
     },
     {
       q: "Is there a watermark?",
@@ -230,7 +230,7 @@ const zhCN: HsCopy = {
   ctaOpen: "立即开拍",
   ctaSoon: "即将开放",
   watchFilm: "在 YouTube 观看宣传片",
-  heroNote: `每张 ${CREDITS} 积分 · 新用户送免费积分 · 换头失败不扣费`,
+  heroNote: `每张 ${CREDITS} 积分 · 注册即可免费换 ${FREE_HEADS} 张 · 换头失败不扣费`,
   teaserAlt: "HeadSwap Pro 宣传片画面:一张棚拍人像换头前后的对比",
   statementA: "一个新头。",
   statementB: "任何照片。",
@@ -252,7 +252,7 @@ const zhCN: HsCopy = {
   proofIntro: "每个结果都是默认设置下只跑一次,没有任何修图。拖动滑块,还可以在“我们之前的换头”和“原图”之间切换对比。",
   facts: [
     { k: "整个头", v: "脸、发型和头型都来自新头,而不只是换一张脸。" },
-    { k: "合影里只换一个人", v: "点选要换的人,其他人和整个场景完全不变。我们之前的换头一张照片只能换一张脸。" },
+    { k: `换一个人,或最多 ${PEOPLE} 个人`, v: `点选要换的那个人;或者打开合影页面,一次给照片里最多 ${PEOPLE} 个人各换一个新头。没选中的人和整个场景完全不变。` },
     { k: "任何角度", v: "新头会按照被替换那个头的姿势重建:侧脸、仰头,甚至从下往上拍都可以。" },
     { k: "一次多个结果", v: `一次最多生成 ${MAX} 个结果,挑出最满意的那个。` },
     { k: "原图尺寸", v: "结果保持你照片的原始分辨率。放进大图,拿回大图。" },
@@ -263,14 +263,14 @@ const zhCN: HsCopy = {
     { title: "选定主角", body: "上传新头的照片:清晰的正脸照效果最好。脸和发型会一起换过去。" },
     { title: "开拍", body: `选择 1 到 ${MAX} 个结果,点击 Swap。一张人像大约 40 秒。拖动滑块对比换头前后。` },
   ],
-  closeBody: `每张 ${CREDITS} 积分。新用户送免费积分,换头失败不扣费。`,
+  closeBody: `每张 ${CREDITS} 积分。新用户送 ${SIGNUP_GRANT_CREDITS} 积分,够换 ${FREE_HEADS} 张;换头失败不扣费。`,
   packsLink: "查看积分套餐",
   wantInLink: "告诉我们你想用",
   faqHeading: "开拍之前",
   faq: [
     {
       q: "多少钱?",
-      a: `每张 ${CREDITS} 积分。生成 4 个结果就是 4 倍价格。按下按钮之前,按钮上就会显示价格;换头失败不扣费。新用户送免费积分。`,
+      a: `每张 ${CREDITS} 积分。生成 4 个结果就是 4 倍价格。按下按钮之前,按钮上就会显示价格;换头失败不扣费。新用户送 ${SIGNUP_GRANT_CREDITS} 积分,够换 ${FREE_HEADS} 张。`,
     },
     {
       q: "有水印吗?",
@@ -348,7 +348,7 @@ const ja: HsCopy = {
   ctaOpen: "撮影を始める",
   ctaSoon: "まもなく公開",
   watchFilm: "YouTube で紹介映像を見る",
-  heroNote: `1枚 ${CREDITS} クレジット · 新規アカウントには無料クレジット · 失敗したスワップは無料`,
+  heroNote: `1枚 ${CREDITS} クレジット · 登録すると${FREE_HEADS}枚まで無料 · 失敗したスワップは無料`,
   teaserAlt: "HeadSwap Pro 紹介映像の一場面:スタジオポートレートのスワップ前と後",
   statementA: "新しい頭を、ひとつ。",
   statementB: "どんな写真にも。",
@@ -370,7 +370,7 @@ const ja: HsCopy = {
   proofIntro: "どの結果もデフォルト設定で1回生成しただけで、レタッチはしていません。スライダーを動かし、以前のヘッドスワップと元の写真を切り替えて比べてみてください。",
   facts: [
     { k: "頭まるごと", v: "顔だけでなく、髪型も頭の形も新しい頭から引き継ぎます。" },
-    { k: "大勢の中から一人だけ", v: "入れ替えたい人をクリック。ほかの人もシーン全体も、そのまま残ります。以前のヘッドスワップは1枚に1つの顔だけでした。" },
+    { k: `一人だけ、または最大${PEOPLE}人`, v: `入れ替えたい一人をクリック。またはグループページで、1枚の写真の最大${PEOPLE}人にそれぞれ新しい頭を一度に。選ばなかった人もシーン全体も、そのまま残ります。` },
     { k: "どんな角度でも", v: "新しい頭は、置き換える頭のポーズに合わせて作り直されます。横向きでも、のけぞっていても、下から撮っていても。" },
     { k: "複数のテイク", v: `一度に最大${MAX}パターンを生成し、いちばん良いものを選べます。` },
     { k: "元のサイズのまま", v: "結果は元の写真の解像度を保ちます。大きな画像を入れれば、大きな画像が返ってきます。" },
@@ -381,14 +381,14 @@ const ja: HsCopy = {
     { title: "主役を決める", body: "新しい頭の写真をアップロード。正面を向いたはっきりした写真が最適です。顔と髪型が一緒に移ります。" },
     { title: "撮影開始", body: `1〜${MAX}パターンを選んで Swap を押すだけ。ポートレート1枚で約40秒。スライダーで前と後を比べられます。` },
   ],
-  closeBody: `1枚 ${CREDITS} クレジット。新規アカウントには無料クレジット付きで、失敗したスワップは無料です。`,
+  closeBody: `1枚 ${CREDITS} クレジット。新規アカウントには${SIGNUP_GRANT_CREDITS}クレジット(${FREE_HEADS}枚分)が無料で付き、失敗したスワップは無料です。`,
   packsLink: "クレジットパックを見る",
   wantInLink: "使いたいと伝える",
   faqHeading: "撮影の前に",
   faq: [
     {
       q: "料金はいくらですか?",
-      a: `1枚 ${CREDITS} クレジット。4パターンなら4倍です。料金はボタンを押す前にボタン上に表示され、失敗したスワップは無料です。新規アカウントには無料クレジットが付きます。`,
+      a: `1枚 ${CREDITS} クレジット。4パターンなら4倍です。料金はボタンを押す前にボタン上に表示され、失敗したスワップは無料です。新規アカウントには${SIGNUP_GRANT_CREDITS}クレジット(${FREE_HEADS}枚分)が無料で付きます。`,
     },
     {
       q: "透かしは入りますか?",
@@ -458,7 +458,7 @@ const ja: HsCopy = {
 };
 
 const fromFile = (copy: unknown) =>
-  fillCopy(copy as HsCopy, { name: NAME, credits: CREDITS, max: MAX, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS, batch: BATCH });
+  fillCopy(copy as HsCopy, { name: NAME, credits: CREDITS, max: MAX, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS, batch: BATCH, people: PEOPLE });
 
 /**
  * Model 2.0 (default since 2026-12-04, lib/headswap-pro.ts): the page title names it and a question right after the

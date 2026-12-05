@@ -436,7 +436,7 @@
     "ctaOpen": "Entrez sur le plateau",
     "ctaSoon": "Bientôt disponible",
     "watchFilm": "Voir le film sur YouTube",
-    "heroNote": "{credits} crédits par image · crédits gratuits pour les nouveaux comptes",
+    "heroNote": "{credits} crédits par image · {free} échanges de tête offerts à l'inscription",
     "teaserAlt": "Une image du film de lancement de HeadSwap Pro : un portrait de studio avant et après l'échange",
     "statementA": "Une nouvelle tête.",
     "statementB": "N'importe quelle photo.",
@@ -461,8 +461,8 @@
         "v": "Le visage, les cheveux et la forme de la tête viennent tous de la nouvelle tête, pas seulement le visage."
       },
       {
-        "k": "Une tête dans la foule",
-        "v": "Cliquez sur la personne à remplacer. Toutes les autres, et toute la scène, restent exactement telles quelles. Notre ancien échange de tête traitait un seul visage par photo."
+        "k": "Une tête, ou jusqu'à {people}",
+        "v": "Cliquez sur la personne à remplacer, ou ouvrez la page de groupe et donnez une nouvelle tête à chacune des {people} personnes maximum d'une même photo, en une seule fois. Les personnes que vous ne choisissez pas, et toute la scène, restent exactement telles quelles."
       },
       {
         "k": "Tous les angles",
@@ -492,7 +492,7 @@
         "body": "Choisissez de 1 à {max} variantes et cliquez sur Échanger. Un portrait prend environ 40 secondes. Faites glisser le curseur pour comparer l'avant et l'après."
       }
     ],
-    "closeBody": "{credits} crédits par image. Les nouveaux comptes reçoivent des crédits gratuits.",
+    "closeBody": "{credits} crédits par image. Les nouveaux comptes reçoivent {grant} crédits gratuits, de quoi faire {free} échanges de tête.",
     "packsLink": "Voir les packs de crédits",
     "wantInLink": "Dites-nous que cela vous intéresse",
     "faqHeading": "Avant de tourner",
