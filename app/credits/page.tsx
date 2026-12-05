@@ -75,7 +75,7 @@ async function repeatOfferFor(userId: string, autoRechargeOn: boolean) {
 export default async function CreditsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ session_id?: string; pack?: string; need?: string; from?: string }>;
+  searchParams: Promise<{ session_id?: string; pack?: string; need?: string; from?: string; buy?: string }>;
 }) {
   const supabase = await createClient();
   const {
@@ -118,6 +118,9 @@ export default async function CreditsPage({
   const needed = Number(params.need);
   const recommended = (Number.isFinite(needed) && needed > 0 ? suggestPack(Math.min(needed, 1_000_000)) : findCreditPack(params.pack))?.id;
   const fromStudio = params.from === "studio";
+  // buy=1, set by the photo tools' out-of-credits card (public/out-of-credits.js): open the checkout for that pack at once.
+  // Never on the return from Stripe (session_id), where the page is confirming a payment.
+  const openPackId = params.buy === "1" && !params.session_id ? recommended : undefined;
   const requestHeaders = await headers();
   const source = arrivedFrom(params.from, requestHeaders.get("referer"), requestHeaders.get("host"));
   const repeatOffer = await repeatOfferFor(user.id, autoRecharge?.enabled === true);
@@ -177,6 +180,7 @@ export default async function CreditsPage({
           account={account}
           initialLedger={ledger}
           recommendedPackId={recommended}
+          openPackId={openPackId}
           repeatOffer={repeatOffer}
           source={source}
           autoRecharge={autoRecharge ? { ...autoRecharge, blockedUntil: autoRechargeBlocked } : null}

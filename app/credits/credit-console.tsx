@@ -455,6 +455,7 @@ export function CreditConsole({
   account: initialAccount,
   initialLedger,
   recommendedPackId,
+  openPackId,
   repeatOffer,
   source,
   autoRecharge,
@@ -463,6 +464,8 @@ export function CreditConsole({
   account: CreditAccountState;
   initialLedger: CreditLedgerEntry[];
   recommendedPackId?: string;
+  /** A pack whose checkout opens as the page loads (?buy=1 from a tool's out-of-credits card). */
+  openPackId?: string;
   repeatOffer: RepeatTopUpOffer | null;
   /** How the person reached this page, kept on the purchase. */
   source: string;
@@ -549,6 +552,18 @@ export function CreditConsole({
       cancelled = true;
     };
   }, [refresh, router, t]);
+
+  // Arriving from a tool's out-of-credits card with buy=1: open that pack's checkout once, as if its card had been
+  // clicked. Closing it leaves the page as usual.
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (autoOpened.current || !openPackId || stripePromise === null) return;
+    autoOpened.current = true;
+    const pack = findCreditPack(openPackId);
+    if (!pack) return;
+    setClicked("card");
+    setSelectedPack(pack);
+  }, [openPackId]);
 
   // Arriving from a "not enough credits" link: bring the recommended pack into view (it is below the fold on a phone).
   useEffect(() => {

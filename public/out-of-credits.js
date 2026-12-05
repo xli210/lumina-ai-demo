@@ -12,6 +12,7 @@
  *     unitCredits,     // what one unit costs this account here, e.g. 20
  *     unitLabel,       // plural noun for the unit, e.g. "head swap photos"
  *     perks,           // optional extra first-top-up lines for this tool
+ *     firstPerks,      // optional: the whole first-top-up list for this tool, in place of the general one
  *     lead,            // optional first line, e.g. how many credits are left
  *     more,            // optional { href, text }: a link next to the button
  *   });
@@ -66,6 +67,24 @@
     return "$" + (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2));
   }
 
+  /**
+   * The button's link: the tool's own /credits link (a path, or a full URL on this site, as Face Studio passes it), else
+   * the $5 pack. buy=1 makes /credits open the checkout for that pack straight away (app/credits/page.tsx), so the
+   * button is one step from paying; the pack, `from` and every other parameter are kept as the tool set them.
+   */
+  function checkoutHref(href) {
+    var url = null;
+    try {
+      if (typeof href === "string" && href) url = new URL(href, location.origin);
+    } catch (e) {
+      url = null;
+    }
+    if (!url || url.origin !== location.origin || url.pathname !== "/credits") url = new URL("/credits?pack=starter", location.origin);
+    if (!url.searchParams.get("pack") && !url.searchParams.get("need")) url.searchParams.set("pack", "starter");
+    url.searchParams.set("buy", "1");
+    return url.pathname + url.search;
+  }
+
   window.npOutOfCredits = function (container, opts) {
     if (!container) return;
     opts = opts || {};
@@ -98,9 +117,11 @@
       if (neverPaid) {
         box.appendChild(el("div", null, "Your first top-up, with any pack, also:"));
         var ul = el("ul");
-        var perks = ["New photos and videos carry no watermark"].concat(opts.perks || [], [
-          "Unlocks videos up to 60 seconds (12 s for head swap) and the front of the video line",
-        ]);
+        var perks = Array.isArray(opts.firstPerks) && opts.firstPerks.length
+          ? opts.firstPerks
+          : ["New photos and videos carry no watermark"].concat(opts.perks || [], [
+              "Unlocks videos up to 60 seconds (12 s for head swap) and the front of the video line",
+            ]);
         perks.forEach(function (p) { ul.appendChild(el("li", null, p)); });
         box.appendChild(ul);
       }
@@ -115,7 +136,7 @@
       }
 
       var a = el("a", "np-ooc-btn", "Buy credits");
-      a.href = typeof opts.href === "string" && opts.href.charAt(0) === "/" ? opts.href : "/credits?pack=starter";
+      a.href = checkoutHref(opts.href);
       a.target = "_blank";
       a.rel = "noopener";
       box.appendChild(a);

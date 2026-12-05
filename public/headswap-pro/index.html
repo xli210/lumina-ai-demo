@@ -462,7 +462,10 @@ function updateVideoNudge() {
   updateUsedUp();
 }
 // What a purchase gets here, in head swap photos (public/out-of-credits.js).
-const OOC_HEADSWAP = { unitCredits: 20, unitLabel: "head swap photos", perks: ["Batch: one new head into up to 20 photos at once"],
+// firstPerks: what a first top-up changes here (the rules the hold route and the gateway enforce), not the video lines.
+const OOC_HEADSWAP = { unitCredits: 20, unitLabel: "head swap photos",
+  firstPerks: ["Your head swaps come out with no watermark from then on", "Batch: one new head into up to 20 photos at once",
+    "Up to 3 swaps at a time instead of 1, and your swaps go first when the GPUs are busy"],
   more: { href: "/video-head-swap", text: "See head swap in video" } };
 // Under a finished result when the credits left do not cover another image. Most people who use up their free credits never press
 // Swap again, so a card shown only then (showTopUp) was not seen by them.
