@@ -29,10 +29,14 @@ export const HEADSWAP_PRO_MAX_PEOPLE = 6;
 /** Photos in one batch (public/headswap-pro/batch.html, MAX_PHOTOS, says the same: change both). Batch is for accounts that have bought credits. */
 export const HEADSWAP_PRO_BATCH_MAX = 20;
 
-/** The day Nano HeadSwap Pro 2.0 became the default model (2026-12-04, PT). Every swap reserved before that day (PT) ran on 1.0;
- *  reservations record their model ("model_version") only from the commit after it, so those in between are "not recorded". */
+/** The day Nano HeadSwap Pro 2.0 became the default model (2026-12-04, PT). */
 export const HEADSWAP_PRO_2_LAUNCH_DATE = "2026-12-04";
-export const HEADSWAP_PRO_ALL_V1_BEFORE_ISO = "2026-12-04T08:00:00Z";
+/** The tool pages with the 1.0 / 2.0 choice went live at 15:20 PT on 2026-12-04 (Vercel production deploy of f9a71c3). Every swap
+ *  reserved before that ran on 1.0 (the old pages sent no model and the gateway's default was v1). */
+export const HEADSWAP_PRO_ALL_V1_BEFORE_ISO = "2026-12-04T23:20:00Z";
+/** Reservations record their model ("model_version") from 19:29 PT on 2026-12-04 (production deploy of 2794d14). Those between the
+ *  two times ran on 2.0 or 1.0, whichever the person picked, but the reservation does not say which. */
+export const HEADSWAP_PRO_MODEL_RECORDED_FROM_ISO = "2026-12-05T03:29:00Z";
 /** The models a swap can run on, as the tool pages send them ("model" on /api/swap and /api/headswap/hold). */
 export const HEADSWAP_PRO_MODELS = { v1: "Pro 1.0", v2: "Pro 2.0" } as const;
 export type HeadswapModel = keyof typeof HEADSWAP_PRO_MODELS;

@@ -56,7 +56,7 @@ const MODE_LABELS: Record<string, string> = {
 };
 
 /** The mode or tool inside a service. Video FaceSwap does not record one on the hold. */
-export function modeOf(h: Pick<HoldRow, "service" | "estimate"> & { created_at?: string }): string {
+export function modeOf(h: Pick<HoldRow, "service" | "estimate"> & { created_at?: string; job_ref?: string | null }): string {
   const e = h.estimate ?? {};
   if (h.service === "facestudio") {
     const m = typeof e.mode === "string" ? e.mode : "";
@@ -75,20 +75,26 @@ export function modeOf(h: Pick<HoldRow, "service" | "estimate"> & { created_at?:
   return "All modes";
 }
 
-/** Mirrors of HEADSWAP_PRO_MODELS, HEADSWAP_PRO_KINDS and HEADSWAP_PRO_ALL_V1_BEFORE_ISO in lib/headswap-pro.ts (kept here so this file stays free of app imports). */
+/** Mirrors of HEADSWAP_PRO_MODELS, HEADSWAP_PRO_KINDS, HEADSWAP_PRO_ALL_V1_BEFORE_ISO and HEADSWAP_PRO_MODEL_RECORDED_FROM_ISO in
+ *  lib/headswap-pro.ts (kept here so this file stays free of app imports). */
 const HS_MODEL_LABELS: Record<string, string> = { v1: "Pro 1.0", v2: "Pro 2.0" };
 const HS_KIND_LABELS: Record<string, string> = { one: "One person", group: "Group", batch: "Batch" };
-const HS_ALL_V1_BEFORE = Date.parse("2026-12-04T08:00:00Z");
+const HS_ALL_V1_BEFORE = Date.parse("2026-12-04T23:20:00Z");
+const HS_MODEL_RECORDED_FROM = Date.parse("2026-12-05T03:29:00Z");
 
-/** A HeadSwap Pro swap: its model (Nano HeadSwap Pro 1.0 or 2.0) and the page it came from. Reservations made before 2.0 day all ran on 1.0;
- *  those from 2.0 day until the pages sent the model have none recorded. */
-export function headswapModeOf(h: Pick<HoldRow, "estimate"> & { created_at?: string }): string {
+/** A HeadSwap Pro swap: its model (Nano HeadSwap Pro 1.0 or 2.0) and the page it came from. Reservations made before the 1.0 / 2.0
+ *  pages went live all ran on 1.0; those from then until the pages sent the model are "1.0 or 2.0"; a later one with no model came
+ *  from a page still open (or cached) from before. A group swap's job id starts with "g-". */
+export function headswapModeOf(h: Pick<HoldRow, "estimate"> & { created_at?: string; job_ref?: string | null }): string {
   const e = h.estimate ?? {};
   const mv = typeof e.model_version === "string" ? e.model_version : "";
-  const model = HS_MODEL_LABELS[mv] ?? (h.created_at && Date.parse(h.created_at) < HS_ALL_V1_BEFORE ? "Pro 1.0" : "Model not recorded");
+  const at = h.created_at ? Date.parse(h.created_at) : NaN;
+  const model =
+    HS_MODEL_LABELS[mv] ??
+    (at < HS_ALL_V1_BEFORE ? "Pro 1.0" : at < HS_MODEL_RECORDED_FROM ? "Pro 1.0 or 2.0 (not recorded)" : "Model not recorded");
   const k = typeof e.kind === "string" ? e.kind : "";
   const people = typeof e.people === "number" ? e.people : 1;
-  const kind = HS_KIND_LABELS[k] ?? (people > 1 ? "Group" : "One person or batch");
+  const kind = HS_KIND_LABELS[k] ?? (people > 1 || h.job_ref?.startsWith("g-") ? "Group" : "One person or batch");
   return `${model} · ${kind}`;
 }
 
