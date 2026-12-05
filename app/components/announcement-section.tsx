@@ -261,7 +261,7 @@ function HeadSwapProComparePair() {
     { src: "/headswap-pro/pro2/blend1_v2.webp", label: "Pro 2.0", note: "the wall rebuilt behind the new head" },
   ];
   return (
-    <Link href={HEADSWAP_PRO_COMPARE_URL} className="group mt-6 block" aria-label="See Nano HeadSwap Pro 1.0 vs 2.0 on the same photos">
+    <Link href={HEADSWAP_PRO_COMPARE_URL} className="group mt-5 block" aria-label="See Nano HeadSwap Pro 1.0 vs 2.0 on the same photos">
       <div className="grid grid-cols-2 gap-2">
         {pics.map((p) => (
           <figure key={p.label} className="overflow-hidden rounded-xl border border-border/60 bg-muted/30">
@@ -273,7 +273,7 @@ function HeadSwapProComparePair() {
               height={1330}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/5] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              className="aspect-[4/3] h-auto w-full object-cover object-[60%_12%] transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <figcaption className="px-2.5 py-2 text-[11px] leading-snug text-muted-foreground">
               <span className="font-semibold text-foreground">{p.label}</span> · {p.note}
