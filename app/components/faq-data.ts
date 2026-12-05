@@ -6,7 +6,7 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_SWAP_CREDITS, FREE_RENDERS_PER_TOPUP, SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { FREE_TOPUP_CREDITS } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 import { IMAGEEDIT_CREDITS_PER_EDIT } from "@/lib/imageedit";
 
 /** What the sign-up grant buys, so "free" always comes with a number that matches billing. */
@@ -21,7 +21,7 @@ export const HOME_FAQS: readonly { question: string; answer: string }[] = [
   {
     question: "Can I try it without downloading anything?",
     answer:
-      `Yes. Four tools run in your browser: Nano FaceStudio Online swaps up to six faces in one photo, Nano HeadSwap Pro puts a whole new head (face and hair) into a photo, Video FaceSwap 2.5 Online swaps a face or head in a video, and SpotEdit edits a photo by describing the change. They need only a free account; new accounts start with ${SIGNUP_GRANT_CREDITS} free credits, every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day in Nano FaceStudio Online, and failed jobs are refunded. The desktop apps are for working offline on your own GPU.`,
+      `Yes. Four tools run in your browser: Nano FaceStudio Online swaps up to six faces in one photo, Nano HeadSwap Pro 2.0 puts a whole new head (face and hair) into a photo, for one person or up to ${HEADSWAP_PRO_MAX_PEOPLE} in a group shot, Video FaceSwap 2.5 Online swaps a face or head in a video, and SpotEdit edits a photo by describing the change. They need only a free account; new accounts start with ${SIGNUP_GRANT_CREDITS} free credits, every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day in Nano FaceStudio Online, and failed jobs are refunded. The desktop apps are for working offline on your own GPU.`,
   },
   {
     question: "What GPU do I need to run these apps?",

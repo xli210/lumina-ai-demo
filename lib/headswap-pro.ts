@@ -12,6 +12,13 @@
 /** The one place the public name lives. */
 export const HEADSWAP_PRO_NAME = "Nano HeadSwap Pro";
 export const HEADSWAP_PRO_TAGLINE = "Starring you.";
+/** The model version the tool opens with (Nano HeadSwap Pro 2.0, launched 2026-12-04; 1.0 can still be chosen in the tool). */
+export const HEADSWAP_PRO_VERSION = "2.0";
+export const HEADSWAP_PRO_LATEST_NAME = `${HEADSWAP_PRO_NAME} ${HEADSWAP_PRO_VERSION}`;
+/** The tool and the group page with 2.0 chosen, and the 1.0 vs 2.0 section of the launch page. */
+export const HEADSWAP_PRO_TOOL_URL = "/headswap-pro/index.html?model=v2";
+export const HEADSWAP_PRO_GROUP_URL = "/headswap-pro/group.html?model=v2";
+export const HEADSWAP_PRO_COMPARE_URL = "/headswap-pro#pro2";
 export const HEADSWAP_PRO_SERVICE = "headswap-pro";
 
 /** Credits for one delivered image (1 credit = $0.01). */

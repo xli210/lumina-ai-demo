@@ -24,7 +24,15 @@ import {
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { facestudioProPrice } from "@/lib/facestudio-pro-price";
 import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_COMPARE_URL,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_LATEST_NAME,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_TOOL_URL,
+} from "@/lib/headswap-pro";
 import {
   IMAGEEDIT_CREDITS_PER_EDIT,
   IMAGEEDIT_MAX_MP,
@@ -66,8 +74,9 @@ const FACESTUDIO_POINTS = [
 ];
 
 const HEADSWAP_PRO_POINTS = [
-  "The whole head: face, hair and head shape",
-  "Group photos: click the one person to swap",
+  "New in 2.0: a truer likeness, no seams in group photos, relit to match your photo",
+  "The whole head: face, hair and head shape, even at steep angles",
+  `Group swap: a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one photo, or click just one`,
   `Up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations in one run`,
   `Batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos (accounts that have bought credits)`,
   "Full resolution; one top-up removes the watermark",
@@ -239,6 +248,41 @@ function ProductCard({
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * One of the launch page's 1.0 vs 2.0 takes (The Director's Cut, public/headswap-pro/pro2/): the same group photo and the
+ * same new head, one run on each model, no retouching.
+ */
+function HeadSwapProComparePair() {
+  const pics = [
+    { src: "/headswap-pro/pro2/blend1_v1.webp", label: "Pro 1.0", note: "a trace of the old hair on the wall" },
+    { src: "/headswap-pro/pro2/blend1_v2.webp", label: "Pro 2.0", note: "the wall rebuilt behind the new head" },
+  ];
+  return (
+    <Link href={HEADSWAP_PRO_COMPARE_URL} className="group mt-6 block" aria-label="See Nano HeadSwap Pro 1.0 vs 2.0 on the same photos">
+      <div className="grid grid-cols-2 gap-2">
+        {pics.map((p) => (
+          <figure key={p.label} className="overflow-hidden rounded-xl border border-border/60 bg-muted/30">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={p.src}
+              alt={`Group photo, the man on the right with a new head made by Nano HeadSwap ${p.label}: ${p.note}`}
+              width={1064}
+              height={1330}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+            <figcaption className="px-2.5 py-2 text-[11px] leading-snug text-muted-foreground">
+              <span className="font-semibold text-foreground">{p.label}</span> · {p.note}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] text-muted-foreground">Same photo, same new head, one run each, no retouching.</p>
+    </Link>
   );
 }
 
@@ -568,14 +612,16 @@ export function AnnouncementSection() {
             icon={UserRoundCog}
             pill="New"
             live
-            highlight="Next-generation head swap"
-            title={HEADSWAP_PRO_NAME}
-            lede="Put any head in any photo, portrait or group shot. The new face and hair, the same scene."
+            highlight="New model: version 2.0"
+            title={HEADSWAP_PRO_LATEST_NAME}
+            lede="Put any head in any photo, portrait or group shot. Version 2.0 keeps more of the face you cast and takes on the light of your scene."
             points={HEADSWAP_PRO_POINTS}
-            priceLine={`${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image · new accounts start with free credits · a failed swap costs nothing`}
-            cta={{ href: "/headswap-pro/index.html", label: "Try Nano HeadSwap Pro" }}
-            learnMore={{ href: "/headswap-pro", label: "Learn more" }}
-          />
+            priceLine={`${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image (per person in a group swap), the same as 1.0 · new accounts start with free credits · a failed swap costs nothing`}
+            cta={{ href: HEADSWAP_PRO_TOOL_URL, label: "Try Nano HeadSwap Pro 2.0" }}
+            learnMore={{ href: HEADSWAP_PRO_COMPARE_URL, label: "See 1.0 vs 2.0" }}
+          >
+            <HeadSwapProComparePair />
+          </ProductCard>
 
           <ProductCard
             icon={Wand2}

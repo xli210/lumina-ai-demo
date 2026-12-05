@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_STUDIO_NAME, FACE_SWAP_CREDITS, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME } from "@/lib/headswap-pro";
+import { CUT_COPY } from "@/app/headswap-pro/cut-copy";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { IMAGEEDIT_NAME, IMAGEEDIT_PRICE_RANGE } from "@/lib/imageedit";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
@@ -37,9 +38,12 @@ const accents = {
 
 export async function OnlineToolCards({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "OnlineTools" });
+  // Nano HeadSwap Pro 2.0 (2026-12-04): its card takes the "New" word and the description from the launch page's own
+  // translations, so the 2.0 words are the same here as on /<locale>/headswap-pro.
+  const hs2 = CUT_COPY[locale];
   const tools: { key: ToolKey; name: string; href: string; Icon: React.ComponentType<{ className?: string }> }[] = [
     { key: "faceStudio", name: FACE_STUDIO_NAME, href: translatedOrEnglish("/face-studio", locale), Icon: ImageIcon },
-    { key: "headSwap", name: HEADSWAP_PRO_NAME, href: translatedOrEnglish("/headswap-pro", locale), Icon: UserRoundCog },
+    { key: "headSwap", name: HEADSWAP_PRO_LATEST_NAME, href: translatedOrEnglish("/headswap-pro", locale), Icon: UserRoundCog },
     { key: "video", name: FACESTUDIO_V_NAME, href: translatedOrEnglish(FACESTUDIO_V_PAGE, locale), Icon: Clapperboard },
     { key: "imageEdit", name: IMAGEEDIT_NAME, href: translatedOrEnglish("/image-edit", locale), Icon: Wand2 },
   ];
@@ -54,8 +58,13 @@ export async function OnlineToolCards({ locale }: { locale: AppLocale }) {
             <div className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border ${accents[key]}`}>
               <Icon className="h-5 w-5" />
             </div>
+            {key === "headSwap" && (
+              <p className="mb-2 inline-flex w-fit items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-500">
+                {hs2.eyebrow.split(" · ")[0]}
+              </p>
+            )}
             <h3 className="mb-2 text-lg font-bold text-foreground">{name}</h3>
-            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{t(`${key}.blurb`)}</p>
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{key === "headSwap" ? hs2.heroLine : t(`${key}.blurb`)}</p>
             <ul className="mb-4 space-y-2 text-sm text-muted-foreground">
               {([1, 2, 3] as const).map((n) => (
                 <li key={n} className="flex gap-2">

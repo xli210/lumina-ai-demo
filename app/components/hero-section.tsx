@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 import { NEO_SALE_END } from "./neo-sale-badge";
 import {
@@ -47,6 +47,18 @@ const demoSlides: HeroSlide[] = [
     tag: "Video Face Swap",
     feature: "neo",
   },
+  // Second, while Nano HeadSwap Pro 2.0 is new (2026-12-04); the first slide stays a video face swap, which is what buyers pay for.
+  {
+    src: "/headswap-pro/hero-posters.mp4",
+    srcSmall: "/headswap-pro/hero-posters-sm.mp4",
+    poster: "/headswap-pro/hero-posters-poster.webp",
+    type: "video",
+    alt: "Nano HeadSwap Pro launch film: one face is placed into film posters, one person and then several faces in the same poster",
+    prompt: "HeadSwap Pro: one face, any poster. From the launch film",
+    model: HEADSWAP_PRO_NAME,
+    tag: "Photo Head Swap",
+    feature: "headswap-pro",
+  },
   {
     src: "/videos/hero-headswap-2-5.mp4?v=2",
     srcSmall: "/videos/hero-headswap-2-5-sm.mp4?v=2",
@@ -68,17 +80,6 @@ const demoSlides: HeroSlide[] = [
     model: IMAGEEDIT_NAME,
     tag: "Photo Retouching",
     feature: "spotedit",
-  },
-  {
-    src: "/headswap-pro/hero-posters.mp4",
-    srcSmall: "/headswap-pro/hero-posters-sm.mp4",
-    poster: "/headswap-pro/hero-posters-poster.webp",
-    type: "video",
-    alt: "Nano HeadSwap Pro launch film: one face is placed into film posters, one person and then several faces in the same poster",
-    prompt: "HeadSwap Pro: one face, any poster. From the launch film",
-    model: HEADSWAP_PRO_NAME,
-    tag: "Photo Head Swap",
-    feature: "headswap-pro",
   },
   {
     src: "/videos/hero-faceswap.mp4",
@@ -360,24 +361,27 @@ export function HeroSection() {
               <p className="inline-flex items-center gap-2 text-sm font-semibold text-white sm:text-base">
                 <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 px-2 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide">
                   <UserRoundCog className="h-3 w-3" />
-                  New
+                  New model
                 </span>
-                {HEADSWAP_PRO_NAME}
+                {HEADSWAP_PRO_LATEST_NAME}
                 <span className="font-normal text-white/75">· {HEADSWAP_PRO_TAGLINE}</span>
               </p>
+              <p className="max-w-md text-xs leading-relaxed text-white/80 sm:text-sm">
+                A truer likeness, no seams in group photos, the light of your scene. Same price.
+              </p>
               <div className="flex items-center gap-4">
-                <Link href="/headswap-pro/index.html" tabIndex={feature === "headswap-pro" ? 0 : -1}>
+                <a href={HEADSWAP_PRO_TOOL_URL} tabIndex={feature === "headswap-pro" ? 0 : -1}>
                   <Button size="sm" className="gap-1.5 rounded-full bg-white px-4 text-black hover:bg-neutral-100 sm:px-5">
-                    Try it now
+                    Try 2.0 now
                     <ArrowRight className="h-4 w-4" />
                   </Button>
-                </Link>
+                </a>
                 <Link
-                  href="/headswap-pro"
+                  href={HEADSWAP_PRO_COMPARE_URL}
                   tabIndex={feature === "headswap-pro" ? 0 : -1}
                   className="text-xs font-medium text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-sm"
                 >
-                  See the film and examples
+                  See 1.0 vs 2.0
                 </Link>
               </div>
             </div>
@@ -441,17 +445,17 @@ export function HeroSection() {
             style={{ opacity: feature === "headswap-pro" ? 1 : 0, pointerEvents: feature === "headswap-pro" ? "auto" : "none" }}
             aria-hidden={feature !== "headswap-pro"}
           >
-            <Link
-              href="/headswap-pro/index.html"
+            <a
+              href={HEADSWAP_PRO_TOOL_URL}
               tabIndex={feature === "headswap-pro" ? 0 : -1}
               className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-black shadow-lg"
             >
               <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide text-white">
                 New
               </span>
-              Try {HEADSWAP_PRO_NAME}
+              Try {HEADSWAP_PRO_LATEST_NAME}
               <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            </a>
           </div>
 
           <div

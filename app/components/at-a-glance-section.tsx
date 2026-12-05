@@ -11,7 +11,7 @@ import {
 } from "@/lib/face-studio-facts";
 import { FREE_TOPUP_CREDITS } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { IMAGEEDIT_CREDITS_PER_EDIT, IMAGEEDIT_NAME } from "@/lib/imageedit";
 
@@ -31,10 +31,10 @@ const TOOLS = [
     price: `${FACE_SWAP_CREDITS} credits per face; head swap ${HEAD_SWAP_CREDITS} credits; ${DAILY_FREE_FACE_SWAPS} free face swap (one face) every day`,
   },
   {
-    name: HEADSWAP_PRO_NAME,
+    name: HEADSWAP_PRO_LATEST_NAME,
     href: "/headswap-pro",
-    what: `Photo head swap. Puts a whole new head, face and hair, into a photo. Pick one person in a group photo; works at steep angles. Batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at a time, for accounts that have bought credits.`,
-    price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image`,
+    what: `Photo head swap. Puts a whole new head, face and hair, into a photo; works at steep angles. Version 2.0 (since 4 Dec 2026, 1.0 can still be chosen) keeps a truer likeness, blends into group photos without seams and relights the head to match the photo. Group swap: a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one photo, or pick just one. Batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at a time, for accounts that have bought credits.`,
+    price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, per person in a group swap`,
   },
   {
     name: FACESTUDIO_V_NAME,

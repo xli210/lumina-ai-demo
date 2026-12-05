@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, Video, ArrowRight, X, Palette, Wand2, ScanFace, Gift } from "lucide-react";
+import { Sparkles, Video, ArrowRight, X, Palette, Wand2, ScanFace, Gift, UserRoundCog } from "lucide-react";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { PRODUCTS } from "@/lib/products";
-import { BLACK_FRIDAY_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
+import { BLACK_FRIDAY_ENDS_LABEL, NEO_SALE_ENDS_AT, NEO_SALE_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 
 interface WhatsNewItem {
   id: string;
@@ -22,6 +23,15 @@ interface WhatsNewItem {
 
 const ITEMS: WhatsNewItem[] = [
   {
+    id: "headswap-pro-2",
+    label: "NEW MODEL",
+    labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
+    icon: UserRoundCog,
+    iconClassName: "text-sky-600",
+    text: `${HEADSWAP_PRO_LATEST_NAME} is live: a truer likeness, no seams in group photos and the light of your scene, plus group swaps with a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people. Same ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits an image`,
+    href: "/headswap-pro",
+  },
+  {
     id: "facestudio-daily-free",
     label: "FREE DAILY",
     labelClassName: "bg-emerald-100 text-emerald-700 ring-emerald-200",
@@ -36,7 +46,7 @@ const ITEMS: WhatsNewItem[] = [
     labelClassName: "bg-rose-100 text-rose-700 ring-rose-200",
     icon: Sparkles,
     iconClassName: "text-rose-600",
-    text: `Neo is live: our first in-house multi-step diffusion video model now makes every Best quality video, and the face looks like your photo. Launch offer extended: 30% fewer credits until Dec 4`,
+    text: `Neo is live: our first in-house multi-step diffusion video model now makes every Best quality video, and the face looks like your photo.`,
     href: "/neo",
   },
   {
@@ -101,7 +111,8 @@ const ITEMS: WhatsNewItem[] = [
 // v17: Neo is live, with its launch-week offer (v16 was the first Neo item).
 // v18: Black Friday (24 Nov to 24 Dec 2026).
 // v19: 1 free photo face swap a day, and no watermark on free Face Studio photos (2026-11-25).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v19";
+// v20: Nano HeadSwap Pro 2.0 (2026-12-04).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v20";
 
 
 /**
@@ -223,7 +234,12 @@ export function WhatsNewBar() {
   if (!visible) return null;
 
   const pro = facestudioProItem();
-  const items = pro.first ? [pro.item, ...ITEMS] : [...ITEMS.slice(0, 2), pro.item, ...ITEMS.slice(2)];
+  // Nano HeadSwap Pro 2.0 leads (launched 2026-12-04), then the sale when one is on. Neo's launch offer is named only
+  // until it ends (the bar renders after mount, so this is the viewer's clock).
+  const neoOffer = Date.now() < NEO_SALE_ENDS_AT;
+  const items = (pro.first ? [ITEMS[0], pro.item, ...ITEMS.slice(1)] : [...ITEMS.slice(0, 2), pro.item, ...ITEMS.slice(2)]).map((i) =>
+    i.id === "video-faceswap-neo" && neoOffer ? { ...i, text: `${i.text} Launch offer: 30% fewer credits until ${NEO_SALE_ENDS_LABEL}` } : i,
+  );
   const scrolling = overflowing && !reduceMotion;
   // A second copy lets the loop run without a jump.
   const shown = scrolling ? [...items, ...items] : items;
