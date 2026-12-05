@@ -12,7 +12,14 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_STUDIO_NAME, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_LATEST_NAME,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+} from "@/lib/headswap-pro";
 import {
   FREE_VIDEO_HEAD_SWAP_BEST_CREDITS,
   FREE_VIDEO_HEAD_SWAP_FAST_CREDITS,
@@ -21,7 +28,7 @@ import {
 } from "@/lib/free-tier";
 
 export const HEAD_SWAP_PATH = "/head-swap";
-export const HEAD_SWAP_MODIFIED = "2026-11-29";
+export const HEAD_SWAP_MODIFIED = "2026-12-04";
 /** Longest video head swap on an account that has topped up. */
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12;
 
@@ -79,7 +86,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         name: HEADSWAP_PRO_NAME,
         href: "/headswap-pro",
         kind: "Photo",
-        bestFor: "One head in a portrait or a group photo: click the person to change",
+        bestFor: `One head in a portrait, or a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in a group photo (version 2.0)`,
         price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run; ${PRO_FREE} free with the sign-up credits; batch: one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at a time, same price per photo (accounts that have bought credits)`,
         output: "The photo's own resolution",
       },
@@ -137,7 +144,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Where can I do a head swap online, with the hair?",
-        a: `On nanopocket.ai, in the browser: ${HEADSWAP_PRO_NAME} for photos, the head mode of ${FACE_STUDIO_NAME} for several people in one photo, and Headswap Best or Headswap Fast in ${FACESTUDIO_V_NAME} for video. All of them replace the hair and head shape, not just the face.`,
+        a: `On nanopocket.ai, in the browser: ${HEADSWAP_PRO_LATEST_NAME} for photos (one person, or up to ${HEADSWAP_PRO_MAX_PEOPLE} people in a group photo, each with a new head), the head mode of ${FACE_STUDIO_NAME}, and Headswap Best or Headswap Fast in ${FACESTUDIO_V_NAME} for video. All of them replace the hair and head shape, not just the face.`,
       },
       {
         q: "Can I try a head swap for free, and in what quality?",
@@ -145,7 +152,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Can I swap a head in a group photo?",
-        a: `Yes. ${HEADSWAP_PRO_NAME} finds everyone in the photo and you click the person to change; only that head changes. To change several faces in one render, ${FACE_STUDIO_NAME} takes up to ${FACESTUDIO_MAX_FACES} faces in one photo, each with its own reference.`,
+        a: `Yes. ${HEADSWAP_PRO_LATEST_NAME} finds everyone in the photo: click one person and only that head changes, or open the group page (/headswap-pro/group.html) and give each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person. Version 2.0 rebuilds the background behind each new head, so no trace of the old hair is left. To swap faces rather than whole heads, ${FACE_STUDIO_NAME} takes up to ${FACESTUDIO_MAX_FACES} faces in one photo, each with its own reference.`,
       },
       {
         q: "Can I put the same head into many photos at once?",
@@ -177,7 +184,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         name: HEADSWAP_PRO_NAME,
         href: "/headswap-pro",
         kind: "Foto",
-        bestFor: "Uma cabeça num retrato ou numa foto em grupo: clique na pessoa que quer mudar",
+        bestFor: `Uma cabeça num retrato, ou uma cabeça nova para cada uma de até ${HEADSWAP_PRO_MAX_PEOPLE} pessoas numa foto em grupo (versão 2.0)`,
         price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem, até ${HEADSWAP_PRO_MAX_VARIATIONS} variações por vez; ${PRO_FREE} grátis com os créditos do cadastro; em lote: uma cabeça em até ${HEADSWAP_PRO_BATCH_MAX} fotos de uma vez, mesmo preço por foto (contas que já compraram créditos)`,
         output: "A resolução original da foto",
       },
@@ -235,7 +242,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Onde fazer troca de cabeça online, com o cabelo?",
-        a: `No nanopocket.ai, no navegador: ${HEADSWAP_PRO_NAME} para fotos, o modo cabeça do ${FACE_STUDIO_NAME} para várias pessoas numa foto, e Headswap Best ou Headswap Fast no ${FACESTUDIO_V_NAME} para vídeo. Todos trocam o cabelo e o formato da cabeça, não só o rosto.`,
+        a: `No nanopocket.ai, no navegador: ${HEADSWAP_PRO_LATEST_NAME} para fotos (uma pessoa, ou até ${HEADSWAP_PRO_MAX_PEOPLE} pessoas numa foto em grupo, cada uma com uma cabeça nova), o modo cabeça do ${FACE_STUDIO_NAME}, e Headswap Best ou Headswap Fast no ${FACESTUDIO_V_NAME} para vídeo. Todos trocam o cabelo e o formato da cabeça, não só o rosto.`,
       },
       {
         q: "Dá para testar a troca de cabeça de graça, e em que qualidade?",
@@ -243,7 +250,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Dá para trocar a cabeça numa foto em grupo?",
-        a: `Sim. O ${HEADSWAP_PRO_NAME} encontra todas as pessoas da foto e você clica em quem quer mudar; só essa cabeça muda. Para mudar vários rostos de uma vez, o ${FACE_STUDIO_NAME} aceita até ${FACESTUDIO_MAX_FACES} rostos numa foto, cada um com sua referência.`,
+        a: `Sim. O ${HEADSWAP_PRO_LATEST_NAME} encontra todas as pessoas da foto: clique em uma pessoa e só essa cabeça muda, ou abra a página de grupo (/headswap-pro/group.html) e dê uma cabeça nova a cada uma de até ${HEADSWAP_PRO_MAX_PEOPLE} pessoas, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por pessoa. A versão 2.0 reconstrói o fundo atrás de cada cabeça nova, sem deixar rastro do cabelo antigo. Para trocar rostos em vez de cabeças inteiras, o ${FACE_STUDIO_NAME} aceita até ${FACESTUDIO_MAX_FACES} rostos numa foto, cada um com sua referência.`,
       },
       {
         q: "Dá para colocar a mesma cabeça em várias fotos de uma vez?",
@@ -275,7 +282,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         name: HEADSWAP_PRO_NAME,
         href: "/headswap-pro",
         kind: "Foto",
-        bestFor: "Una cabeza en un retrato o una foto de grupo: haz clic en la persona que quieres cambiar",
+        bestFor: `Una cabeza en un retrato, o una cabeza nueva para cada una de hasta ${HEADSWAP_PRO_MAX_PEOPLE} personas en una foto de grupo (versión 2.0)`,
         price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagen, hasta ${HEADSWAP_PRO_MAX_VARIATIONS} variaciones por generación; ${PRO_FREE} gratis con los créditos de registro; por lotes: una cabeza en hasta ${HEADSWAP_PRO_BATCH_MAX} fotos a la vez, mismo precio por foto (cuentas que han comprado créditos)`,
         output: "La resolución original de la foto",
       },
@@ -333,7 +340,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "¿Dónde puedo cambiar la cabeza online, pelo incluido?",
-        a: `En nanopocket.ai, desde el navegador: ${HEADSWAP_PRO_NAME} para fotos, el modo cabeza de ${FACE_STUDIO_NAME} para varias personas en una foto, y Headswap Best o Headswap Fast en ${FACESTUDIO_V_NAME} para vídeo. Todos cambian el pelo y la forma de la cabeza, no solo la cara.`,
+        a: `En nanopocket.ai, desde el navegador: ${HEADSWAP_PRO_LATEST_NAME} para fotos (una persona, o hasta ${HEADSWAP_PRO_MAX_PEOPLE} personas en una foto de grupo, cada una con una cabeza nueva), el modo cabeza de ${FACE_STUDIO_NAME}, y Headswap Best o Headswap Fast en ${FACESTUDIO_V_NAME} para vídeo. Todos cambian el pelo y la forma de la cabeza, no solo la cara.`,
       },
       {
         q: "¿Puedo probar el cambio de cabeza gratis? ¿Con qué calidad?",
@@ -341,7 +348,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "¿Puedo cambiar una cabeza en una foto de grupo?",
-        a: `Sí. ${HEADSWAP_PRO_NAME} encuentra a todas las personas de la foto y haces clic en la que quieres cambiar; solo cambia esa cabeza. Para cambiar varias caras en una sola generación, ${FACE_STUDIO_NAME} admite hasta ${FACESTUDIO_MAX_FACES} caras en una foto, cada una con su propia referencia.`,
+        a: `Sí. ${HEADSWAP_PRO_LATEST_NAME} encuentra a todas las personas de la foto: haz clic en una y solo cambia esa cabeza, o abre la página de grupo (/headswap-pro/group.html) y da una cabeza nueva a cada una de hasta ${HEADSWAP_PRO_MAX_PEOPLE} personas, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por persona. La versión 2.0 reconstruye el fondo detrás de cada cabeza nueva, sin rastro del pelo anterior. Para cambiar caras en lugar de cabezas enteras, ${FACE_STUDIO_NAME} admite hasta ${FACESTUDIO_MAX_FACES} caras en una foto, cada una con su propia referencia.`,
       },
       {
         q: "¿Puedo poner la misma cabeza en muchas fotos a la vez?",
@@ -373,7 +380,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         name: HEADSWAP_PRO_NAME,
         href: "/headswap-pro",
         kind: "Foto",
-        bestFor: "Ein Kopf im Porträt oder Gruppenfoto: Klicke auf die Person, die du ändern willst",
+        bestFor: `Ein Kopf im Porträt, oder ein neuer Kopf für jede von bis zu ${HEADSWAP_PRO_MAX_PEOPLE} Personen auf einem Gruppenfoto (Version 2.0)`,
         price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} Credits pro Bild, bis zu ${HEADSWAP_PRO_MAX_VARIATIONS} Varianten pro Durchgang; ${PRO_FREE} gratis mit den Credits zur Anmeldung; im Stapel: ein Kopf in bis zu ${HEADSWAP_PRO_BATCH_MAX} Fotos auf einmal, gleicher Preis pro Foto (Konten, die Credits gekauft haben)`,
         output: "Die Originalauflösung des Fotos",
       },
@@ -431,7 +438,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Wo kann ich online einen Kopftausch mit Haaren machen?",
-        a: `Auf nanopocket.ai, im Browser: ${HEADSWAP_PRO_NAME} für Fotos, der Kopfmodus von ${FACE_STUDIO_NAME} für mehrere Personen auf einem Foto und Headswap Best oder Headswap Fast in ${FACESTUDIO_V_NAME} für Videos. Alle ersetzen auch Haare und Kopfform, nicht nur das Gesicht.`,
+        a: `Auf nanopocket.ai, im Browser: ${HEADSWAP_PRO_LATEST_NAME} für Fotos (eine Person oder bis zu ${HEADSWAP_PRO_MAX_PEOPLE} Personen auf einem Gruppenfoto, jede mit neuem Kopf), der Kopfmodus von ${FACE_STUDIO_NAME} und Headswap Best oder Headswap Fast in ${FACESTUDIO_V_NAME} für Videos. Alle ersetzen auch Haare und Kopfform, nicht nur das Gesicht.`,
       },
       {
         q: "Kann ich einen Kopftausch kostenlos testen, und in welcher Qualität?",
@@ -439,7 +446,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "Kann ich in einem Gruppenfoto einen Kopf tauschen?",
-        a: `Ja. ${HEADSWAP_PRO_NAME} findet alle Personen auf dem Foto, und du klickst auf die Person, die du ändern willst; nur dieser Kopf ändert sich. Um mehrere Gesichter in einem Durchgang zu ändern, verarbeitet ${FACE_STUDIO_NAME} bis zu ${FACESTUDIO_MAX_FACES} Gesichter pro Foto, jedes mit eigener Referenz.`,
+        a: `Ja. ${HEADSWAP_PRO_LATEST_NAME} findet alle Personen auf dem Foto: Klicke auf eine Person, und nur dieser Kopf ändert sich, oder öffne die Gruppenseite (/headswap-pro/group.html) und gib jeder von bis zu ${HEADSWAP_PRO_MAX_PEOPLE} Personen einen neuen Kopf, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} Credits pro Person. Version 2.0 baut den Hintergrund hinter jedem neuen Kopf neu auf, sodass keine Spur der alten Haare bleibt. Um Gesichter statt ganzer Köpfe zu tauschen, verarbeitet ${FACE_STUDIO_NAME} bis zu ${FACESTUDIO_MAX_FACES} Gesichter pro Foto, jedes mit eigener Referenz.`,
       },
       {
         q: "Kann ich denselben Kopf auf einmal in viele Fotos setzen?",
@@ -471,7 +478,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         name: HEADSWAP_PRO_NAME,
         href: "/headswap-pro",
         kind: "写真",
-        bestFor: "ポートレートや集合写真の一人だけを入れ替え（対象の人をクリック）",
+        bestFor: `ポートレートの頭を1つ、または集合写真の最大${HEADSWAP_PRO_MAX_PEOPLE}人それぞれに新しい頭（バージョン2.0）`,
         price: `1枚 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} クレジット、1回で最大 ${HEADSWAP_PRO_MAX_VARIATIONS} パターン。登録時のクレジットで ${PRO_FREE} 枚無料。バッチなら同じ頭を一度に最大 ${HEADSWAP_PRO_BATCH_MAX} 枚へ、1枚あたり同じ料金（クレジット購入済みのアカウント）`,
         output: "元の写真の解像度のまま",
       },
@@ -529,7 +536,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "髪ごと頭を入れ替えられるオンラインツールは？",
-        a: `nanopocket.ai ならブラウザで使えます。写真は ${HEADSWAP_PRO_NAME}、1枚の写真で複数人を入れ替えるなら ${FACE_STUDIO_NAME} のヘッドモード、動画は ${FACESTUDIO_V_NAME} の Headswap Best か Headswap Fast。どれも顔だけでなく髪型と頭の形まで入れ替えます。`,
+        a: `nanopocket.ai ならブラウザで使えます。写真は ${HEADSWAP_PRO_LATEST_NAME}（1人でも、集合写真の最大${HEADSWAP_PRO_MAX_PEOPLE}人それぞれに新しい頭でも）、${FACE_STUDIO_NAME} のヘッドモード、動画は ${FACESTUDIO_V_NAME} の Headswap Best か Headswap Fast。どれも顔だけでなく髪型と頭の形まで入れ替えます。`,
       },
       {
         q: "無料で試せますか？品質は？",
@@ -537,7 +544,7 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
       },
       {
         q: "集合写真の中の一人だけ頭を入れ替えられますか？",
-        a: `はい。${HEADSWAP_PRO_NAME} が写真に写る全員を検出するので、入れ替えたい人をクリックするだけです。変わるのはその人の頭だけです。複数の顔を1回で変えたいときは、${FACE_STUDIO_NAME} なら1枚の写真で最大 ${FACESTUDIO_MAX_FACES} 人まで、それぞれ別の参照写真で入れ替えられます。`,
+        a: `はい。${HEADSWAP_PRO_LATEST_NAME} が写真に写る全員を検出します。1人をクリックすればその人の頭だけが変わり、グループページ（/headswap-pro/group.html）なら最大${HEADSWAP_PRO_MAX_PEOPLE}人それぞれに新しい頭を入れられます（1人あたり${HEADSWAP_PRO_CREDITS_PER_IMAGE}クレジット）。バージョン2.0は新しい頭の後ろの背景を作り直すので、元の髪の跡が残りません。頭全体ではなく顔だけを入れ替えたいときは、${FACE_STUDIO_NAME} なら1枚の写真で最大 ${FACESTUDIO_MAX_FACES} 人まで、それぞれ別の参照写真で入れ替えられます。`,
       },
       {
         q: "同じ頭をたくさんの写真にまとめて入れられますか？",

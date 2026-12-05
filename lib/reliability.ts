@@ -56,7 +56,7 @@ const MODE_LABELS: Record<string, string> = {
 };
 
 /** The mode or tool inside a service. Video FaceSwap does not record one on the hold. */
-export function modeOf(h: Pick<HoldRow, "service" | "estimate">): string {
+export function modeOf(h: Pick<HoldRow, "service" | "estimate"> & { created_at?: string }): string {
   const e = h.estimate ?? {};
   if (h.service === "facestudio") {
     const m = typeof e.mode === "string" ? e.mode : "";
@@ -71,7 +71,25 @@ export function modeOf(h: Pick<HoldRow, "service" | "estimate">): string {
     const m = typeof e.mode === "string" ? e.mode : "";
     return VIDEO_MODE_LABELS[m] ?? "Mode not recorded";
   }
+  if (h.service === "headswap-pro") return headswapModeOf(h);
   return "All modes";
+}
+
+/** Mirrors of HEADSWAP_PRO_MODELS, HEADSWAP_PRO_KINDS and HEADSWAP_PRO_ALL_V1_BEFORE_ISO in lib/headswap-pro.ts (kept here so this file stays free of app imports). */
+const HS_MODEL_LABELS: Record<string, string> = { v1: "Pro 1.0", v2: "Pro 2.0" };
+const HS_KIND_LABELS: Record<string, string> = { one: "One person", group: "Group", batch: "Batch" };
+const HS_ALL_V1_BEFORE = Date.parse("2026-12-04T08:00:00Z");
+
+/** A HeadSwap Pro swap: its model (Nano HeadSwap Pro 1.0 or 2.0) and the page it came from. Reservations made before 2.0 day all ran on 1.0;
+ *  those from 2.0 day until the pages sent the model have none recorded. */
+export function headswapModeOf(h: Pick<HoldRow, "estimate"> & { created_at?: string }): string {
+  const e = h.estimate ?? {};
+  const mv = typeof e.model_version === "string" ? e.model_version : "";
+  const model = HS_MODEL_LABELS[mv] ?? (h.created_at && Date.parse(h.created_at) < HS_ALL_V1_BEFORE ? "Pro 1.0" : "Model not recorded");
+  const k = typeof e.kind === "string" ? e.kind : "";
+  const people = typeof e.people === "number" ? e.people : 1;
+  const kind = HS_KIND_LABELS[k] ?? (people > 1 ? "Group" : "One person or batch");
+  return `${model} · ${kind}`;
 }
 
 /** Mirror of FACESTUDIO_V_MODES (kept here so this file stays free of app imports). */
@@ -168,13 +186,22 @@ const VENDOR_LABELS: Record<string, string> = { own: "Lab GPU", cloud: "RunPod" 
 const NO_VENDOR = "Vendor not recorded";
 /** A HeadSwap Pro job taken by the lab worker has a gateway id starting with this (headswap-gateway/remote_queue.py ID_MARK); RunPod's never do. */
 const LAB_JOB_MARK = "q-";
+/** Gateway ids that do not say where the swap ran (headswap-gateway/app.py): a group swap ("g-", one job per person, each on the lab or RunPod)
+ *  and a free account's swap that waited in the line ("w-", then the lab card or RunPod). */
+const HS_GROUP_MARK = "g-";
+const HS_WAIT_MARK = "w-";
+const HS_GROUP_VENDOR = "Group swap (lab or RunPod per person)";
+const HS_WAIT_VENDOR = "Free line (then lab or RunPod)";
 
 /** Who rendered: a video, as the studio says when the hold is settled; a HeadSwap Pro swap, from its gateway job id (a lab job that moved
  *  to RunPod keeps its lab id, so it counts for the lab). Older holds, and ones the sweeper freed, have no vendor. */
 export function vendorOf(h: Pick<HoldRow, "service" | "estimate" | "job_ref">): string {
   if (h.service === "headswap-pro") {
     const j = h.job_ref;
-    return typeof j === "string" && j ? (j.startsWith(LAB_JOB_MARK) ? VENDOR_LABELS.own : VENDOR_LABELS.cloud) : NO_VENDOR;
+    if (typeof j !== "string" || !j) return NO_VENDOR;
+    if (j.startsWith(HS_GROUP_MARK)) return HS_GROUP_VENDOR;
+    if (j.startsWith(HS_WAIT_MARK)) return HS_WAIT_VENDOR;
+    return j.startsWith(LAB_JOB_MARK) ? VENDOR_LABELS.own : VENDOR_LABELS.cloud;
   }
   if (h.service !== "facestudio-v") return "-";
   const v = h.estimate?.vendor;
@@ -193,7 +220,7 @@ export interface VendorSummary {
 export function summariseVendors(rows: HoldRow[], service = "facestudio-v"): VendorSummary {
   const video = rows.filter((h) => h.service === service);
   const groups: Group[] = [];
-  for (const vendor of [VENDOR_LABELS.own, VENDOR_LABELS.cloud, NO_VENDOR]) {
+  for (const vendor of [VENDOR_LABELS.own, VENDOR_LABELS.cloud, HS_WAIT_VENDOR, HS_GROUP_VENDOR, NO_VENDOR]) {
     const mine = video.filter((h) => vendorOf(h) === vendor);
     if (mine.length === 0) continue;
     const total = emptyTally();

@@ -49,7 +49,7 @@ const data: ComparisonData = {
   datePublished: "2026-05-29",
   evidence: [SKIN_TEST, { href: "/blog/diffusion-head-swap-vs-gan-face-swap", label: "Diffusion vs GAN face swap" }],
   tldr:
-    "FaceFusion is the best-known open-source face swapper: free code that runs on your own computer, with many models and settings, and paid one-click installers. NanoPocket runs in the browser with no setup, paid in prepaid credits, and also has desktop apps. The main difference is how the face is made: FaceFusion's swap models generate the inner face at a fixed small size (128 to 512 pixels, depending on the model) and keep the original hair, while NanoPocket's head swap and best video modes are diffusion models that redraw the whole head at full resolution. In our side-by-side test, Nano HeadSwap Pro kept two to four times more fine skin detail than FaceFusion's HyperSwap. Pick FaceFusion if you want free, private and fully configurable on your own GPU; pick NanoPocket for realistic skin and whole-head swaps without installing anything.",
+    "FaceFusion is the best-known open-source face swapper: free code that runs on your own computer, with many models and settings, and paid one-click installers. NanoPocket runs in the browser with no setup, paid in prepaid credits, and also has desktop apps. The main difference is how the face is made: FaceFusion's swap models generate the inner face at a fixed small size (128 to 512 pixels, depending on the model) and keep the original hair, while NanoPocket's head swap and best video modes are diffusion models that redraw the whole head at full resolution. In our side-by-side test (model 1.0, before 2.0 came out), Nano HeadSwap Pro kept two to four times more fine skin detail than FaceFusion's HyperSwap. Pick FaceFusion if you want free, private and fully configurable on your own GPU; pick NanoPocket for realistic skin and whole-head swaps without installing anything.",
   pickIf: {
     nanopocket: [
       "You want realistic skin: pores, stubble, wrinkles and freckles, not the smooth look of a small face scaled up.",
@@ -75,7 +75,7 @@ const data: ComparisonData = {
     {
       dimension: "Skin detail (same photos)",
       nanopocket:
-        "Nano HeadSwap Pro averaged 21.0, 21.0 and 23.6 on our skin-detail measure across three photo pairs, carrying the new person's stubble, wrinkles and freckles.",
+        "Nano HeadSwap Pro 1.0 averaged 21.0, 21.0 and 23.6 on our skin-detail measure across three photo pairs, carrying the new person's stubble, wrinkles and freckles.",
       competitor:
         "HyperSwap 1b 256 averaged 9.7, 5.0 and 8.4 on the same patches: smoother skin, most fine lines gone. (roop's inswapper_128 with GFPGAN: 3.9, 3.1 and 5.9.)",
       winner: "nanopocket",
@@ -143,7 +143,7 @@ const data: ComparisonData = {
   verdicts: {
     nanopocket: {
       label: "Best for realistic skin and whole-head swaps",
-      detail: `Wins when the result has to hold up at full size: in our test HeadSwap Pro kept two to four times FaceFusion's fine skin detail, and it swaps the hair and head shape too. It runs in a browser from ${NP_ENTRY_PRICE}, but it costs credits per job, videos stop at ${NP_NUM.videoMaxSeconds} seconds, and the online tools upload your files.`,
+      detail: `Wins when the result has to hold up at full size: in our test HeadSwap Pro 1.0 kept two to four times FaceFusion's fine skin detail, and it swaps the hair and head shape too. It runs in a browser from ${NP_ENTRY_PRICE}, but it costs credits per job, videos stop at ${NP_NUM.videoMaxSeconds} seconds, and the online tools upload your files.`,
     },
     competitor: {
       label: "Best free, private and configurable",

@@ -3,7 +3,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FACE_STUDIO_NAME } from "@/lib/face-studio-facts";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 
 /**
@@ -20,12 +20,14 @@ export const JOB_STATS_WINDOW_DAYS = 30;
 /** A tool with fewer jobs in the window than this is not reported: its percentages would mislead. */
 export const JOB_STATS_MIN_JOBS = 50;
 
-/** `modes` makes a row a part of its tool's row: those jobs only, and left out of the page's totals. */
-const SERVICES: ReadonlyArray<{ service: string; name: string; href: string; kind: string; modes?: readonly string[] }> = [
+/** `modes` (the job's mode) or `models` (HeadSwap Pro's model_version) makes a row a part of its tool's row: those jobs only, and left out of the page's totals. */
+const SERVICES: ReadonlyArray<{ service: string; name: string; href: string; kind: string; modes?: readonly string[]; models?: readonly string[] }> = [
   { service: "facestudio-v", name: FACESTUDIO_V_NAME, href: "/facestudio-v", kind: "Video face swap and head swap" },
   { service: "facestudio-v", name: "Headswap Best", href: "/video-head-swap", kind: "of which: video head swap", modes: ["head"] },
   { service: "facestudio-v", name: "Headswap Fast", href: "/video-head-swap", kind: "of which: video head swap, faster", modes: ["head_fast"] },
   { service: "headswap-pro", name: HEADSWAP_PRO_NAME, href: "/headswap-pro", kind: "Photo head swap" },
+  // Shown once it has JOB_STATS_MIN_JOBS jobs in the window: swaps that recorded the model, from 2026-12-04 on.
+  { service: "headswap-pro", name: HEADSWAP_PRO_LATEST_NAME, href: "/headswap-pro#pro2", kind: "of which: model 2.0", models: ["v2"] },
   { service: "facestudio", name: FACE_STUDIO_NAME, href: "/face-studio", kind: "Photo face swap" },
   { service: "imageedit", name: IMAGEEDIT_NAME, href: "/image-edit", kind: "Photo editing" },
 ];
@@ -41,6 +43,7 @@ export interface ServiceStats {
   deliveredShare: number | null;
   people: number;
   modes?: readonly string[];
+  models?: readonly string[];
   medianSeconds: number | null;
   p90Seconds: number | null;
 }
@@ -59,7 +62,7 @@ interface HoldRow {
   user_id: string;
   created_at: string;
   settled_at: string | null;
-  estimate: { mode?: unknown } | null;
+  estimate: { mode?: unknown; model_version?: unknown } | null;
 }
 
 function percentile(sorted: number[], p: number): number | null {
@@ -95,7 +98,10 @@ export async function getJobStats(): Promise<JobStats> {
   const kept = rows.filter((r) => !excluded.has(r.user_id));
   const services = SERVICES.map((s) => {
     const mine = kept.filter(
-      (r) => r.service === s.service && (!s.modes || (typeof r.estimate?.mode === "string" && s.modes.includes(r.estimate.mode)))
+      (r) =>
+        r.service === s.service &&
+        (!s.modes || (typeof r.estimate?.mode === "string" && s.modes.includes(r.estimate.mode))) &&
+        (!s.models || (typeof r.estimate?.model_version === "string" && s.models.includes(r.estimate.model_version)))
     );
     const delivered = mine.filter((r) => r.status === "captured");
     const ended = mine.filter((r) => r.status !== "open");
@@ -119,7 +125,7 @@ export async function getJobStats(): Promise<JobStats> {
     from: from.toISOString(),
     to: to.toISOString(),
     services,
-    totalDelivered: services.filter((s) => !s.modes).reduce((sum, s) => sum + s.delivered, 0),
+    totalDelivered: services.filter((s) => !s.modes && !s.models).reduce((sum, s) => sum + s.delivered, 0),
     totalPeople: new Set(kept.filter((r) => services.some((s) => s.service === r.service)).map((r) => r.user_id)).size,
   };
 }

@@ -549,7 +549,7 @@ $("go").onclick = async () => {
   G.job = "reserving"; G.casts = casts; update(); progress("Reserving your credits…", 0, null);
   let hold = null;
   try {
-    hold = await site("/api/headswap/hold", { variations: G.n, people: casts.length });
+    hold = await site("/api/headswap/hold", { variations: G.n, people: casts.length, model: G.model, kind: "group" });
     G.hold = hold.hold_id; showCredits(hold.available);
     const fd = new FormData(); fd.append("photo_id", G.photo.id); fd.append("model", G.model); fd.append("variations", G.n); fd.append("casts", JSON.stringify(casts));
     const r = await apiRetry("/api/group-swap", { method: "POST", body: fd, headers: { "X-HS-Ticket": hold.ticket } });

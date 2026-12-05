@@ -10,7 +10,7 @@
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_SWAP_CREDITS, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 
 export interface ZhGuide {
   /** Same as the English guide's slug, so the pair is easy to map. */
@@ -402,7 +402,7 @@ export const ZH_GUIDES: ZhGuide[] = [
 
 ## 只想换一个人的头?
 
-如果你想把合照里某一个人的整个头(脸、发型、头型)换掉,而身体、姿势和其他人都不变,用 [Nano HeadSwap Pro](/zh-CN/headswap-pro)。在合照里点选那个人就行,侧脸、仰拍等大角度也能换,每张 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分,一次最多出 4 个结果。买过积分的账号还可以用[批量模式](/headswap-pro/batch.html),把同一个头依次换进最多 ${HEADSWAP_PRO_BATCH_MAX} 张照片,每张同样 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分。
+如果你想把合照里某一个人的整个头(脸、发型、头型)换掉,而身体、姿势和其他人都不变,用 [Nano HeadSwap Pro](/zh-CN/headswap-pro)。在合照里点选那个人就行,侧脸、仰拍等大角度也能换,每张 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分,一次最多出 4 个结果。自 2026 年 12 月 4 日起默认使用 2.0 模型:新头更像本人,皮肤贴合照片本身的光线和色调,合影里会重建头后的背景、不留旧发型的痕迹;工具里仍可选 1.0,价格相同。想一次换好几个人,用[合影页面](/headswap-pro/group.html),一张照片最多 ${HEADSWAP_PRO_MAX_PEOPLE} 人,每人每次 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分。买过积分的账号还可以用[批量模式](/headswap-pro/batch.html),把同一个头依次换进最多 ${HEADSWAP_PRO_BATCH_MAX} 张照片,每张同样 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分。
 
 ## 让结果更自然的小技巧
 

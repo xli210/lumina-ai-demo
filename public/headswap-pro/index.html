@@ -810,7 +810,7 @@ $("go").onclick = async () => {
   showProgress("Reserving your credits…", 0);
   let hold = null;
   try {
-    hold = await site("/api/headswap/hold", { variations: S.n });
+    hold = await site("/api/headswap/hold", { variations: S.n, model: S.model, kind: "one" });
     S.hold = hold.hold_id; showCredits(hold.available);
     showProgress("Starting…", 0);
     const fd = new FormData();

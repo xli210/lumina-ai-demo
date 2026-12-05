@@ -10,7 +10,15 @@ import {
   FREE_VIDEO_HEAD_SWAP_SECONDS,
   PHOTO_FACE_SWAP_MAX_SIZE,
 } from "@/lib/free-tier";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_2_LAUNCH_DATE,
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_LATEST_NAME,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+} from "@/lib/headswap-pro";
 
 /**
  * Three how-to guides for head swap, written 2026-11-28 when /head-swap had become ChatGPT's second landing page
@@ -22,6 +30,9 @@ import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MA
  *  - HeadSwap Pro (find people, click one, rebuilt in the pose, up to 4 variations, full size, about 40 s for a
  *    portrait, JPG/PNG/WebP up to 25 MB, upload kept 3 h, result downloadable 24 h, watermark until the first
  *    purchase): app/headswap-pro/copy.ts and lib/headswap-pro.ts;
+ *  - model 2.0, the default since 2026-12-04 (truer likeness, background rebuilt behind the old hair in group
+ *    photos, skin in the photo's own light, pose kept at steep angles; 1.0 still selectable) and the group page
+ *    (up to HEADSWAP_PRO_MAX_PEOPLE people, credits per person per take): lib/headswap-pro.ts, updated 2026-12-04;
  *  - video head swap (Best and Fast credits for 5 s and 10 s, times per 100 frames, 12 s / 3 s, 30 fps counting,
  *    queue, no cancel after Create, refund on failure, moving watermark until a top-up): app/video-head-swap/page.tsx
  *    and FACESTUDIO_V_FAQ; the 5 s and 10 s prices are copied from there, so change them together;
@@ -50,8 +61,9 @@ export const HEAD_SWAP_GUIDE_POSTS: BlogPost[] = [
     slug: "how-to-head-swap-a-photo-online",
     title: "How to Swap a Whole Head, Hair Included, in a Photo Online",
     description:
-      "A step-by-step guide to an AI head swap in a photo: what to upload, how to pick one person in a group shot, what makes it look natural, and what it costs in credits.",
+      "A step-by-step guide to an AI head swap in a photo: what to upload, how to pick one person or several in a group shot, what makes it look natural, and what it costs in credits.",
     date: DATE,
+    updated: HEADSWAP_PRO_2_LAUNCH_DATE,
     keywords: [
       "head swap photo",
       "how to head swap",
@@ -71,6 +83,8 @@ export const HEAD_SWAP_GUIDE_POSTS: BlogPost[] = [
 
 Upload the photo you want to change and a clear, front-facing photo of the new head to [${HEADSWAP_PRO_NAME}](/headswap-pro), click the person to change, and press Swap. The new head arrives with its face, its hair and its head shape, redrawn in the pose and light of the original. The body, the clothes, the background and everyone else stay exactly as they were. A portrait takes about 40 seconds, and the result keeps your photo's resolution.
 
+Since 4 December 2026 the tool runs ${HEADSWAP_PRO_LATEST_NAME} by default. It keeps a truer likeness of the new head, renders the skin in the photo's own light and colour, keeps the original pose at steep angles, and in group photos rebuilds the background behind the head so no trace of the old hair is left. Model 1.0 can still be chosen in the tool, at the same price.
+
 That is the difference from a face swap, which changes only the inner face and keeps the original hair. If you are not sure which one you need, see [head swap vs face swap](/blog/head-swap-vs-face-swap-which-to-use).
 
 ## What you need
@@ -83,7 +97,7 @@ That is the difference from a face swap, which changes only the inner face and k
 ## Step by step
 
 1. Open [${HEADSWAP_PRO_NAME}](/headswap-pro) and upload the scene photo. People are found automatically.
-2. In a group photo, click the person you want to recast. Only that head changes.
+2. In a group photo, click the person you want to recast. Only that head changes. To recast several people at once, use the [group page](/headswap-pro/group.html) described below.
 3. Upload the new head.
 4. Choose 1 to ${HEADSWAP_PRO_MAX_VARIATIONS} variations and press Swap. Each variation is ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits, and the button shows the total before you press it.
 5. Drag the slider to compare before and after, and download the take you like.
@@ -99,11 +113,14 @@ Your uploaded photo is kept for up to 3 hours, so you can try several heads on i
 
 ## Several people in one photo
 
-${HEADSWAP_PRO_NAME} changes one person per swap. To change several people in one render, [${FACE_STUDIO_NAME}](/face-studio) takes up to ${FACESTUDIO_MAX_FACES} faces in one photo, each with its own reference, and has a whole-head mode at ${HEAD_SWAP_CREDITS} credits per head. Its output keeps the source resolution up to ${PHOTO_FACE_SWAP_MAX_SIZE} once an account has bought credits; before that, its photos come out at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side with a small corner mark.
+The [group page](/headswap-pro/group.html) of ${HEADSWAP_PRO_NAME} gives up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one photo a new head each, every one from its own reference, at ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person per take. You can also click just one person there. The people you leave alone stay exactly as they were.
+
+For an inner-face swap instead, [${FACE_STUDIO_NAME}](/face-studio) takes up to ${FACESTUDIO_MAX_FACES} faces in one photo, each with its own reference, and has a whole-head mode at ${HEAD_SWAP_CREDITS} credits per head. Its output keeps the source resolution up to ${PHOTO_FACE_SWAP_MAX_SIZE} once an account has bought credits; before that, its photos come out at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side with a small corner mark.
 
 ## What it costs
 
-- ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image. The ${SIGNUP_GRANT_CREDITS} free sign-up credits cover ${PRO_FREE} head swaps.
+- ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, the same for model 2.0 and 1.0. The ${SIGNUP_GRANT_CREDITS} free sign-up credits cover ${PRO_FREE} head swaps.
+- A group swap: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person per take, so three people in one take is ${HEADSWAP_PRO_CREDITS_PER_IMAGE * 3} credits.
 - The same head in many photos: once an account has bought credits, [Batch](/headswap-pro/batch.html) puts it into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a row, at the same ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per photo.
 - A swap that fails costs nothing.
 - Results from an account that has never bought credits carry a small NanoPocket.ai watermark. Buy credits once and later results are clean, whatever your balance.
@@ -194,6 +211,7 @@ The studio asks you to confirm this before every video. Do not publish a swap of
   },
   {
     slug: "head-swap-vs-face-swap-which-to-use",
+    updated: HEADSWAP_PRO_2_LAUNCH_DATE,
     title: "Head Swap vs Face Swap: Which One Should You Use?",
     description:
       "A face swap changes the face and keeps the hair; a head swap changes the face, hair and head shape. How to choose between them for photos and video, with the limits and credits of each.",
@@ -242,7 +260,7 @@ Choose a head swap when the hair or the outline of the head matters, or when the
 - **The hair is part of the look:** a different hairstyle, colour or length.
 - **The head shapes differ a lot.** A face swap can look like a mask when a new face sits inside the wrong outline; a head swap redraws the outline too.
 - **You want the whole person to look like the photo,** not just the inner face.
-- **One person in a group photo.** ${HEADSWAP_PRO_NAME} finds everyone in the picture and changes only the person you click.
+- **One person, or several, in a group photo.** ${HEADSWAP_PRO_NAME} finds everyone in the picture and changes only the person you click, or up to ${HEADSWAP_PRO_MAX_PEOPLE} people at once on its [group page](/headswap-pro/group.html).
 
 ## Why a head swap can change the hair
 

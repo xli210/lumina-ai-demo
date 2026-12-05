@@ -1,4 +1,11 @@
-import { HEADSWAP_PRO_BATCH_MAX as BATCH, HEADSWAP_PRO_CREDITS_PER_IMAGE as CREDITS, HEADSWAP_PRO_MAX_VARIATIONS as MAX, HEADSWAP_PRO_NAME as NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_BATCH_MAX as BATCH,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE as CREDITS,
+  HEADSWAP_PRO_LATEST_NAME as LATEST,
+  HEADSWAP_PRO_MAX_PEOPLE as PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS as MAX,
+  HEADSWAP_PRO_NAME as NAME,
+} from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { fillCopy } from "@/lib/i18n/page-copy";
 import de from "@/messages/pages/de.json";
@@ -453,13 +460,63 @@ const ja: HsCopy = {
 const fromFile = (copy: unknown) =>
   fillCopy(copy as HsCopy, { name: NAME, credits: CREDITS, max: MAX, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS, batch: BATCH });
 
+/**
+ * Model 2.0 (default since 2026-12-04, lib/headswap-pro.ts): the page title names it and a question right after the
+ * price says what changed and that a group swap takes up to PEOPLE people. Same facts as HEADSWAP_PRO_2_SUMMARY_EN
+ * and HEADSWAP_PRO_GROUP_EN; the 1.0-vs-2.0 photos are the Director's Cut section (cut-copy.ts).
+ */
+const PRO2_FAQ: Record<HsLocale, { q: string; a: string }> = {
+  en: {
+    q: `What is new in ${LATEST}?`,
+    a: `2.0 is the default model since 4 December 2026. It keeps a truer likeness of the new head, renders the skin in the photo's own light and colour, keeps the original pose at steep angles, and in group photos rebuilds the background behind the head so no trace of the old hair is left. 1.0 can still be chosen in the tool, at the same price. On the group page you can give up to ${PEOPLE} people in one photo a new head each, at ${CREDITS} credits per person per take.`,
+  },
+  "zh-CN": {
+    q: `${LATEST} 有什么新变化?`,
+    a: `自 2026 年 12 月 4 日起,2.0 是默认模型。新头更像本人,皮肤按照片本身的光线和色调生成,大角度下也保持原来的姿势;合影里会重建头后的背景,不留旧发型的痕迹。工具里仍可选择 1.0,价格相同。在合影页面,一张照片最多可给 ${PEOPLE} 个人各换一个新头,每人每次 ${CREDITS} credits。`,
+  },
+  ja: {
+    q: `${LATEST} の新しい点は?`,
+    a: `2026年12月4日から2.0が標準モデルです。新しい頭の本人らしさがより忠実になり、肌は写真そのものの光と色で描かれ、大きな角度でも元のポーズを保ちます。集合写真では頭の後ろの背景を作り直すので、元の髪の跡が残りません。ツールでは同じ料金で1.0も選べます。グループページでは1枚の写真の最大${PEOPLE}人にそれぞれ新しい頭を付けられ、1人1回${CREDITS}クレジットです。`,
+  },
+  ko: {
+    q: `${LATEST}에서 새로워진 점은?`,
+    a: `2026년 12월 4일부터 2.0이 기본 모델입니다. 새 머리의 닮은 정도가 더 정확해지고, 피부는 사진 자체의 빛과 색으로 표현되며, 큰 각도에서도 원래 자세를 유지합니다. 단체 사진에서는 머리 뒤 배경을 다시 만들어 예전 머리카락의 흔적이 남지 않습니다. 도구에서 같은 가격으로 1.0도 선택할 수 있습니다. 그룹 페이지에서는 한 사진 속 최대 ${PEOPLE}명에게 각각 새 머리를 줄 수 있으며, 1인 1회당 ${CREDITS} 크레딧입니다.`,
+  },
+  es: {
+    q: `¿Qué hay de nuevo en ${LATEST}?`,
+    a: `Desde el 4 de diciembre de 2026, 2.0 es el modelo predeterminado. Conserva con más fidelidad el parecido de la nueva cabeza, reproduce la piel con la luz y el color de la propia foto, mantiene la pose original en ángulos pronunciados y, en fotos de grupo, reconstruye el fondo detrás de la cabeza para que no quede rastro del pelo anterior. En la herramienta aún puedes elegir 1.0, al mismo precio. En la página de grupo puedes dar una cabeza nueva a cada una de hasta ${PEOPLE} personas en una foto, a ${CREDITS} créditos por persona y toma.`,
+  },
+  "pt-BR": {
+    q: `O que há de novo no ${LATEST}?`,
+    a: `Desde 4 de dezembro de 2026, o 2.0 é o modelo padrão. Ele mantém com mais fidelidade a semelhança da nova cabeça, reproduz a pele com a luz e a cor da própria foto, mantém a pose original em ângulos acentuados e, em fotos de grupo, reconstrói o fundo atrás da cabeça para não sobrar rastro do cabelo antigo. Na ferramenta ainda dá para escolher o 1.0, pelo mesmo preço. Na página de grupo você pode dar uma cabeça nova a cada uma de até ${PEOPLE} pessoas numa foto, a ${CREDITS} créditos por pessoa por tentativa.`,
+  },
+  de: {
+    q: `Was ist neu in ${LATEST}?`,
+    a: `Seit dem 4. Dezember 2026 ist 2.0 das Standardmodell. Es trifft die Ähnlichkeit des neuen Kopfes genauer, gibt die Haut im Licht und in den Farben des Fotos selbst wieder, behält die ursprüngliche Pose auch bei steilen Winkeln bei und baut in Gruppenfotos den Hintergrund hinter dem Kopf neu auf, sodass keine Spur der alten Haare bleibt. Im Tool lässt sich 1.0 zum selben Preis weiterhin wählen. Auf der Gruppenseite bekommen bis zu ${PEOPLE} Personen in einem Foto je einen neuen Kopf, für ${CREDITS} Credits pro Person und Durchgang.`,
+  },
+  fr: {
+    q: `Quoi de neuf dans ${LATEST} ?`,
+    a: `Depuis le 4 décembre 2026, 2.0 est le modèle par défaut. Il restitue plus fidèlement la ressemblance de la nouvelle tête, rend la peau dans la lumière et les couleurs de la photo elle-même, garde la pose d'origine sous des angles prononcés et, dans les photos de groupe, reconstruit l'arrière-plan derrière la tête pour qu'il ne reste aucune trace des anciens cheveux. Dans l'outil, 1.0 reste disponible au même prix. Sur la page de groupe, jusqu'à ${PEOPLE} personnes d'une même photo peuvent recevoir chacune une nouvelle tête, à ${CREDITS} crédits par personne et par essai.`,
+  },
+};
+
+/** Names 2.0 in the title and puts the 2.0 question right after the first (price) question, or first where there is none. */
+const withPro2 = (locale: HsLocale, c: HsCopy): HsCopy => {
+  const at = locale === "en" || locale === "zh-CN" || locale === "ja" ? 1 : 0;
+  return {
+    ...c,
+    metaTitle: c.metaTitle.includes(LATEST) ? c.metaTitle : c.metaTitle.replace(NAME, LATEST),
+    faq: [...c.faq.slice(0, at), PRO2_FAQ[locale], ...c.faq.slice(at)],
+  };
+};
+
 export const HS_COPY: Record<HsLocale, HsCopy> = {
-  en,
-  "zh-CN": zhCN,
-  ja,
-  ko: fromFile(ko.headswap),
-  es: fromFile(es.headswap),
-  "pt-BR": fromFile(ptBR.headswap),
-  de: fromFile(de.headswap),
-  fr: fromFile(fr.headswap),
+  en: withPro2("en", en),
+  "zh-CN": withPro2("zh-CN", zhCN),
+  ja: withPro2("ja", ja),
+  ko: withPro2("ko", fromFile(ko.headswap)),
+  es: withPro2("es", fromFile(es.headswap)),
+  "pt-BR": withPro2("pt-BR", fromFile(ptBR.headswap)),
+  de: withPro2("de", fromFile(de.headswap)),
+  fr: withPro2("fr", fromFile(fr.headswap)),
 };

@@ -78,7 +78,7 @@ const data: ComparisonData = {
     {
       dimension: "Skin detail, photo head swap",
       nanopocket:
-        "Nano HeadSwap Pro kept 21.0 on our skin-detail measure for the same cheek and forehead patches (the photo before the swap: 30.6), with the new person's stubble drawn hair by hair.",
+        "Nano HeadSwap Pro 1.0 kept 21.0 on our skin-detail measure for the same cheek and forehead patches (the photo before the swap: 30.6), with the new person's stubble drawn hair by hair.",
       competitor:
         "The free, no-sign-up head swap returned a 640×344 image for a 2816-pixel input and scored 1.3 at the same size. Paid plans give larger outputs; we did not test them.",
       winner: "nanopocket",
@@ -176,7 +176,7 @@ const data: ComparisonData = {
   faqs: [
     {
       q: "Which keeps more realistic skin, NanoPocket or Magic Hour?",
-      a: "In our test on the same photos and clips (published with every input and output at full size), Nano HeadSwap Pro and Neo kept pores, stubble and wrinkles, while Magic Hour's free, no-sign-up tools returned 640-pixel results that look soft at the same size. We tested Magic Hour's free tier only, because that is what most people try first; its paid plans give 1024 px to 4K and may look different. We make NanoPocket, so check the full-size files on the test page yourself.",
+      a: "In our test on the same photos and clips (published with every input and output at full size), Nano HeadSwap Pro 1.0 and Neo kept pores, stubble and wrinkles, while Magic Hour's free, no-sign-up tools returned 640-pixel results that look soft at the same size. We tested Magic Hour's free tier only, because that is what most people try first; its paid plans give 1024 px to 4K and may look different. We make NanoPocket, so check the full-size files on the test page yourself.",
     },
     {
       q: "Is Magic Hour's head swap free?",

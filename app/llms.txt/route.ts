@@ -29,7 +29,13 @@ import {
   FACESTUDIO_V_VERSION,
   FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
 import { SIGNED_APPS_PHRASE } from "@/lib/download-hashes";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_2_SUMMARY_EN,
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_GROUP_EN,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+} from "@/lib/headswap-pro";
 import { FREE_TIER } from "@/lib/free-tier";
 import { HEAD_SWAP_COPY } from "@/lib/head-swap-copy";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
@@ -40,7 +46,7 @@ const TRANSLATED_PAGE_NAMES: Record<string, string> = {
   "/facestudio-v": FACESTUDIO_V_NAME,
   "/face-studio": "Nano FaceStudio Online",
   "/image-edit": IMAGE_EDIT_NAME,
-  "/headswap-pro": "Nano HeadSwap Pro",
+  "/headswap-pro": "Nano HeadSwap Pro 2.0",
   "/apps/nano-facestudio-pro": "Nano FaceStudio Pro (desktop app)",
   "/apps/nano-faceswap": "Nano FaceSwap (free desktop app)",
   "/apps/nano-facialedit": "Nano FacialEdit (free desktop app)",
@@ -109,8 +115,8 @@ function buildLlmsTxt(): string {
     ),
     bullet(
       "/headswap-pro",
-      "Nano HeadSwap Pro: swap the whole head in a portrait or group photo (live)",
-      `Hosted head swap for photos. Upload a photo and a new head: face, hair and head shape come from the new head, and the body, pose, scene and everyone else stay as they were. In a group photo, click the person to swap. Up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run, a portrait takes about 40 seconds, results keep the photo's resolution. ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per delivered image, a failed swap costs nothing, the ${SIGNUP_GRANT_CREDITS} free sign-up credits cover ${Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE)} images, results from an account that has never bought credits carry a NanoPocket.ai watermark. Batch (/headswap-pro/batch.html) puts one new head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a row at the same credits per photo, for accounts that have bought credits at least once.`,
+      "Nano HeadSwap Pro 2.0: swap the whole head in a portrait, or give several people in a group photo new heads (live)",
+      `Hosted head swap for photos. Upload a photo and a new head: face, hair and head shape come from the new head, and the body, pose, scene and everyone else stay as they were. ${HEADSWAP_PRO_2_SUMMARY_EN} In a group photo, click the person to swap. ${HEADSWAP_PRO_GROUP_EN} Up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run, a portrait takes about 40 seconds, results keep the photo's resolution. ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per delivered image, a failed swap costs nothing, the ${SIGNUP_GRANT_CREDITS} free sign-up credits cover ${Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE)} images, results from an account that has never bought credits carry a NanoPocket.ai watermark. Batch (/headswap-pro/batch.html) puts one new head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a row at the same credits per photo, for accounts that have bought credits at least once.`,
     ),
     bullet(
       "/image-edit",

@@ -745,7 +745,7 @@ async function runOne(it, k, total) {
   progress(k, total, "Reserving credits…", base);
   let hold = null;
   try {
-    hold = await site("/api/headswap/hold", { variations: 1 });
+    hold = await site("/api/headswap/hold", { variations: 1, model: "v2", kind: "batch" });
     S.hold = hold.hold_id; showCredits(hold.available);
     const fd = new FormData();
     fd.append("photo_id", it.photo.id); fd.append("face", it.face); fd.append("variations", 1); fd.append("head_key", S.headKey); fd.append("model", "v2");

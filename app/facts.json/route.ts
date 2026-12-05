@@ -14,7 +14,16 @@ import {
 } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES, FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, FREE_TOPUP_CREDITS, memberFaceSwapPriceOn } from "@/lib/facestudio";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_MIN_CREDITS, FACESTUDIO_V_MODES, FACESTUDIO_V_PRICE_LINE } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_NAME, HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_2_LAUNCH_DATE,
+  HEADSWAP_PRO_2_SUMMARY_EN,
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+  HEADSWAP_PRO_VERSION,
+} from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
@@ -164,8 +173,20 @@ function buildFacts() {
         head_swap_guide: `${BASE}/head-swap`,
         does: "Swaps a whole head (face, hair and head shape) in a photo, rebuilt in the pose of the head it replaces.",
         model_type: "diffusion",
+        model_version: HEADSWAP_PRO_VERSION,
+        model_version_since: HEADSWAP_PRO_2_LAUNCH_DATE,
+        models_available: ["2.0 (default)", "1.0"],
+        whats_new_in_2_0: HEADSWAP_PRO_2_SUMMARY_EN,
+        compare_1_0_vs_2_0: `${BASE}/headswap-pro#pro2`,
         price_credits_per_image: HEADSWAP_PRO_CREDITS_PER_IMAGE,
         max_variations_per_job: HEADSWAP_PRO_MAX_VARIATIONS,
+        group: {
+          url: `${BASE}/headswap-pro/group.html`,
+          does: "A new head for each chosen person in one group photo.",
+          max_people: HEADSWAP_PRO_MAX_PEOPLE,
+          price_credits: "per person per take",
+          price_credits_per_person: HEADSWAP_PRO_CREDITS_PER_IMAGE,
+        },
         batch: {
           url: `${BASE}/headswap-pro/batch.html`,
           does: "One new head into many photos, one photo after another.",

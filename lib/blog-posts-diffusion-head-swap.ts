@@ -1,7 +1,14 @@
 import type { BlogPost } from "@/lib/blog-posts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_2_LAUNCH_DATE,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_LATEST_NAME,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+} from "@/lib/headswap-pro";
 import { FACESTUDIO_V_MEASURED, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 
 /**
@@ -12,7 +19,8 @@ import { FACESTUDIO_V_MEASURED, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
  *  - the GAN baseline (inswapper_128, 128 x 128, inner face) and Face Studio's diffusion identity stack:
  *    /docs/face-swap-pipeline;
  *  - HeadSwap Pro (whole head, pick one person, rebuilt in the pose, variations, full size, about 40 s,
- *    price): app/headswap-pro/copy.ts and lib/headswap-pro.ts;
+ *    price): app/headswap-pro/copy.ts and lib/headswap-pro.ts; model 2.0 and the group page (up to
+ *    HEADSWAP_PRO_MAX_PEOPLE people) added 2026-12-04 from lib/headswap-pro.ts;
  *  - the video studio (diffusion face enhancement on every result, Headswap Best and Fast, 12 s, the 74-clip
  *    figures, which were measured on the 1.1.0 release): public/facestudio-v/index.html and lib/facestudio-v.ts.
  *
@@ -30,6 +38,7 @@ export const DIFFUSION_HEAD_SWAP_POSTS: BlogPost[] = [
     description:
       "Most face swap tools still run a 128-pixel GAN that only replaces the inner face. Here is what a diffusion model changes for whole-head swaps in photos and video, what it costs, and where it still fails.",
     date: DATE,
+    updated: HEADSWAP_PRO_2_LAUNCH_DATE,
     keywords: [
       "diffusion head swap",
       "diffusion face swap vs gan",
@@ -78,19 +87,20 @@ For head swap, the two compare like this:
 | What changes | The inner face | Face, hair and head shape |
 | Resolution | Swapped at 128 × 128, then scaled up | The result keeps your photo's resolution |
 | Head turned, tilted or seen from below | Often smears or fails | The new head is rebuilt in the pose of the head it replaces |
-| Group photos | Depends on the tool | You click the one person to change; everyone else stays as they are |
+| Group photos | Depends on the tool | Click one person, or give up to ${HEADSWAP_PRO_MAX_PEOPLE} people new heads at once; everyone else stays as they are |
 | Speed and cost | Fractions of a second, very cheap | About 40 seconds for a portrait; more GPU time per image |
 
 The price of that is real: diffusion runs many steps per image on a large GPU, so it is slower and costs more to run than a GAN. We think it is worth it for head swap, and we say so on the price: each job's cost is shown before it starts.
 
-## In photos: ${HEADSWAP_PRO_NAME}
+## In photos: ${HEADSWAP_PRO_LATEST_NAME}
 
 - **The whole head**: face, hair and head shape all come from the new head, not just the face.
-- **One person in a crowd**: people are found automatically; click the one to recast.
+- **Model 2.0, the default since 4 December 2026**: a truer likeness of the new head, skin rendered in the photo's own light and colour, the original pose kept at steep angles, and in group photos the background behind the head rebuilt so no trace of the old hair is left. Model 1.0 can still be chosen.
+- **One person in a crowd, or several**: people are found automatically; click the one to recast, or on the [group page](/headswap-pro/group.html) give up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head each.
 - **Any angle**: the new head is rebuilt in the pose of the head it replaces, turned to the side, tilted back, even seen from below.
 - **Several takes**: up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations in one go, so you can pick the best.
 - **Full size**: drop in a big image, get a big image back. Photos up to 25 MB.
-- **Price**: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, and a swap that fails costs nothing.
+- **Price**: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image (per person in a group swap), the same for 2.0 and 1.0, and a swap that fails costs nothing.
 
 [Nano FaceStudio Online](/face-studio) also offers a head swap mode (${HEAD_SWAP_CREDITS} credits per face), on a diffusion identity stack whose components and failure modes are documented in our [face swap pipeline reference](/docs/face-swap-pipeline).
 

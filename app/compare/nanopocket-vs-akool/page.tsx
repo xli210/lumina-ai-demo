@@ -149,7 +149,7 @@ const data: ComparisonData = {
   faqs: [
     {
       q: "Is NanoPocket better quality than Akool?",
-      a: "We don't know yet, and we won't claim it: we have not run Akool on our test inputs. What we have published is a side-by-side skin test of Nano HeadSwap Pro and Neo against FaceFusion, roop and Magic Hour's free tools, with every input and output at full size. If you are choosing between the two, try the same short clip on both free tiers.",
+      a: "We don't know yet, and we won't claim it: we have not run Akool on our test inputs. What we have published is a side-by-side skin test of Nano HeadSwap Pro (model 1.0) and Neo against FaceFusion, roop and Magic Hour's free tools, with every input and output at full size. If you are choosing between the two, try the same short clip on both free tiers.",
     },
     {
       q: "Is Akool free?",

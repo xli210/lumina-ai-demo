@@ -72,7 +72,7 @@ interface Tool {
 const TOOLS: Tool[] = [
   {
     rank: 1,
-    name: "NanoPocket (Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online)",
+    name: "NanoPocket (Nano FaceStudio Online, Nano HeadSwap Pro 2.0, Video FaceSwap 2.5 Online)",
     url: "https://nanopocket.ai/face-studio",
     tagline:
       "Best for in-browser face, head and video swaps, with diffusion models for head swap and video — and the only option here that also offers fully-local desktop editions.",
@@ -87,7 +87,7 @@ const TOOLS: Tool[] = [
     strengths: [
       `In-browser tools — no install, no GPU on the user's device, no subscription; new accounts start with free credits, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day`,
       "GAN and diffusion models — better fidelity than GAN baselines used by most cloud face-swap services",
-      "Four single-purpose online tools: photo face swap (up to six faces), photo head swap (Nano HeadSwap Pro, face and hair), video face and head swap, and text-based photo editing",
+      "Four single-purpose online tools: photo face swap (up to six faces), photo head swap (Nano HeadSwap Pro 2.0, face and hair, up to six people in a group photo), video face and head swap, and text-based photo editing",
       "Free Windows app Nano FaceSwap: unlimited photo and video face swaps, no watermark, up to 4K, on the user's own NVIDIA GPU",
       "Optional desktop editions for users who want zero-cloud processing on their own GPU",
       "Auditable trust posture: /verify, /privacy, /security, /.well-known/security.txt",

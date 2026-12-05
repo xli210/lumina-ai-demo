@@ -99,7 +99,7 @@ const en: SkinTestCopy = {
     </>
   ),
   tools: {
-    headswap_pro: { name: "Nano HeadSwap Pro", detail: "Ours. Diffusion head swap, 1 variation, default settings." },
+    headswap_pro: { name: "Nano HeadSwap Pro 1.0", detail: "Ours. Diffusion head swap, model 1.0 (tested before 2.0 came out on 2026-12-04; 2.0 is not measured here), 1 variation, default settings." },
     facefusion_hyperswap1b: {
       name: "FaceFusion 3.3.2, HyperSwap 1b 256",
       detail: "Open source. Community Hugging Face Space V0pr0S/FaceFusion-Face-Swap-Hyperswap, its recommended model, no face enhancer.",
@@ -232,7 +232,7 @@ const ptBR: SkinTestCopy = {
     </>
   ),
   tools: {
-    headswap_pro: { name: "Nano HeadSwap Pro", detail: "Nosso. Troca de cabeça por difusão, 1 variação, ajustes padrão." },
+    headswap_pro: { name: "Nano HeadSwap Pro 1.0", detail: "Nosso. Troca de cabeça por difusão, modelo 1.0 (testado antes do lançamento do 2.0 em 2026-12-04; o 2.0 não foi medido aqui), 1 variação, ajustes padrão." },
     facefusion_hyperswap1b: {
       name: "FaceFusion 3.3.2, HyperSwap 1b 256",
       detail: "Código aberto. Space comunitário do Hugging Face V0pr0S/FaceFusion-Face-Swap-Hyperswap, com o modelo que ele recomenda, sem melhorador de rosto.",

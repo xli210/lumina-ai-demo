@@ -9,7 +9,14 @@ import {
   FREE_VIDEO_HEAD_SWAP_SECONDS,
   PHOTO_FACE_SWAP_MAX_SIZE,
 } from "@/lib/free-tier";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_LATEST_NAME,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+} from "@/lib/headswap-pro";
 
 /**
  * Brazilian Portuguese versions of the three head swap guides (lib/blog-posts-head-swap-guides.ts), at
@@ -67,6 +74,8 @@ export const PT_GUIDES: PtGuide[] = [
 
 Envie ao [${HEADSWAP_PRO_NAME}](/pt-BR/headswap-pro) a foto que você quer mudar e uma foto nítida e de frente da nova cabeça, clique na pessoa que quer trocar e aperte **Trocar cabeça**. A nova cabeça vem com o rosto, o cabelo e o formato da cabeça e é redesenhada na pose e na iluminação da foto original. O corpo, a roupa, o fundo e todas as outras pessoas continuam exatamente como estavam. Um retrato leva cerca de 40 segundos, e o resultado mantém a resolução da sua foto.
 
+Desde 4 de dezembro de 2026 a ferramenta usa o ${HEADSWAP_PRO_LATEST_NAME} por padrão. Ele mantém com mais fidelidade a semelhança da nova cabeça, reproduz a pele com a luz e a cor da própria foto, mantém a pose original em ângulos acentuados e, em fotos de grupo, reconstrói o fundo atrás da cabeça para não sobrar rastro do cabelo antigo. O modelo 1.0 ainda pode ser escolhido na ferramenta, pelo mesmo preço.
+
 É isso que a diferencia da troca de rosto, que muda só o rosto e mantém o cabelo original. Se não tiver certeza de qual você precisa, veja [troca de cabeça ou troca de rosto](/pt-BR/guides/head-swap-vs-face-swap-which-to-use).
 
 ## O que você precisa
@@ -79,7 +88,7 @@ Envie ao [${HEADSWAP_PRO_NAME}](/pt-BR/headswap-pro) a foto que você quer mudar
 ## Passo a passo
 
 1. Abra o [${HEADSWAP_PRO_NAME}](/pt-BR/headswap-pro) e envie a foto da cena. A ferramenta encontra as pessoas automaticamente.
-2. Numa foto em grupo, clique na pessoa que quer trocar. Só a cabeça dela muda.
+2. Numa foto em grupo, clique na pessoa que quer trocar. Só a cabeça dela muda. Para trocar várias pessoas de uma vez, use a [página de grupo](/headswap-pro/group.html) descrita abaixo.
 3. Envie a nova cabeça.
 4. Escolha de 1 a ${HEADSWAP_PRO_MAX_VARIATIONS} variações e aperte **Trocar cabeça**. Cada variação custa ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos, e o botão mostra o total antes de você apertar.
 5. Arraste o controle deslizante para comparar o antes e o depois e baixe a versão de que mais gostar.
@@ -95,11 +104,14 @@ A foto enviada fica guardada por até 3 horas, então dá para testar várias ca
 
 ## Várias pessoas na mesma foto
 
-O ${HEADSWAP_PRO_NAME} troca uma pessoa por vez. Para trocar várias pessoas em uma única renderização, o [${FACE_STUDIO_NAME}](/pt-BR/face-studio) aceita até ${FACESTUDIO_MAX_FACES} rostos em uma foto, cada um com sua referência, e tem um modo de cabeça inteira que custa ${HEAD_SWAP_CREDITS} créditos por cabeça. Quando a conta já comprou créditos, o resultado mantém a resolução original, até ${PHOTO_FACE_SWAP_MAX_SIZE}; antes disso, as fotos saem com até ${FREE_PHOTO_MAX_SIDE} px no lado maior e uma pequena marca no canto.
+A [página de grupo](/headswap-pro/group.html) do ${HEADSWAP_PRO_NAME} dá uma cabeça nova a cada uma de até ${HEADSWAP_PRO_MAX_PEOPLE} pessoas numa foto, cada uma com sua referência, por ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por pessoa por tentativa. Lá você também pode clicar em uma pessoa só. Quem você não escolher continua exatamente como estava.
+
+Para trocar só o rosto, o [${FACE_STUDIO_NAME}](/pt-BR/face-studio) aceita até ${FACESTUDIO_MAX_FACES} rostos em uma foto, cada um com sua referência, e tem um modo de cabeça inteira que custa ${HEAD_SWAP_CREDITS} créditos por cabeça. Quando a conta já comprou créditos, o resultado mantém a resolução original, até ${PHOTO_FACE_SWAP_MAX_SIZE}; antes disso, as fotos saem com até ${FREE_PHOTO_MAX_SIDE} px no lado maior e uma pequena marca no canto.
 
 ## Quanto custa
 
-- ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem. Os ${SIGNUP_GRANT_CREDITS} créditos grátis do cadastro dão para ${PRO_FREE} trocas de cabeça.
+- ${HEADSWAP_PRO_NAME}: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por imagem, o mesmo no modelo 2.0 e no 1.0. Os ${SIGNUP_GRANT_CREDITS} créditos grátis do cadastro dão para ${PRO_FREE} trocas de cabeça.
+- Troca em grupo: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por pessoa por tentativa; três pessoas numa tentativa custam ${HEADSWAP_PRO_CREDITS_PER_IMAGE * 3} créditos.
 - A mesma cabeça em várias fotos: depois que a conta compra créditos, o [modo em lote](/headswap-pro/batch.html) coloca a cabeça em até ${HEADSWAP_PRO_BATCH_MAX} fotos seguidas, pelos mesmos ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos por foto.
 - Uma troca que falha não custa nada.
 - Os resultados de uma conta que nunca comprou créditos levam uma pequena marca d'água da NanoPocket.ai. Compre créditos uma vez e os resultados seguintes saem sem marca d'água, qualquer que seja o seu saldo.
@@ -237,7 +249,7 @@ Escolha a troca de cabeça quando o cabelo ou o contorno da cabeça importarem, 
 - **O cabelo faz parte do visual:** outro penteado, outra cor ou outro comprimento.
 - **Os formatos de cabeça são muito diferentes.** Uma troca de rosto pode parecer uma máscara quando o novo rosto fica dentro do contorno errado; a troca de cabeça redesenha o contorno também.
 - **Você quer que a pessoa inteira se pareça com a foto,** não só o rosto.
-- **Você quer trocar só uma pessoa numa foto em grupo.** O ${HEADSWAP_PRO_NAME} encontra todo mundo na imagem e muda só a pessoa em que você clicar.
+- **Você quer trocar uma ou várias pessoas numa foto em grupo.** O ${HEADSWAP_PRO_NAME} encontra todo mundo na imagem e muda só a pessoa em que você clicar, ou até ${HEADSWAP_PRO_MAX_PEOPLE} pessoas de uma vez na [página de grupo](/headswap-pro/group.html).
 
 ## Por que a troca de cabeça pode mudar o cabelo
 

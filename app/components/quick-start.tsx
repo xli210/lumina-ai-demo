@@ -9,7 +9,7 @@ import { useScrolledPast } from "./use-scrolled-past";
 import { trackEvent } from "@/lib/analytics";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 
 /**
@@ -56,11 +56,11 @@ const NEW_TOOLS = [
     what: "Retouch at full resolution; only the spot you name changes.",
   },
   {
-    href: "/headswap-pro/index.html",
+    href: HEADSWAP_PRO_TOOL_URL,
     icon: UserRoundCog,
-    name: HEADSWAP_PRO_NAME,
-    badge: "New",
-    what: `Put any head in any photo, group photos too. Batch: up to ${HEADSWAP_PRO_BATCH_MAX} photos at once.`,
+    name: HEADSWAP_PRO_LATEST_NAME,
+    badge: "New model",
+    what: `Put any head in any photo: a truer likeness, no seams in group photos. Group: up to ${HEADSWAP_PRO_MAX_PEOPLE} people. Batch: up to ${HEADSWAP_PRO_BATCH_MAX} photos.`,
   },
 ];
 

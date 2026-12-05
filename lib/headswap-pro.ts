@@ -28,6 +28,32 @@ export const HEADSWAP_PRO_MAX_VARIATIONS = 4;
 export const HEADSWAP_PRO_MAX_PEOPLE = 6;
 /** Photos in one batch (public/headswap-pro/batch.html, MAX_PHOTOS, says the same: change both). Batch is for accounts that have bought credits. */
 export const HEADSWAP_PRO_BATCH_MAX = 20;
+
+/** The day Nano HeadSwap Pro 2.0 became the default model (2026-12-04, PT). Every swap reserved before that day (PT) ran on 1.0;
+ *  reservations record their model ("model_version") only from the commit after it, so those in between are "not recorded". */
+export const HEADSWAP_PRO_2_LAUNCH_DATE = "2026-12-04";
+export const HEADSWAP_PRO_ALL_V1_BEFORE_ISO = "2026-12-04T08:00:00Z";
+/** The models a swap can run on, as the tool pages send them ("model" on /api/swap and /api/headswap/hold). */
+export const HEADSWAP_PRO_MODELS = { v1: "Pro 1.0", v2: "Pro 2.0" } as const;
+export type HeadswapModel = keyof typeof HEADSWAP_PRO_MODELS;
+export function parseHeadswapModel(v: unknown): HeadswapModel | null {
+  return v === "v1" || v === "v2" ? v : null;
+}
+/** The ways a swap is made: one person (index.html), a group (group.html) or a batch (batch.html). */
+export const HEADSWAP_PRO_KINDS = { one: "One person", group: "Group", batch: "Batch" } as const;
+export type HeadswapKind = keyof typeof HEADSWAP_PRO_KINDS;
+export function parseHeadswapKind(v: unknown): HeadswapKind | null {
+  return v === "one" || v === "group" || v === "batch" ? v : null;
+}
+
+/**
+ * What 2.0 changes, in one English sentence for pages, llms.txt and facts.json. Every claim is one of the five takes of
+ * The Director's Cut (app/headswap-pro/cut-copy.ts): the same photo and the same new head, one run on each model, no retouching.
+ */
+export const HEADSWAP_PRO_2_SUMMARY_EN =
+  "Version 2.0, the default since 4 December 2026 (1.0 can still be chosen in the tool), keeps a truer likeness of the new head, rebuilds the background behind it in group photos so no trace of the old hair is left, renders the skin in the photo's own light and colour, and keeps the original pose at steep angles.";
+export const HEADSWAP_PRO_GROUP_EN = `Group swap (/headswap-pro/group.html): a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one photo, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person per take, or click just one person.`;
+
 export const HEADSWAP_PRO_HOLD_TTL_SECONDS = 60 * 60;
 /** Reservations an account may have open at once: each one is a GPU job. An account that has never bought credits gets one, so a few accounts cannot hold the line. */
 export const HEADSWAP_PRO_MAX_OPEN_FREE = 1;

@@ -22,7 +22,7 @@ import {
   FREE_PHOTO_MAX_SIDE,
 } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
  * One page that states what NanoPocket costs. Every figure is read from the code
@@ -177,11 +177,11 @@ export default function PricingPage() {
                   <td className={td}>Up to {FACESTUDIO_MAX_FACES} faces in one photo. Face detection is free. Priced per face replaced, so faces you leave alone cost nothing. {DAILY_FREE_FACE_SWAPS} free face swap (one face) every day for any signed-in account.</td>
                 </tr>
                 <tr className="border-b border-border">
-                  <td className={td}><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME}</Link></td>
+                  <td className={td}><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME} 2.0</Link></td>
                   <td className={td}>
-                    {HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image delivered.
+                    {HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image delivered (per person in a group swap), the same for models 2.0 and 1.0.
                   </td>
-                  <td className={td}>Swaps the whole head: face, hair and head shape. Up to {HEADSWAP_PRO_MAX_VARIATIONS} variations a run; each costs the same, and a failed swap costs nothing. <Link href="/headswap-pro/batch.html" className={textLink}>Batch</Link>: one head into up to {HEADSWAP_PRO_BATCH_MAX} photos at a time, at the same price per photo, for accounts that have bought credits.</td>
+                  <td className={td}>Swaps the whole head: face, hair and head shape. <Link href="/headswap-pro/group.html" className={textLink}>Group</Link>: a new head for each of up to {HEADSWAP_PRO_MAX_PEOPLE} people in one photo. Up to {HEADSWAP_PRO_MAX_VARIATIONS} variations a run; each costs the same, and a failed swap costs nothing. <Link href="/headswap-pro/batch.html" className={textLink}>Batch</Link>: one head into up to {HEADSWAP_PRO_BATCH_MAX} photos at a time, at the same price per photo, for accounts that have bought credits.</td>
                 </tr>
                 <tr className="border-b border-border">
                   <td className={td}><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link></td>

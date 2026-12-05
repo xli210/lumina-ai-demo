@@ -184,7 +184,7 @@ export default function AppsIndex() {
             servers, and they are paid per use in credits.
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME}</Link> (new): swap the whole head in a portrait or a group photo, up to four variations at a time, or one head into up to 20 photos in a batch.</li>
+            <li><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME}</Link> (new model 2.0): swap the whole head in a portrait, give up to six people in a group photo new heads, up to four variations at a time, or put one head into up to 20 photos in a batch.</li>
             <li><Link href="/face-studio" className={textLink}>Nano FaceStudio Online</Link>: photo face swap and head swap, up to six faces.</li>
             <li><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link>: video face swap that changes only the person you choose.</li>
             <li><Link href="/image-edit" className={textLink}>{IMAGE_EDIT_NAME}</Link>: edit a photo by describing the change, with every pixel outside the edit kept identical.</li>

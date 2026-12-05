@@ -104,7 +104,8 @@ export default async function ResultFeedbackPage({ searchParams }: { searchParam
 
   const groups = new Map<string, Group>();
   for (const r of rows) {
-    const h = { service: r.service, estimate: r.estimate };
+    // created_at (when the answer was given) dates HeadSwap Pro answers from before 2.0 as 1.0; job_ref says which GPU took the swap.
+    const h = { service: r.service, estimate: r.estimate, created_at: r.created_at, job_ref: r.job_ref };
     const mode = modeOf(h);
     const vendor = vendorOf(h);
     const key = `${r.service}|${mode}|${vendor}`;

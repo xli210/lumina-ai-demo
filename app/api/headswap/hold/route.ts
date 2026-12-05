@@ -10,6 +10,8 @@ import {
   HEADSWAP_PRO_NAME,
   HEADSWAP_PRO_SERVICE,
   creditsFor,
+  parseHeadswapKind,
+  parseHeadswapModel,
   parsePeople,
   parseVariations,
 } from "@/lib/headswap-pro";
@@ -20,7 +22,7 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 /**
- * POST /api/headswap/hold  { variations, people? }  ->  { hold_id, ticket, credits, available, watermark }
+ * POST /api/headswap/hold  { variations, people?, model?, kind? }  ->  { hold_id, ticket, credits, available, watermark }
  *
  * people (1 when left out) is for a group swap, where every take gives each of them a new head: variations x people images.
  *
@@ -52,6 +54,10 @@ export async function POST(req: NextRequest) {
   if (people === null) return privateJson({ detail: `Choose 1 to ${HEADSWAP_PRO_MAX_PEOPLE} people.` }, 400);
   const images = variations * people;
   const price = creditsFor(images);
+  // For the admin pages only (reliability, result feedback): which model and which page the swap came from. Not used for
+  // the price, and left out of the reservation when the page did not say.
+  const model = parseHeadswapModel(body.model);
+  const kind = parseHeadswapKind(body.kind) ?? (people > 1 ? "group" : null);
 
   try {
     // The welcome credits and the free top-up are paid out first, so a new account's first swaps come out of them.
@@ -86,7 +92,16 @@ export async function POST(req: NextRequest) {
       amount: price,
       service: HEADSWAP_PRO_SERVICE,
       ttlSeconds: HEADSWAP_PRO_HOLD_TTL_SECONDS,
-      estimate: { mode: "headswap-pro", variations, people, images, watermark: !paid, price_version: 1 },
+      estimate: {
+        mode: "headswap-pro",
+        variations,
+        people,
+        images,
+        watermark: !paid,
+        price_version: 1,
+        ...(model ? { model_version: model } : {}),
+        ...(kind ? { kind } : {}),
+      },
     });
     if (!hold.ok || !hold.hold_id) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);

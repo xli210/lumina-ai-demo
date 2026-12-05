@@ -8,7 +8,7 @@ import { FACE_STUDIO_NAME, FACE_SWAP_CREDITS, HEAD_SWAP_CREDITS, SIGNUP_FREE_SWA
 import { DAILY_FREE_DEFAULT_CAP, DAILY_FREE_FACE_SWAPS, DAILY_FREE_RESET_LABEL, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_GROUP_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_MAX_VARIATIONS } from "@/lib/headswap-pro";
 import { PHOTO_FACE_SWAP_MAX_SIZE } from "@/lib/free-tier";
 
 /**
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   other: { "article:modified_time": MODIFIED },
 };
 
-const ANSWER = `In a group photo, ${FACE_STUDIO_NAME} finds every face (up to ${FACESTUDIO_MAX_FACES}) for free and you choose who changes: give one person a reference photo and only that face is replaced, while everyone else, the bodies and the background stay as they were. Give several people their own reference photos and they are all swapped in one render. You pay ${FACE_SWAP_CREDITS} credits per face replaced, not per photo, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} one-face swap free each day, which is exactly one person in a group photo. To change one person's whole head with the hair, ${HEADSWAP_PRO_NAME} lets you click that person. In a video with several people, ${FACESTUDIO_V_NAME} does the same: you click the person and only they change.`;
+const ANSWER = `In a group photo, ${FACE_STUDIO_NAME} finds every face (up to ${FACESTUDIO_MAX_FACES}) for free and you choose who changes: give one person a reference photo and only that face is replaced, while everyone else, the bodies and the background stay as they were. Give several people their own reference photos and they are all swapped in one render. You pay ${FACE_SWAP_CREDITS} credits per face replaced, not per photo, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} one-face swap free each day, which is exactly one person in a group photo. To change whole heads with the hair, ${HEADSWAP_PRO_LATEST_NAME} lets you click one person, or give each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head in one go (${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person). In a video with several people, ${FACESTUDIO_V_NAME} does the same: you click the person and only they change.`;
 
 interface Tool {
   name: string;
@@ -80,10 +80,10 @@ const TOOLS: Tool[] = [
     output: `Source resolution, up to ${PHOTO_FACE_SWAP_MAX_SIZE}`,
   },
   {
-    name: HEADSWAP_PRO_NAME,
-    href: "/headswap-pro",
-    changes: "One person's whole head, with the hair: click the person in the photo",
-    price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image, up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations per run`,
+    name: HEADSWAP_PRO_LATEST_NAME,
+    href: HEADSWAP_PRO_GROUP_URL,
+    changes: `Whole heads, with the hair: click one person, or give each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people their own new head; 2.0 rebuilds the background behind each one`,
+    price: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person per take, up to ${HEADSWAP_PRO_MAX_VARIATIONS} takes per run`,
     output: "The photo's own resolution",
   },
   {
@@ -136,7 +136,7 @@ const FAQ = [
   },
   {
     q: "Can I change one person's whole head, with the hair, in a group photo?",
-    a: `Yes. In ${HEADSWAP_PRO_NAME} you click the person to change and only that head is replaced, hair and head shape included (${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image). The head mode of ${FACE_STUDIO_NAME} also does one whole head per render (${HEAD_SWAP_CREDITS} credits).`,
+    a: `Yes. In ${HEADSWAP_PRO_LATEST_NAME} you click the person to change and only that head is replaced, hair and head shape included (${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image). Its group page (${HEADSWAP_PRO_GROUP_URL.split("?")[0]}) gives each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head in one run, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person. The head mode of ${FACE_STUDIO_NAME} also does one whole head per render (${HEAD_SWAP_CREDITS} credits).`,
   },
   {
     q: "Can I swap the face of one person in a video with several people?",
