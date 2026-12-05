@@ -192,7 +192,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Skin-texture test of HeadSwap Pro and Neo against FaceFusion, roop and Magic Hour free (2026-11-25).
     ...["", "/pt-BR"].map((prefix) => ({
       url: `${BASE}${prefix}/data/face-swap-skin-test`,
-      lastModified: new Date(prefix ? "2026-11-26" : "2026-11-25"),
+      lastModified: new Date("2026-12-05"), // the 2.0 note; tested 2026-11-25
       changeFrequency: "monthly" as const,
       priority: prefix ? 0.75 : 0.85,
       alternates: {

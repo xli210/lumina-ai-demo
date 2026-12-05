@@ -88,7 +88,8 @@ const en: SkinTestCopy = {
       in Video FaceSwap Online) kept about as much skin detail as the original clip, at 1080p. Magic Hour&apos;s free,
       no-sign-up tools returned 640-pixel-wide results, soft when viewed at the same size. Both NanoPocket models are
       diffusion models: they draw the face again at full resolution instead of pasting a small generated face and sharpening
-      it.
+      it. The photo figures are for HeadSwap Pro 1.0; 2.0, the default since 4 December 2026, was not re-measured, and
+      what it changes is under Method and limits.
     </>
   ),
   setupH: "What we ran",
@@ -180,6 +181,14 @@ const en: SkinTestCopy = {
       light, hands in front of the face and long videos were not part of this test.
     </>,
     <>
+      <S>Model 2.0.</S> HeadSwap Pro was measured on model 1.0. Since 4 December 2026 the tool opens with 2.0, which was not
+      measured here. What it changes, shown next to 1.0 on the same photos on the{" "}
+      <A href="/headswap-pro#pro2-ch1">HeadSwap Pro page</A>: a truer likeness of the new person; skin rendered in the
+      photo&apos;s own light and colour, so the new face matches the hands and faces around it; the original pose kept at
+      steep angles; and, in group photos, the background behind the head rebuilt with no trace of the old hair. 1.0 can still
+      be chosen in the tool.
+    </>,
+    <>
       <S>Free tiers.</S> Magic Hour was tested without an account, as most people try it; its paid plans may give larger
       outputs. FaceFusion and roop were run in community Hugging Face Spaces with the settings each Space recommends;
       installed locally with other settings they can look different.
@@ -221,7 +230,9 @@ const ptBR: SkinTestCopy = {
       <S>Neo</S> (a Melhor qualidade do Video FaceSwap Online) manteve quase tanto detalhe de pele quanto o clipe original, em
       1080p. As ferramentas grátis e sem cadastro da Magic Hour entregaram resultados com 640 pixels de largura, borrados
       quando vistos no mesmo tamanho. Os dois modelos da NanoPocket são modelos de difusão: eles redesenham o rosto na
-      resolução completa, em vez de colar um rosto pequeno gerado e depois aumentar a nitidez.
+      resolução completa, em vez de colar um rosto pequeno gerado e depois aumentar a nitidez. Os números de foto são do
+      HeadSwap Pro 1.0; o 2.0, padrão desde 4 de dezembro de 2026, não foi medido de novo, e o que ele muda está em Método e
+      limites.
     </>
   ),
   setupH: "O que testamos",
@@ -313,6 +324,14 @@ const ptBR: SkinTestCopy = {
     <>
       <S>Teste pequeno.</S> Três retratos de estúdio de frente e dois clipes curtos e bem iluminados, uma execução cada.
       Ângulos difíceis, pouca luz, mãos na frente do rosto e vídeos longos não fizeram parte deste teste.
+    </>,
+    <>
+      <S>Modelo 2.0.</S> O HeadSwap Pro foi medido no modelo 1.0. Desde 4 de dezembro de 2026 a ferramenta abre com o 2.0,
+      que não foi medido aqui. O que ele muda, mostrado ao lado do 1.0 nas mesmas fotos na{" "}
+      <A href="/pt-BR/headswap-pro#pro2-ch1">página do HeadSwap Pro</A>: semelhança mais fiel com a nova pessoa; pele
+      reproduzida com a luz e a cor da própria foto, combinando com as mãos e os rostos ao redor; a pose original mantida em
+      ângulos acentuados; e, em fotos de grupo, o fundo atrás da cabeça reconstruído, sem rastro do cabelo antigo. O 1.0
+      ainda pode ser escolhido na ferramenta.
     </>,
     <>
       <S>Versões grátis.</S> A Magic Hour foi testada sem conta, do jeito que a maioria das pessoas experimenta; os planos

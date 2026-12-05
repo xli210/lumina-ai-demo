@@ -19,6 +19,8 @@ import { SKIN_TEST_COPY, type SkinTestLocale } from "./copy";
 export const SKIN_TEST_PATH = "/data/face-swap-skin-test";
 const BASE = "https://nanopocket.ai";
 const TESTED = "2026-11-25";
+/** The 2.0 note (Method and limits) was added on this day; the figures are unchanged. */
+const UPDATED = "2026-12-05";
 const MEDIA = "/quality-test/2026-11";
 
 const pathFor = (locale: SkinTestLocale) => (locale === "en" ? SKIN_TEST_PATH : `/${locale}${SKIN_TEST_PATH}`);
@@ -106,7 +108,7 @@ function articleJsonLd(locale: SkinTestLocale) {
     url,
     inLanguage: locale,
     datePublished: TESTED,
-    dateModified: TESTED,
+    dateModified: UPDATED,
     author: { "@id": "https://nanopocket.ai#organization" },
     publisher: { "@id": "https://nanopocket.ai#organization" },
     image: `${BASE}${MEDIA}/p2_headswap_pro.webp`,
