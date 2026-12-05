@@ -188,7 +188,7 @@ export function DirectorsCut({ copy: c, open }: { copy: CutCopy; open: boolean }
                     </div>
                     <div className={s.refCard}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`${IMG}${t.key}_ref.webp`} alt="" loading="lazy" decoding="async" />
+                      <img src={`${IMG}${t.key}_ref.webp`} alt={`${c.newHead}: ${t.title}`} loading="lazy" decoding="async" />
                       <div>
                         <small>{c.newHead}</small>
                         <em>{t.refNote}</em>

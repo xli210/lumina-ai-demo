@@ -8,6 +8,8 @@ import { HEAD_SWAP_GUIDE_POSTS } from "@/lib/blog-posts-head-swap-guides";
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter <title> when `title` plus " | NanoPocket" would pass Bing's 70 characters; the page keeps `title` as its heading. */
+  metaTitle?: string;
   description: string;
   date: string;
   /** ISO date of the last substantive edit; defaults to `date`. */
@@ -30,6 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "nanopocket-vs-runway",
     title: "NanoPocket vs Runway: Local AI Video Generation Without Subscriptions",
+    metaTitle: "NanoPocket vs Runway: Local AI Video, No Subscription",
     description: "Compare NanoPocket and Runway for AI video generation. See why local AI with a one-time $29.90 payment beats Runway's $12-76/month subscription.",
     date: "2026-03-18",
     keywords: ["Runway alternative", "local AI video", "no subscription video AI", "NanoPocket vs Runway"],
@@ -69,6 +72,7 @@ Runway is one of the most popular cloud-based AI video generation platforms, off
   {
     slug: "nanopocket-vs-comfyui",
     title: "NanoPocket vs ComfyUI: AI Creative Tools Without the Terminal",
+    metaTitle: "NanoPocket vs ComfyUI: AI Tools Without the Terminal",
     description: "Compare NanoPocket and ComfyUI for local AI image generation. One-click setup vs node-based workflows. No Python required.",
     date: "2026-03-18",
     keywords: ["ComfyUI alternative", "easy AI image generator", "no Python setup", "NanoPocket vs ComfyUI", "Stable Diffusion GUI"],
@@ -108,6 +112,7 @@ ComfyUI is the go-to interface for running Stable Diffusion, Flux, and other ope
   {
     slug: "run-flux-locally",
     title: "Run Flux.1 Locally with NanoPocket — No ComfyUI Setup Required",
+    metaTitle: "Run Flux.1 Locally with NanoPocket, No ComfyUI Setup",
     description: "Learn how to run Black Forest Labs' Flux.1 model locally without ComfyUI or Python. One-click setup with NanoPocket's Nano ImageEdit.",
     date: "2026-03-18",
     keywords: ["Flux local app", "run Flux.1 locally", "Flux.1 GUI", "Black Forest Labs Flux app", "Flux without ComfyUI"],
@@ -189,6 +194,7 @@ While LTX offers open weights on HuggingFace, running it requires either their c
   {
     slug: "best-local-ai-image-generator-2026",
     title: "Best Local AI Image Generator 2026: NanoPocket vs Flux vs Stable Diffusion vs Midjourney",
+    metaTitle: "Best Local AI Image Generator 2026: 4 Options Compared",
     description: "Compare the best local AI image generators in 2026. NanoPocket, Flux.1, Stable Diffusion, ComfyUI, and Midjourney alternatives ranked.",
     date: "2026-03-18",
     keywords: ["best local AI image generator", "Flux alternative", "Stable Diffusion GUI", "local image generation", "Midjourney alternative", "AI image generator 2026"],
@@ -228,6 +234,7 @@ NanoPocket bridges the gap between the ease of Midjourney and the privacy of loc
   {
     slug: "nanopocket-vs-topaz",
     title: "NanoPocket vs Topaz: AI Video and Image Enhancement on Your GPU",
+    metaTitle: "NanoPocket vs Topaz: AI Video and Image Enhancement",
     description: "Compare NanoPocket and Topaz Labs for AI video upscaling and image enhancement. Same quality, fraction of the price.",
     date: "2026-03-18",
     keywords: ["Topaz alternative", "video upscale local", "AI video enhance", "Topaz Video AI alternative", "image upscaler"],
@@ -269,6 +276,7 @@ Both NanoPocket enhancement tools come with a **7-day free trial**. No credit ca
   {
     slug: "local-ai-vs-cloud-ai",
     title: "Why Local AI Beats Cloud AI: Privacy, Speed, and No Recurring Costs",
+    metaTitle: "Why Local AI Beats Cloud AI: Privacy, Speed, Cost",
     description: "Learn why running AI locally on your GPU is better than cloud AI services like Runway, Midjourney, and Pika. Privacy, cost, and speed compared.",
     date: "2026-03-18",
     keywords: ["local AI vs cloud AI", "private AI tools", "offline AI", "Runway vs local", "why run AI locally"],
@@ -383,6 +391,7 @@ All three options keep your data 100% local and private.`,
   {
     slug: "fix-over-smoothed-ai-faces-from-gemini-and-faceswap",
     title: "How to fix over-smoothed AI faces from Gemini, Firefly, Roop, and cloud face-swap",
+    metaTitle: "Fix Plastic, Over-Smoothed AI Faces from Gemini and Roop",
     description: "Field notes on removing the AI taste from portraits produced by Google Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. NanoFace Vivid as the post-processor that restores pore-level skin texture without changing identity.",
     date: "2026-06-02",
     keywords: [

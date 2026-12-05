@@ -108,7 +108,7 @@ export function FilmFacade({ id, poster, title, badge, playLabel }: { id: string
       ) : (
         <button type="button" onClick={() => setOn(true)} aria-label={`${playLabel}: ${title}`} className="group absolute inset-0 block h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
+          <img src={poster} alt={title} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
           <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
           <span className="absolute left-1/2 top-1/2 inline-flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur transition group-hover:scale-110 group-hover:bg-white/25">
             <Play className="ml-1 h-8 w-8" fill="currentColor" />

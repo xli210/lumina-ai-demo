@@ -9,7 +9,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Free Face Swap App for Windows: Unlimited, No Watermark, up to 4K | Nano FaceSwap",
+    "Free Unlimited Face Swap App for Windows: Nano FaceSwap",
   description:
     "Nano FaceSwap is a free desktop face swap app for Windows: unlimited photo and video swaps, no watermark, output up to 4K, single or multiple faces, on your own NVIDIA GPU. Free license key, no fees, nothing uploaded.",
   keywords: [

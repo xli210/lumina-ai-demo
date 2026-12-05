@@ -23,7 +23,7 @@ const PAGE_URL = `${BASE}${PATH}`;
 const LAST_VERIFIED = "2026-10-30";
 
 const TITLE = "AI 视频换脸在线免费试用:换脸、换头,保留原声 — Video FaceSwap 2.5 Online";
-const DESCRIPTION = `在线视频换脸:上传视频和一张人脸照片,只替换你选的那个人的脸或整个头,其他人和原声保持不变。注册送 ${SIGNUP_GRANT_CREDITS} 免费积分,可以先试一段短视频;之后按视频用积分付费,开始前先显示价格,失败自动退回。`;
+const DESCRIPTION = `在线视频换脸:上传视频和一张人脸照片,只替换你选的那个人的脸或整个头,其他人和原声保持不变。注册送 ${SIGNUP_GRANT_CREDITS} 免费积分,可以先试一段短视频;之后按视频用积分付费,开始前先显示价格,失败自动退回。成品可选 1080p 或 4K,从未充值的账号做出的视频带水印。`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | NanoPocket` },

@@ -262,7 +262,7 @@ export const ZH_GUIDES: ZhGuide[] = [
     slug: "local-vs-online-face-swap-privacy-cost-quality",
     title: "本地换脸还是在线换脸:隐私、成本和效果怎么选",
     description:
-      "在自己的电脑上换脸,还是在浏览器里换?隐私、成本、硬件和便利性的对比,以及各自适合什么时候用。",
+      "在自己的电脑上换脸,还是在浏览器里换?隐私、成本、硬件和便利性的对比,以及各自适合什么时候用。免费桌面应用在 Windows 上用你自己的 NVIDIA 显卡运行,照片和视频不用上传;在线工作室不用安装,按积分计费,开始前先显示价格。",
     date: DATE,
     keywords: ["本地换脸", "离线换脸", "AI换脸 隐私", "免费换脸软件", "AI换脸 不订阅", "本地AI换脸软件"],
     cta: {

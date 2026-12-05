@@ -136,7 +136,7 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
               <img
                 key={f}
                 src={`/facestudio-pro-1-2/assets/${f}.jpg`}
-                alt=""
+                alt="FaceStudio Pro 1.2"
                 loading="lazy"
                 className={`aspect-[3/4] min-w-0 flex-1 rounded-2xl border border-white/15 object-cover shadow-xl ${i === 1 ? "-translate-y-3" : ""}`}
               />
@@ -163,15 +163,15 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
         <div className="relative hidden h-[520px] lg:col-span-5 lg:block" aria-hidden>
           <div className="bf-float absolute left-0 top-6 w-[58%] overflow-hidden rounded-3xl border border-white/15 shadow-2xl [--r:-6deg]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/facestudio-pro-1-2/assets/out_shoot_0142.jpg" alt="" className="aspect-[3/4] w-full object-cover" loading="lazy" />
+            <img src="/facestudio-pro-1-2/assets/out_shoot_0142.jpg" alt="FaceStudio Pro 1.2" className="aspect-[3/4] w-full object-cover" loading="lazy" />
           </div>
           <div className="bf-float absolute right-0 top-0 w-[50%] overflow-hidden rounded-3xl border border-white/15 shadow-2xl [--r:5deg] [animation-delay:-2s]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/facestudio-pro-1-2/assets/out_shoot_0145.jpg" alt="" className="aspect-[3/4] w-full object-cover" loading="lazy" />
+            <img src="/facestudio-pro-1-2/assets/out_shoot_0145.jpg" alt="FaceStudio Pro 1.2" className="aspect-[3/4] w-full object-cover" loading="lazy" />
           </div>
           <div className="bf-float absolute bottom-0 left-[14%] w-[78%] overflow-hidden rounded-2xl border border-white/20 shadow-2xl [--r:-2deg] [animation-delay:-4s]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/facestudio-pro-1-2/assets/ui_04_running.jpg" alt="" className="w-full object-cover" loading="lazy" />
+            <img src="/facestudio-pro-1-2/assets/ui_04_running.jpg" alt="FaceStudio Pro 1.2" className="w-full object-cover" loading="lazy" />
           </div>
           <div className="absolute right-2 top-[44%] rotate-6 rounded-2xl bg-amber-300 px-4 py-3 text-neutral-950 shadow-xl">
             <p className="text-[10px] font-bold uppercase tracking-widest">FaceStudio Pro 1.2</p>

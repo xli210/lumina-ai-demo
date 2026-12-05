@@ -504,8 +504,7 @@ const PRO2_FAQ: Record<HsLocale, { q: string; a: string }> = {
 const TITLE_MAX = 70 - 13;
 
 /**
- * Names 2.0 in the title where it still fits under TITLE_MAX (es, de and fr titles are already longer, so they keep
- * theirs), and puts the 2.0 question right after the first (price) question, or first where there is none.
+ * Names 2.0 in the title where it still fits under TITLE_MAX (every locale's title is short enough since 12/5), and puts the 2.0 question right after the first (price) question, or first where there is none.
  */
 const withPro2 = (locale: HsLocale, c: HsCopy): HsCopy => {
   const at = locale === "en" || locale === "zh-CN" || locale === "ja" ? 1 : 0;
