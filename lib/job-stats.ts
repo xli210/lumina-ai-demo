@@ -27,7 +27,7 @@ const SERVICES: ReadonlyArray<{ service: string; name: string; href: string; kin
   { service: "facestudio-v", name: "Headswap Fast", href: "/video-head-swap", kind: "of which: video head swap, faster", modes: ["head_fast"] },
   { service: "headswap-pro", name: HEADSWAP_PRO_NAME, href: "/headswap-pro", kind: "Photo head swap" },
   // Shown once it has JOB_STATS_MIN_JOBS jobs in the window: swaps that recorded the model, from 2026-12-04 on.
-  { service: "headswap-pro", name: HEADSWAP_PRO_LATEST_NAME, href: "/headswap-pro#pro2", kind: "of which: model 2.0", models: ["v2"] },
+  { service: "headswap-pro", name: HEADSWAP_PRO_LATEST_NAME, href: "/headswap-pro#pro2", kind: "of which: model 2.0 (counted from 4 Dec 2026, 19:29 PT)", models: ["v2"] },
   { service: "facestudio", name: FACE_STUDIO_NAME, href: "/face-studio", kind: "Photo face swap" },
   { service: "imageedit", name: IMAGEEDIT_NAME, href: "/image-edit", kind: "Photo editing" },
 ];

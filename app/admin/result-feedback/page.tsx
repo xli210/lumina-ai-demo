@@ -46,6 +46,7 @@ type Row = {
   estimate: Record<string, unknown> | null;
   detail: Record<string, unknown> | null;
   job_ref: string;
+  hold_id: string | null;
   created_at: string;
 };
 
@@ -87,25 +88,38 @@ export default async function ResultFeedbackPage({ searchParams }: { searchParam
   const since = new Date(Date.now() - WINDOWS[win].days * 86400_000).toISOString();
 
   let rows: Row[] = [];
+  const holdCreated = new Map<string, string>();
   let failure: string | null = null;
   const LIMIT = 5000;
   try {
     const { data, error } = await createAdminClient()
       .from("result_feedback")
-      .select("service, rating, reasons, note, paid, estimate, detail, job_ref, created_at")
+      .select("service, rating, reasons, note, paid, estimate, detail, job_ref, hold_id, created_at")
       .gte("created_at", since)
       .order("created_at", { ascending: false })
       .limit(LIMIT);
     if (error) throw new Error(error.message);
     rows = (data ?? []) as Row[];
+    // When each swap was reserved: HeadSwap Pro's model is dated by that, not by when the answer was given.
+    const ids = [...new Set(rows.filter((r) => r.service === "headswap-pro" && r.hold_id).map((r) => r.hold_id as string))];
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data: holds, error: holdsError } = await createAdminClient()
+        .from("credit_holds")
+        .select("id, created_at")
+        .in("id", ids.slice(i, i + 200));
+      if (holdsError) throw new Error(holdsError.message);
+      for (const h of holds ?? []) holdCreated.set(h.id as string, h.created_at as string);
+    }
   } catch (err: unknown) {
     failure = err instanceof Error ? err.message : "Unknown error";
   }
 
   const groups = new Map<string, Group>();
   for (const r of rows) {
-    // created_at (when the answer was given) dates HeadSwap Pro answers from before 2.0 as 1.0; job_ref says which GPU took the swap.
-    const h = { service: r.service, estimate: r.estimate, created_at: r.created_at, job_ref: r.job_ref };
+    // The reservation's time dates a HeadSwap Pro swap's model (1.0 before the 1.0 / 2.0 pages); the answer's time stands in only if
+    // the reservation could not be read. job_ref says which GPU took the swap.
+    const created = (r.hold_id && holdCreated.get(r.hold_id)) || r.created_at;
+    const h = { service: r.service, estimate: r.estimate, created_at: created, job_ref: r.job_ref };
     const mode = modeOf(h);
     const vendor = vendorOf(h);
     const key = `${r.service}|${mode}|${vendor}`;
