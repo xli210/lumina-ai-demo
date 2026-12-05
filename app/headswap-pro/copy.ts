@@ -500,12 +500,19 @@ const PRO2_FAQ: Record<HsLocale, { q: string; a: string }> = {
   },
 };
 
-/** Names 2.0 in the title and puts the 2.0 question right after the first (price) question, or first where there is none. */
+/** Bing flags a <title> over 70 characters; the layout adds " | NanoPocket" (13). */
+const TITLE_MAX = 70 - 13;
+
+/**
+ * Names 2.0 in the title where it still fits under TITLE_MAX (es, de and fr titles are already longer, so they keep
+ * theirs), and puts the 2.0 question right after the first (price) question, or first where there is none.
+ */
 const withPro2 = (locale: HsLocale, c: HsCopy): HsCopy => {
   const at = locale === "en" || locale === "zh-CN" || locale === "ja" ? 1 : 0;
+  const title2 = c.metaTitle.includes(LATEST) ? c.metaTitle : c.metaTitle.replace(NAME, LATEST);
   return {
     ...c,
-    metaTitle: c.metaTitle.includes(LATEST) ? c.metaTitle : c.metaTitle.replace(NAME, LATEST),
+    metaTitle: title2.length <= TITLE_MAX ? title2 : c.metaTitle,
     faq: [...c.faq.slice(0, at), PRO2_FAQ[locale], ...c.faq.slice(at)],
   };
 };
