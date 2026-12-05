@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
         {
           detail:
             `You already have ${open} swap${open === 1 ? "" : "s"} running. Wait for ${open === 1 ? "it" : "one"} to finish first.` +
-            (paid ? "" : " Add credits once to run up to 3 at a time, made first in line."),
+            (paid ? "" : " Add credits once to run up to 3 at a time and skip the line when the GPUs are busy."),
           reason: "too_many_open",
         },
         429

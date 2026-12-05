@@ -62,6 +62,11 @@ worker's heartbeat in R2 (HS_LAB_PREFIX, default headswap/labq) is fresh and say
 goes quiet, fails or gives the card back, the same input goes to RunPod (remote_queue.Hybrid, the video studio's hybrid queue). Job ids at the lab start with "q-".
 Off without a deploy: put the object <HS_LAB_PREFIX>/disabled in the bucket (delete it to turn the lab back on). Unset HS_LAB_WORKER: RunPod only, as before.
 
+Paid accounts first (HS_FREE_WAIT_S, default 45): a swap of an account that has bought credits (the ticket's "paid") never waits: the lab
+card when it is free, RunPod at once when it is not; HS_LAB_SHARE does not apply to it. A free account's swap that finds the card busy
+waits in this server's line (job id "w-..." for its whole life; vendor "line" until it is sent), behind every paid swap, first come first
+served: the card takes the first one in line when it is free; one that has waited HS_FREE_WAIT_S goes to RunPod. Detection is never held.
+HS_FREE_WAIT_S=0: no line. A restart forgets the line (its jobs read as LOST, like any job of an earlier instance).
 Two models: "v1" (Nano HeadSwap Pro 1.0, unchanged) and "v2" (Nano HeadSwap Pro 2.0). A worker that supports both takes the choice as
 input.model. POST /api/swap takes the form field "model"; without it HS_DEFAULT_MODEL applies ("v1"
 until the new page is live, so the old page and Batch behave exactly as before). A job only goes to the lab card when its model is in
@@ -145,7 +150,13 @@ session.headers.update({"Authorization": f"Bearer {RUNPOD_KEY}", "Content-Type":
 LAB = os.environ.get("HS_LAB_WORKER", "0").strip() == "1"
 LAB_PREFIX = os.environ.get("HS_LAB_PREFIX", "headswap/labq").strip("/")
 LAB_PIPELINE = "headswap"          # what the lab worker's heartbeat says it can do
-LAB_SHARE = max(0.0, min(1.0, float(os.environ.get("HS_LAB_SHARE", "1"))))      # how much of the traffic is offered to the lab card
+LAB_SHARE = max(0.0, min(1.0, float(os.environ.get("HS_LAB_SHARE", "1"))))      # how much of the free accounts' swaps is offered to the lab card
+# Paid accounts first (2026-12-05). A swap of an account that has bought credits never waits: the lab card when it is free, RunPod at once
+# when it is not (HS_LAB_SHARE does not apply to it). A free account's swap that finds the card busy waits in this server's line, behind
+# every paid swap, for up to HS_FREE_WAIT_S seconds, first come first served: the card takes the first one in line when it is free, and
+# one that has waited that long goes to RunPod. 0 = no line (free swaps as before). Detection is never held.
+FREE_WAIT_S = max(0.0, float(os.environ.get("HS_FREE_WAIT_S", "45")))
+WAIT_MARK = "w-"                    # job id of a free swap in the line, kept for its whole life (WAITING maps it to the real job)
 
 PHOTOS = {}        # photo id -> {"key", "job", "t", "faces", "width", "height", "default_face", "error", "rid", "uid"}
 UPLOADS = {}       # object key -> {"uid", "kind", "t", "size"}: what this server has issued an upload link for
@@ -154,6 +165,8 @@ USED_TICKETS = {}  # reservation id -> time it was used (a ticket pays for one s
 JOBS = {}          # RunPod job id -> {"t", "n", "photo", "watermark", "uid", "rid", "done"}
 GROUPS = {}        # group job id -> {"t", "photo", "casts", "boxes", "mv", "watermark", "takes": [...], "hold", ...} (see group_swap)
 GROUP_SLOTS = threading.Semaphore(GROUP_PARALLEL)
+WAITING = {}       # waiting job id (WAIT_MARK) -> {"payload", "t0", "job": its id at the card or RunPod once sent, "why", "sent_t"}; insertion order = the line
+_WAIT_LOCK = threading.Lock()
 LOCK = threading.Lock()
 HITS = defaultdict(deque)
 RECENT = deque(maxlen=500)          # recent log records, for /api/admin/logs
@@ -165,6 +178,8 @@ class _Ctx:
     _uid = contextvars.ContextVar("uid", default=None)
     rid = property(lambda self: self._rid.get(), lambda self, v: self._rid.set(v))
     uid = property(lambda self: self._uid.get(), lambda self, v: self._uid.set(v))
+    _paid = contextvars.ContextVar("paid", default=None)     # a swap: True / False (from its ticket or token); anything else: None
+    paid = property(lambda self: self._paid.get(), lambda self, v: self._paid.set(v))
 
 
 _ctx = _Ctx()
@@ -409,16 +424,74 @@ def key_from_url(url: str):
     return path[len(BUCKET) + 1:] if path.startswith(BUCKET + "/") else None
 
 
+def is_paid(ticket, reason) -> bool:
+    """Has this account bought credits? The site's signed ticket says so; without tickets, a valid entitlement token ("purchased")."""
+    if ticket is not None:
+        return ticket.get("paid") is True
+    return reason == "purchased"
+
+
 def rp_run(inp: dict, lab_ok: bool = True) -> str:
     inp = {**inp, "request_id": getattr(_ctx, "rid", None)}
     if getattr(_ctx, "uid", None):
         inp["user"] = _ctx.uid
     # the lab card runs an older image: a model it does not have (HS_LAB_MODELS) always goes to RunPod
     lab_ok = lab_ok and str(inp.get("model") or "v1") in LAB_MODELS
+    paid = getattr(_ctx, "paid", None)
+    if HYBRID is not None and lab_ok and paid is True:
+        # a paid swap: the lab card when it is free (ahead of any free swap waiting for it), RunPod at once when it is not
+        return HYBRID.submit({**inp, "pipeline": LAB_PIPELINE})
     if HYBRID is not None and lab_ok and random.random() < LAB_SHARE:
         # this share of the jobs asks for the lab card, which takes them when its worker is up and free; RunPod otherwise (a warm-up is for RunPod's workers only)
-        return HYBRID.submit({**inp, "pipeline": LAB_PIPELINE})
+        payload = {**inp, "pipeline": LAB_PIPELINE}
+        if paid is False and inp.get("action") == "swap" and FREE_WAIT_S > 0 and hasattr(HYBRID, "local_ok"):
+            with _WAIT_LOCK:
+                line = any(w["job"] is None for w in WAITING.values())
+                if line or not HYBRID.local_ok(payload):
+                    # a free swap and the card is busy (or others are already waiting): into the line, behind the paid ones
+                    wid = WAIT_MARK + uuid.uuid4().hex[:24]
+                    WAITING[wid] = {"payload": payload, "t0": time.time(), "job": None, "why": None, "sent_t": None}
+                    jlog("free_swap_waiting", job=wid, ahead=sum(1 for w in WAITING.values() if w["job"] is None) - 1)
+                    return wid
+        return HYBRID.submit(payload)
     return _rp_submit(inp)
+
+
+def dispatch_waiting():
+    """Send the free swaps in the line on, first come first served: the first one to the card when it is free; any that has waited
+    FREE_WAIT_S to RunPod (the card is still busy). Called by every poll of a waiting job and every second by its own thread."""
+    if HYBRID is None:
+        return
+    with _WAIT_LOCK:
+        now = time.time()
+        for wid, w in list(WAITING.items()):
+            if w["job"] is not None:
+                if now - w["t0"] > 6 * 3600:
+                    del WAITING[wid]                # long finished: forget it (the page and the settlement are done with it by then)
+                continue
+            waited = now - w["t0"]
+            try:
+                if HYBRID.local_ok(w["payload"]):
+                    why = "card_free"
+                elif waited >= FREE_WAIT_S:
+                    why = "waited_too_long"
+                else:
+                    break                           # the first in line is still waiting: so is everyone behind it
+                w["job"] = HYBRID.submit(w["payload"])
+            except Exception as e:  # noqa: BLE001  (RunPod refused or could not be reached: try again in a second)
+                jlog("free_swap_send_failed", level="warning", job=wid, error=repr(e)[:300])
+                break
+            w["why"], w["sent_t"] = why, now
+            jlog("free_swap_sent", job=wid, to=w["job"], vendor=vendor(w["job"]), why=why, waited_s=round(waited, 1))
+
+
+def _line_keeper():
+    while True:
+        time.sleep(1)
+        try:
+            dispatch_waiting()
+        except Exception as e:  # noqa: BLE001
+            jlog("free_line_error", level="warning", error=repr(e)[:300])
 
 
 def _rp_submit(inp: dict) -> str:
@@ -439,6 +512,15 @@ def _rp_submit(inp: dict) -> str:
 
 
 def rp_status(jid: str) -> dict:
+    if jid.startswith(WAIT_MARK):
+        w = WAITING.get(jid)
+        if w is None:
+            return {"status": "LOST"}           # made before this gateway restarted
+        if w["job"] is None:
+            dispatch_waiting()
+        if w["job"] is None:
+            return {"status": "IN_QUEUE"}
+        return rp_status(w["job"])
     if HYBRID is None:
         return _rp_status(jid)
     try:
@@ -527,10 +609,14 @@ def _lab_sweeper():
 
 if HYBRID is not None:
     threading.Thread(target=_lab_sweeper, daemon=True).start()
+    threading.Thread(target=_line_keeper, daemon=True).start()
 
 
 def vendor(jid: str) -> str:
-    """Where a job ran: "lab" | "runpod", with how it moved ("lab>runpod", "runpod>lab")."""
+    """Where a job ran: "lab" | "runpod", with how it moved ("lab>runpod", "runpod>lab"); a free swap still in the line: "line"."""
+    if jid.startswith(WAIT_MARK):
+        w = WAITING.get(jid)
+        return vendor(w["job"]) if w and w["job"] else "line"
     if HYBRID is None:
         return "runpod"
     v, moved = HYBRID.vendor_of(jid)
@@ -591,6 +677,7 @@ def health():
     return {"status": "ready", "endpoint": ENDPOINT, "runpod": h, "lab": lab, "photos": len(PHOTOS), "jobs": len(JOBS),
             "watermark_mode": WATERMARK_MODE, "entitlement_secret_set": bool(ENTITLEMENT_SECRET), "ticket_required": TICKET_REQUIRED, "file_uploads": ALLOW_FILE_UPLOADS, "model": MODEL_ID,
             "default_model": DEFAULT_MODEL, "lab_models": sorted(LAB_MODELS),
+            "free_line": {"wait_s": FREE_WAIT_S, "waiting": sum(1 for w in list(WAITING.values()) if w["job"] is None)},
             "group": {"enabled": GROUP_ENABLED, "max_people": GROUP_MAX_PEOPLE, "parallel": GROUP_PARALLEL,
                       "running": sum(1 for g in list(GROUPS.values()) if not g["finished"])}}
 
@@ -738,6 +825,7 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
         if WATERMARK_MODE == "credits":
             wm, reason = (ticket.get("paid") is not True), ("purchased" if ticket.get("paid") is True else "never_purchased")
     _ctx.uid = uid
+    _ctx.paid = is_paid(ticket, reason)
     st = PHOTOS.get(photo_id)
     if st is None:
         raise HTTPException(404, "This photo has expired. Please upload it again.")
@@ -778,7 +866,8 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
         JOBS[jid] = {"t": time.time(), "n": n, "photo": photo_id, "watermark": wm, "uid": uid, "rid": _ctx.rid,
                      "done": False, "last": None, "hold": (str(ticket["hold"]) if ticket else None), "mv": mv}
     jlog("swap_submitted", job=jid, vendor=vendor(jid), photo=photo_id, face=face, faces=len(st["faces"]), variations=n, seed=seed,
-         watermark=wm, watermark_reason=reason, head_bytes=head_bytes, model=MODEL_ID, model_version=mv, hold=(str(ticket["hold"]) if ticket else None))
+         watermark=wm, watermark_reason=reason, head_bytes=head_bytes, model=MODEL_ID, model_version=mv, hold=(str(ticket["hold"]) if ticket else None),
+         paid=_ctx.paid)
     return {"job": jid, "watermark": wm, "model": MODEL_ID, "variations": n, "model_version": mv}
 
 
@@ -934,7 +1023,7 @@ def run_take(gid: str, k: int):
     """One take of a group: every cast person, one after another, each into the result of the one before."""
     g = GROUPS[gid]
     t = g["takes"][k]
-    _ctx.rid, _ctx.uid = g["rid"], g["uid"]
+    _ctx.rid, _ctx.uid, _ctx.paid = g["rid"], g["uid"], g.get("paid")
     with GROUP_SLOTS:
         t.update(status="running", t0=time.time())
         last = len(g["casts"]) - 1
@@ -1076,6 +1165,7 @@ async def group_swap(request: Request, photo_id: str = Form(...), casts: str = F
     gid = GROUP_MARK + uuid.uuid4().hex[:24]
     g = {"t": time.time(), "photo": photo_id, "key": st["key"], "size": (st["width"], st["height"]), "casts": cast,
          "boxes": [f["box"] for f in st["faces"]], "mv": mv, "watermark": wm, "uid": uid, "rid": _ctx.rid, "finished": None,
+         "paid": is_paid(ticket, reason),
          "hold": (str(ticket["hold"]) if ticket else None),
          "takes": [{"seed": (base + 7919 * k) % 2_147_483_647, "status": "queued", "step": 0, "phase": "waiting", "jobs": [], "gpu_s": 0.0,
                     "url": None, "size": None, "error": None} for k in range(n)]}
