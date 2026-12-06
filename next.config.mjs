@@ -55,7 +55,11 @@ const nextConfig = {
     return [
       // Addresses Google found linked from outside the site (Search Console 404s, 2026-11-11).
       { source: "/faq", destination: "/#faq", permanent: true },
-      { source: "/face-swap-video", destination: "/facestudio-v", permanent: true },
+      // /video-face-swap (12/4) is the page that answers "video face swap"; the studio is one click from it.
+      { source: "/face-swap-video", destination: "/video-face-swap", permanent: true },
+      // Blog addresses that never existed but were crawled (Search Console 404s, 2026-12-06): send them to the page on that topic.
+      { source: "/blog/how-to-swap-faces-in-a-group-photo", destination: "/group-face-swap", permanent: true },
+      { source: "/blog/how-to-make-a-face-swap-video-on-your-phone", destination: "/video-face-swap", permanent: true },
       // SpotEdit is built to change one spot: colourising and restoring old photos did not work in our tests.
       { source: "/blog/restore-and-colorize-old-photos-with-ai", destination: "/image-edit", permanent: true },
       { source: "/use-cases/old-family-photos", destination: "/use-cases", permanent: true },
