@@ -24,7 +24,9 @@ export const FEEDBACK_REASONS: readonly string[] = [
   "wrong_area", // edit: changed the wrong part / not what was asked
   "watermark",
   "too_short", // video: the free length
-  "too_slow",
+  "queue_long", // waited too long in the queue before it started
+  "too_slow", // slow to generate once started (before 12/6 also covered the queue: "Took too long")
+  "upload_slow", // video: the upload was slow
   "price",
   "just_trying",
   "nothing", // good: nothing to change

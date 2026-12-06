@@ -30,7 +30,9 @@
     wrong_area: "Didn't do what I asked",
     watermark: "The watermark",
     too_short: "Too short",
-    too_slow: "Took too long",
+    queue_long: "Waited too long in the queue",
+    too_slow: "Slow to generate",
+    upload_slow: "Upload was slow",
     price: "Costs too many credits",
     just_trying: "Just trying it out",
     nothing: "Nothing, it's great",
@@ -46,7 +48,10 @@
     }
     if (o.watermark) list.push("watermark");
     if (o.short) list.push("too_short");
-    list.push("too_slow", "price", "just_trying");
+    // Speed, split so the admin page can tell a long line from a slow GPU from a slow upload.
+    list.push("queue_long", "too_slow");
+    if (o.kind === "video") list.push("upload_slow");
+    list.push("price", "just_trying");
     return list;
   }
 
