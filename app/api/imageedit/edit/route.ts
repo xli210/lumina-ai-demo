@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 
 import { privateJson, provisionCredits } from "@/lib/facestudio-gate";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { autoTopUpNote } from "@/lib/auto-topup-note";
 import { upstreamString } from "@/lib/facestudio-server";
 import {
   attachJobToHold,
@@ -140,7 +141,7 @@ export async function POST(request: NextRequest) {
   if (!hold.ok || !hold.hold_id) {
     return privateJson(
       {
-        detail: `This edit costs ${credits} credits and you have ${hold.available}. Buy credits to keep editing: ${suggestionSentence()}`,
+        detail: `This edit costs ${credits} credits and you have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}Buy credits to keep editing: ${suggestionSentence()}`,
         reason: "insufficient_credits",
         required: credits,
         available: hold.available,

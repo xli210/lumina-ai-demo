@@ -13,12 +13,15 @@ import {
   AUTO_RECHARGE_MAX_USD_PER_DAY,
   AUTO_RECHARGE_MAX_USD_PER_MONTH,
   autoRechargeLimitsByAmount,
+  autoRechargeCoversJobs,
+  autoRechargeCredits,
   autoRechargeExtraBonus,
   autoRechargeThreshold,
   findCreditPack,
   packChargeCents,
   packSaleBonusCredits,
 } from "@/lib/credit-packs";
+import { autoTopUpDue, type AutoTopUpOutcome } from "@/lib/auto-topup-note";
 
 /**
  * Auto top-up: the opt-in that buys the same credit pack again when the balance runs low.
@@ -295,14 +298,39 @@ function reasonFor(code: string | undefined): AutoRechargeReason {
  * Returns true only when the credits are already in the balance. Never throws.
  */
 export async function maybeAutoRecharge(userId: string, available: number): Promise<boolean> {
-  // The common case: a balance nobody would top up at. No database read.
-  if (available >= AUTO_RECHARGE_MAX_THRESHOLD) return false;
+  return (await autoRecharge(userId, available)).status === "added";
+}
+
+/**
+ * The same, for a job that could not be reserved: `needed` is what that job costs. Under a consent
+ * from Terms 1.8 or later it also buys when the balance is not below the threshold but is too low for
+ * this job, provided one more pack covers it (so a charge never leaves the job still unaffordable for
+ * that reason). Earlier consents were shown the threshold alone and keep it. Says what happened, so
+ * the refusal can tell the person why no top-up was bought. Never throws.
+ */
+export async function autoRechargeForJob(userId: string, available: number, needed: number): Promise<AutoTopUpOutcome> {
+  return autoRecharge(userId, available, needed);
+}
+
+async function autoRecharge(userId: string, available: number, needed?: number): Promise<AutoTopUpOutcome> {
+  const forJob = needed !== undefined && Number.isFinite(needed) && needed > available;
+  // The common case after a job settles: a balance nobody would top up at. No database read.
+  if (!forJob && available >= AUTO_RECHARGE_MAX_THRESHOLD) return { status: "off" };
 
   try {
     const setting = await getAutoRecharge(userId);
-    if (!setting?.enabled) return false;
+    if (!setting?.enabled) return { status: "off" };
     const pack = findCreditPack(setting.packId);
-    if (!pack || available >= autoRechargeThreshold(pack)) return false;
+    if (!pack) return { status: "off" };
+    const threshold = autoRechargeThreshold(pack);
+    const skip = autoTopUpDue({
+      available,
+      needed: forJob ? needed : undefined,
+      threshold,
+      coversJobs: autoRechargeCoversJobs(setting.termsVersion),
+      adds: autoRechargeCredits(pack),
+    });
+    if (skip) return skip;
     // A sale lowers the charge, not the credits (lib/credit-packs.ts packSaleBonusCredits).
     const now = Date.now();
     const chargeCents = packChargeCents(pack, now);
@@ -317,8 +345,12 @@ export async function maybeAutoRecharge(userId: string, available: number): Prom
     if (claimError) throw new Error(`auto_recharge_claim failed: ${claimError.message}`);
     const result = new Map(Object.entries((claim ?? {}) as Record<string, unknown>));
     if (result.get("claimed") !== true) {
-      console.log(`[auto-recharge] ${userId} not charged: ${String(result.get("reason"))}`);
-      return false;
+      const reason = String(result.get("reason"));
+      console.log(`[auto-recharge] ${userId} not charged: ${reason}`);
+      if (reason === "off") return { status: "off" };
+      if (reason === "no_payment_method") return { status: "failed" };
+      if (reason === "pending") return { status: "processing" };
+      return { status: "limit" }; // daily_limit, monthly_limit
     }
     const attemptId = String(result.get("attempt_id"));
     const paymentMethodId = String(result.get("payment_method_id"));
@@ -332,7 +364,7 @@ export async function maybeAutoRecharge(userId: string, available: number): Prom
     if (typeof customerId !== "string" || customerId.length === 0) {
       await settleAttempt(attemptId, "failed", { failureCode: "no_customer" });
       await disableAutoRecharge(userId, "no_payment_method");
-      return false;
+      return { status: "failed" };
     }
     const email = (await admin.auth.admin.getUserById(userId)).data.user?.email;
 
@@ -369,26 +401,29 @@ export async function maybeAutoRecharge(userId: string, available: number): Prom
       // (Stripe unreachable) leaves the setting on; the frequency limit still applies.
       if (isCardProblem) await disableAutoRecharge(userId, reasonFor(e.code));
       console.error("[auto-recharge] charge failed:", userId, e.code ?? e.type, e.message);
-      return false;
+      // Stripe unreachable leaves the setting on and says nothing rather than something untrue.
+      return { status: isCardProblem ? "failed" : "off" };
     }
 
     if (pi.status === "succeeded") {
       await creditAutoRecharge(pi);
-      console.log(`[auto-recharge] ${userId} topped up ${pack.id} (${pi.id})`);
-      return true;
+      console.log(`[auto-recharge] ${userId} topped up ${pack.id} (${pi.id})${available >= threshold ? " for a job" : ""}`);
+      return { status: "added" };
     } else if (pi.status === "processing") {
       // Still settling: leave the attempt pending and the setting on. The payment_intent.succeeded
       // webhook credits it, or payment_failed turns the setting off.
       console.log(`[auto-recharge] ${userId} charge ${pi.id} is processing`);
+      return { status: "processing" };
     } else {
       // requires_action and the like: off-session cannot ask the person, so stop.
       await settleAttempt(attemptId, "failed", { paymentIntentId: pi.id, failureCode: pi.status });
       await disableAutoRecharge(userId, "authentication_required");
       console.error("[auto-recharge] needs the person:", userId, pi.id, pi.status);
+      return { status: "failed" };
     }
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown error";
     console.error("[auto-recharge] failed:", userId, message);
   }
-  return false;
+  return { status: "off" };
 }

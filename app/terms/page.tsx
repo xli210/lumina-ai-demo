@@ -211,8 +211,9 @@ export default function TermsPage() {
               <strong className="text-foreground">Auto top-up (optional).</strong> Credits are
               prepaid and nothing is charged automatically unless you turn on auto top-up by
               ticking its box when you buy a credit pack. Doing so lets us keep the card you pay
-              with and, when your available balance drops below 20% of that pack&apos;s credits,
-              charge it for another pack of the same size and add the credits, with 2% of the
+              with and, when your available balance drops below 20% of that pack&apos;s credits
+              (or, if you turned it on under version 1.8 or later, when it is too low to start a job
+              and one more pack would cover that job), charge it for another pack of the same size and add the credits, with 2% of the
               pack&apos;s price in extra credits on every automatic top-up. We charge at most $100 in
               any 24 hours and $1,000 in any 30 days (if you turned auto top-up on before
               2026-11-06: at most once in any 24 hours and three times in any 30 days, until you
@@ -514,6 +515,10 @@ export default function TermsPage() {
             On 2026-11-25 sections 3, 4 and 8 were updated, without a new version, to describe the
             daily free face swap and the corner mark on free Nano FaceStudio Online photos. The
             change only adds to what free accounts get, so it applies at once.
+            Version 1.8 (2026-12-07) lets auto top-up turned on from this version also buy a pack when
+            the available balance is too low to start a job and one more pack would cover it, not only
+            when the balance drops below 20% of the pack; settings made earlier keep the 20% rule until
+            they are turned on again, and nothing else changes.
             Version 1.7 (announced 2026-11-23, effective 2026-12-07) adds the safety review of
             online-tool jobs in section 9: review copies kept privately for up to 30 days, looked
             at by authorised staff to stop misuse and used internally to evaluate our models, never

@@ -29,6 +29,7 @@ import {
   AUTO_RECHARGE_MAX_USD_PER_MONTH,
   CREDIT_PACKS,
   autoRechargeCredits,
+  autoRechargeCoversJobs,
   autoRechargeLimitsByAmount,
   autoRechargeThreshold,
   bonusPercent,
@@ -138,12 +139,20 @@ function AutoRechargeCard({ setting }: { setting: AutoRechargeView | null }) {
             Auto top-up is on
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            When your balance drops below {autoRechargeThreshold(pack).toLocaleString("en-US")} credits we charge your
-            saved card {formatPackPrice(pack)}
+            When your balance drops below {autoRechargeThreshold(pack).toLocaleString("en-US")} credits
+            {autoRechargeCoversJobs(setting.termsVersion) && ", or is too low for a job that one more pack would cover,"} we
+            charge your saved card {formatPackPrice(pack)}
             {packPercentOff(pack) > 0 && ` (Black Friday price until ${BLACK_FRIDAY_ENDS_LABEL}, then ${formatPackListPrice(pack)})`} and
             add {formatCredits(autoRechargeCredits(pack))} (the {pack.name} pack plus {AUTO_RECHARGE_EXTRA_BONUS_PERCENT}% extra). {autoRechargeLimitsText(setting.termsVersion)} Stripe
             emails a receipt each time.
           </p>
+          {!autoRechargeCoversJobs(setting.termsVersion) && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              It does not buy for a job that needs more than your balance while you are still above{" "}
+              {autoRechargeThreshold(pack).toLocaleString("en-US")} credits. Buy your next pack with the auto top-up box
+              ticked and it will.
+            </p>
+          )}
           {setting.blockedUntil && (
             // The time is rendered in the server's zone, then the browser's: the text may differ once.
             <p className="mt-1 text-xs font-medium text-amber-600" suppressHydrationWarning>
@@ -733,7 +742,8 @@ export function CreditConsole({
                 />
                 <span>
                   <span className="font-medium text-foreground">Auto top-up (optional).</span> When my balance drops
-                  below {autoRechargeThreshold(selectedPack).toLocaleString("en-US")} credits, charge this card{" "}
+                  below {autoRechargeThreshold(selectedPack).toLocaleString("en-US")} credits, or is too low for a job
+                  that one more pack would cover, charge this card{" "}
                   {formatPackPrice(selectedPack)}
                   {packPercentOff(selectedPack) > 0 &&
                     ` (the Black Friday price until ${BLACK_FRIDAY_ENDS_LABEL}, ${formatPackListPrice(selectedPack)} after)`}{" "}

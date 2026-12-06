@@ -19,6 +19,7 @@ import { freeOutputStyle, needsWatermark, watermarkEnabled } from "@/lib/facestu
 import { claimDailyFree, getDailyFreeState, returnDailyFree } from "@/lib/facestudio-daily-free";
 import { DAILY_FREE_RESET_LABEL } from "@/lib/facestudio-daily-free-rules";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { autoTopUpNote } from "@/lib/auto-topup-note";
 import { BLACK_FRIDAY_CAMPAIGN, BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 import {
   FACESTUDIO_HOLD_TTL_SECONDS,
@@ -339,7 +340,7 @@ export async function POST(req: NextRequest) {
       {
         detail:
           `Swapping ${faceCount} face${faceCount === 1 ? "" : "s"} costs ` +
-          `${price} credits and you have ${hold.available}. Swap fewer faces, ` +
+          `${price} credits and you have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}Swap fewer faces, ` +
           `or buy credits: ${suggestionSentence(shortfall)} Free credits are topped up to ${FREE_TOPUP_CREDITS} ` +
           `${FREE_TOPUP_FREQUENCY}.` + memberOffer + dailyNote,
         reason: "insufficient_credits",

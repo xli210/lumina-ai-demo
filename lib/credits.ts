@@ -1,3 +1,5 @@
+import type { AutoTopUpOutcome } from "@/lib/auto-topup-note";
+
 /**
  * Credit system contract — safe to import from both client and server.
  *
@@ -118,6 +120,8 @@ export interface CreditHoldResult extends CreditAccountState {
   reason?: "insufficient_credits";
   required?: number;
   shortfall?: number;
+  /** On a refusal for credits: what the person's auto top-up did about it (lib/auto-topup-note.ts). */
+  autoTopUp?: AutoTopUpOutcome;
 }
 
 export interface CreditCaptureResult extends CreditAccountState {

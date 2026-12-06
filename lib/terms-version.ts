@@ -3,4 +3,4 @@
  * anything that records what a person agreed to (auto top-up consent) stores the version.
  */
 export const TERMS_EFFECTIVE_DATE = "2026-12-07";
-export const TERMS_VERSION = "1.7";
+export const TERMS_VERSION = "1.8";

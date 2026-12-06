@@ -604,14 +604,17 @@ export async function holdCredits(params: {
 
   // Auto top-up is otherwise only noticed when a job settles (captureHold). A balance already too
   // low to start a job never gets there, so someone who turned it on was still stopped and had to
-  // buy by hand (seen 2026-11-06). Try it here, under the same threshold and limits, and reserve
-  // again once if it added credits. A top-up that fails or is not due leaves the 402 as it was.
-  const { maybeAutoRecharge } = await import("@/lib/auto-recharge");
+  // buy by hand (seen 2026-11-06). Try it here, under the same threshold and limits (and, for a
+  // Terms 1.8+ consent, also when this job needs more than the balance and one pack covers it; a
+  // balance just above the threshold stopped a video buyer for good, seen 2026-12-06), and reserve
+  // again once if it added credits. Otherwise the 402 stands, saying why no top-up was bought.
+  const { autoRechargeForJob } = await import("@/lib/auto-recharge");
   // What credit_hold measured, from its own two numbers, so a missing field can never read as 0.
   if (first.required === undefined || first.shortfall === undefined) return first;
   const available = first.required - first.shortfall;
   if (first.required <= 0 || first.shortfall <= 0 || available < 0) return first;
-  if (!(await maybeAutoRecharge(params.userId, available))) return first;
+  const outcome = await autoRechargeForJob(params.userId, available, first.required);
+  if (outcome.status !== "added") return { ...first, autoTopUp: outcome };
   return tryHold(params);
 }
 

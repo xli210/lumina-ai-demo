@@ -109,12 +109,26 @@ export const AUTO_RECHARGE_MAX_PER_MONTH = 3;
 export const AUTO_RECHARGE_MAX_USD_PER_DAY = 100;
 export const AUTO_RECHARGE_MAX_USD_PER_MONTH = 1000;
 
-/** True when a consent recorded under this terms version gets the dollar limits (1.5 and later). */
-export function autoRechargeLimitsByAmount(termsVersion: string | null | undefined): boolean {
+/** True when a recorded terms version is `major.minor` or later. Anything unreadable is false. */
+function termsAtLeast(termsVersion: string | null | undefined, major: number, minor: number): boolean {
   const match = /^(\d+)\.(\d+)$/.exec(termsVersion ?? "");
   if (!match) return false;
-  const [major, minor] = [Number(match[1]), Number(match[2])];
-  return major > 1 || (major === 1 && minor >= 5);
+  const [m, n] = [Number(match[1]), Number(match[2])];
+  return m > major || (m === major && n >= minor);
+}
+
+/** True when a consent recorded under this terms version gets the dollar limits (1.5 and later). */
+export function autoRechargeLimitsByAmount(termsVersion: string | null | undefined): boolean {
+  return termsAtLeast(termsVersion, 1, 5);
+}
+
+/**
+ * True when a consent recorded under this terms version also buys when the balance is too low to
+ * start a job that one more pack would cover (Terms 1.8 and later), not only below the threshold.
+ * Earlier consents were shown the threshold alone, so they keep it.
+ */
+export function autoRechargeCoversJobs(termsVersion: string | null | undefined): boolean {
+  return termsAtLeast(termsVersion, 1, 8);
 }
 
 /** The extra credits an auto top-up of this pack adds. */

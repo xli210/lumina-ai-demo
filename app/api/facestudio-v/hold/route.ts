@@ -12,6 +12,7 @@ import { settleStaleHolds as settleStaleHeadswapHolds } from "@/lib/headswap-pro
 import { signEntitlement } from "@/lib/facestudio-v-entitlement";
 import { FACESTUDIO_V_MODES, FACESTUDIO_V_SERVICE, facestudioVIsOpen } from "@/lib/facestudio-v";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { autoTopUpNote } from "@/lib/auto-topup-note";
 import { authenticate, preflight, readJson, reply } from "../_shared";
 
 export const dynamic = "force-dynamic";
@@ -85,7 +86,7 @@ export async function POST(request: Request) {
       return reply(
         request,
         {
-          error: `You need ${credits} credits for this video and have ${hold.available}. ${suggestionSentence(shortfall)} Top up at nanopocket.ai${topUpPath(pack)}`,
+          error: `You need ${credits} credits for this video and have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}${suggestionSentence(shortfall)} Top up at nanopocket.ai${topUpPath(pack)}`,
           reason: "insufficient_credits",
           shortfall,
           available: hold.available,

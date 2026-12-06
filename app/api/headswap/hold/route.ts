@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { provisionCredits } from "@/lib/facestudio-gate";
 import { countOpenHolds, hasEverPurchased, holdCredits } from "@/lib/credits-server";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { autoTopUpNote } from "@/lib/auto-topup-note";
 import {
   HEADSWAP_PRO_HOLD_TTL_SECONDS,
   HEADSWAP_PRO_MAX_PEOPLE,
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
       const pack = suggestPack(shortfall);
       return privateJson(
         {
-          detail: `You need ${price} credits for ${images === 1 ? "this image" : `these ${images} images`} and have ${hold.available}. ${suggestionSentence(shortfall)}`,
+          detail: `You need ${price} credits for ${images === 1 ? "this image" : `these ${images} images`} and have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}${suggestionSentence(shortfall)}`,
           reason: "insufficient_credits",
           required: price,
           available: hold.available,
