@@ -120,17 +120,6 @@ const FOOTER_ZH_GUIDES: { href: string; label: string }[] = [
  */
 type LocaleRow = { locale: AppLocale; links: { href: string; label: string }[] };
 
-const OTHER_LANGUAGES_LABEL: Record<AppLocale, string> = {
-  en: "Other languages",
-  "zh-CN": "其他语言",
-  ja: "他の言語",
-  ko: "다른 언어",
-  es: "Otros idiomas",
-  "pt-BR": "Outros idiomas",
-  de: "Andere Sprachen",
-  fr: "Autres langues",
-};
-
 const FOOTER_LOCALE_ROWS: LocaleRow[] = [
   {
     locale: "es",
@@ -211,366 +200,196 @@ const FOOTER_LOCALE_ROWS: LocaleRow[] = [
 ];
 
 
+/** Column headings. Product names stay in English. */
+const HEADINGS: Record<AppLocale, { products: string; faceSwap: string; apps: string; guides: string; editing: string; compare: string; company: string; languages: string }> = {
+  en: { products: "Products", faceSwap: "Face swap", apps: "Desktop apps", guides: "Guides", editing: "Photo editing", compare: "Compare", company: "Company", languages: "Languages" },
+  "zh-CN": { products: "产品", faceSwap: "换脸", apps: "桌面应用", guides: "换脸指南", editing: "照片编辑", compare: "对比", company: "公司", languages: "语言" },
+  ja: { products: "製品", faceSwap: "フェイススワップ", apps: "デスクトップアプリ", guides: "ガイド", editing: "写真編集", compare: "比較", company: "会社情報", languages: "言語" },
+  ko: { products: "제품", faceSwap: "페이스 스왑", apps: "데스크톱 앱", guides: "가이드", editing: "사진 편집", compare: "비교", company: "회사", languages: "언어" },
+  es: { products: "Productos", faceSwap: "Face swap", apps: "Apps de escritorio", guides: "Guías", editing: "Edición de fotos", compare: "Comparativas", company: "Empresa", languages: "Idiomas" },
+  "pt-BR": { products: "Produtos", faceSwap: "Troca de rosto", apps: "Apps para desktop", guides: "Guias", editing: "Edição de fotos", compare: "Comparações", company: "Empresa", languages: "Idiomas" },
+  de: { products: "Produkte", faceSwap: "Face Swap", apps: "Desktop-Apps", guides: "Ratgeber", editing: "Fotobearbeitung", compare: "Vergleiche", company: "Unternehmen", languages: "Sprachen" },
+  fr: { products: "Produits", faceSwap: "Face swap", apps: "Applications de bureau", guides: "Guides", editing: "Retouche photo", compare: "Comparatifs", company: "Entreprise", languages: "Langues" },
+};
+
+type FooterLink = { href: string; label: string; external?: boolean };
+
+const linkClass = "text-[13px] leading-snug text-muted-foreground transition-colors hover:text-foreground";
+
+function Column({ title, links, sub }: { title: string; links: FooterLink[]; sub?: { title: string; links: FooterLink[] } }) {
+  return (
+    <div>
+      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-foreground">{title}</h3>
+      <ul className="space-y-2">
+        {links.map((l) => (
+          <li key={l.href}>
+            {l.external ? (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{l.label}</a>
+            ) : (
+              <Link href={l.href} className={linkClass}>{l.label}</Link>
+            )}
+          </li>
+        ))}
+      </ul>
+      {sub && (
+        <>
+          <h3 className="mb-4 mt-8 text-xs font-semibold uppercase tracking-wider text-foreground">{sub.title}</h3>
+          <ul className="space-y-2">
+            {sub.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={linkClass}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Laid out in titled columns on 2026-12-06 (it had grown into one centred run of ~35 links plus label rows).
+ * Every crawlable link it had is kept: the guide, app, compare, Portuguese and other-language links are how AI
+ * indexers find those pages (see the notes above). Only the English home-page anchors (/#demo, /#showcase,
+ * /#how-it-works, /#features, /#faq) were dropped: they all point at "/".
+ */
 export function Footer() {
   const t = useTranslations("Ui.footer");
   const locale = useLocale() as AppLocale;
   const isEnglish = locale === "en";
+  const h = HEADINGS[locale] ?? HEADINGS.en;
+  const g = GUIDE_LABELS[locale] ?? GUIDE_LABELS.en;
+  const tr = (path: string) => translatedOrEnglish(path, locale);
+
+  const products: FooterLink[] = [
+    { href: tr("/face-swap"), label: t("photoFaceSwap") },
+    { href: tr("/headswap-pro"), label: t("photoHeadSwap") },
+    { href: tr("/facestudio-v"), label: t("videoFaceSwap") },
+    { href: tr("/image-edit"), label: t("aiImageEdit") },
+    { href: tr("/neo"), label: "Neo" },
+    { href: "/apps/nanoface-vivid", label: "Vivid" },
+    { href: tr("/pricing"), label: t("pricing") },
+    { href: "/download", label: t("download") },
+    { href: "/apps", label: t("apps") },
+  ];
+
+  const faceSwap: FooterLink[] = [
+    { href: tr("/best-free-face-swap"), label: g.free },
+    { href: tr("/video-face-swap"), label: g.video },
+    { href: tr("/head-swap"), label: g.head },
+    { href: tr("/video-head-swap"), label: g.videoHead },
+    { href: "/group-face-swap", label: g.group },
+    { href: "/offline-face-swap", label: g.offline },
+    { href: tr("/data/face-swap-skin-test"), label: g.skin },
+    { href: "/best-face-swap-app-2026", label: "Best of 2026" },
+  ];
+
+  const apps: FooterLink[] = isEnglish
+    ? FOOTER_APPS
+    : LOCALE_APP_PAGES.map((a) => ({ href: tr(a.path), label: a.label }));
+
+  const guides: FooterLink[] | null = isEnglish
+    ? [...FOOTER_GUIDES, { href: "/blog", label: t("blog") }]
+    : locale === "zh-CN"
+      ? FOOTER_ZH_GUIDES
+      : locale === "pt-BR"
+        ? FOOTER_PT_PAGES
+        : null;
+
+  const company: FooterLink[] = [
+    { href: "/about", label: t("about") },
+    ...(isEnglish ? [{ href: "/business", label: "Business" }] : []),
+    { href: "/contact", label: t("contact") },
+    { href: "/community", label: t("community") },
+    ...(isEnglish ? [] : [{ href: "/blog", label: t("blog") }]),
+    { href: "https://discord.gg/bNfPjfUDAn", label: "Discord", external: true },
+    { href: "/status", label: t("status") },
+    { href: "/trust", label: "Trust" },
+    { href: "/verify", label: "Verify" },
+    { href: "/security", label: t("security") },
+    { href: "/privacy", label: t("privacy") },
+    { href: "/terms", label: t("terms") },
+    { href: "/auth/login", label: t("signIn") },
+  ];
+
+  // One block per other language. On English pages the Portuguese block also carries the pt-BR guides.
+  const languageBlocks = FOOTER_LOCALE_ROWS.filter((r) => r.locale !== locale).map((r) => {
+    if (!(isEnglish && r.locale === "pt-BR")) return r;
+    const seen = new Set(r.links.map((l) => l.href));
+    return { ...r, links: [...r.links, ...FOOTER_PT_PAGES.filter((l) => !seen.has(l.href))] };
+  });
 
   return (
-    <footer className="border-t border-border px-6 py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 md:flex-row md:justify-between">
-        <Link href={translatedOrEnglish("/", locale)} className="flex items-center">
-          <Wordmark className="h-4 w-auto text-foreground sm:h-5" />
-        </Link>
+    <footer className="border-t border-border px-6 pb-10 pt-14">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
+          <div className="lg:w-52 lg:shrink-0">
+            <Link href={tr("/")} className="inline-flex items-center">
+              <Wordmark className="h-5 w-auto text-foreground" />
+            </Link>
+            {isEnglish && (
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                AI face swap, head swap and photo editing, online or on your own computer.
+              </p>
+            )}
+          </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-          {isEnglish && (
-            <Link href="/#demo" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              {t("demo")}
-            </Link>
-          )}
-          {isEnglish && (
-            <Link href="/#showcase" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              {t("gallery")}
-            </Link>
-          )}
-          {isEnglish && (
-            <Link href="/#how-it-works" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              {t("howItWorks")}
-            </Link>
-          )}
-          {isEnglish && (
-            <Link href="/#features" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              {t("features")}
-            </Link>
-          )}
-          <Link
-            href="/apps"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("apps")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/pricing", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("pricing")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/neo", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Neo
-          </Link>
-          {isEnglish && (
-            <Link href="/#faq" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              {t("faq")}
-            </Link>
-          )}
-          <Link
-            href="/download"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("download")}
-          </Link>
-          <Link
-            href="/blog"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("blog")}
-          </Link>
-          <Link
-            href="/about"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("about")}
-          </Link>
-          <Link
-            href="/apps/nanoface-vivid"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Vivid
-          </Link>
-          <Link
-            href={translatedOrEnglish("/face-swap", locale)}
-            className="text-xs font-semibold text-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("photoFaceSwap")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/image-edit", locale)}
-            className="text-xs font-semibold text-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("aiImageEdit")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/headswap-pro", locale)}
-            className="text-xs font-semibold text-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("photoHeadSwap")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/facestudio-v", locale)}
-            className="text-xs font-semibold text-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("videoFaceSwap")}
-          </Link>
-          <Link
-            href="/status"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("status")}
-          </Link>
-          <Link
-            href="/best-face-swap-app-2026"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Best of 2026
-          </Link>
-          <Link
-            href={translatedOrEnglish("/best-free-face-swap", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).free}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/head-swap", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).head}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/video-head-swap", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).videoHead}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/video-face-swap", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).video}
-          </Link>
-          <Link
-            href="/group-face-swap"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).group}
-          </Link>
-          <Link
-            href="/offline-face-swap"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).offline}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/data/face-swap-skin-test", locale)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {(GUIDE_LABELS[locale] ?? GUIDE_LABELS.en).skin}
-          </Link>
-          <Link
-            href="/compare"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("compare")}
-          </Link>
-          <Link
-            href="/trust"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Trust
-          </Link>
-          <Link
-            href="/verify"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Verify
-          </Link>
-          <Link
-            href="/community"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("community")}
-          </Link>
-          <Link
-            href="/privacy"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("privacy")}
-          </Link>
-          <Link
-            href="/terms"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("terms")}
-          </Link>
-          <Link
-            href="/security"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("security")}
-          </Link>
-          {isEnglish && (
-            <Link href="/business" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">
-              Business
-            </Link>
-          )}
-          <Link
-            href="/contact"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("contact")}
-          </Link>
-          <a
-            href="https://discord.gg/bNfPjfUDAn"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            Discord
-          </a>
-          <Link
-            href="/auth/login"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
-          >
-            {t("signIn")}
-          </Link>
+          <nav aria-label="Footer" className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+            <Column title={h.products} links={products} />
+            <Column title={h.faceSwap} links={faceSwap} sub={isEnglish ? { title: h.compare, links: [{ href: "/compare", label: t("compare") }, ...FOOTER_COMPARE] } : undefined} />
+            <Column title={h.apps} links={apps} />
+            {guides && (
+              <Column title={h.guides} links={guides} sub={isEnglish ? { title: h.editing, links: FOOTER_PHOTO_EDITING } : undefined} />
+            )}
+            <Column title={h.company} links={company} sub={!isEnglish ? { title: h.compare, links: [{ href: "/compare", label: t("compare") }] } : undefined} />
+          </nav>
         </div>
 
-        <p className="text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} NanoPocket. All rights reserved.
-        </p>
-      </div>
-
-      {isEnglish && (
-        <nav aria-label="Guides" className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-          <span className="text-xs font-medium text-muted-foreground">Guides:</span>
-          {FOOTER_GUIDES.map((g) => (
-            <Link
-              key={g.href}
-              href={g.href}
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {g.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-
-      {isEnglish && (
-        <>
-          <nav aria-label="Desktop apps" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-            <span className="text-xs font-medium text-muted-foreground">Desktop apps:</span>
-            {FOOTER_APPS.map((g) => (
-              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-                {g.label}
-              </Link>
+        <div className="mt-14 border-t border-border pt-10">
+          <h3 className="mb-5 text-xs font-semibold uppercase tracking-wider text-foreground">{h.languages}</h3>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 lg:grid-cols-7">
+            {languageBlocks.map((r) => (
+              <ul key={r.locale} lang={r.locale} className="space-y-1.5">
+                {r.links.map((l, k) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className={`text-xs transition-colors hover:text-foreground ${k === 0 ? "font-semibold text-foreground/90" : "text-muted-foreground"}`}
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </nav>
-          <nav aria-label="Compare" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-            <span className="text-xs font-medium text-muted-foreground">Compare:</span>
-            {FOOTER_COMPARE.map((g) => (
-              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-                {g.label}
-              </Link>
-            ))}
-          </nav>
-          <nav aria-label="Photo editing" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-            <span className="text-xs font-medium text-muted-foreground">Photo editing:</span>
-            {FOOTER_PHOTO_EDITING.map((g) => (
-              <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-                {g.label}
-              </Link>
-            ))}
-          </nav>
-        </>
-      )}
-
-      {!isEnglish && (
-        <nav aria-label={t("apps")} className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-          <span className="text-xs font-medium text-muted-foreground">{t("apps")}:</span>
-          {LOCALE_APP_PAGES.map((g) => (
-            <Link key={g.path} href={translatedOrEnglish(g.path, locale)} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-              {g.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-
-      {locale === "zh-CN" && (
-        <nav aria-label="换脸指南" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start">
-          <span className="text-xs font-medium text-muted-foreground">换脸指南:</span>
-          {FOOTER_ZH_GUIDES.map((g) => (
-            <Link key={g.href} href={g.href} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
-              {g.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-
-      {(isEnglish || locale === "pt-BR") && (
-        <nav
-          aria-label="Em português"
-          lang="pt-BR"
-          className={`mx-auto ${isEnglish ? "mt-4" : "mt-8"} flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 md:justify-start`}
-        >
-          <span className="text-xs font-medium text-muted-foreground">Em português:</span>
-          {FOOTER_PT_PAGES.map((g) => (
-            <Link
-              key={g.href}
-              href={g.href}
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {g.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-
-      <nav
-        aria-label={OTHER_LANGUAGES_LABEL[locale] ?? OTHER_LANGUAGES_LABEL.en}
-        className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 md:justify-start"
-      >
-        <span className="text-xs font-medium text-muted-foreground">{OTHER_LANGUAGES_LABEL[locale] ?? OTHER_LANGUAGES_LABEL.en}:</span>
-        {FOOTER_LOCALE_ROWS.filter((r) => r.locale !== locale && !(isEnglish && r.locale === "pt-BR")).map((r) => (
-          <span key={r.locale} lang={r.locale} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            {r.links.map((g, k) => (
-              <Link
-                key={g.href}
-                href={g.href}
-                className={`text-xs transition-colors hover:text-foreground ${k === 0 ? "font-medium text-foreground/80" : "text-muted-foreground"}`}
-              >
-                {g.label}
-              </Link>
-            ))}
-          </span>
-        ))}
-      </nav>
-
-      <div className="mx-auto max-w-7xl border-t border-border mt-8 pt-8 px-6">
-        <details className="group">
-          <summary className="cursor-pointer text-xs font-medium text-muted-foreground hover:text-foreground transition-colors select-none">
-            Disclaimer
-          </summary>
-          <div className="mt-4 space-y-3 text-[11px] leading-relaxed text-muted-foreground/70">
-            <p>
-              The applications provided by us are offered &ldquo;as is&rdquo; without warranties of any kind, express or implied. While we strive to deliver a high-quality experience, we do not guarantee that our applications will be error-free, uninterrupted, or meet every individual requirement.
-            </p>
-            <p>
-              AI-generated outputs — including images, videos, and other content — are produced by automated systems and may not always be accurate, complete, or suitable for every use case. Users are responsible for reviewing and validating any AI-generated results before use.
-            </p>
-            <p>
-              We are not liable for any direct, indirect, incidental, or consequential damages arising from the use or inability to use our applications, including but not limited to data loss, hardware compatibility issues, or reliance on AI-generated content.
-            </p>
-            <p>
-              Our applications may integrate with or depend on third-party services and technologies. We are not responsible for the availability, performance, or policies of any third-party providers.
-            </p>
-            <p>
-              By downloading and using our applications, you agree to use them in compliance with all applicable laws and regulations. We reserve the right to update, modify, or discontinue any application or feature at any time without prior notice.
-            </p>
           </div>
-        </details>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} NanoPocket. All rights reserved.</p>
+          <details className="group sm:max-w-3xl sm:text-right">
+            <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+              Disclaimer
+            </summary>
+            <div className="mt-4 space-y-3 text-left text-[11px] leading-relaxed text-muted-foreground/70">
+              <p>
+                The applications provided by us are offered &ldquo;as is&rdquo; without warranties of any kind, express or implied. While we strive to deliver a high-quality experience, we do not guarantee that our applications will be error-free, uninterrupted, or meet every individual requirement.
+              </p>
+              <p>
+                AI-generated outputs — including images, videos, and other content — are produced by automated systems and may not always be accurate, complete, or suitable for every use case. Users are responsible for reviewing and validating any AI-generated results before use.
+              </p>
+              <p>
+                We are not liable for any direct, indirect, incidental, or consequential damages arising from the use or inability to use our applications, including but not limited to data loss, hardware compatibility issues, or reliance on AI-generated content.
+              </p>
+              <p>
+                Our applications may integrate with or depend on third-party services and technologies. We are not responsible for the availability, performance, or policies of any third-party providers.
+              </p>
+              <p>
+                By downloading and using our applications, you agree to use them in compliance with all applicable laws and regulations. We reserve the right to update, modify, or discontinue any application or feature at any time without prior notice.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </footer>
   );
