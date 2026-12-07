@@ -19,7 +19,7 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
  */
 
 const URL_ = "https://nanopocket.ai/video-head-swap";
-const MODIFIED = "2026-11-08";
+const MODIFIED = "2026-12-07";
 const TITLE = "AI Video Head Swap: Headswap Best vs Headswap Fast";
 const DESCRIPTION =
   "Replace a person's whole head in a video: face, hair and head shape, with the body, clothes, background and sound kept. Headswap Best and Headswap Fast compared on credits, time and limits.";
@@ -76,6 +76,10 @@ const FAQ = [
   {
     q: "What does it cost, and what happens if it fails?",
     a: "It is paid for in credits and the exact price is shown before you start. If a video fails, the credits are returned. A head swap cannot be cancelled once you press Create.",
+  },
+  {
+    q: "Does the mouth still match the words after the head swap?",
+    a: "Yes, with Mouth fix. A swap can blur the mouth or move it a beat late; Mouth fix checks each speaking part against the original video and redraws the mouth from the original sound where it no longer matches (SyncNet 3.5 after a head swap, 7.3 after the fix, 7.0 for the originals, on four test clips). It costs only the frames it changes, at least 20 credits, and checking a finished video is free. Details and clips: /fix-lip-sync-after-face-swap.",
   },
   {
     q: "Can I try it for free?",

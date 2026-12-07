@@ -26,7 +26,7 @@
       "how2": "En un video terminado: usa Comprobar la sincronía labial, gratis. Cada parte hablada aparece con su puntuación junto a la del original, y las que sugerimos ya están marcadas. Tú eliges y recibes un video nuevo. Funciona con los videos que hagas a partir de ahora, mientras se conserven.",
       "how3": "Precio: solo los fotogramas que cambia, mínimo 20 créditos: unos 24 créditos por 10 segundos y 140 por minuto (30 fps). Los créditos que no use se devuelven, todos si no hace falta corregir nada.",
       "how4": "Límites: una persona por video; el video entero, con su sonido. Las partes que ya estaban desincronizadas en el original se quedan igual. Dibujos animados, caras diminutas a lo lejos y peleas funcionan peor.",
-      "source": "Clips de demostración: material de archivo de Mixkit con personas reales. Las cabezas nuevas vienen de fotos de otros actores de archivo (cambio de cabeza con Headswap, MiniMax H3) y las voces se generaron con IA; la boca de cada original se ajustó primero a su voz, así que cada original tiene su propia sincronía labial limpia."
+      "source": "Clips de demostración: material de archivo de Mixkit con personas reales. Las cabezas nuevas vienen de fotos de otros actores de archivo (cambio de cabeza con Headswap) y las voces se generaron con IA; la boca de cada original se ajustó primero a su voz, así que cada original tiene su propia sincronía labial limpia."
     },
     "neo": {
       "navNew": "Nuevo modelo: Neo",

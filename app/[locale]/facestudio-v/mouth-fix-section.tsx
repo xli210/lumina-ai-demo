@@ -6,13 +6,13 @@ import { FACESTUDIO_V_LAUNCH } from "@/lib/facestudio-v";
 const MEDIA = "/facestudio-v/media/cmp";
 
 /** SyncNet confidence per demo clip, the same check the product runs: original, Headswap only, Headswap + Mouth fix. */
-const SCORES = [
+export const MOUTH_FIX_SCORES = [
   ["9.4", "3.9", "8.8"],
   ["6.6", "4.0", "7.4"],
   ["5.7", "2.4", "6.8"],
   ["6.4", "3.7", "6.0"],
 ];
-const AVERAGE = ["7.0", "3.5", "7.3"];
+export const MOUTH_FIX_AVERAGE = ["7.0", "3.5", "7.3"];
 
 /**
  * "Mouth fix", the paid lip-sync repair after a swap, first under the hero of the translated video pages (the English page has its own,
@@ -66,7 +66,7 @@ export function MouthFixSection({ c }: { c: Record<string, string> }) {
                 </tr>
               </thead>
               <tbody>
-                {SCORES.map((r, i) => (
+                {MOUTH_FIX_SCORES.map((r, i) => (
                   <tr key={i} className="border-t border-border/60">
                     <th scope="row" className="py-2 pr-2 text-left font-normal text-muted-foreground">{rowLabels[i]}</th>
                     <td className="py-2 text-right text-muted-foreground">{r[0]}</td>
@@ -76,7 +76,7 @@ export function MouthFixSection({ c }: { c: Record<string, string> }) {
                 ))}
                 <tr className="border-t border-border/60">
                   <th scope="row" className="py-2 pr-2 text-left font-semibold text-foreground">{c.avg}</th>
-                  {AVERAGE.map((v, i) => (
+                  {MOUTH_FIX_AVERAGE.map((v, i) => (
                     <td key={i} className="py-2 text-right font-semibold text-foreground">{v}</td>
                   ))}
                 </tr>

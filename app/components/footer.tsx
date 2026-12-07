@@ -10,15 +10,15 @@ import { Wordmark } from "./wordmark";
  * ~60 pages this footer reaches and had not found /best-free-face-swap, /head-swap or the skin test in 6-9 days
  * (ai_fetches, 2026-11-25). Product and brand names stay in English; the rest is short enough to keep here.
  */
-const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: string; video: string; group: string; offline: string; skin: string }> = {
-  en: { free: "Free face swap", head: "Head swap", videoHead: "Video head swap", video: "Free video face swap", group: "Group photo face swap", offline: "Offline face swap", skin: "Skin texture test" },
-  "zh-CN": { free: "免费换脸", head: "换头", videoHead: "视频换头", video: "免费视频换脸", group: "合照换脸", offline: "离线换脸", skin: "皮肤质感测试" },
-  ja: { free: "無料フェイススワップ", head: "ヘッドスワップ", videoHead: "動画ヘッドスワップ", video: "無料の動画フェイススワップ", group: "グループ写真のフェイススワップ", offline: "オフラインのフェイススワップ", skin: "肌の質感テスト" },
-  ko: { free: "무료 페이스 스왑", head: "헤드 스왑", videoHead: "동영상 헤드 스왑", video: "무료 동영상 페이스 스왑", group: "단체 사진 페이스 스왑", offline: "오프라인 페이스 스왑", skin: "피부 질감 테스트" },
-  es: { free: "Face swap gratis", head: "Cambio de cabeza", videoHead: "Cambio de cabeza en vídeo", video: "Face swap de vídeo gratis", group: "Face swap en foto de grupo", offline: "Face swap sin conexión", skin: "Prueba de textura de piel" },
-  "pt-BR": { free: "Troca de rosto grátis", head: "Troca de cabeça", videoHead: "Troca de cabeça em vídeo", video: "Face swap em vídeo grátis", group: "Troca de rosto em foto de grupo", offline: "Troca de rosto offline", skin: "Teste de textura de pele" },
-  de: { free: "Kostenloser Face Swap", head: "Kopftausch", videoHead: "Kopftausch im Video", video: "Video Face Swap kostenlos", group: "Face Swap im Gruppenfoto", offline: "Offline-Face-Swap", skin: "Hauttextur-Test" },
-  fr: { free: "Face swap gratuit", head: "Échange de tête", videoHead: "Échange de tête en vidéo", video: "Face swap vidéo gratuit", group: "Face swap sur photo de groupe", offline: "Face swap hors ligne", skin: "Test de texture de peau" },
+const GUIDE_LABELS: Record<AppLocale, { free: string; head: string; videoHead: string; video: string; group: string; offline: string; lipsync: string; skin: string }> = {
+  en: { free: "Free face swap", head: "Head swap", videoHead: "Video head swap", video: "Free video face swap", group: "Group photo face swap", offline: "Offline face swap", lipsync: "Fix lip sync after a swap", skin: "Skin texture test" },
+  "zh-CN": { free: "免费换脸", head: "换头", videoHead: "视频换头", video: "免费视频换脸", group: "合照换脸", offline: "离线换脸", lipsync: "换脸后修复口型", skin: "皮肤质感测试" },
+  ja: { free: "無料フェイススワップ", head: "ヘッドスワップ", videoHead: "動画ヘッドスワップ", video: "無料の動画フェイススワップ", group: "グループ写真のフェイススワップ", offline: "オフラインのフェイススワップ", lipsync: "スワップ後の口パク修正", skin: "肌の質感テスト" },
+  ko: { free: "무료 페이스 스왑", head: "헤드 스왑", videoHead: "동영상 헤드 스왑", video: "무료 동영상 페이스 스왑", group: "단체 사진 페이스 스왑", offline: "오프라인 페이스 스왑", lipsync: "스왑 후 립싱크 보정", skin: "피부 질감 테스트" },
+  es: { free: "Face swap gratis", head: "Cambio de cabeza", videoHead: "Cambio de cabeza en vídeo", video: "Face swap de vídeo gratis", group: "Face swap en foto de grupo", offline: "Face swap sin conexión", lipsync: "Corregir la sincronía labial", skin: "Prueba de textura de piel" },
+  "pt-BR": { free: "Troca de rosto grátis", head: "Troca de cabeça", videoHead: "Troca de cabeça em vídeo", video: "Face swap em vídeo grátis", group: "Troca de rosto em foto de grupo", offline: "Troca de rosto offline", lipsync: "Corrigir sincronia labial", skin: "Teste de textura de pele" },
+  de: { free: "Kostenloser Face Swap", head: "Kopftausch", videoHead: "Kopftausch im Video", video: "Video Face Swap kostenlos", group: "Face Swap im Gruppenfoto", offline: "Offline-Face-Swap", lipsync: "Lippensynchronität reparieren", skin: "Hauttextur-Test" },
+  fr: { free: "Face swap gratuit", head: "Échange de tête", videoHead: "Échange de tête en vidéo", video: "Face swap vidéo gratuit", group: "Face swap sur photo de groupe", offline: "Face swap hors ligne", lipsync: "Corriger la synchro labiale", skin: "Test de texture de peau" },
 };
 
 /**
@@ -280,6 +280,7 @@ export function Footer() {
     { href: tr("/video-head-swap"), label: g.videoHead },
     { href: "/group-face-swap", label: g.group },
     { href: "/offline-face-swap", label: g.offline },
+    { href: "/fix-lip-sync-after-face-swap", label: g.lipsync },
     { href: tr("/data/face-swap-skin-test"), label: g.skin },
     { href: "/best-face-swap-app-2026", label: "Best of 2026" },
   ];

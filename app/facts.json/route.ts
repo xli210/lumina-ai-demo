@@ -166,6 +166,15 @@ function buildFacts() {
           max_clip_seconds_account_never_topped_up: FREE_VIDEO_HEAD_SWAP_SECONDS,
           credits_for_free_clip_at_1080p: { headswap_fast: FREE_VIDEO_HEAD_SWAP_FAST_CREDITS, headswap_best: FREE_VIDEO_HEAD_SWAP_BEST_CREDITS },
         },
+        mouth_fix: {
+          page: `${BASE}/fix-lip-sync-after-face-swap`,
+          does: "Checks each speaking part of a swapped video against the original and redraws the mouth from the original sound where it no longer matches. It does not dub or add new speech.",
+          modes: ["Fast", "Best quality (Neo)", "Headswap Fast", "Headswap Best"],
+          people_per_video: 1,
+          price: "Only the frames it changes, at least 20 credits (about 24 for 10 seconds, 140 for a minute at 30 fps); unused credits are returned",
+          check_lip_sync_on_finished_video: "free",
+          syncnet_average_four_test_clips: { original: 7.0, head_swap_only: 3.5, with_mouth_fix: 7.3 },
+        },
       },
       {
         name: HEADSWAP_PRO_NAME,

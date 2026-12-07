@@ -180,6 +180,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         a: "Yes. In Fast you click the person to change and everyone else stays as filmed. Best quality and Headswap change one person per video.",
       },
       {
+        q: "What if the mouth no longer matches the words after the swap?",
+        a: "Tick Mouth fix. A swap can blur the mouth or move it a beat late; Mouth fix checks each speaking part against the original video and redraws the mouth from the original sound where it no longer matches (SyncNet 3.5 after a head swap, 7.3 after the fix, 7.0 for the originals, on four test clips). It costs only the frames it changes, at least 20 credits, and checking a finished video is free. Details and clips: /fix-lip-sync-after-face-swap.",
+      },
+      {
         q: "Face swap or head swap?",
         a: `A face swap changes the face and keeps the original hair and head shape; it runs up to ${FULL} seconds. A head swap (Headswap Fast or Headswap Best) changes the face, hair and head shape, up to ${HEAD_FULL} seconds.`,
       },
@@ -289,6 +293,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "Dá para trocar só uma pessoa num vídeo com várias?",
         a: "Sim. No Fast você clica na pessoa que vai mudar e as outras ficam como foram filmadas. A Melhor qualidade e o Headswap trocam uma pessoa por vídeo.",
+      },
+      {
+        q: "E se a boca deixar de acompanhar a fala depois da troca?",
+        a: "Marque o Mouth fix. A troca pode borrar a boca ou atrasá-la em relação à fala; o Mouth fix compara cada trecho em que a pessoa fala com o vídeo original e redesenha a boca a partir do som original onde ela não bate mais (SyncNet 3,5 depois de uma troca de cabeça, 7,3 depois da correção, 7,0 nos originais, em quatro clipes de teste). Você paga só os quadros que ele muda, no mínimo 20 créditos, e verificar um vídeo pronto é grátis. Detalhes e clipes (em inglês): /fix-lip-sync-after-face-swap.",
       },
       {
         q: "Troca de rosto ou troca de cabeça?",

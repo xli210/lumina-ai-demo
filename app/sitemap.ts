@@ -126,6 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.85 },
     ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-04"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-07"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-04"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
     // What everything costs: read from the code that charges it, so it is always current.
