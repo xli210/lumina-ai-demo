@@ -319,6 +319,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 .neo-p td.f,.neo-p th.f{color:var(--ink);font-weight:600}
 .neo-p tr.avg th,.neo-p tr.avg td{color:var(--ink);font-weight:600}
 .neo-p .note{margin-top:12px;font-size:13px;text-align:left}
+.mf-g .lr{top:10px;bottom:auto}.mf-g video{background:#000}.mf-src{margin:14px auto 0;max-width:80ch;font-size:13px;line-height:1.45;color:var(--ink2);text-align:center}
 @media (max-width:900px){.neo-row.v{grid-template-columns:repeat(2,minmax(0,1fr))}.neo-row.h,.neo-p{grid-template-columns:1fr}}
 .n25-v figure{aspect-ratio:832/704}
 .sf-g{grid-template-columns:minmax(0,880px) 300px;justify-content:center}.pmedia.sf-v{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-v figure{aspect-ratio:1/1}@media (max-width:1100px){.sf-g{grid-template-columns:minmax(0,1fr)}}
@@ -342,7 +343,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 
 <header class="top"><div class="wrap">
   <a class="logo" href="/" title="Back to NanoPocket"><i></i>Video FaceSwap 2.5 Online</a>
-  <nav><a href="/">&larr; NanoPocket home</a><a href="#small">Small faces</a><a href="#new25">New in 2.5</a><a href="#hard">Results</a><a href="#how">How it works</a><a href="#choose">Choose who</a><a href="#features">Features</a><a href="#limits">Limits</a></nav>
+  <nav><a href="/">&larr; NanoPocket home</a><a href="#mouthfix">Mouth fix</a><a href="#small">Small faces</a><a href="#new25">New in 2.5</a><a href="#hard">Results</a><a href="#how">How it works</a><a href="#choose">Choose who</a><a href="#features">Features</a><a href="#limits">Limits</a></nav>
   <a class="pill dark" href="#hard">See results</a>
 </div></header>
 
@@ -350,7 +351,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 
 <!-- 1. what is this, in one sentence and one picture -->
 <div class="hero">
-  <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
+  <a class="n25-flag" href="#mouthfix"><b>New: Mouth fix</b><span>The swapped mouth matches the words again.</span></a> <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
   <span class="kicker">Video face swap<span class="ver">VERSION 2.5.0</span></span>
   <h1>Swap any face in a video.</h1>
   <p class="sub">Give it a video and a photo of the face you want. It replaces one person, in every frame, and leaves everything else exactly as it was filmed. New accounts get 100 free credits (email, no card): a 5-second clip in 1080p or 4K, or a 3-second whole-head swap. Free videos carry a moving watermark until your first top-up.</p>
@@ -369,6 +370,56 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 <!-- 1. new model: Neo, the engine behind Best quality (launch draft 2026-11-20), first after the hero.
      The likeness figures are SFace cosine to the reference photo, averaged over 100-frame cuts of our own test clips, the same photo
      for both engines (swap_pipelines/docs/RELEASE_NEO.md in Matrix). The demo clips: Pexels stock footage and Pexels model photos. -->
+<!-- New: Mouth fix (live 2026-12-07). Scores: SyncNet confidence, the same check the product runs; clips: Mixkit stock footage of real people,
+     the new heads from photos of other stock actors, AI voices (the originals' mouths matched to those voices first). Head swaps: Headswap (MiniMax H3). -->
+<section id="mouthfix" class="v2p n25">
+  <div class="phero">
+    <div class="phero-in">
+      <p class="peyebrow">New: Mouth fix</p>
+      <h2>New face. Same words.<span>The mouth matches the speech again.</span></h2>
+      <p class="n25-lead">A new face or a whole new head can blur the mouth, keep it half closed, or move it a beat late. <b>Mouth fix</b> checks every part where the person speaks against the same part of your original video, and redraws the mouth from the original sound wherever it no longer matches.</p>
+      <p class="pquality">For Fast, Best quality (Neo), Headswap Fast and Headswap Best. One person per video. You pay only for the frames it changes. Sound on to compare.</p>
+      <div class="pcta"><a class="pbtn" href="/facestudio-v/launch">Try Mouth fix</a> <a class="pbtn ghost" href="#mf-how">How to use it</a></div>
+    </div>
+  </div>
+  <div class="neo-g mf-g">
+    <div class="neo-row h">
+      <figure><div class="vv"><video src="/facestudio-v/media/cmp/mf_city.mp4" poster="/facestudio-v/media/cmp/mf_city.jpg" controls playsinline preload="none"></video><div class="lr"><span>Headswap only</span><span>Mouth fix</span></div></div><figcaption>Rooftop video call, in English (Headswap Best)</figcaption></figure>
+      <figure><div class="vv"><video src="/facestudio-v/media/cmp/mf_cereal.mp4" poster="/facestudio-v/media/cmp/mf_cereal.jpg" controls playsinline preload="none"></video><div class="lr"><span>Headswap only</span><span>Mouth fix</span></div></div><figcaption>Food vlog, in Chinese (Headswap Fast)</figcaption></figure>
+    </div>
+    <div class="neo-row">
+      <figure><div class="vv"><video src="/facestudio-v/media/cmp/mf_street.mp4" poster="/facestudio-v/media/cmp/mf_street.jpg" controls playsinline preload="none"></video><div class="lr"><span>Headswap only</span><span>Mouth fix</span></div></div><figcaption>Street vlog, in Japanese (Headswap Best)</figcaption></figure>
+      <figure><div class="vv"><video src="/facestudio-v/media/cmp/mf_sofa.mp4" poster="/facestudio-v/media/cmp/mf_sofa.jpg" controls playsinline preload="none"></video><div class="lr"><span>Headswap only</span><span>Mouth fix</span></div></div><figcaption>Phone call home, in Spanish (Headswap Best)</figcaption></figure>
+    </div>
+  </div>
+  <div class="neo-p">
+    <div class="box">
+      <h3>Lip-sync score</h3>
+      <table>
+        <thead><tr><th></th><th scope="col">Original</th><th scope="col">Headswap only</th><th scope="col" class="f">Mouth fix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Video call, English</th><td>9.4</td><td>3.9</td><td class="f">8.8</td></tr>
+          <tr><th scope="row">Food vlog, Chinese</th><td>6.6</td><td>4.0</td><td class="f">7.4</td></tr>
+          <tr><th scope="row">Street vlog, Japanese</th><td>5.7</td><td>2.4</td><td class="f">6.8</td></tr>
+          <tr><th scope="row">Phone call, Spanish</th><td>6.4</td><td>3.7</td><td class="f">6.0</td></tr>
+          <tr class="avg"><th scope="row">Average</th><td>7.0</td><td>3.5</td><td class="f">7.3</td></tr>
+        </tbody>
+      </table>
+      <p class="note">How well the mouth follows the sound, scored by SyncNet, an independent lip-sync model: higher is better, and the original is the bar to reach. The same check runs on your video before anything is redrawn. Four of our own test clips; a measurement, not a benchmark.</p>
+    </div>
+    <div class="box" id="mf-how">
+      <h3>Two ways to use it, the same result</h3>
+      <ul>
+        <li><b>When you start:</b> tick <i>Mouth fix</i>. Choose to fix only the parts that no longer match, or every part where someone speaks.</li>
+        <li><b>On a finished video:</b> run <i>Check lip sync (free)</i>. Every speaking part is listed with its score next to the original&rsquo;s, and the ones we suggest are already ticked. You choose, and get a new video. This works for videos made from now on, while the video is kept.</li>
+        <li><b>Price:</b> only the frames it changes, at least 20 credits: about 24 credits for 10 seconds, 140 for a minute (30 fps). Credits it does not use come back, all of them if nothing needs fixing.</li>
+        <li><b>Limits:</b> one person per video; the whole video, with its sound. Parts that were out of sync in your original stay as they are. Cartoons, tiny faces far away and fights work less well.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mf-src">Demo clips: Mixkit stock footage of real people. The new heads come from photos of other stock actors (head swaps by Headswap, MiniMax H3) and the voices were generated by AI; each original&rsquo;s mouth was first matched to its voice, so every original has its own clean lip sync.</p>
+</section>
+
 <section id="neo" class="v2p n25">
   <div class="phero">
     <div class="phero-in">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, Video, ArrowRight, X, Palette, Wand2, ScanFace, Gift, UserRoundCog } from "lucide-react";
+import { Sparkles, Video, ArrowRight, X, Palette, Wand2, ScanFace, Gift, UserRoundCog, AudioLines } from "lucide-react";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_LABEL, NEO_SALE_ENDS_AT, NEO_SALE_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
@@ -22,6 +22,15 @@ interface WhatsNewItem {
 }
 
 const ITEMS: WhatsNewItem[] = [
+  {
+    id: "video-faceswap-mouth-fix",
+    label: "NEW",
+    labelClassName: "bg-violet-100 text-violet-700 ring-violet-200",
+    icon: AudioLines,
+    iconClassName: "text-violet-600",
+    text: `${FACESTUDIO_V_NAME} — new: Mouth fix. Where a swapped mouth no longer matches the words, it is drawn again from the original sound. A free check comes first; you pay only for the frames it changes`,
+    href: "/facestudio-v#mouthfix",
+  },
   {
     id: "headswap-pro-2",
     label: "NEW MODEL",
@@ -112,7 +121,8 @@ const ITEMS: WhatsNewItem[] = [
 // v18: Black Friday (24 Nov to 24 Dec 2026).
 // v19: 1 free photo face swap a day, and no watermark on free Face Studio photos (2026-11-25).
 // v20: Nano HeadSwap Pro 2.0 (2026-12-04).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v20";
+// v21: Mouth fix for Video FaceSwap (2026-12-07).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v21";
 
 
 /**

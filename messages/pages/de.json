@@ -1,5 +1,33 @@
 {
   "video": {
+    "mouthfix": {
+      "navNew": "Neu: Mund-Korrektur",
+      "h2": "Neues Gesicht. Dieselben Worte.",
+      "h2sub": "Der Mund passt wieder zum Gesprochenen.",
+      "lead": "Ein neues Gesicht oder ein ganz neuer Kopf kann den Mund verwischen, halb geschlossen lassen oder ihn einen Takt zu spät bewegen. Die Mund-Korrektur vergleicht jede Stelle, an der die Person spricht, mit derselben Stelle im Original und zeichnet den Mund aus dem Originalton neu, wo er nicht mehr passt.",
+      "quality": "Für Schnell, Beste Qualität (Neo), Headswap Fast und Headswap Best. Eine Person pro Video. Du zahlst nur für die Frames, die geändert werden. Mit Ton vergleichen.",
+      "cta": "Mund-Korrektur testen",
+      "before": "Nur Headswap",
+      "after": "Mund-Korrektur",
+      "cap1": "Videoanruf auf dem Dach, Englisch (Headswap Best)",
+      "cap2": "Food-Vlog, Chinesisch (Headswap Fast)",
+      "cap3": "Straßen-Vlog, Japanisch (Headswap Best)",
+      "cap4": "Anruf zu Hause, Spanisch (Headswap Best)",
+      "tableTitle": "Lippensync-Wert",
+      "colOriginal": "Original",
+      "row1": "Videoanruf, Englisch",
+      "row2": "Food-Vlog, Chinesisch",
+      "row3": "Straßen-Vlog, Japanisch",
+      "row4": "Telefonat, Spanisch",
+      "avg": "Durchschnitt",
+      "note": "Wie gut der Mund dem Ton folgt, bewertet von SyncNet, einem unabhängigen Lippensync-Modell: höher ist besser, und das Original ist das Ziel. Dieselbe Prüfung läuft auf deinem Video, bevor etwas neu gezeichnet wird. Vier unserer eigenen Testclips; eine Messung, kein Benchmark.",
+      "howTitle": "Zwei Wege, dasselbe Ergebnis",
+      "how1": "Beim Start: Mund-Korrektur ankreuzen. Wähle, ob nur die Stellen korrigiert werden, die nicht mehr passen, oder jede Stelle, an der gesprochen wird.",
+      "how2": "Bei einem fertigen Video: die kostenlose Lippensynchronität prüfen starten. Jede Sprechstelle wird mit ihrem Wert neben dem des Originals gezeigt, unsere Vorschläge sind schon angekreuzt. Du wählst und bekommst ein neues Video. Das geht für Videos, die ab jetzt erstellt werden, solange das Video gespeichert ist.",
+      "how3": "Preis: nur die geänderten Frames, mindestens 20 Credits: etwa 24 Credits für 10 Sekunden, 140 für eine Minute (30 fps). Nicht genutzte Credits kommen zurück, alle, wenn nichts korrigiert werden muss.",
+      "how4": "Grenzen: eine Person pro Video; das ganze Video, mit Ton. Stellen, die schon im Original nicht synchron waren, bleiben wie sie sind. Zeichentrick, winzige Gesichter in der Ferne und Kampfszenen gelingen weniger gut.",
+      "source": "Demo-Clips: Mixkit-Stockmaterial mit echten Menschen. Die neuen Köpfe stammen aus Fotos anderer Stock-Darsteller (Kopftausch mit Headswap, MiniMax H3), die Stimmen wurden von KI erzeugt; der Mund jedes Originals wurde zuerst an seine Stimme angepasst, sodass jedes Original eine saubere Lippensynchronität hat."
+    },
     "neo": {
       "navNew": "Neues Modell: Neo",
       "h2": "Wir kleben kein Gesicht auf. Wir zeichnen es neu.",

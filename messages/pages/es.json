@@ -1,5 +1,33 @@
 {
   "video": {
+    "mouthfix": {
+      "navNew": "Nuevo: Corrección de boca",
+      "h2": "Cara nueva. Mismas palabras.",
+      "h2sub": "La boca vuelve a seguir lo que se dice.",
+      "lead": "Una cara nueva o una cabeza entera nueva puede dejar la boca borrosa, medio cerrada o un tiempo por detrás. La Corrección de boca compara cada parte en la que la persona habla con la misma parte de tu video original y vuelve a dibujar la boca a partir del sonido original allí donde ya no coincide.",
+      "quality": "Para Rápido, Máxima calidad (Neo), Headswap Fast y Headswap Best. Una persona por video. Solo pagas los fotogramas que cambia. Activa el sonido para comparar.",
+      "cta": "Probar la Corrección de boca",
+      "before": "Solo Headswap",
+      "after": "Corrección de boca",
+      "cap1": "Videollamada en una azotea, en inglés (Headswap Best)",
+      "cap2": "Vlog de comida, en chino (Headswap Fast)",
+      "cap3": "Vlog callejero, en japonés (Headswap Best)",
+      "cap4": "Llamada a casa, en español (Headswap Best)",
+      "tableTitle": "Puntuación de sincronía labial",
+      "colOriginal": "Original",
+      "row1": "Videollamada, inglés",
+      "row2": "Vlog de comida, chino",
+      "row3": "Vlog callejero, japonés",
+      "row4": "Llamada, español",
+      "avg": "Media",
+      "note": "Cuánto sigue la boca al sonido, según SyncNet, un modelo independiente de sincronía labial: más alto es mejor, y el original es la meta. La misma comprobación se hace en tu video antes de redibujar nada. Cuatro clips de prueba propios; una medición, no un benchmark.",
+      "howTitle": "Dos formas de usarla, el mismo resultado",
+      "how1": "Al empezar: marca Corrección de boca. Elige corregir solo las partes que ya no coinciden o todas las partes en las que alguien habla.",
+      "how2": "En un video terminado: usa Comprobar la sincronía labial, gratis. Cada parte hablada aparece con su puntuación junto a la del original, y las que sugerimos ya están marcadas. Tú eliges y recibes un video nuevo. Funciona con los videos que hagas a partir de ahora, mientras se conserven.",
+      "how3": "Precio: solo los fotogramas que cambia, mínimo 20 créditos: unos 24 créditos por 10 segundos y 140 por minuto (30 fps). Los créditos que no use se devuelven, todos si no hace falta corregir nada.",
+      "how4": "Límites: una persona por video; el video entero, con su sonido. Las partes que ya estaban desincronizadas en el original se quedan igual. Dibujos animados, caras diminutas a lo lejos y peleas funcionan peor.",
+      "source": "Clips de demostración: material de archivo de Mixkit con personas reales. Las cabezas nuevas vienen de fotos de otros actores de archivo (cambio de cabeza con Headswap, MiniMax H3) y las voces se generaron con IA; la boca de cada original se ajustó primero a su voz, así que cada original tiene su propia sincronía labial limpia."
+    },
     "neo": {
       "navNew": "Nuevo modelo: Neo",
       "h2": "No pegamos la cara. La volvemos a dibujar.",

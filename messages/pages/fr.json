@@ -1,5 +1,33 @@
 {
   "video": {
+    "mouthfix": {
+      "navNew": "Nouveau : Correction de la bouche",
+      "h2": "Nouveau visage. Mêmes mots.",
+      "h2sub": "La bouche suit de nouveau la parole.",
+      "lead": "Un nouveau visage ou une tête entière peut flouter la bouche, la laisser à moitié fermée ou la décaler d'un temps. La Correction de la bouche compare chaque passage où la personne parle au même passage de votre vidéo d'origine et redessine la bouche à partir du son d'origine partout où elle ne correspond plus.",
+      "quality": "Pour Rapide, Meilleure qualité (Neo), Headswap Fast et Headswap Best. Une personne par vidéo. Vous ne payez que les images modifiées. Activez le son pour comparer.",
+      "cta": "Essayer la Correction de la bouche",
+      "before": "Headswap seul",
+      "after": "Correction de la bouche",
+      "cap1": "Appel vidéo sur un toit, en anglais (Headswap Best)",
+      "cap2": "Vlog culinaire, en chinois (Headswap Fast)",
+      "cap3": "Vlog de rue, en japonais (Headswap Best)",
+      "cap4": "Appel à la maison, en espagnol (Headswap Best)",
+      "tableTitle": "Score de synchro labiale",
+      "colOriginal": "Original",
+      "row1": "Appel vidéo, anglais",
+      "row2": "Vlog culinaire, chinois",
+      "row3": "Vlog de rue, japonais",
+      "row4": "Appel, espagnol",
+      "avg": "Moyenne",
+      "note": "À quel point la bouche suit le son, noté par SyncNet, un modèle indépendant de synchro labiale : plus c'est haut, mieux c'est, et l'original est la référence à atteindre. La même vérification est faite sur votre vidéo avant de redessiner quoi que ce soit. Quatre de nos propres clips de test ; une mesure, pas un benchmark.",
+      "howTitle": "Deux façons de l'utiliser, le même résultat",
+      "how1": "Au départ : cochez Correction de la bouche. Choisissez de corriger seulement les passages qui ne correspondent plus, ou tous les passages où quelqu'un parle.",
+      "how2": "Sur une vidéo terminée : lancez Vérifier la synchro labiale, gratuit. Chaque passage parlé est listé avec son score à côté de celui de l'original, et nos suggestions sont déjà cochées. Vous choisissez et recevez une nouvelle vidéo. Cela fonctionne pour les vidéos créées à partir de maintenant, tant que la vidéo est conservée.",
+      "how3": "Prix : uniquement les images modifiées, 20 crédits minimum : environ 24 crédits pour 10 secondes, 140 pour une minute (30 fps). Les crédits non utilisés sont rendus, tous si rien n'est à corriger.",
+      "how4": "Limites : une personne par vidéo ; la vidéo entière, avec son son. Les passages déjà désynchronisés dans l'original restent tels quels. Dessins animés, tout petits visages au loin et scènes de combat donnent de moins bons résultats.",
+      "source": "Clips de démonstration : images d'archive Mixkit de vraies personnes. Les nouvelles têtes viennent de photos d'autres acteurs d'archive (échange de tête avec Headswap, MiniMax H3) et les voix ont été générées par IA ; la bouche de chaque original a d'abord été calée sur sa voix, donc chaque original a sa propre synchro labiale propre."
+    },
     "neo": {
       "navNew": "Nouveau modèle : Neo",
       "h2": "On ne colle pas le visage. On le redessine.",

@@ -41,6 +41,8 @@ export interface ToolPageCopy {
 }
 
 export interface VideoPageCopy {
+  /** "Mouth fix", the lip-sync repair after a swap, first under the hero (./mouth-fix-section.tsx); the English page has its own, #mouthfix. */
+  mouthfix: Record<string, string>;
   /** "Neo", the new model behind Best quality, first under the hero (./neo-section.tsx); the English page has its own, #neo. */
   neo: Record<string, string>;
   /** "Small faces, sharp results", right under the hero (./small-faces-section.tsx); the English page has its own, #small. */
