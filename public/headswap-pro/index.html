@@ -284,7 +284,7 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
 <main>
   <div class="info-notice" id="authNotice" hidden>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-    <span id="authText">Sign in to NanoPocket.ai to swap heads. New accounts get free credits.</span>
+    <span id="authText">Sign in to NanoPocket.ai to swap heads. New accounts get free credits.</span> <a id="authLink" href="/auth/login?next=/headswap-pro/index.html">Sign in</a>
   </div>
   <div class="info-notice" id="wmNotice" hidden>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
@@ -640,6 +640,8 @@ function clearError() { $("errorBox").hidden = true; }
   if (!API) { showError("Nano HeadSwap Pro is not open yet. Please check back soon."); $("go").disabled = true; return; }
   const signedIn = !!(await entitlement());
   $("authNotice").hidden = signedIn;
+  // back to this page as it is (?model=v2 etc.) after signing in or signing up
+  $("authLink").href = "/auth/login?next=" + encodeURIComponent(location.pathname + location.search);
   if (signedIn) {
     try { const b = await (await fetch("/api/credits/balance", { credentials: "include" })).json(); showCredits(b.available); } catch (e) { showCredits(); }
     try { const e = await apiRetry("/api/entitlement"); $("wmNotice").hidden = !e.watermark; } catch (e) {}
@@ -832,7 +834,7 @@ $("go").onclick = async () => {
     // The gateway refused it, so no job exists: the credits go back at once. After a lost connection or a 5xx a job may exist, so the server's rules decide.
     if (hold) settle(hold.hold_id, err.status >= 400 && err.status < 500 && err.status !== 409);
     S.job = null; update(); hideProgress();
-    if (err.status === 401) { $("authNotice").hidden = false; $("authText").innerHTML = 'Sign in to NanoPocket.ai to swap heads. <a href="/auth/login?next=/headswap-pro/index.html">Sign in</a>'; showError("Please sign in to swap heads."); }
+    if (err.status === 401) { $("authNotice").hidden = false; $("authText").textContent = "Sign in to NanoPocket.ai to swap heads."; showError("Please sign in to swap heads."); }
     else if (err.status === 402 && err.body && err.body.reason === "insufficient_credits") { showCredits(err.body.available); showTopUp(err.message, err.body.topup_url); }
     else showError(err.message, err.requestId);
   }

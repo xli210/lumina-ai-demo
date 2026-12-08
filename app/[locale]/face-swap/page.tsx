@@ -162,21 +162,7 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
             {t("hero.subhead")}
           </p>
 
-          <div className="mb-6 flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1">
-              <FileCheck2 className="h-3.5 w-3.5" />
-              {t("hero.lastVerifiedLabel")}{" "}
-              <time dateTime={LAST_VERIFIED} className="text-foreground">
-                {LAST_VERIFIED}
-              </time>
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-500">
-              <Clock className="h-3.5 w-3.5" />
-              {t("hero.openSpeed")}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
+          <div className="mb-6 flex flex-wrap gap-3">
             <Button
               asChild
               size="lg"
@@ -196,6 +182,19 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
                 {t("hero.ctaSecondary")} <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1">
+              <FileCheck2 className="h-3.5 w-3.5" />
+              {t("hero.lastVerifiedLabel")}{" "}
+              <time dateTime={LAST_VERIFIED} className="text-foreground">
+                {LAST_VERIFIED}
+              </time>
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-500">
+              <Clock className="h-3.5 w-3.5" />
+              {t("hero.openSpeed")}
+            </span>
           </div>
         </div>
       </section>

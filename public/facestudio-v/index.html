@@ -189,6 +189,12 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 }
 @media (max-width:560px){
   .pill.white,.pill.glass{padding:13px 20px}
+  /* phones: the newest "New" flag only (the other three are pills below), and Try first, so the button is on the first screen */
+  .hero{padding-top:20px}
+  .hero .n25-flag~.n25-flag{display:none}
+  .hero .n25-flag{margin-bottom:14px;font-size:13px;padding:6px 14px}
+  .hero .cta{margin-top:22px}
+  .hero .cta #liveBtn{order:-1;width:100%;justify-content:center}
   .refcard{grid-template-columns:64px minmax(0,1fr)}.refcard img{width:64px;height:64px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

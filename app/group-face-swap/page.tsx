@@ -190,7 +190,7 @@ export default function Page() {
           <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
           <Link
-            href="/auth/sign-up"
+            href="/auth/sign-up?next=%2Fface-studio%2Flaunch"
             className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             Try it free on a group photo
@@ -284,7 +284,7 @@ export default function Page() {
         </div>
       </article>
 
-      <FreeTierBlock lang="en" />
+      <FreeTierBlock lang="en" signUpHref="/auth/sign-up?next=%2Fface-studio%2Flaunch" />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

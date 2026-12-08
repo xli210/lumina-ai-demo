@@ -51,7 +51,7 @@ export function DemoQuotaWidget() {
         <span>
           The demos are free — {" "}
           <Link
-            href="/auth/sign-up"
+            href="/auth/sign-up?next=%2Fface-studio%2Flaunch"
             className="font-semibold text-foreground underline-offset-2 hover:underline"
           >
             sign up

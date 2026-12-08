@@ -225,7 +225,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
 </header>
 
 <main>
-  <div class="notice" id="authNotice" hidden><span id="authText">Sign in to NanoPocket.ai to recast a group photo. New accounts get free credits.</span></div>
+  <div class="notice" id="authNotice" hidden><span id="authText">Sign in to NanoPocket.ai to recast a group photo. New accounts get free credits.</span> <a id="authLink" href="/auth/login?next=/headswap-pro/group.html">Sign in</a></div>
 
   <!-- Step 1: the model -->
   <section class="step">
@@ -393,6 +393,7 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add
   if (!API) { showError("Nano HeadSwap Pro is not open yet. Please check back soon."); return; }
   const signedIn = !!(await entitlement());
   $("authNotice").hidden = signedIn;
+  $("authLink").href = "/auth/login?next=" + encodeURIComponent(location.pathname + location.search);
   if (signedIn) { try { const b = await (await fetch("/api/credits/balance", { credentials: "include" })).json(); showCredits(b.available); } catch (e) { showCredits(); } }
   else showCredits();
 })();
