@@ -133,7 +133,17 @@
   let faceTemplates = [];          // [{ id, url, name }]
 
   // ── Warm a GPU worker while the user picks a photo ──
-  // (no GPU warm-up on opening: it queued with no GPU to run it, and cost GPU time when it ran. The cold start is shown as "Starting up a GPU" instead.)
+  // A stopped worker takes ~45 s to come back and detection then takes ~1 s, so ask for one when the
+  // page opens, and again when the file picker opens if that was over 90 s ago (a worker stops 60 s
+  // after its last job). The server decides whether it is worth it: signed in, able to detect, no job
+  // already starting a worker, and its own rate limits. A failure only costs the wait it would have.
+  let lastWarm = 0;
+  function warmGpu() {
+    if (Date.now() - lastWarm < 90000) return;
+    lastWarm = Date.now();
+    fetch(API_BASE + "/visit", { method: "POST" }).catch(() => {});
+  }
+  warmGpu();
 
   // ══════════════════════════════════════════════════════════════════════
   //  Credits
@@ -516,8 +526,10 @@
   // ── Body upload zone ──
   zoneBody.addEventListener("click", (e) => {
     if (e.target.closest(".remove-btn")) return;
+    warmGpu();
     inputBody.click();
   });
+  zoneBody.addEventListener("dragenter", warmGpu);
   inputBody.addEventListener("change", () => {
     if (inputBody.files.length) handleBody(inputBody.files[0]);
   });

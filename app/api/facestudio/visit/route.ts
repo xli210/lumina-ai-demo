@@ -1,4 +1,4 @@
-import { requireUser, privateJson } from "@/lib/facestudio-gate";
+import { privateJson, requireSpendableBalance } from "@/lib/facestudio-gate";
 import { isFaceStudioConfigured, warmGateway } from "@/lib/facestudio-server";
 
 export const dynamic = "force-dynamic";
@@ -8,28 +8,32 @@ export const maxDuration = 30;
 /**
  * POST /api/facestudio/visit
  *
- * Called when the console opens, to start a GPU worker while the user is
- * still picking a photo. That hides a 1-20 s cold start.
+ * Called when the console opens and again when the file picker opens, to start a
+ * GPU worker while the person is still picking a photo. A worker that has been
+ * stopped takes about 45 s to come back (measured 2026-12-08), and detection
+ * itself takes about a second, so without this the first detect after a quiet
+ * period is nearly all waiting.
+ *
+ * Only for an account that could run a detect (the same gate as
+ * /detect/start): warming a GPU for someone who cannot use it only costs. The
+ * gateway limits it overall and per person, and skips it while a job is
+ * already waiting or running, so a reload loop cannot burn GPU time and an
+ * outage cannot fill the queue with warm-ups. FACESTUDIO_WARM=0 here, or
+ * WARM_ENABLED=0 on the gateway, turns it off.
  *
  * Always answers 200: warming is an optimisation, and a user who cannot be
- * warmed should still see a working page. The gateway rate-limits this on its
- * own side, so a reload loop cannot turn it into a way to burn GPU time.
+ * warmed should still see a working page. It spends no credits.
  */
 export async function POST() {
-  const gate = await requireUser();
-  if (!gate.ok) return gate.response;
-
-  if (!isFaceStudioConfigured()) {
-    return privateJson({ ok: false, reason: "not_configured" }, 200);
-  }
-
-  // Warming is off unless FACESTUDIO_WARM=1: with no GPU to run them the warm-ups queued up by the dozen (43 at once), and each one that ran cost GPU time.
-  if (process.env.FACESTUDIO_WARM !== "1") {
+  if (process.env.FACESTUDIO_WARM === "0" || !isFaceStudioConfigured()) {
     return privateJson({ ok: true, skipped: true }, 200);
   }
 
+  const gate = await requireSpendableBalance();
+  if (!gate.ok) return privateJson({ ok: true, skipped: true }, 200);
+
   try {
-    await warmGateway();
+    await warmGateway(gate.userId);
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown error";
     console.warn("[facestudio] warm failed (harmless):", message);
