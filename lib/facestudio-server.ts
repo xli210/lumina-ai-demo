@@ -105,10 +105,11 @@ export async function callUpstream(
 
 /**
  * Ask the gateway to start a worker. Fire-and-forget: a failure here only
- * means the user pays the cold start they would have paid anyway.
+ * means the user pays the cold start they would have paid anyway. The user id
+ * is for the gateway's per-person limit.
  */
-export async function warmGateway(): Promise<UpstreamResult> {
-  return callUpstream("/v5/api/visit", { method: "POST", timeoutMs: 15_000 });
+export async function warmGateway(userId: string): Promise<UpstreamResult> {
+  return callUpstream("/v5/api/visit", { method: "POST", json: { user: userId }, timeoutMs: 15_000 });
 }
 
 /** Mint a presigned PUT so the browser can upload straight to storage. */

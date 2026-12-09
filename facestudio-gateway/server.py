@@ -294,6 +294,11 @@ _modes: dict[str, str] = {}
 _running_since: dict[str, float] = {}
 _last_warm = 0.0
 _warm_lock = threading.Lock()
+# Waking a GPU bills it for its start and its idle timeout, so the same limits as Image Edit's warm-up:
+# once a minute overall, six an hour for one person.
+_WARM_EVERY_S = 60
+_WARMS_PER_USER_HOUR = 6
+_warms: dict[str, list[float]] = {}
 
 
 class UploadRequest(BaseModel):
@@ -319,23 +324,42 @@ class GenerateRequest(BaseModel):
     watermark: StrictBool | None = None
 
 
+class VisitRequest(BaseModel):
+    user: str = Field(default="", max_length=80)
+
+
 class FeedbackRequest(BaseModel):
     job_id: str
     rating: str = Field(max_length=20)
 
 
 @api.post("/visit")
-def v5_visit():
-    """Console opened: start a GPU worker now so its cold start overlaps the
-    user choosing a photo. A blank image has no faces, so the job is a
-    sub-second no-op. At most once a minute per instance."""
+def v5_visit(body: VisitRequest | None = None):
+    """Console opened, or a photo chosen: start a GPU worker now so its cold start overlaps the user
+    choosing a photo. A blank image has no faces, so the job is a sub-second no-op.
+
+    Skipped when a job is already waiting or running on the endpoint: that job is already bringing a
+    worker up (an outage with no GPUs once piled 43 warm-ups into the queue). On by default;
+    WARM_ENABLED=0 turns it off without a code change. Never an error: it only saves waiting."""
     global _last_warm
-    if os.environ.get("WARM_ENABLED", "0") != "1":      # off by default: with no GPU to run them the warm-ups queued by the dozen, and each one that ran cost GPU time
-        return {"ok": True, "skipped": True}
+    if os.environ.get("WARM_ENABLED", "1") == "0":
+        return {"ok": True, "skipped": "disabled"}
+    user = (body.user if body else "") or "-"
+    now = time.time()
     with _warm_lock:
-        if time.time() - _last_warm < 60:
-            return {"ok": True, "skipped": True}
-        _last_warm = time.time()
+        recent = [t for t in _warms.get(user, []) if now - t < 3600]
+        if now - _last_warm < _WARM_EVERY_S or len(recent) >= _WARMS_PER_USER_HOUR:
+            return {"ok": True, "skipped": "rate_limited"}
+        _last_warm = now
+        _warms[user] = recent + [now]
+        for u in [u for u, ts in _warms.items() if now - ts[-1] >= 3600]:
+            del _warms[u]
+    try:
+        jobs = runpod("GET", "/health", timeout=10).get("jobs") or {}
+    except UpstreamError:
+        return {"ok": True, "skipped": "unreachable"}
+    if jobs.get("inQueue") or jobs.get("inProgress"):
+        return {"ok": True, "skipped": "busy"}
     # A 64x64 grey JPEG is small enough to inline, so this path needs no
     # storage round trip. (The previous constant was not a decodable image: the
     # worker rejected it every time. It still woke the GPU, but each warm-up
@@ -357,12 +381,13 @@ def v5_visit():
         "iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k="
     )
     try:
-        runpod("POST", "/run", {"input": {
+        job = runpod("POST", "/run", {"input": {
             "api_version": API_VERSION, "action": "detect", "segmentation": False,
             "body_image": blank}}, timeout=20)
     except UpstreamError:
-        pass
-    return {"ok": True}
+        return {"ok": True, "skipped": "unreachable"}
+    print(json.dumps({"warm_started": job.get("id")}), flush=True)
+    return {"ok": True, "started": True}
 
 
 @api.get("/queue")

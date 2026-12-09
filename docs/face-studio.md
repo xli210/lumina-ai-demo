@@ -155,7 +155,7 @@ reach. The two bulk transfers stay off the Vercel path entirely.
 
 | Route | Charge | Gate |
 | --- | --- | --- |
-| `POST /api/facestudio/visit` | — | signed in |
+| `POST /api/facestudio/visit` | — | signed in + able to detect (else a silent no-op) |
 | `POST /api/facestudio/uploads` | — | signed in + balance ≥ 10 |
 | `POST /api/facestudio/detect` | — | signed in + balance ≥ 10 |
 | `POST /api/facestudio/generate` | **reserves 10 or 20** | signed in + affordable + < 2 in flight |
@@ -166,6 +166,15 @@ reach. The two bulk transfers stay off the Vercel path entirely.
 Every gate calls `provisionCredits`, which hands out the welcome grant and
 today's allowance before reading a balance. So a first-time visitor's first
 render is free without any scheduled job existing.
+
+### GPU warm-up
+
+A stopped worker takes about 45 s to come back (more when RunPod moves it to a host without the image),
+and detection itself takes about a second. So the console asks `/api/facestudio/visit` when it opens and
+again when the file picker opens (at most every 90 s), and the gateway sends one blank detect to start a
+worker while the person is still choosing a photo. The gateway skips it while a job is already waiting or
+running on the endpoint (that job is already bringing a worker up), and limits it to once a minute overall
+and six an hour per person. `FACESTUDIO_WARM=0` on Vercel or `WARM_ENABLED=0` on the gateway turns it off.
 
 ### How the site link reaches it
 
