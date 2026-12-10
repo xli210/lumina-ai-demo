@@ -102,7 +102,7 @@ That is the difference from a face swap, which changes only the inner face and k
 4. Choose 1 to ${HEADSWAP_PRO_MAX_VARIATIONS} variations and press Swap. Each variation is ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits, and the button shows the total before you press it.
 5. Drag the slider to compare before and after, and download the take you like.
 
-Your uploaded photo is kept for up to 3 hours, so you can try several heads on it. A finished image can be downloaded for 24 hours.
+You can try more heads on an uploaded photo for up to 3 hours without uploading it again, and finished images are saved under My images. Uploads and results are kept in private storage until you ask for them to be deleted or delete your account (see the [privacy policy](/privacy)), and they are never used to train models.
 
 ## How to get a natural result
 

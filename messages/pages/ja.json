@@ -475,7 +475,7 @@
     "features": [
       {
         "title": "顔交換",
-        "body": "1 枚の画像で最大 16 人の顔を検出します。1 人だけでも、ワンクリックで全員でも交換でき、変更しない領域も選べます。 1.2 の新機能:一括交換で、1 つの参照顔を写真のセット全体に使えます。"
+        "body": "1 枚の画像で最大 16 人の顔を検出します。1 人だけでも、ワンクリックで全員でも交換でき、変更しない領域も選べます。 1.2 の新機能:一括交換で、1 つの参照顔を写真のセット全体に使えます。 1 人だけが写った写真では、ヘッドスワップに切り替えて、髪型や頭の形ごと頭全体を入れ替えることもできます。"
       },
       {
         "title": "マスク編集",
@@ -530,6 +530,10 @@
       {
         "q": "必要なハードウェアは?",
         "a": "Windows:Windows 10 または 11、VRAM 8 GB 以上の NVIDIA GPU、40 GB の空き容量。RTX 30、40、50 シリーズでテスト済みです。Mac:Apple Silicon M1 以降(M4 以降を推奨)、macOS 14 Sonoma 以降、メモリ 16 GB 以上(24 GB 以上を推奨)、セットアップ中は 40 GB の空き容量(完了後は約 25 GB)。Intel Mac には対応していません。"
+      },
+      {
+        "q": "髪型ごと頭全体を入れ替えられますか?",
+        "a": "はい、1 人だけが写った写真で使えます。顔交換の代わりに Head Swap(ヘッドスワップ)を選ぶと、拡散モデルが参照写真をもとに頭全体を描き直すので、髪型・生え際・頭の形も変わり、体や服、背景はそのまま残ります。2 人以上の顔が写った写真では顔交換のみです。集合写真で頭ごと入れ替えるには、オンラインの Nano HeadSwap Pro(/ja/headswap-pro)を使ってください。動画のヘッドスワップはオンライン版のみ(Video FaceSwap 2.5 Online の Headswap Best と Headswap Fast)です。"
       },
       {
         "q": "バージョン 1.2 の新機能は?",
@@ -839,7 +843,6 @@
     "Free face swap": "無料の顔交換",
     "System Requirements": "動作環境",
     "Make sure your device meets the minimum requirements for each app": "お使いのデバイスが各アプリの最低要件を満たしていることをご確認ください",
-    "Face & Enhancement Tools": "顔・高画質化ツール",
     "OS": "OS",
     "RAM": "RAM",
     "Storage": "ストレージ",
@@ -887,7 +890,6 @@
     "Want diffusion quality and 7 tools? See Nano FaceStudio Pro": "拡散モデルの品質と 7 つのツールをお求めですか? Nano FaceStudio Pro をご覧ください",
     "What's new in 3.0": "3.0 の新機能",
     "AI Face Studio — 7 tools in one desktop app": "AI Face Studio — 1 つのデスクトップアプリに 7 つのツール",
-    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.": "顔交換、マスク編集、表情編集、Face Vivid による修復、2×/3×/4× アップスケール、ライト調整、切り抜きを 1 つのデスクトップスタジオにまとめました。すべてのモデルがお使いの GPU で動作します。GAN モデルと拡散モデルで、1 枚の画像で最大 16 人の顔を入れ替えられます。",
     "AI Facial Editing & Enhancement": "AI 顔編集・高画質化",
     "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.": "AI で顔の特徴をレタッチ、補正、変換します。顔交換、表情編集、ポートレートのレタッチに対応し、すべてお使いの GPU で 100% ローカルに動作します。",
     "AI Face Swap": "AI 顔交換",
@@ -949,6 +951,16 @@
     "Eyes stay sharp and the mouth still follows speech": "目はくっきりしたまま、口の動きも話し声に合わせて動きます",
     "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "今のバージョンに上書きインストール：ライセンス、設定、動画はそのまま残り、初回起動時は小さな更新（約 3 MB）だけをダウンロードします",
     "The app does not update itself yet: download 1.0.3 from the download page to get this change": "アプリはまだ自動更新されません：この改善を受けるにはダウンロードページから 1.0.3 を入手してください",
-    "Video face swap on your own GPU": "自分の GPU で動画の顔入れ替え"
+    "Video face swap on your own GPU": "自分の GPU で動画の顔入れ替え",
+    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.": "顔交換、マスク編集、表情編集、Face Vivid による修復、2×/3×/4× アップスケール、ライト調整、切り抜きを 1 つのデスクトップスタジオにまとめました。すべてのモデルがお使いの GPU で動作します。GAN モデルと拡散モデルで、1 枚の画像で最大 16 人の顔を入れ替えられます。バージョン 1.2 では一括顔交換と、Apple Silicon ネイティブの Mac 版が加わりました。1 人だけが写った写真では、ヘッドスワップで髪型ごと頭全体を入れ替えられます。",
+    "Other Face & Enhancement Tools": "その他の顔・高画質化ツール",
+    "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)": "Windows 10 / 11(64 ビット)、または Apple Silicon(M1 以降)の macOS 14 以降",
+    "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)": "Windows:VRAM 8 GB 以上の NVIDIA GPU(RTX 30 / 40 / 50 シリーズで動作確認済み)",
+    "Mac: 16 GB minimum (24 GB recommended)": "Mac:最低 16 GB(24 GB 推奨)",
+    "40 GB available space": "空き容量 40 GB",
+    "Windows 64-bit (tested on Windows 11)": "Windows 64 ビット(Windows 11 で動作確認済み)",
+    "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM": "NVIDIA RTX 20 / 30 / 40 / 50 シリーズ、VRAM 8 GB 以上",
+    "16 GB minimum (32 GB recommended)": "最低 16 GB(32 GB 推奨)",
+    "About 38 GB during setup, about 25 GB after": "セットアップ中は約 38 GB、その後は約 25 GB"
   }
 }

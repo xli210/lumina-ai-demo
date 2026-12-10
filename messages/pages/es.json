@@ -535,7 +535,7 @@
       },
       {
         "q": "¿Cuánto tiempo se guardan mis imágenes?",
-        "a": "La foto que subes se guarda hasta 3 horas para que puedas probar varias cabezas con ella. Una imagen terminada se puede descargar durante 24 horas."
+        "a": "Durante 3 horas puedes probar más cabezas con la foto subida sin volver a subirla, y las imágenes terminadas se guardan en Mis imágenes. Las fotos subidas y los resultados se guardan en almacenamiento privado y no se borran tras un plazo fijo: se borran cuando lo pides (tech@nanopocket.ai) y al eliminar tu cuenta. Nunca se usan para entrenar modelos. La política de privacidad (/privacy) tiene los detalles."
       },
       {
         "q": "¿Puedo usar la foto de cualquiera?",
@@ -611,7 +611,7 @@
     "features": [
       {
         "title": "Cambio de rostro",
-        "body": "Detecta hasta 16 rostros por imagen. Cambia uno, o todos con un clic, y elige qué zonas no se tocan. Novedad de la 1.2: el cambio por lotes pone un mismo rostro de referencia en toda una serie de fotos."
+        "body": "Detecta hasta 16 rostros por imagen. Cambia uno, o todos con un clic, y elige qué zonas no se tocan. Novedad de la 1.2: el cambio por lotes pone un mismo rostro de referencia en toda una serie de fotos. En una foto con una sola persona también puedes elegir Head Swap y cambiar la cabeza entera, con el pelo y la forma de la cabeza."
       },
       {
         "title": "Edición con máscara",
@@ -666,6 +666,10 @@
       {
         "q": "¿Qué hardware necesito?",
         "a": "En Windows: Windows 10 u 11 con una GPU NVIDIA de al menos 8 GB de VRAM y 40 GB libres en disco. Se ha probado con las series RTX 30, 40 y 50. En Mac: Apple Silicon M1 o posterior (se recomienda M4 o posterior), macOS 14 Sonoma o posterior, 16 GB de memoria (se recomiendan 24 GB o más) y 40 GB libres durante la instalación, unos 25 GB después. Los Mac con Intel no son compatibles."
+      },
+      {
+        "q": "¿Puede cambiar la cabeza entera, con el pelo?",
+        "a": "Sí, en una foto con una sola persona. Elige Head Swap en lugar de Face Swap y la aplicación vuelve a dibujar la cabeza entera a partir de tu foto de referencia con un modelo de difusión, así que también cambian el pelo, el nacimiento del pelo y la forma de la cabeza, mientras el cuerpo, la ropa y el fondo quedan igual. En una foto con dos o más caras solo cambia rostros; para cambiar cabezas enteras en una foto de grupo, usa Nano HeadSwap Pro en línea (/es/headswap-pro). El cambio de cabeza en vídeo solo está en línea, con Headswap Best y Headswap Fast en Video FaceSwap 2.5 Online."
       },
       {
         "q": "¿Qué hay de nuevo en la versión 1.2?",
@@ -975,7 +979,6 @@
     "Free face swap": "Cambio de rostro gratis",
     "System Requirements": "Requisitos del sistema",
     "Make sure your device meets the minimum requirements for each app": "Comprueba que tu equipo cumple los requisitos mínimos de cada app",
-    "Face & Enhancement Tools": "Herramientas de rostro y mejora",
     "OS": "SO",
     "RAM": "RAM",
     "Storage": "Almacenamiento",
@@ -1023,7 +1026,6 @@
     "Want diffusion quality and 7 tools? See Nano FaceStudio Pro": "¿Quieres calidad de difusión y 7 herramientas? Mira Nano FaceStudio Pro",
     "What's new in 3.0": "Novedades de la 3.0",
     "AI Face Studio — 7 tools in one desktop app": "AI Face Studio: 7 herramientas en una app de escritorio",
-    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.": "Cambio de rostro, edición con máscara, edición de expresiones, restauración Face Vivid, ampliación 2×/3×/4×, ajuste de luz y recorte: un estudio de escritorio unificado, con todos los modelos funcionando en tu GPU. Cambio de hasta 16 rostros por imagen con modelos GAN y de difusión.",
     "AI Facial Editing & Enhancement": "Edición y mejora facial con IA",
     "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.": "Retoca, mejora y transforma los rasgos faciales con IA. Admite cambio de rostro, edición de expresiones y retoque de retratos, todo funcionando 100 % en local en tu GPU.",
     "AI Face Swap": "Cambio de rostro con IA",
@@ -1085,6 +1087,16 @@
     "Eyes stay sharp and the mouth still follows speech": "Los ojos siguen nítidos y la boca sigue el habla",
     "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "Instálala encima de tu versión actual: tu licencia, tus ajustes y tus vídeos se conservan, y el primer inicio solo descarga una pequeña actualización (unos 3 MB)",
     "The app does not update itself yet: download 1.0.3 from the download page to get this change": "La aplicación todavía no se actualiza sola: descarga la 1.0.3 desde la página de descargas para obtener este cambio",
-    "Video face swap on your own GPU": "Intercambio de caras en vídeo en tu propia GPU"
+    "Video face swap on your own GPU": "Intercambio de caras en vídeo en tu propia GPU",
+    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.": "Cambio de rostro, edición con máscara, edición de expresiones, restauración Face Vivid, ampliación 2×/3×/4×, ajuste de luz y recorte: un estudio de escritorio unificado, con todos los modelos funcionando en tu GPU. Cambio de hasta 16 rostros por imagen con modelos GAN y de difusión. La versión 1.2 añade el cambio de rostro por lotes y una app nativa para Mac con Apple Silicon. En una foto con una sola persona, Head Swap cambia la cabeza entera, con el pelo.",
+    "Other Face & Enhancement Tools": "Otras herramientas de rostro y mejora",
+    "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)": "Windows 10 / 11 (64 bits) o macOS 14+ en Apple Silicon (M1 o posterior)",
+    "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)": "Windows: NVIDIA con 8 GB+ de VRAM (probado en RTX 30 / 40 / 50)",
+    "Mac: 16 GB minimum (24 GB recommended)": "Mac: 16 GB como mínimo (24 GB recomendados)",
+    "40 GB available space": "40 GB de espacio disponible",
+    "Windows 64-bit (tested on Windows 11)": "Windows de 64 bits (probado en Windows 11)",
+    "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM": "NVIDIA RTX serie 20 / 30 / 40 / 50, 8 GB+ de VRAM",
+    "16 GB minimum (32 GB recommended)": "16 GB como mínimo (32 GB recomendados)",
+    "About 38 GB during setup, about 25 GB after": "Unos 38 GB durante la instalación, unos 25 GB después"
   }
 }

@@ -535,7 +535,7 @@
       },
       {
         "q": "내 사진은 얼마나 보관되나요?",
-        "a": "업로드한 사진은 여러 머리를 시험해 볼 수 있도록 최대 3시간 보관됩니다. 완성된 이미지는 24시간 동안 내려받을 수 있습니다."
+        "a": "업로드한 사진은 3시간 안에는 다시 올리지 않고 다른 머리를 시험해 볼 수 있으며, 완성된 이미지는 '내 이미지'에 저장됩니다. 업로드한 사진과 결과는 비공개 저장소에 보관되며 정해진 기간이 지나도 자동으로 삭제되지 않습니다. 요청하시거나(tech@nanopocket.ai) 계정을 삭제하면 삭제됩니다. 모델 학습에는 사용하지 않습니다. 자세한 내용은 개인정보 처리방침(/privacy)을 확인하세요."
       },
       {
         "q": "다른 사람의 사진을 써도 되나요?",
@@ -611,7 +611,7 @@
     "features": [
       {
         "title": "얼굴 교체",
-        "body": "이미지당 최대 16개의 얼굴을 감지합니다. 한 명만 또는 클릭 한 번으로 모두 교체할 수 있고, 건드리지 않을 영역도 고를 수 있습니다. 1.2 새 기능: 일괄 교체로 참조 얼굴 하나를 사진 묶음 전체에 적용합니다."
+        "body": "이미지당 최대 16개의 얼굴을 감지합니다. 한 명만 또는 클릭 한 번으로 모두 교체할 수 있고, 건드리지 않을 영역도 고를 수 있습니다. 1.2 새 기능: 일괄 교체로 참조 얼굴 하나를 사진 묶음 전체에 적용합니다. 한 사람만 있는 사진에서는 헤드 스왑으로 바꿔 머리카락과 머리 모양까지 머리 전체를 바꿀 수도 있습니다."
       },
       {
         "title": "마스크 편집",
@@ -666,6 +666,10 @@
       {
         "q": "어떤 하드웨어가 필요한가요?",
         "a": "Windows: Windows 10 또는 11, VRAM 8GB 이상의 NVIDIA GPU, 40GB의 여유 공간이 필요합니다. RTX 30, 40, 50 시리즈에서 테스트했습니다. Mac: Apple Silicon M1 이상(M4 이상 권장), macOS 14 Sonoma 이상, 메모리 16GB 이상(24GB 이상 권장), 설치 중 40GB의 여유 공간(설치 후 약 25GB)이 필요합니다. Intel Mac은 지원하지 않습니다."
+      },
+      {
+        "q": "머리카락까지 머리 전체를 바꿀 수 있나요?",
+        "a": "네, 한 사람만 있는 사진에서 가능합니다. 얼굴 교체 대신 Head Swap(헤드 스왑)을 고르면 확산 모델이 참조 사진을 바탕으로 머리 전체를 다시 그려서 머리카락, 헤어라인, 머리 모양까지 바뀌고, 몸과 옷, 배경은 그대로 남습니다. 얼굴이 둘 이상인 사진에서는 얼굴 교체만 됩니다. 단체 사진에서 머리 전체를 바꾸려면 온라인 Nano HeadSwap Pro(/ko/headswap-pro)를 사용하세요. 동영상 헤드 스왑은 온라인 버전(Video FaceSwap 2.5 Online의 Headswap Best와 Headswap Fast)에서만 됩니다."
       },
       {
         "q": "버전 1.2에서 달라진 점은?",
@@ -975,7 +979,6 @@
     "Free face swap": "무료 얼굴 교체",
     "System Requirements": "시스템 요구 사항",
     "Make sure your device meets the minimum requirements for each app": "기기가 각 앱의 최소 요구 사항을 충족하는지 확인하세요",
-    "Face & Enhancement Tools": "얼굴 및 화질 개선 도구",
     "OS": "운영체제",
     "RAM": "RAM",
     "Storage": "저장 공간",
@@ -1023,7 +1026,6 @@
     "Want diffusion quality and 7 tools? See Nano FaceStudio Pro": "디퓨전 품질과 7가지 도구가 필요하신가요? Nano FaceStudio Pro 보기",
     "What's new in 3.0": "3.0의 새로운 기능",
     "AI Face Studio — 7 tools in one desktop app": "AI Face Studio — 데스크톱 앱 하나에 7가지 도구",
-    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.": "얼굴 교체, 마스크 편집, 표정 편집, Face Vivid 복원, 2×/3×/4× 업스케일, 조명 조정, 자르기를 하나로 통합한 데스크톱 스튜디오이며, 모든 모델이 내 GPU에서 실행됩니다. GAN과 디퓨전 모델로 이미지당 최대 16개의 얼굴을 한 번에 교체합니다.",
     "AI Facial Editing & Enhancement": "AI 얼굴 편집 및 보정",
     "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.": "AI로 얼굴 특징을 보정하고 개선하고 변형하세요. 얼굴 교체, 표정 편집, 인물 사진 보정을 지원하며 모두 내 GPU에서 100% 로컬로 실행됩니다.",
     "AI Face Swap": "AI 얼굴 교체",
@@ -1085,6 +1087,16 @@
     "Eyes stay sharp and the mouth still follows speech": "눈은 선명하게 유지되고 입 모양도 말에 맞춰 움직입니다",
     "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "현재 버전 위에 설치: 라이선스, 설정, 영상은 그대로 유지되며, 첫 실행 시 작은 업데이트(약 3 MB)만 다운로드합니다",
     "The app does not update itself yet: download 1.0.3 from the download page to get this change": "앱이 아직 자동으로 업데이트되지 않습니다: 이번 개선을 받으려면 다운로드 페이지에서 1.0.3을 받으세요",
-    "Video face swap on your own GPU": "내 GPU에서 하는 영상 얼굴 교체"
+    "Video face swap on your own GPU": "내 GPU에서 하는 영상 얼굴 교체",
+    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.": "얼굴 교체, 마스크 편집, 표정 편집, Face Vivid 복원, 2×/3×/4× 업스케일, 조명 조정, 자르기를 하나로 통합한 데스크톱 스튜디오이며, 모든 모델이 내 GPU에서 실행됩니다. GAN과 디퓨전 모델로 이미지당 최대 16개의 얼굴을 한 번에 교체합니다. 버전 1.2에서 일괄 얼굴 교체와 Apple Silicon 네이티브 Mac 앱이 추가되었습니다. 한 사람만 있는 사진에서는 헤드 스왑으로 머리카락까지 머리 전체를 바꿀 수 있습니다.",
+    "Other Face & Enhancement Tools": "기타 얼굴 및 화질 개선 도구",
+    "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)": "Windows 10 / 11 (64비트) 또는 Apple Silicon(M1 이상)의 macOS 14 이상",
+    "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)": "Windows: VRAM 8GB 이상의 NVIDIA GPU (RTX 30 / 40 / 50 시리즈에서 테스트됨)",
+    "Mac: 16 GB minimum (24 GB recommended)": "Mac: 최소 16GB (24GB 권장)",
+    "40 GB available space": "여유 공간 40GB",
+    "Windows 64-bit (tested on Windows 11)": "Windows 64비트 (Windows 11에서 테스트됨)",
+    "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM": "NVIDIA RTX 20 / 30 / 40 / 50 시리즈, VRAM 8GB 이상",
+    "16 GB minimum (32 GB recommended)": "최소 16GB (32GB 권장)",
+    "About 38 GB during setup, about 25 GB after": "설치 중 약 38GB, 설치 후 약 25GB"
   }
 }

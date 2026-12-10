@@ -273,8 +273,8 @@
     "english": "英文版"
   },
   "pro": {
-    "title": "Nano FaceStudio Pro:Windows 和 Mac 本地换脸与人脸编辑软件",
-    "description": "换脸、批量换脸、蒙版编辑、表情编辑、人脸修复、放大、调光和裁剪,都在一个桌面应用里。支持 Windows 和 Apple Silicon Mac,在你自己的电脑上运行,一次性授权,照片不会上传。本地处理不按张收费,适合一次处理大量照片。",
+    "title": "Nano FaceStudio Pro:Windows 和 Mac 本地换脸、换头与人脸编辑软件",
+    "description": "换脸、单人照片整头替换(含发型)、批量换脸、蒙版编辑、表情编辑、人脸修复、放大、调光和裁剪,都在一个桌面应用里。支持 Windows 和 Apple Silicon Mac,在你自己的电脑上运行,一次性授权,照片不会上传。本地处理不按张收费,适合一次处理大量照片。",
     "kicker": "桌面应用",
     "h1": "一个工作室搞定整张脸,全在你自己的 GPU 上运行",
     "lead": "一个桌面应用,七个工具:换脸、蒙版编辑、表情编辑、Face Vivid、放大、调光和裁剪。所有处理都在你的电脑上完成,照片不会上传,也不按张收费。",
@@ -292,7 +292,7 @@
     "features": [
       {
         "title": "换脸",
-        "body": "每张图最多检测 16 张脸。可以换其中一张,也可以一键全换,还能选择哪些区域不被改动。 1.2 新增批量换脸:一张参考脸,换完一整组照片。"
+        "body": "每张图最多检测 16 张脸。可以换其中一张,也可以一键全换,还能选择哪些区域不被改动。 1.2 新增批量换脸:一张参考脸,换完一整组照片。 单人照片还可以切换到整头替换,脸、发型和头型一起换。"
       },
       {
         "title": "蒙版编辑",
@@ -347,6 +347,10 @@
       {
         "q": "需要什么硬件?",
         "a": "Windows:Windows 10 或 11,NVIDIA 显卡,显存至少 8 GB,硬盘可用空间 40 GB。已测试 RTX 30、40、50 系列。Mac:Apple Silicon M1 或更新(建议 M4 及以上),macOS 14 Sonoma 或更新,内存至少 16 GB(建议 24 GB 以上),安装时需 40 GB 可用空间,装好后约占 25 GB。不支持 Intel Mac。"
+      },
+      {
+        "q": "能连发型一起换头吗?",
+        "a": "可以,单人照片支持。选择 Head Swap(整头替换)而不是换脸,软件会用扩散模型按参考照片重新画出整个头部,发型、发际线和头型都会跟着换,身体、衣服和背景保持不变。照片里有两张及以上的人脸时只能换脸;合影换头可以用在线的 Nano HeadSwap Pro(/zh-CN/headswap-pro)。视频换头目前只有在线版:Video FaceSwap 2.5 Online 的 Headswap Best 和 Headswap Fast。"
       },
       {
         "q": "1.2 版有什么新功能?",
@@ -656,7 +660,6 @@
     "Free face swap": "免费换脸",
     "System Requirements": "系统要求",
     "Make sure your device meets the minimum requirements for each app": "请确认你的设备满足每个应用的最低要求",
-    "Face & Enhancement Tools": "人脸与增强工具",
     "OS": "操作系统",
     "RAM": "内存",
     "Storage": "存储空间",
@@ -704,7 +707,6 @@
     "Want diffusion quality and 7 tools? See Nano FaceStudio Pro": "想要扩散模型画质和 7 个工具?查看 Nano FaceStudio Pro",
     "What's new in 3.0": "3.0 新功能",
     "AI Face Studio — 7 tools in one desktop app": "AI Face Studio:一个桌面应用里的 7 个工具",
-    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.": "换脸、蒙版编辑、表情编辑、Face Vivid 修复、2×/3×/4× 放大、调光和裁剪,全在一个统一的桌面工作室里,所有模型都在你的 GPU 上运行。使用 GAN 和扩散模型,每张图最多可换 16 张脸。",
     "AI Facial Editing & Enhancement": "AI 人脸编辑与增强",
     "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.": "用 AI 修饰、增强和改变面部特征。支持换脸、表情编辑和人像修饰,全部 100% 在你的 GPU 上本地运行。",
     "AI Face Swap": "AI 换脸",
@@ -766,6 +768,16 @@
     "Eyes stay sharp and the mouth still follows speech": "眼睛依然清晰，嘴型仍然跟着说话动",
     "Install it over your current version: your license, settings and videos are kept, and the first start downloads only a small update (about 3 MB)": "直接覆盖安装到当前版本上：许可证、设置和视频都会保留，首次启动只下载一个小更新（约 3 MB）",
     "The app does not update itself yet: download 1.0.3 from the download page to get this change": "软件暂时还不会自动更新：请在下载页下载 1.0.3 以获得这次改进",
-    "Video face swap on your own GPU": "在你自己的 GPU 上做视频换脸"
+    "Video face swap on your own GPU": "在你自己的 GPU 上做视频换脸",
+    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.": "换脸、蒙版编辑、表情编辑、Face Vivid 修复、2×/3×/4× 放大、调光和裁剪,全在一个统一的桌面工作室里,所有模型都在你的 GPU 上运行。使用 GAN 和扩散模型,每张图最多可换 16 张脸。1.2 版新增批量换脸和原生 Apple Silicon Mac 版。单人照片还可以整头替换,连同发型一起换。",
+    "Other Face & Enhancement Tools": "其他人脸与增强工具",
+    "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)": "Windows 10 / 11(64 位),或 Apple Silicon(M1 及以上)上的 macOS 14+",
+    "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)": "Windows:NVIDIA 显卡,显存 8 GB 以上(已测试 RTX 30 / 40 / 50 系列)",
+    "Mac: 16 GB minimum (24 GB recommended)": "Mac:至少 16 GB(推荐 24 GB)",
+    "40 GB available space": "40 GB 可用空间",
+    "Windows 64-bit (tested on Windows 11)": "Windows 64 位(已在 Windows 11 上测试)",
+    "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM": "NVIDIA RTX 20 / 30 / 40 / 50 系列,显存 8 GB 以上",
+    "16 GB minimum (32 GB recommended)": "至少 16 GB(推荐 32 GB)",
+    "About 38 GB during setup, about 25 GB after": "安装时约 38 GB,安装后约 25 GB"
   }
 }

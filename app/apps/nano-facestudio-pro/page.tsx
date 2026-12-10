@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     "batch face swap",
     "face swap app for Mac",
     "local face swap",
+    "local head swap",
+    "head swap app with hair",
     "offline face swap",
     "local AI face studio",
     "AI face swap desktop app",
@@ -94,7 +96,7 @@ const productJsonLd = (pr: FacestudioProPrice) => ({
         ]
       : []),
     { "@type": "PropertyValue", name: "Batch face swap", value: "One reference face across a whole set of photos (since 1.2)" },
-    { "@type": "PropertyValue", name: "Bundled capabilities", value: "7 tools: face swap, mask edit, expression edit, face vivid, upscale, light adjust, crop" },
+    { "@type": "PropertyValue", name: "Bundled capabilities", value: "7 tools: face swap (with a whole-head swap mode for photos with one person), mask edit, expression edit, face vivid, upscale, light adjust, crop" },
     { "@type": "PropertyValue", name: "Face swap engine", value: "GAN and diffusion models" },
     { "@type": "PropertyValue", name: "Multi-face swap", value: "Up to 16 detected faces per image; per-face targeting or one-click swap-all" },
     { "@type": "PropertyValue", name: "Upscale factors", value: "2×, 3×, 4× (input-preserving; native resolution output)" },
@@ -149,6 +151,10 @@ const faqs = (pr: FacestudioProPrice): { q: string; a: string }[] => [
   {
     q: "What hardware do I need?",
     a: "Windows: Windows 10 or 11 with an NVIDIA GPU (8 GB VRAM minimum; RTX 30 / 40 / 50 series tested) and 40 GB of free disk. Mac: Apple Silicon, M1 or newer (M4 or newer recommended), macOS 14 Sonoma or newer, 16 GB of memory minimum (24 GB or more recommended), and 40 GB free during setup, about 25 GB after. The Mac build is a native arm64 app that runs on Metal — no Rosetta translation. Intel Macs are not supported.",
+  },
+  {
+    q: "Can it swap the whole head, with the hair?",
+    a: "Yes, on a photo with one person. Choose Head Swap instead of Face Swap and the app redraws the whole head from your reference photo with a diffusion model, so the hair, hairline and head shape change too, while the body, clothes and background stay as they were. On a photo with two or more faces the app swaps faces only; for whole-head swaps in a group photo, use Nano HeadSwap Pro online (/headswap-pro). Video head swap is online only, with Headswap Best and Headswap Fast in Video FaceSwap 2.5 Online (/video-head-swap).",
   },
   {
     q: "Can I try it before I buy?",
@@ -336,7 +342,8 @@ export default function NanoFaceStudioProPage() {
             Seven capabilities. One desktop app.
             Face swap, mask edit, expression editing, face vivid, upscale, light
             adjust, and crop — designed to finish a portrait without ever
-            leaving the machine.
+            leaving the machine. On a photo with one person, Head Swap
+            replaces the whole head, hair included.
           </p>
 
           {/* Pricing block. During the Black Friday sale the regular price
@@ -455,7 +462,8 @@ export default function NanoFaceStudioProPage() {
           <Sub className="text-white/60">
             Every face in the frame becomes its own target. Auto-detected,
             auto-swapped, and — with per-region toggles — every accessory left
-            exactly where it was.
+            exactly where it was. On a photo with one person, switch to Head
+            Swap and the whole head changes, hair and head shape included.
           </Sub>
 
           <div className="mt-16 grid grid-cols-1 gap-16 md:gap-20">

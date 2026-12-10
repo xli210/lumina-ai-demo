@@ -93,7 +93,7 @@ Desde 4 de dezembro de 2026 a ferramenta usa o ${HEADSWAP_PRO_LATEST_NAME} por p
 4. Escolha de 1 a ${HEADSWAP_PRO_MAX_VARIATIONS} variações e aperte **Trocar cabeça**. Cada variação custa ${HEADSWAP_PRO_CREDITS_PER_IMAGE} créditos, e o botão mostra o total antes de você apertar.
 5. Arraste o controle deslizante para comparar o antes e o depois e baixe a versão de que mais gostar.
 
-A foto enviada fica guardada por até 3 horas, então dá para testar várias cabeças nela. A imagem pronta fica disponível para download por 24 horas.
+Por até 3 horas dá para testar outras cabeças na foto enviada sem enviá-la de novo, e as imagens prontas ficam salvas em Minhas imagens. As fotos enviadas e os resultados ficam em armazenamento privado até você pedir a exclusão ou apagar a conta (veja a [política de privacidade](/privacy)), e nunca são usados para treinar modelos.
 
 ## Como conseguir um resultado natural
 
