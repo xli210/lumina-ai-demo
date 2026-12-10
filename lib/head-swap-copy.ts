@@ -4,6 +4,9 @@
  * page; this gives it a page about exactly that, in English and in Portuguese (where most of November's
  * ChatGPT sign-ups landed). On 2026-11-28 /head-swap was ChatGPT's second landing page for sign-ups, so it
  * went into Spanish, German and Japanese too; those three are translations of the English text, nothing added.
+ * Chinese (2026-12-09) is written for Chinese search ("换头软件", "换头工具怎么选") rather than translated word for word: it adds
+ * the desktop app (Nano FaceStudio Pro: whole-head swap on a photo with one face, on the user's own computer), states the
+ * group price per person and the free-account photo size in the head mode, and leaves the Headswap Best resolution to the tool.
  *
  * Photo figures come from the tools' constants. Video figures are the ones on /video-head-swap (from
  * public/facestudio-v/index.html "New in 2.5"); change them there and here together.
@@ -11,6 +14,8 @@
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_STUDIO_NAME, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
+import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
+import { facestudioProPrice } from "@/lib/facestudio-pro-price";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import {
   HEADSWAP_PRO_BATCH_MAX,
@@ -44,7 +49,7 @@ export interface HeadSwapTool {
 }
 
 /** The languages this page exists in: English at /head-swap, the others at /{lang}/head-swap (TRANSLATED_PAGES). */
-export const HEAD_SWAP_LANGS = ["en", "pt-BR", "es", "de", "ja"] as const;
+export const HEAD_SWAP_LANGS = ["en", "pt-BR", "es", "de", "ja", "zh-CN"] as const;
 export type HeadSwapLang = (typeof HEAD_SWAP_LANGS)[number];
 
 export interface HeadSwapCopy {
@@ -565,5 +570,123 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
     ],
     consent: "顔は、使用する権利がある場合にのみ使ってください。動画スタジオでは、処理を始める前にこの点の確認をお願いしています。",
     more: "さらに詳しく（英語）：動画ヘッドスワップの各モードの比較は /video-head-swap で、拡散モデルと GAN の違いは、拡散モデルによるヘッドスワップに関するブログ記事でご覧いただけます。",
+  },
+  "zh-CN": {
+    title: "换头软件怎么选：照片换头和视频换头工具对比（含发型）",
+    keywords: ["换头软件", "换头工具", "换头工具怎么选", "图片自动换头", "原图换头", "视频换头", "整头替换", "换头和换脸的区别"],
+    description: `想把整个头连同发型一起换掉？一页看懂 NanoPocket 的照片换头和视频换头工具：适合什么场景、多少积分、免费能做什么。新用户注册送 ${SIGNUP_GRANT_CREDITS} 积分。`,
+    h1: "换头软件怎么选：照片、合影和视频，连同发型一起换",
+    answer: `换头（head swap）是把照片或视频里一个人的整个头部，也就是脸、发型和头型，换成参考照片里的人；身体、衣服、背景和其他人保持不变。换脸只换脸，保留原来的发型。NanoPocket 的在线换头在浏览器里就能用：照片用 ${HEADSWAP_PRO_NAME} 和 ${FACE_STUDIO_NAME} 的整头模式，视频用 ${FACESTUDIO_V_NAME} 的 Headswap Best 和 Headswap Fast，都是扩散模型。想在自己的电脑上处理单人照片，也可以用桌面软件 Nano FaceStudio Pro。新账号注册送 ${SIGNUP_GRANT_CREDITS} 积分（只需邮箱，不用绑卡），够做 ${PRO_FREE} 次照片换头，或者一段 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒的视频换头。`,
+    cta: "免费试试照片换头",
+    toolsHeading: "哪种换头工具适合你",
+    toolHead: { tool: "工具", bestFor: "适合", price: "积分和限制", output: "输出" },
+    tools: [
+      {
+        name: HEADSWAP_PRO_NAME,
+        href: "/headswap-pro",
+        kind: "照片",
+        bestFor: `人像换头；合影里只换一个人，或给最多 ${HEADSWAP_PRO_MAX_PEOPLE} 个人各换一个新头（2.0 版）`,
+        price: `每个人、每个结果 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分（合影换 3 个人就是 ${3 * HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分），一次最多生成 ${HEADSWAP_PRO_MAX_VARIATIONS} 个结果；注册积分够换 ${PRO_FREE} 次；买过积分的账号可以批量处理，把同一个新头依次换进最多 ${HEADSWAP_PRO_BATCH_MAX} 张照片，每张价格相同`,
+        output: "保持照片原始分辨率",
+      },
+      {
+        name: `${FACE_STUDIO_NAME}（整头模式）`,
+        href: "/face-studio",
+        kind: "照片",
+        bestFor: `合影：一次最多 ${FACESTUDIO_MAX_FACES} 张脸，可选整头模式`,
+        price: `每个头 ${HEAD_SWAP_CREDITS} 积分`,
+        output: `原图分辨率，最高 ${PHOTO_FACE_SWAP_MAX_SIZE}（从未充值的账号最大 ${FREE_PHOTO_MAX_SIDE} 像素，带一个小角标）`,
+      },
+      {
+        name: "Headswap Best",
+        href: "/video-head-swap",
+        kind: "视频",
+        bestFor: "短视频，追求最高画质",
+        price: `5 秒 149 积分，10 秒 218 积分；最长 ${VIDEO_HEAD_SWAP_MAX_SECONDS} 秒（从未充值的账号 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒，${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} 积分）；每 100 帧约 81–95 秒`,
+        output: "1080p 或 4K（以工具内显示为准），保留原声",
+      },
+      {
+        name: "Headswap Fast",
+        href: "/video-head-swap",
+        kind: "视频",
+        bestFor: "新视频先试一版：快约 40%，积分少约 35%",
+        price: `5 秒 102 积分，10 秒 143 积分；最长 ${VIDEO_HEAD_SWAP_MAX_SECONDS} 秒（从未充值的账号 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒，${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} 积分）；每 100 帧约 42–60 秒`,
+        output: "1080p 或 4K（以工具内显示为准），保留原声",
+      },
+      {
+        name: "Nano FaceStudio Pro（桌面软件）",
+        href: "/apps/nano-facestudio-pro",
+        kind: "桌面软件 · 照片",
+        bestFor: "单人照片整头替换（含发型），在你自己的电脑上运行，照片不上传；多人合影只能换脸",
+        price: `一次买断 $${facestudioProPrice().regular}，没有按次费用（限时优惠以下载页为准）`,
+        output: "Windows（NVIDIA 显卡，至少 8 GB 显存）或 Apple Silicon Mac",
+      },
+    ],
+    vsHeading: "换头还是换脸？",
+    vs: [
+      { term: "换头", text: "发型和头型也想换，或者想要完全不同的造型。新头会按原图的姿势、光线和肤色重新生成。" },
+      { term: "换脸", text: `只想换脸，保留原来的发型、表情和整体感觉。更快、更便宜，视频最长 60 秒，每个登录的账号每天还有 ${DAILY_FREE_FACE_SWAPS} 次免费照片换脸。` },
+    ],
+    howHeading: "在线换头：四步完成",
+    steps: [
+      "注册免费 NanoPocket 账号（只需邮箱，不用绑卡）。",
+      `照片打开 ${HEADSWAP_PRO_NAME}；视频打开 ${FACESTUDIO_V_NAME}，选择 Headswap Best 或 Headswap Fast。`,
+      "上传原图或视频，再上传一张清晰的正面照作为新头。",
+      "合影或有多个人的视频里，选择要换的那个人。开始前会显示所需积分，任务失败不扣积分。",
+    ],
+    tipsHeading: "让效果更自然的小技巧",
+    tips: [
+      "新头的照片要清晰、正面，脸和头发完整可见。",
+      "新头照片的角度和光线跟原图越接近，融合越自然。",
+      "原图里要换的头不能太小，也不要被手或道具挡住。",
+      "视频里如果有强烈逆光或镜头光晕，头部可能会短暂丢失。",
+    ],
+    diffusionHeading: "为什么能连发型一起换：扩散模型和 GAN 的区别",
+    diffusion: "常见的换脸工具（GAN）是把一张新的内脸贴到原来的头上，发型和头部轮廓还是原来的，所以有时看起来像戴了面具。扩散模型会按原图的姿势和光线重新画出整个头部，所以发际线、发型和头型都能跟着换。",
+    faqHeading: "常见问题",
+    faq: [
+      {
+        q: "换头软件和换脸软件有什么区别？",
+        a: "换脸软件只替换脸部，保留原来的发型和头型；换头软件会把脸、发型和头型一起换成新照片里的人。想换发型、换整体造型，或者两个人的脸型差别很大时，用换头；只想换五官、保留发型，或者视频比较长时，用换脸。",
+      },
+      {
+        q: "有没有图片自动换头的工具？",
+        a: `有。${HEADSWAP_PRO_LATEST_NAME} 会自动找出照片里的每个人，点选要换的人就行；合影页面（/headswap-pro/group.html）可以一次给最多 ${HEADSWAP_PRO_MAX_PEOPLE} 个人各换一个新头，每人 ${HEADSWAP_PRO_CREDITS_PER_IMAGE} 积分。买过积分的账号还可以用批量模式（/headswap-pro/batch.html），把同一个新头依次换进最多 ${HEADSWAP_PRO_BATCH_MAX} 张照片。`,
+      },
+      {
+        q: "换头能保持原图的分辨率吗？",
+        a: `能。${HEADSWAP_PRO_NAME} 的结果保持原图分辨率；${FACE_STUDIO_NAME} 的整头模式最高 ${PHOTO_FACE_SWAP_MAX_SIZE}，从未充值的账号最大 ${FREE_PHOTO_MAX_SIDE} 像素。`,
+      },
+      {
+        q: "可以免费换头吗？",
+        a: `可以。新账号注册送 ${SIGNUP_GRANT_CREDITS} 积分，不用绑卡：够做 ${PRO_FREE} 次照片换头（原图分辨率），或者一段 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒的视频换头（Headswap Fast ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} 积分，Headswap Best ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} 积分）。照片换头和视频换头的免费结果带 NanoPocket 水印，充值一次后，新生成的结果就没有水印了。`,
+      },
+      {
+        q: "合影里可以只换一个人吗？",
+        a: `可以。点选要换的那个人，其他人和场景保持不变。${HEADSWAP_PRO_LATEST_NAME} 会重建新头后面的背景，不留旧发型的痕迹。只想换脸、不换整个头的话，${FACE_STUDIO_NAME} 一张照片最多可以换 ${FACESTUDIO_MAX_FACES} 张脸，每张脸用各自的参考照片。`,
+      },
+      {
+        q: "视频换头最长可以多长？",
+        a: `充值过的账号最长 ${VIDEO_HEAD_SWAP_MAX_SECONDS} 秒，从未充值的账号 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒。更长的视频可以用视频换脸，最长 60 秒，保留原来的发型。`,
+      },
+      {
+        q: "视频换头后嘴型对不上怎么办？",
+        a: "用嘴型修复。换头后嘴有时会发糊，或者跟台词差半拍；嘴型修复会把每段说话和原片对比，对不上的地方按原片的声音重新画出嘴型（4 段测试视频的口型同步分数 SyncNet：只换头 3.5，修复后 7.3，原片 7.0）。只按实际改动的帧收费，最低 20 积分；检查已完成视频的口型同步免费。",
+      },
+      {
+        q: "有没有可以在本地换头的软件？",
+        a: "有。桌面软件 Nano FaceStudio Pro 可以在你自己的电脑上给单人照片整头替换（含发型），照片不会上传；多人合影目前只能换脸。视频换头目前只能用在线版的 Headswap Best 或 Headswap Fast。",
+      },
+      {
+        q: "我上传的照片会保存多久？会用来训练模型吗？",
+        a: "不会用来训练模型。照片和结果的保存时长和删除方式，以隐私政策（/privacy）为准。",
+      },
+      {
+        q: "可以用任何人的照片吗？",
+        a: "只能使用你本人的照片，或者已经获得本人同意的照片，不得用于制作他人的不雅内容、冒充他人或欺诈，详见服务条款（/terms）。视频工作室会在开始前请你确认这一点。",
+      },
+    ],
+    consent: "只使用你有权使用的人脸。生成的逼真人像或视频在公开发布时，请标注为 AI 生成。",
+    more: "更多细节（英文）：/video-head-swap 比较了视频换头的几种模式，扩散模型和 GAN 的区别见关于扩散模型换头的博客文章。",
   },
 };

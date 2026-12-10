@@ -583,7 +583,7 @@
     "faq": [
       { "q": "Is there a watermark?", "a": "Results from an account that has never bought credits carry a small NanoPocket.ai watermark. Buy credits once and your results are clean from then on, whatever your balance." },
       { "q": "What photos work best?", "a": "For the new head, a clear, front-facing photo with the face fully visible. For the scene photo, any portrait or group photo in which the person you want to change shows their face. Photos up to 25 MB in JPG, PNG or WebP." },
-      { "q": "How long are my pictures kept?", "a": "Your uploaded photo is kept for up to 3 hours so you can try several heads on it. A finished image can be downloaded for 24 hours." },
+      { "q": "How long are my pictures kept?", "a": "You can try more heads on an uploaded photo for up to 3 hours without uploading it again, and finished images are saved under My images. Uploads and results are kept in private storage and are not deleted after a fixed period: they are deleted when you ask (tech@nanopocket.ai) and with your account. They are never used to train models. The privacy policy (/privacy) has the details." },
       { "q": "Can I use anyone's photo?", "a": "Only use photos of people who have agreed to it. You are responsible for making sure your use of the results complies with the law and with other people's rights." }
     ],
     "footerMadeBy": "{name} is made by NanoPocket.ai.",
@@ -643,7 +643,7 @@
     "features": [
       {
         "title": "Face swap",
-        "body": "Detects up to 16 faces per image. Swap one, or all of them with one click, and choose which regions stay untouched. New in 1.2: batch swap puts one reference face into a whole set of photos."
+        "body": "Detects up to 16 faces per image. Swap one, or all of them with one click, and choose which regions stay untouched. New in 1.2: batch swap puts one reference face into a whole set of photos. On a photo with one person, you can also choose Head Swap and replace the whole head, hair and head shape included."
       },
       {
         "title": "Mask edit",
@@ -698,6 +698,10 @@
       {
         "q": "What hardware do I need?",
         "a": "On Windows: Windows 10 or 11 with an NVIDIA GPU with at least 8 GB of VRAM, and 40 GB of free disk. RTX 30, 40 and 50 series have been tested. On Mac: Apple Silicon M1 or newer (M4 or newer recommended), macOS 14 Sonoma or newer, 16 GB of memory (24 GB or more recommended), and 40 GB free during setup, about 25 GB after. Intel Macs are not supported."
+      },
+      {
+        "q": "Can it swap the whole head, with the hair?",
+        "a": "Yes, on a photo with one person. Choose Head Swap instead of face swap and the app redraws the whole head from your reference photo with a diffusion model, so the hair, hairline and head shape change too, while the body, clothes and background stay as they were. On a photo with two or more faces it swaps faces only; for whole-head swaps in a group photo, use Nano HeadSwap Pro online (/headswap-pro). Video head swap is online only: Headswap Best and Headswap Fast in Video FaceSwap 2.5 Online."
       },
       {
         "q": "What is new in version 1.2?",
@@ -1004,7 +1008,15 @@
     "Free face swap": "Free face swap",
     "System Requirements": "System Requirements",
     "Make sure your device meets the minimum requirements for each app": "Make sure your device meets the minimum requirements for each app",
-    "Face & Enhancement Tools": "Face & Enhancement Tools",
+    "Other Face & Enhancement Tools": "Other Face & Enhancement Tools",
+    "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)": "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)",
+    "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)": "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)",
+    "Mac: 16 GB minimum (24 GB recommended)": "Mac: 16 GB minimum (24 GB recommended)",
+    "40 GB available space": "40 GB available space",
+    "Windows 64-bit (tested on Windows 11)": "Windows 64-bit (tested on Windows 11)",
+    "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM": "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM",
+    "16 GB minimum (32 GB recommended)": "16 GB minimum (32 GB recommended)",
+    "About 38 GB during setup, about 25 GB after": "About 38 GB during setup, about 25 GB after",
     "OS": "OS",
     "RAM": "RAM",
     "Storage": "Storage",
@@ -1052,7 +1064,7 @@
     "Want diffusion quality and 7 tools? See Nano FaceStudio Pro": "Want diffusion quality and 7 tools? See Nano FaceStudio Pro",
     "What's new in 3.0": "What's new in 3.0",
     "AI Face Studio — 7 tools in one desktop app": "AI Face Studio — 7 tools in one desktop app",
-    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.": "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models.",
+    "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.": "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.",
     "AI Facial Editing & Enhancement": "AI Facial Editing & Enhancement",
     "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.": "Retouch, enhance, and transform facial features with AI. Supports face swap, expression editing, and portrait retouching — all running 100% locally on your GPU.",
     "AI Face Swap": "AI Face Swap",

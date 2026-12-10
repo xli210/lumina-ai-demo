@@ -74,7 +74,7 @@ const apps: AppInfo[] = [
     name: "Nano FaceStudio Pro",
     tagline: "AI Face Studio — 7 tools in one desktop app, now with batch swap and a Mac version",
     description:
-      "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app.",
+      "Face swap, mask edit, expression editing, face vivid restoration, 2×/3×/4× upscale, light adjust, and crop — one unified desktop studio, every model running on your GPU. Multi-face swap up to 16 faces per image using GAN and diffusion models. Version 1.2 adds batch face swap and a native Apple Silicon Mac app. On a photo with one person, Head Swap replaces the whole head, hair included.",
     icon: Palette,
     version: "1.2.0",
     gradient: "from-primary to-blue-400",

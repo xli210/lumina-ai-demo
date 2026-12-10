@@ -81,7 +81,7 @@ export const TRANSLATED_PAGES: Record<string, readonly AppLocale[]> = {
   "/apps/nano-facialedit": ALL_TRANSLATED,
   "/apps/nano-imagetryon": ALL_TRANSLATED,
   "/pricing": ALL_TRANSLATED,
-  "/head-swap": ["pt-BR", "es", "de", "ja"],
+  "/head-swap": ["pt-BR", "es", "de", "ja", "zh-CN"],
   "/best-free-face-swap": ["pt-BR"],
   "/video-face-swap": ["pt-BR"],
 };

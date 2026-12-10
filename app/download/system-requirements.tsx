@@ -1,7 +1,31 @@
-import { Monitor, Cpu, HardDrive, MemoryStick, ImagePlus, Video } from "lucide-react";
+import { Monitor, Cpu, HardDrive, MemoryStick, ImagePlus, Video, Palette } from "lucide-react";
 import { tr, type Strings } from "@/lib/i18n/strings";
 
+// Nano FaceStudio Pro and V Pro have their own cards: their minimums (from their product pages) are far above the other
+// face tools'.
 const appRequirements = [
+  {
+    app: "Nano FaceStudio Pro",
+    icon: Palette,
+    gradient: "from-primary to-blue-400",
+    requirements: [
+      { icon: Monitor, label: "OS", value: "Windows 10 / 11 (64-bit), or macOS 14+ on Apple Silicon (M1 or newer)" },
+      { icon: Cpu, label: "GPU", value: "Windows: NVIDIA with 8 GB+ VRAM (RTX 30 / 40 / 50 tested)" },
+      { icon: MemoryStick, label: "RAM", value: "Mac: 16 GB minimum (24 GB recommended)" },
+      { icon: HardDrive, label: "Storage", value: "40 GB available space" },
+    ],
+  },
+  {
+    app: "Nano FaceStudio V Pro",
+    icon: Video,
+    gradient: "from-primary to-blue-400",
+    requirements: [
+      { icon: Monitor, label: "OS", value: "Windows 64-bit (tested on Windows 11)" },
+      { icon: Cpu, label: "GPU", value: "NVIDIA RTX 20 / 30 / 40 / 50 series, 8 GB+ VRAM" },
+      { icon: MemoryStick, label: "RAM", value: "16 GB minimum (32 GB recommended)" },
+      { icon: HardDrive, label: "Storage", value: "About 38 GB during setup, about 25 GB after" },
+    ],
+  },
   {
     app: "Nano ImageEdit / VideoGen",
     icon: ImagePlus,
@@ -14,7 +38,7 @@ const appRequirements = [
     ],
   },
   {
-    app: "Face & Enhancement Tools",
+    app: "Other Face & Enhancement Tools",
     icon: Video,
     gradient: "from-primary to-blue-400",
     requirements: [

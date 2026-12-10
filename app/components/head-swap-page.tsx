@@ -7,7 +7,7 @@ import { HEAD_SWAP_COPY, HEAD_SWAP_MODIFIED, HEAD_SWAP_PATH, type HeadSwapLang }
 import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib/i18n/locales";
 
 /**
- * /head-swap and its translations (/pt-BR, /es, /de, /ja): the same page in each language. Copy is in lib/head-swap-copy.ts.
+ * /head-swap and its translations (/pt-BR, /es, /de, /ja, /zh-CN): the same page in each language. Copy is in lib/head-swap-copy.ts.
  * The free-tier block exists only in English and Portuguese, so the other languages leave it out; their answer and FAQ
  * already state the free credits. Tool links go to the page in the same language where one exists.
  */

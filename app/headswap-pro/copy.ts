@@ -164,7 +164,7 @@ const en: HsCopy = {
     },
     {
       q: "How long are my pictures kept?",
-      a: "Your uploaded photo is kept for up to 3 hours so you can try several heads on it. A finished image can be downloaded for 24 hours.",
+      a: "You can try more heads on an uploaded photo for up to 3 hours without uploading it again, and finished images are saved under My images. Uploads and results are kept in private storage and are not deleted after a fixed period: they are deleted when you ask (tech@nanopocket.ai) and with your account. They are never used to train models. The privacy policy (/privacy) has the details.",
     },
     {
       q: "Can I use anyone's photo?",
@@ -282,7 +282,7 @@ const zhCN: HsCopy = {
     },
     {
       q: "我的照片会保存多久?",
-      a: "上传的照片最多保留 3 小时,方便你在同一张照片上试几个不同的头。生成的结果可以在 24 小时内下载。",
+      a: "上传的照片在 3 小时内可以直接拿来再试别的头,不用重新上传;生成的结果保存在“我的图片”里。上传的照片和结果保存在私有存储中,目前不会按固定时间自动删除:你可以发邮件(tech@nanopocket.ai)要求删除,删除账号时也会一并删除。它们不会用于训练模型。详见隐私政策(/privacy)。",
     },
     {
       q: "可以用任何人的照片吗?",
@@ -400,7 +400,7 @@ const ja: HsCopy = {
     },
     {
       q: "写真はどのくらい保存されますか?",
-      a: "アップロードした写真は、いくつかの頭を試せるよう最大3時間保存されます。完成した画像は24時間ダウンロードできます。",
+      a: "アップロードした写真は、3 時間以内なら再アップロードせずに別の頭を試せます。完成した画像は「マイ画像」に保存されます。アップロードした写真と結果は非公開のストレージに保管され、決まった期間での自動削除は行っていません。ご依頼(tech@nanopocket.ai)またはアカウントの削除で削除されます。モデルの学習には使いません。詳しくはプライバシーポリシー(/privacy)をご覧ください。",
     },
     {
       q: "誰の写真でも使えますか?",
