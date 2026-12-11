@@ -7,6 +7,7 @@
  * - Desktop (lg and up): columns drift up and down on both sides of the panel, two a side from 1280 px. Hover pauses a
  *   column; the pointer moves an example's divider.
  * - Phones and tablets: the form first, then two rows sliding sideways. A finger on a row pauses it and moves the divider.
+ * About half the photos are shown as results only, without the wipe, so the wall is calmer.
  * Photos are small copies in public/auth-showcase/ (made from the site's own examples); videos play only while in view,
  * and only on desktop. Nothing moves under prefers-reduced-motion.
  * Kept on purpose to examples with no well-known faces.
@@ -23,19 +24,21 @@ type Label =
   | "scLabelGroup" | "scLabelHead" | "scLabelLight" | "scLabelAngle" | "scLabelAdd" | "scLabelOutfit" | "scLabelColorize"
   | "scLabelDusk" | "scLabelRemove" | "scLabelSeason" | "scLabelHair" | "scLabelText" | "scLabelStyle" | "scLabelBraces"
   | "scLabelReplace" | "scLabelRestore" | "scLabelTryOn" | "scLabelVideoHead" | "scLabelVideoFace" | "scLabelVideoGroup";
-type Photo = { kind: "photo"; k: string; w: number; h: number; label: Label };
+type Photo = { kind: "photo"; k: string; w: number; h: number; label: Label; still?: boolean };
 type Clip = { kind: "video"; src: string; poster: string; w: number; h: number; label: Label };
 type Item = Photo | Clip;
 
 const P = (k: string, w: number, h: number, label: Label): Photo => ({ kind: "photo", k, w, h, label });
+/** A result shown on its own, without the before / after wipe: about half the wall, so it does not all move at once. */
+const S = (k: string, w: number, h: number, label: Label): Photo => ({ kind: "photo", k, w, h, label, still: true });
 const V = "/facestudio-v/media/";
 const PHOTOS: Photo[] = [
-  P("group", 520, 347, "scLabelGroup"), P("canoe", 520, 210, "scLabelAdd"), P("jacket", 427, 640, "scLabelOutfit"),
-  P("colorize", 520, 433, "scLabelColorize"), P("dusk", 520, 292, "scLabelDusk"), P("head", 512, 640, "scLabelHead"),
-  P("photobomber", 427, 640, "scLabelRemove"), P("winter", 520, 376, "scLabelSeason"), P("hair", 520, 520, "scLabelHair"),
-  P("text", 520, 354, "scLabelText"), P("light", 512, 640, "scLabelLight"), P("style", 520, 520, "scLabelStyle"),
+  P("group", 520, 347, "scLabelGroup"), P("canoe", 520, 210, "scLabelAdd"), S("jacket", 427, 640, "scLabelOutfit"),
+  P("colorize", 520, 433, "scLabelColorize"), S("dusk", 520, 292, "scLabelDusk"), S("head", 512, 640, "scLabelHead"),
+  P("photobomber", 427, 640, "scLabelRemove"), S("winter", 520, 376, "scLabelSeason"), S("hair", 520, 520, "scLabelHair"),
+  P("text", 520, 354, "scLabelText"), S("light", 512, 640, "scLabelLight"), S("style", 520, 520, "scLabelStyle"),
   P("braces", 441, 640, "scLabelBraces"), P("fruit", 520, 371, "scLabelReplace"), P("restore", 520, 375, "scLabelRestore"),
-  P("angle", 512, 640, "scLabelAngle"), P("tryon", 417, 640, "scLabelTryOn"),
+  S("angle", 512, 640, "scLabelAngle"), S("tryon", 417, 640, "scLabelTryOn"),
 ];
 const CLIPS: Clip[] = [
   { kind: "video", src: V + "h3_park_swap.mp4", poster: V + "h3_park_poster.jpg", w: 16, h: 9, label: "scLabelVideoHead" },
@@ -95,6 +98,16 @@ function BeforeAfter({ p, delay, labels }: { p: Photo; delay: number; labels: [s
   );
 }
 
+/** A result on its own. */
+function Still({ p }: { p: Photo }) {
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/auth-showcase/${p.k}_a.webp`} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+    </div>
+  );
+}
+
 /** One video result, muted and looping, playing only while it is on screen. */
 function VideoCard({ c, label }: { c: Clip; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -127,7 +140,7 @@ function Tile({ item, delay, labels, t, fixedHeight }: { item: Item; delay: numb
   return (
     <figure className="flex-none" style={fixedHeight ? { height: fixedHeight + 34, width: Math.round((fixedHeight * item.w) / item.h) } : undefined}>
       <div style={fixedHeight ? { height: fixedHeight } : { aspectRatio: ratio }}>
-        {item.kind === "photo" ? <BeforeAfter p={item} delay={delay} labels={labels} /> : <VideoCard c={item} label={t(item.label)} />}
+        {item.kind === "video" ? <VideoCard c={item} label={t(item.label)} /> : item.still ? <Still p={item} /> : <BeforeAfter p={item} delay={delay} labels={labels} />}
       </div>
       {item.kind === "photo" && (
         <figcaption
