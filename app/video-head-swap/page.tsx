@@ -19,8 +19,13 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
  */
 
 const URL_ = "https://nanopocket.ai/video-head-swap";
-const MODIFIED = "2026-12-07";
+const MODIFIED = "2026-12-11";
 const TITLE = "AI Video Head Swap: Headswap Best vs Headswap Fast";
+/**
+ * The H1 says the question people put to ChatGPT ("swap the whole head, not just the face, in a video"; 2026-12-11 probe:
+ * answered with four other tools and not us). The page title above stays as it was, so its own read is not disturbed.
+ */
+const H1 = "Swap the whole head in a video, not just the face";
 const DESCRIPTION =
   "Replace a person's whole head in a video: face, hair and head shape, with the body, clothes, background and sound kept. Headswap Best and Headswap Fast compared on credits, time and limits.";
 
@@ -53,6 +58,10 @@ const CLIPS = [
 ];
 
 const FAQ = [
+  {
+    q: "How do I swap the whole head in a video, not just the face?",
+    a: `Use a head swap instead of a face swap. In ${FACESTUDIO_V_NAME}, upload the clip and one photo of the new head, then choose Headswap Fast or Headswap Best: the face, hair and head shape all come from the photo, and the body, clothes, background and sound stay as filmed. New accounts get ${SIGNUP_GRANT_CREDITS} free credits, enough for a 3-second clip; after one top-up a clip can be up to 12 seconds.`,
+  },
   {
     q: "What is a video head swap?",
     a: "A video head swap replaces a person's whole head in a clip: the face, the hair and the head shape all come from one reference photo. The body, clothes, background, everyone else in the shot and the original sound stay as filmed. A video face swap changes only the face and keeps the original hair and head shape.",
@@ -119,11 +128,15 @@ export default function VideoHeadSwapPage() {
       <Navbar />
       <article className="px-6 pb-20 pt-28">
         <div className="mx-auto max-w-3xl">
-          <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{TITLE}</h1>
+          <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            A video head swap replaces a person&apos;s face, hair and head shape from one reference photo. The body, clothes,
-            background, everyone else in the shot and the original sound stay as filmed. {FACESTUDIO_V_NAME} does it with two
-            diffusion models: Headswap Best and Headswap Fast.
+            To change the whole head in a video, not just the face, use a head swap: {FACESTUDIO_V_NAME} replaces one
+            person&apos;s face, hair and head shape with the head from one photo, in the browser, and keeps the body, clothes,
+            background, everyone else in the shot and the original sound as filmed. It runs on two diffusion models, Headswap
+            Best and Headswap Fast. Free to try: the {SIGNUP_GRANT_CREDITS} sign-up credits (email, no card) make a 3-second
+            clip, 50 credits with Headswap Fast or 80 with Headswap Best, with a moving watermark. After one top-up a clip can
+            be up to 12 seconds, without the watermark; for anything longer, a face swap runs up to 60 seconds and keeps the
+            original hair.
           </p>
           <Link
             href={FACESTUDIO_V_PAGE}

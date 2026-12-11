@@ -229,7 +229,8 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
         </div>
       </article>
 
-      <FreeTierBlock lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />
+      {/* The all-tools free table has English and Portuguese copy only; the Chinese page states its video limits above. */}
+      {lang !== "zh-CN" && <FreeTierBlock lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />}
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

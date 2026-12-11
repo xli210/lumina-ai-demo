@@ -104,6 +104,7 @@ const LOCALE_APP_PAGES: { path: string; label: string }[] = [
 ];
 
 const FOOTER_ZH_GUIDES: { href: string; label: string }[] = [
+  { href: "/zh-CN/video-face-swap", label: "免费 AI 视频换脸" },
   { href: "/zh-CN/guides/how-to-swap-a-face-in-a-video", label: "视频怎么换脸" },
   { href: "/zh-CN/guides/best-video-face-swap-tools-2026-how-to-choose", label: "视频换脸工具怎么选" },
   { href: "/zh-CN/guides/how-to-make-a-face-swap-video-on-your-phone", label: "手机做换脸视频" },
@@ -177,6 +178,7 @@ const FOOTER_LOCALE_ROWS: LocaleRow[] = [
       { href: "/zh-CN/face-swap", label: "照片换脸" },
       { href: "/zh-CN/headswap-pro", label: "照片换头" },
       { href: "/zh-CN/facestudio-v", label: "视频换脸" },
+      { href: "/zh-CN/video-face-swap", label: "免费视频换脸" },
       { href: "/zh-CN/guides", label: "换脸指南" },
     ],
   },
