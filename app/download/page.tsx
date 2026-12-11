@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { Navbar } from "../components/navbar";
 
+const DOWNLOAD_TITLE = "Download Offline AI Face Swap & Photo Apps for Windows and Mac";
+const DOWNLOAD_DESCRIPTION =
+  "Offline AI face swap, face editing, upscaling and image tools that run on your own GPU: nothing is uploaded, no subscription. Nano FaceSwap is free; Nano FaceStudio Pro runs on Windows and Apple Silicon Macs.";
+
 export const metadata: Metadata = {
-  title: "Download AI Tools — Local Alternative to Runway, ComfyUI & Flux",
-  description: "Download NanoPocket AI tools — run GAN and diffusion models locally on your GPU. Image generation, video creation, face swap, enhancement. No subscription, no cloud.",
+  title: DOWNLOAD_TITLE,
+  description: DOWNLOAD_DESCRIPTION,
   alternates: { canonical: "/download" },
+  openGraph: { type: "website", url: "https://nanopocket.ai/download", title: DOWNLOAD_TITLE, description: DOWNLOAD_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: DOWNLOAD_TITLE, description: DOWNLOAD_DESCRIPTION },
 };
 import { Footer } from "../components/footer";
 import { DownloadHero } from "./download-hero";

@@ -108,6 +108,7 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
             {cut.eyebrow}
           </p>
           <h1 className="text-balance text-6xl font-extrabold uppercase leading-[0.92] tracking-tight sm:text-8xl lg:text-9xl">
+            <span className="mb-6 block text-balance text-base font-semibold normal-case leading-snug tracking-normal text-white/85 sm:text-xl">{c.h1Lead}</span>{" "}
             Head<span className="text-white/45">Swap</span> Pro{" "}
             <span className="inline-block whitespace-nowrap rounded-[0.14em] bg-gradient-to-b from-white to-[#d9d6ce] px-[0.12em] text-black">2.0</span>
           </h1>

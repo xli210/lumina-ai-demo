@@ -17,6 +17,7 @@ import { DEFAULT_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/locales"
 import { demoAvailabilityEn } from "@/lib/demo-availability";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
+import { TERMS_EFFECTIVE_DATE } from "@/lib/terms-version";
 
 import "./globals.css";
 
@@ -313,7 +314,7 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/privacy",
                   name: "NanoPocket Privacy Policy",
                   url: "https://nanopocket.ai/privacy",
-                  dateModified: "2026-05-29",
+                  dateModified: "2026-12-07",
                   description:
                     "What we collect, why, where it goes, retention timelines, GDPR / CCPA rights, and online demo handling.",
                 },
@@ -322,7 +323,7 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/terms",
                   name: "NanoPocket Terms of Service",
                   url: "https://nanopocket.ai/terms",
-                  dateModified: "2026-05-29",
+                  dateModified: TERMS_EFFECTIVE_DATE,
                   description:
                     "License terms, billing, refunds, acceptable use, warranty disclaimer, limitation of liability, governing law.",
                 },
@@ -340,7 +341,7 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/verify",
                   name: "Verify NanoPocket — auditable build manifest & offline reproducibility",
                   url: "https://nanopocket.ai/verify",
-                  dateModified: "2026-05-29",
+                  dateModified: "2026-10-09",
                   description:
                     "Build manifest with SHA-256 checksums for every download, offline-execution reproducibility procedure, and Hugging Face commit IDs for every model in the pipeline.",
                 },
@@ -358,7 +359,7 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/best-face-swap-app-2026",
                   name: "Best Face Swap App 2026 — Honest Ranking with Methodology",
                   url: "https://nanopocket.ai/best-face-swap-app-2026",
-                  dateModified: "2026-05-29",
+                  dateModified: "2026-11-29",
                   description:
                     "Methodology-first ranking of the best face swap apps in 2026 across desktop, web, mobile, open-source, and B2B API tiers, with explicit conflict-of-interest disclosure.",
                 },
@@ -376,7 +377,7 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/about",
                   name: "About NanoPocket",
                   url: "https://nanopocket.ai/about",
-                  dateModified: "2026-06-02",
+                  dateModified: "2026-10-24",
                   description:
                     "Brand identity, mission, and explicit disambiguation: NanoPocket is not Nano Banana, NanoBnana, nanobanana.ai, nano-banana.com, or any other Nano-prefixed third-party service.",
                 },

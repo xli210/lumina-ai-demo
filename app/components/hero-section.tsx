@@ -463,7 +463,7 @@ export function HeroSection() {
             style={{ opacity: feature ? 0 : 1, pointerEvents: feature ? "none" : "auto" }}
           >
             <h1 className="mb-4 text-balance sm:mb-6 text-center text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              A whole AI studio, right in your pocket
+              AI face swap for photos and video
             </h1>
             <p className="mb-7 hidden max-w-2xl text-balance text-center text-sm text-white/85 sm:block sm:text-base md:text-lg">
               Face swap and full-resolution photo retouching in your browser. Free to start: {SIGNUP_GRANT_CREDITS} credits on

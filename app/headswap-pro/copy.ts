@@ -55,6 +55,8 @@ export interface HsCopy {
   metaTitle: string;
   metaDescription: string;
   tagline: string;
+  /** The plain words the page answers, said first inside the H1 above the brand name. */
+  h1Lead: string;
   kicker: string;
   heroLine: string;
   ctaOpen: string;
@@ -105,6 +107,7 @@ const en: HsCopy = {
   metaDescription:
     `Swap the whole head in a portrait or a group photo: face, hair and head shape come from the new head, and the body, the pose and everyone else stay exactly as they were. Up to ${MAX} variations at a time. ${SIGNUP_GRANT_CREDITS} free credits on sign-up cover ${FREE_HEADS} head swaps.`,
   tagline: "Starring you.",
+  h1Lead: "AI head swap online, for photos and group shots",
   kicker: "A NanoPocket original",
   heroLine: "Put any head in any photo, portrait or group shot. The new face, the new hair, the same scene.",
   ctaOpen: "Step on set",
@@ -225,6 +228,7 @@ const zhCN: HsCopy = {
   metaTitle: `AI 换头在线免费试用:${NAME},把新的头换进任何照片`,
   metaDescription: `在线 AI 换头:脸、发型和头型都来自新头,身体、姿势和照片里的其他人保持原样。合影里可以只换一个人,侧脸、仰拍等大角度也能换,一次最多 ${MAX} 个结果。每张 ${CREDITS} 积分,新用户注册送 ${SIGNUP_GRANT_CREDITS} 积分,可免费换 ${FREE_HEADS} 张。`,
   tagline: "主角,就是你。",
+  h1Lead: "在线 AI 换头：单人照、合影都能换",
   kicker: "NanoPocket 原创出品",
   heroLine: "把新的头换进任何照片,单人照或合影都可以。新的脸、新的发型,同一个场景。",
   ctaOpen: "立即开拍",
@@ -343,6 +347,7 @@ const ja: HsCopy = {
   metaTitle: `無料で試せるAIヘッドスワップ:${NAME}`,
   metaDescription: `オンラインで頭ごと入れ替えるAIヘッドスワップ。顔・髪型・頭の形が新しくなり、体やポーズ、写真のほかの人はそのまま。集合写真で一人だけ、横顔やあおりなど急な角度にも対応し、一度に最大${MAX}パターン。1枚${CREDITS}クレジット、新規アカウントには無料クレジット付き。`,
   tagline: "主役は、あなた。",
+  h1Lead: "オンライン AI ヘッドスワップ:写真も集合写真も",
   kicker: "NanoPocket オリジナル",
   heroLine: "どんな写真にも、新しい頭を。ポートレートでも集合写真でも。新しい顔、新しい髪型、同じシーン。",
   ctaOpen: "撮影を始める",

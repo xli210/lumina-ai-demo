@@ -31,7 +31,7 @@ import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MA
  * ask "how much does it cost" and /pricing used to redirect into the homepage.
  */
 
-const UPDATED = "2026-10-21";
+const UPDATED = "2026-12-02";
 
 /** Re-rendered every 10 minutes, so a launch price stops being described as one soon after it ends. */
 export const revalidate = 600;
