@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/tools.js?v=5"></script>
+<script src="/i18n/tools.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nano HeadSwap Pro — Batch</title>
 <meta name="robots" content="noindex,follow">
@@ -241,6 +241,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 .mode-tabs a:not(.on):hover { color: #fff; }
 .test-tag { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(96,165,250,.5); color: var(--accent-blue); font-size: .75rem; vertical-align: middle; }
 </style>
+<link rel="stylesheet" href="studio.css?v=1">
 </head>
 <body>
 
@@ -255,6 +256,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 </header>
 
 <main>
+<div class="studio">
+<div class="studio-left">
   <div class="info-notice" id="authNotice" hidden>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
     <span id="authText">Sign in to NanoPocket.ai to swap heads. <a href="/auth/login?next=/headswap-pro/batch.html">Sign in</a></span>
@@ -300,7 +303,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
         <span class="upload-hint">Drag &amp; drop several at once, or click to pick them</span>
       </div>
     </div>
-    <div class="batch-grid" id="grid"></div>
   </section>
 
   <!-- Step 3: run -->
@@ -328,6 +330,13 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
     <div class="batch-sum" id="sum"></div>
     <div style="text-align:center"><button class="btn-line" id="zip" hidden>Download all</button></div>
   </section>
+</div>
+<div class="studio-centre">
+  <div class="batch-grid" id="grid"></div>
+  <div id="demoWall"></div>
+</div>
+<aside class="studio-right" id="recentRail" aria-label="Recent swaps"></aside>
+</div>
 </main>
 
 <footer class="site-footer">
@@ -833,5 +842,7 @@ $("zip").onclick = async () => {
 };
 update();
 </script>
+<script>window.HS_STUDIO = { hideWhenShown: [], hideWhenFilled: "grid" };</script>
+<script src="studio.js?v=1" defer></script>
 </body>
 </html>

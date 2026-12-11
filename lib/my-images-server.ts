@@ -38,6 +38,9 @@ export interface MyImage {
   status: CreditHoldRecord["status"];
   /** The finished picture(s), when they are in storage. */
   result?: ImageResult;
+  /** From the reservation: how many pictures were asked for, and for how many people (group swaps). */
+  variations?: number;
+  people?: number;
 }
 
 export interface ImageResult {
@@ -90,6 +93,8 @@ export async function imagesOf(userId: string, limit = 40, products: MyImage["pr
     createdAt: h.created_at,
     credits: h.amount,
     status: h.status,
+    ...(num(h.estimate?.variations) ? { variations: num(h.estimate?.variations) } : {}),
+    ...(num(h.estimate?.people) ? { people: num(h.estimate?.people) } : {}),
     ...(results[n] ? { result: results[n] } : {}),
   }));
 }

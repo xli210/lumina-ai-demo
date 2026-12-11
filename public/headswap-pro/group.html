@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/tools.js?v=5"></script>
+<script src="/i18n/tools.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nano HeadSwap Pro · Group recast</title>
 <meta name="robots" content="noindex,follow">
@@ -211,6 +211,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
   .stage-box { min-height: 280px; }
 }
 </style>
+<link rel="stylesheet" href="studio.css?v=1">
 </head>
 <body>
 
@@ -225,6 +226,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
 </header>
 
 <main>
+<div class="studio">
+<div class="studio-left">
   <div class="notice" id="authNotice" hidden><span id="authText">Sign in to NanoPocket.ai to recast a group photo. New accounts get free credits.</span> <a id="authLink" href="/auth/login?next=/headswap-pro/group.html">Sign in</a></div>
 
   <!-- Step 1: the model -->
@@ -250,25 +253,13 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
       <h2>Upload a group photo and cast each person</h2>
       <p>Everyone is found automatically. Click a face, give it a new head, then click the next one. People you leave out keep their own face.</p>
     </div>
-    <div class="set">
-      <div>
-        <div class="stage-box empty" id="stageBox" tabindex="0" role="button" aria-label="Upload the group photo">
-          <input type="file" id="photoInput" accept="image/*,.heic,.heif" hidden>
-          <div class="ph" id="photoEmpty">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="17" r="5"/><circle cx="33" cy="17" r="5"/><circle cx="24" cy="14" r="5"/><path d="M5 40c1-7 5-11 10-11s9 4 10 11M23 40c1-7 5-11 10-11s9 4 10 11M14 33c2-5 6-8 10-8s8 3 10 8"/></svg>
-            <b>Group photo</b><span>Drag &amp; drop, paste or click to upload · JPG, PNG, WebP or HEIC</span>
-          </div>
-        </div>
-        <p class="stage-hint" id="stageHint">Upload a group photo to find everyone in it.</p>
-      </div>
-      <aside class="cast" aria-label="Cast">
+    <aside class="cast" aria-label="Cast">
         <div class="cast-head"><b>Cast</b><span id="castCount">0 new heads</span></div>
         <div class="cast-empty" id="castEmpty">The people in your photo will be listed here.<br>Click a face, or a row, to give that person a new head.</div>
         <div class="rows" id="rows"></div>
         <div class="cast-foot" id="castFoot" hidden>A clear, front-facing photo works best for each new head. The hair comes along with the face.</div>
         <input type="file" id="headInput" accept="image/*,.heic,.heif" hidden>
       </aside>
-    </div>
   </section>
 
   <!-- Step 3: takes, price -->
@@ -296,6 +287,20 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
     </div>
   </section>
 
+</div>
+<div class="studio-centre">
+  <div class="st-group-stage">
+      <div>
+        <div class="stage-box empty" id="stageBox" tabindex="0" role="button" aria-label="Upload the group photo">
+          <input type="file" id="photoInput" accept="image/*,.heic,.heif" hidden>
+          <div class="ph" id="photoEmpty">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="17" r="5"/><circle cx="33" cy="17" r="5"/><circle cx="24" cy="14" r="5"/><path d="M5 40c1-7 5-11 10-11s9 4 10 11M23 40c1-7 5-11 10-11s9 4 10 11M14 33c2-5 6-8 10-8s8 3 10 8"/></svg>
+            <b>Group photo</b><span>Drag &amp; drop, paste or click to upload · JPG, PNG, WebP or HEIC</span>
+          </div>
+        </div>
+        <p class="stage-hint" id="stageHint">Upload a group photo to find everyone in it.</p>
+      </div>
+  </div>
   <section class="result" id="result" hidden>
     <div class="rhead">
       <h2>Result<span class="rmodel" id="rmodel"></span></h2>
@@ -307,6 +312,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
     <div class="thumbs" id="thumbs"></div>
     <div class="reuse-bar"><span>Missed someone, or want another head on this picture?</span><button type="button" class="btn" id="reuse2">Edit this result again</button></div>
   </section>
+  <div id="demoWall"></div>
+</div>
+<aside class="studio-right" id="recentRail" aria-label="Recent swaps"></aside>
+</div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -657,5 +666,7 @@ async function reuse() {
 $("reuse").onclick = reuse; $("reuse2").onclick = reuse;
 setModel(G.model); renderCast(); update(); recoverJob();
 </script>
+<script>window.HS_STUDIO = { hideWhenShown: ["progress", "result"] };</script>
+<script src="studio.js?v=1" defer></script>
 </body>
 </html>
