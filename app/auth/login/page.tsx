@@ -10,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { useSearchParams } from "next/navigation";
 import { login, signInWithEmailLink, signInWithGoogle, signInWithGitHub } from "../actions";
-import { Wordmark } from "@/app/components/wordmark";
+import { AuthShowcase } from "../auth-showcase";
 import { safeNext } from "@/lib/auth-next";
 
 function LoginForm() {
@@ -67,19 +67,10 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-6 py-12">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/4 -left-1/4 h-[600px] w-[600px] rounded-full bg-primary/8 blur-[120px]" />
-        <div className="absolute -right-1/4 -bottom-1/4 h-[500px] w-[500px] rounded-full bg-primary/5 blur-[100px]" />
-      </div>
-
+    <AuthShowcase next={next} mode="login">
       <div className="relative w-full max-w-md">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center">
-          <Link href={translatedOrEnglish("/", locale)} className="mb-6 flex items-center">
-            <Wordmark className="h-6 w-auto text-foreground" />
-          </Link>
+        <div className="mb-8 flex flex-col items-center text-center">
           <h1 className="text-2xl font-bold text-foreground">{t("loginTitle")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("loginSubtitle")}
@@ -254,7 +245,7 @@ function LoginForm() {
           </Link>
         </div>
       </div>
-    </div>
+    </AuthShowcase>
   );
 }
 

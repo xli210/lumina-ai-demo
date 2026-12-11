@@ -10,7 +10,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { useSearchParams } from "next/navigation";
 import { signup, signInWithGoogle, signInWithGitHub } from "../actions";
-import { Wordmark } from "@/app/components/wordmark";
+import { AuthShowcase } from "../auth-showcase";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { safeNext } from "@/lib/auth-next";
 
 function SignUpForm() {
@@ -56,25 +57,19 @@ function SignUpForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-6 py-12">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/4 -right-1/4 h-[600px] w-[600px] rounded-full bg-primary/8 blur-[120px]" />
-        <div className="absolute -left-1/4 -bottom-1/4 h-[500px] w-[500px] rounded-full bg-primary/5 blur-[100px]" />
-      </div>
-
+    <AuthShowcase next={next} mode="signup">
       <div className="relative w-full max-w-md">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center">
-          <Link href={translatedOrEnglish("/", locale)} className="mb-6 flex items-center">
-            <Wordmark className="h-6 w-auto text-foreground" />
-          </Link>
+        <div className="mb-8 flex flex-col items-center text-center">
           <h1 className="text-2xl font-bold text-foreground">
             {t("signupTitle")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("signupSubtitle")}
           </p>
+          <span className="mt-3 inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+            {t("signupPerk", { credits: SIGNUP_GRANT_CREDITS })}
+          </span>
         </div>
 
         <div className="glass-strong rounded-2xl p-8">
@@ -236,7 +231,7 @@ function SignUpForm() {
           </Link>
         </div>
       </div>
-    </div>
+    </AuthShowcase>
   );
 }
 
