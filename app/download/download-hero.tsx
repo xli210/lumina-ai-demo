@@ -24,7 +24,7 @@ export function DownloadHero({ strings }: { strings: Strings }) {
         <h1 className="mb-4 text-balance text-5xl font-bold tracking-tight text-foreground opacity-0 animate-fade-in md:text-6xl"
           style={{ animationDelay: "0.1s" }}
         >
-          {t("Download Our Apps")}
+          {t("Offline AI face swap and photo apps for your computer")}
         </h1>
 
         <p className="mb-8 text-pretty text-lg text-muted-foreground opacity-0 animate-fade-in"
