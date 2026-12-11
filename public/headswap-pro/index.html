@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/tools.js?v=5"></script>
+<script src="/i18n/tools.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nano HeadSwap Pro 2.0</title>
 <meta name="robots" content="noindex,follow">
@@ -268,6 +268,7 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
   .btn-generate { width: 100%; }
 }
 </style>
+<link rel="stylesheet" href="studio.css?v=3">
 </head>
 <body>
 
@@ -276,12 +277,15 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
     <a href="https://nanopocket.ai/" target="_blank" rel="noopener"><img src="logo.png" alt="NanoPocket.ai" class="logo-img"></a>
     <h1>Nano HeadSwap Pro <span class="pro2-badge"><i></i>2.0</span> <a href="https://nanopocket.ai/" target="_blank" rel="noopener" class="logo-brand">- NanoPocket.ai</a></h1>
   </div>
-  <p class="site-subtitle">Swap the whole head in any photo — portraits and group photos.
+  <p class="site-subtitle">The best whole-head swap for any photo — portraits and group photos.
+    <span class="st-free">Try it free · 5 head swaps when you sign up</span>
     <a href="/headswap-pro" style="color:inherit;text-decoration:underline;text-underline-offset:3px">How it works and pricing</a>
     <a href="/my-images" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:10px">My images</a></p>
 </header>
 
 <main>
+<div class="studio">
+<div class="studio-left">
   <div class="info-notice" id="authNotice" hidden>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
     <span id="authText">Sign in to NanoPocket.ai to swap heads. New accounts get free credits.</span> <a id="authLink" href="/auth/login?next=/headswap-pro/index.html">Sign in</a>
@@ -378,6 +382,8 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
     <div class="error-box" id="errorBox" hidden></div>
   </section>
 
+</div>
+<div class="studio-centre">
   <section class="v5-progress-section" id="progress" hidden>
     <div class="v5-progress-card">
       <div class="v5-progress-bar-wrap"><div class="v5-progress-bar" id="bar"></div></div>
@@ -423,6 +429,10 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
       <div id="usedUp" style="margin:0 24px 20px" hidden></div>
     </div>
   </section>
+  <div id="demoWall"></div>
+</div>
+<aside class="studio-right" id="recentRail" aria-label="Recent swaps"></aside>
+</div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1046,5 +1056,7 @@ recoverJob();
 <script src="/invite-button.js" defer></script>
 <script src="/next-tools.js" defer></script>
 <script src="/result-feedback.js" defer></script>
+<script>window.HS_STUDIO = { hideWhenShown: ["progress", "resultSection"] };</script>
+<script src="studio.js?v=2" defer></script>
 </body>
 </html>
