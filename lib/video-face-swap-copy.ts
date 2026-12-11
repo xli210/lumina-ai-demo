@@ -146,8 +146,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         note: `Up to ${HEAD_FULL} seconds; compared on /video-head-swap`,
       },
     ],
-    qualityHeading: "Quality: what free tools usually give you",
-    quality: `Many free video face swaps return 480p to 720p. In our skin-detail test of 2026-11-25, the same two clips went through ${FACESTUDIO_V_NEO_NAME} (1080p) and through Magic Hour's free video face swap (640×360, no account): ${FACESTUDIO_V_NEO_NAME} kept about ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} times the skin detail on the first clip and about ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} times on the second, measured on the face at the same size. Magic Hour's free tool needs no sign-up; ours needs an email. The clips, the method and every number are on the test page.`,
+    qualityHeading: "Is the free video 1080p, or only 480p or 720p?",
+    quality: `1080p or 4K, on the free account too: the free clip is not cut down to 480p or 720p, as many free video face swaps are. In our skin-detail test of 2026-11-25, the same two clips went through ${FACESTUDIO_V_NEO_NAME} (1080p) and through Magic Hour's free video face swap (640×360, no account): ${FACESTUDIO_V_NEO_NAME} kept about ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} times the skin detail on the first clip and about ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} times on the second, measured on the face at the same size. Magic Hour's free tool needs no sign-up; ours needs an email. The clips, the method and every number are on the test page.`,
     howHeading: "How to face swap a video for free",
     steps: [
       "Create a free NanoPocket account with your email (no card). The sign-up credits arrive at once.",
@@ -192,6 +192,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "What if the mouth no longer matches the words after the swap?",
         a: "Tick Mouth fix. A swap can blur the mouth or move it a beat late; Mouth fix checks each speaking part against the original video and redraws the mouth from the original sound where it no longer matches (SyncNet 3.5 after a head swap, 7.3 after the fix, 7.0 for the originals, on four test clips). It costs only the frames it changes, at least 20 credits, and checking a finished video is free. Details and clips: /fix-lip-sync-after-face-swap.",
+      },
+      {
+        q: "Is there a free video face swap with no watermark and no time limit?",
+        a: `Online, no: free clips here are ${FREE_VIDEO_FACE_SWAP_SECONDS} seconds with a moving watermark, and one top-up removes the mark and allows up to ${FULL} seconds. On a Windows PC with an NVIDIA graphics card, yes: our free desktop app Nano FaceSwap swaps faces in videos of any length with no watermark, in up to 4K, on your own computer, so nothing is uploaded. It needs a free NanoPocket account for the licence key. It uses an older, GAN-type model, so the online Best quality looks more like the photo. Download and details: /apps/nano-faceswap.`,
       },
       {
         q: "Face swap or head swap?",
@@ -265,8 +269,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         note: `Até ${HEAD_FULL} segundos; comparados em /video-head-swap`,
       },
     ],
-    qualityHeading: "Qualidade: o que as ferramentas grátis costumam entregar",
-    quality: `Muitos face swaps de vídeo gratuitos entregam 480p a 720p. No nosso teste de detalhe de pele de 25/11/2026, os mesmos dois clipes passaram pelo ${FACESTUDIO_V_NEO_NAME} (1080p) e pelo face swap de vídeo grátis do Magic Hour (640×360, sem conta): o ${FACESTUDIO_V_NEO_NAME} manteve cerca de ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} vezes mais detalhe de pele no primeiro clipe e cerca de ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} vezes no segundo, medido no rosto no mesmo tamanho. A ferramenta grátis do Magic Hour não pede cadastro; a nossa pede um e-mail. Os clipes, o método e todos os números estão na página do teste.`,
+    qualityHeading: "O vídeo grátis sai em 1080p ou só em 480p/720p?",
+    quality: `Em 1080p ou 4K, também na conta grátis: o clipe grátis não é reduzido para 480p ou 720p, como em muitos face swaps de vídeo gratuitos. No nosso teste de detalhe de pele de 25/11/2026, os mesmos dois clipes passaram pelo ${FACESTUDIO_V_NEO_NAME} (1080p) e pelo face swap de vídeo grátis do Magic Hour (640×360, sem conta): o ${FACESTUDIO_V_NEO_NAME} manteve cerca de ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} vezes mais detalhe de pele no primeiro clipe e cerca de ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} vezes no segundo, medido no rosto no mesmo tamanho. A ferramenta grátis do Magic Hour não pede cadastro; a nossa pede um e-mail. Os clipes, o método e todos os números estão na página do teste.`,
     howHeading: "Como trocar o rosto num vídeo de graça",
     steps: [
       "Crie uma conta grátis na NanoPocket com seu e-mail (sem cartão). Os créditos do cadastro chegam na hora.",
@@ -311,6 +315,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "E se a boca deixar de acompanhar a fala depois da troca?",
         a: "Marque o Mouth fix. A troca pode borrar a boca ou atrasá-la em relação à fala; o Mouth fix compara cada trecho em que a pessoa fala com o vídeo original e redesenha a boca a partir do som original onde ela não bate mais (SyncNet 3,5 depois de uma troca de cabeça, 7,3 depois da correção, 7,0 nos originais, em quatro clipes de teste). Você paga só os quadros que ele muda, no mínimo 20 créditos, e verificar um vídeo pronto é grátis. Detalhes e clipes (em inglês): /fix-lip-sync-after-face-swap.",
+      },
+      {
+        q: "Existe troca de rosto em vídeo grátis, sem marca d'água e sem limite de tempo?",
+        a: `Online, não: aqui o clipe grátis tem ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos com uma marca d'água em movimento, e uma recarga tira a marca e libera até ${FULL} segundos. Num PC com Windows e placa de vídeo NVIDIA, sim: nosso app gratuito Nano FaceSwap troca rostos em vídeos de qualquer duração, sem marca d'água, em até 4K, no seu próprio computador, sem enviar nada. Ele pede uma conta NanoPocket grátis para a chave de licença. Usa um modelo mais antigo, do tipo GAN, então a qualidade Best online fica mais parecida com a foto. Download e detalhes: /pt-BR/apps/nano-faceswap.`,
       },
       {
         q: "Troca de rosto ou troca de cabeça?",
@@ -377,8 +385,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         note: `最长 ${HEAD_FULL} 秒；两种模式的对比见 /video-head-swap`,
       },
     ],
-    qualityHeading: "画质：免费工具通常给你什么",
-    quality: `很多免费视频换脸只输出 480p 到 720p。在 2026-11-25 的皮肤细节测试里，同样两段视频分别用 ${FACESTUDIO_V_NEO_NAME}（1080p）和 Magic Hour 的免费视频换脸（640×360，无需账号）处理，在相同大小的脸部区域测量：${FACESTUDIO_V_NEO_NAME} 保留的皮肤细节，第一段约是对方的 ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} 倍，第二段约 ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} 倍。Magic Hour 的免费工具不用注册，我们的需要邮箱注册。视频、方法和全部数字都在测试页上。`,
+    qualityHeading: "免费视频是 1080p，还是只有 480p/720p？",
+    quality: `1080p 或 4K，免费账号也一样：免费视频不会被压到 480p 或 720p（很多免费视频换脸只给这个画质）。在 2026-11-25 的皮肤细节测试里，同样两段视频分别用 ${FACESTUDIO_V_NEO_NAME}（1080p）和 Magic Hour 的免费视频换脸（640×360，无需账号）处理，在相同大小的脸部区域测量：${FACESTUDIO_V_NEO_NAME} 保留的皮肤细节，第一段约是对方的 ${(SKIN.clip1.neo / SKIN.clip1.other).toFixed(0)} 倍，第二段约 ${(SKIN.clip2.neo / SKIN.clip2.other).toFixed(0)} 倍。Magic Hour 的免费工具不用注册，我们的需要邮箱注册。视频、方法和全部数字都在测试页上。`,
     howHeading: "怎么免费给视频换脸",
     steps: [
       "用邮箱注册一个免费 NanoPocket 账号（无需绑卡），注册积分立即到账。",
@@ -423,6 +431,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "换脸后嘴型和说话对不上怎么办？",
         a: "勾选 Mouth fix（嘴型修复）。换脸可能让嘴部模糊或慢半拍；Mouth fix 会逐段对照原视频，在嘴型和声音对不上的地方按原声重画嘴部（四段测试视频上，换头后 SyncNet 3.5，修复后 7.3，原视频 7.0）。只按它改动的帧收费，最少 20 积分，检查一个已完成的视频免费。详情和视频（英文）：/fix-lip-sync-after-face-swap。",
+      },
+      {
+        q: "有没有免费、无水印、不限时长的视频换脸？",
+        a: `在线版没有：这里免费视频是 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒、带移动水印，充值一次后去掉水印、最长 ${FULL} 秒。如果你用的是装了 NVIDIA 显卡的 Windows 电脑，有：我们的免费桌面软件 Nano FaceSwap 能给任意时长的视频换脸，无水印，最高 4K，在你自己的电脑上运行，不上传任何文件。需要一个免费 NanoPocket 账号来拿授权码。它用的是较早的 GAN 类模型，所以和照片的相似度不如在线版的 Best 画质。下载和说明：/zh-CN/apps/nano-faceswap。`,
       },
       {
         q: "换脸还是换头？",

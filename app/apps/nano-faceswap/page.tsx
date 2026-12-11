@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { FREE_ALLOWANCE_SHORT } from "@/lib/face-studio-facts";
+import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
+import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import {
   ProductLandingShell,
   type ProductLandingData,
@@ -151,7 +153,7 @@ const data: ProductLandingData = {
     versionChip: "v1.0.6",
     title: "Nano",
     titleAccent: "FaceSwap",
-    lead: "Nano FaceSwap is a local Windows desktop face-swap application that swaps single or multiple faces in photos and videos on a single NVIDIA GPU, is free with a license key, charges no per-minute or per-frame fees, and never uploads source media to a server.",
+    lead: `Free video face swap for Windows: no watermark, no length limit, up to 4K. Nano FaceSwap swaps one face or several in videos and photos on your own NVIDIA GPU, so nothing is uploaded and there are no per-minute fees; a free NanoPocket account gets the license key. No NVIDIA PC? The online studio works in any browser, with free ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clips that carry a watermark.`,
     parameters: [
       { value: "Single & group", label: "One-face and multi-face swap" },
       {
@@ -257,6 +259,10 @@ const data: ProductLandingData = {
     },
   ],
   faqs: [
+    {
+      q: "Is there a free video face swap with no watermark and no time limit?",
+      a: `Yes, on a Windows PC with an NVIDIA graphics card: Nano FaceSwap is free and swaps faces in videos of any length with no watermark, keeping the resolution up to 4K. It runs on your own GPU, so nothing is uploaded. Online tools, ours included, limit free clips: our ${FACESTUDIO_V_NAME} gives free accounts ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clips with a watermark, in 1080p or 4K.`,
+    },
     {
       q: "Is Nano FaceSwap really free? Is there a limit or a watermark?",
       a: "Yes, it is free. There is no daily limit, no limit on video length and no watermark, and photos and videos keep their resolution, up to 4K. You need a free NanoPocket account to get the license key; after activation it runs on your PC.",

@@ -52,6 +52,7 @@ const MORE_LINKS = [
   { href: "/data/face-swap-skin-test", label: "Skin texture test" },
   { href: "/head-swap", label: "Head swap" },
   { href: "/best-free-face-swap", label: "Best free face swap" },
+  { href: "/apps/nano-faceswap", label: "Nano FaceSwap for Windows (free, no watermark)" },
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
