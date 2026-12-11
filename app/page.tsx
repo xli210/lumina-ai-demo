@@ -18,6 +18,7 @@ import { TestimonialsSection } from "./components/testimonials-section";
 import { PricingSection } from "./components/pricing-section";
 import { FAQSection } from "./components/faq-section";
 import { BusinessStrip } from "./components/business-strip";
+import { ToolRow } from "./components/tool-row";
 import { HOME_FAQS } from "./components/faq-data";
 import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
@@ -87,6 +88,7 @@ export default function Page() {
       <WhatsNewBar />
       <ContinueBar offsetClass="px-4 pt-[6.25rem] -mb-16 sm:pt-[6.75rem] sm:-mb-20" />
       <HeroSection />
+      <ToolRow locale="en" id="tools-phone" className="md:hidden" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
       <AnnouncementSection />

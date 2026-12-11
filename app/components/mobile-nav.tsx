@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
+import { NAV_GROUP_LABEL, TOOL_PAGE, TOOL_ROW, type ToolId } from "@/lib/home-tools";
 
 /**
  * The navigation below the md breakpoint, where the link row is hidden.
@@ -28,13 +29,12 @@ import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
  * page behind it.
  */
 
-// Same tools and order as the desktop bar.
-const PRIMARY = [
-  { href: "/face-swap", key: "photoFaceSwap" },
-  { href: "/headswap-pro", key: "photoHeadSwap", isNew: true },
-  { href: "/facestudio-v", key: "videoFaceSwap", isNew: true },
-  { href: "/image-edit", key: "aiImageEdit", isNew: true },
+// Same groups, tools and order as the desktop bar (lib/home-tools.ts).
+const GROUPS: { key: "photo" | "video"; items: ToolId[] }[] = [
+  { key: "photo", items: ["photoHead", "photoFace", "retouch"] },
+  { key: "video", items: ["videoFace", "videoHead"] },
 ];
+const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);
 
 const SECONDARY = [
   { href: "/#showcase-features", key: "showcase", englishOnly: true },
@@ -76,23 +76,30 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
         </SheetDescription>
 
         <nav className="flex h-full flex-col overflow-y-auto px-4 pb-6 pt-16">
-          <div className="space-y-0.5">
-            {PRIMARY.map((l) => (
-              <Link
-                key={l.href}
-                href={translatedOrEnglish(l.href, locale)}
-                onClick={close}
-                className={`${row} flex items-center gap-2 font-semibold text-black`}
-              >
-                {t(l.key)}
-                {l.isNew && (
-                  <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
-                    {t("new")}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
+          {GROUPS.map((g) => (
+            <div key={g.key} className="mb-2">
+              <div className="px-3 pb-1 pt-2 text-sm font-medium text-neutral-400">
+                {NAV_GROUP_LABEL[locale][g.key]}
+              </div>
+              <div className="space-y-0.5">
+                {g.items.map((id) => (
+                  <Link
+                    key={id}
+                    href={translatedOrEnglish(TOOL_PAGE[id], locale)}
+                    onClick={close}
+                    className={`${row} flex items-center gap-2 font-semibold text-black`}
+                  >
+                    {TOOL_ROW[locale].cards[id].title}
+                    {NEW_TOOLS.has(id) && (
+                      <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
+                        {t("new")}
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
 
           <div className="my-3 border-t border-neutral-200" />
 

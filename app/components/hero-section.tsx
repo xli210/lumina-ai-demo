@@ -20,6 +20,7 @@ import {
   Wand2,
 } from "lucide-react";
 import { FreeOfferStrip } from "./free-offer-strip";
+import { ToolRow } from "./tool-row";
 
 interface HeroSlide {
   src: string;
@@ -222,6 +223,8 @@ export function HeroSection() {
       <div className="w-full pb-4">
         <FreeOfferStrip locale="en" />
       </div>
+      {/* The five tools, in the first desktop screen (phones get the same row right after the hero, in app/page.tsx). */}
+      <ToolRow locale="en" id="tools" className="hidden w-full pt-0 md:block" />
       <div
         className="relative z-10 w-full opacity-0 animate-fade-in"
         style={{ animationDelay: "0.1s" }}

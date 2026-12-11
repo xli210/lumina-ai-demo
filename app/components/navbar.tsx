@@ -8,6 +8,50 @@ import { Wordmark } from "./wordmark";
 import { NavbarAuth } from "./navbar-auth";
 import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
+import { ChevronDown } from "lucide-react";
+import { NAV_GROUP_LABEL, TOOL_PAGE, TOOL_ROW, type ToolId } from "@/lib/home-tools";
+
+/** Tools with a NEW badge in the menus. */
+const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);
+
+/** A navbar group: opens on hover or keyboard focus (CSS only), each item with a one-line description. */
+function ToolMenu({ label, items, locale, newLabel }: { label: string; items: ToolId[]; locale: AppLocale; newLabel: string }) {
+  const cards = TOOL_ROW[locale].cards;
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+      >
+        {label}
+        <ChevronDown className="h-3.5 w-3.5 text-neutral-500 transition-transform group-hover:rotate-180" aria-hidden="true" />
+      </button>
+      <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+        <div className="w-80 rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
+          {items.map((id) => (
+            <Link
+              key={id}
+              href={translatedOrEnglish(TOOL_PAGE[id], locale)}
+              className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-100"
+            >
+              <span className="flex items-center gap-2 text-sm font-semibold text-black">
+                {cards[id].title}
+                {id === "retouch" && <span className="text-xs font-medium text-neutral-500">{IMAGEEDIT_NAME}</span>}
+                {NEW_TOOLS.has(id) && (
+                  <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
+                    {newLabel}
+                  </span>
+                )}
+              </span>
+              <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{cards[id].line}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // Static markup only: the signed-in state is resolved in the browser
 // (navbar-auth.tsx) so the page HTML is the same for every visitor.
@@ -18,6 +62,7 @@ export function Navbar() {
   const home = translatedOrEnglish("/", locale);
   // The Black Friday link (24 Nov to 24 Dec 2026, and the day before it starts).
   const blackFriday = blackFridayOn() || blackFridayUpcoming();
+  const groups = NAV_GROUP_LABEL[locale];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
@@ -26,44 +71,17 @@ export function Navbar() {
           <Wordmark className="h-5 w-auto text-black sm:h-6" />
         </Link>
 
+        {/* The tools, grouped the way they are made: Photo (face swap, head swap, retouch) and Video (face swap, head
+            swap). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
+        <div className="hidden shrink-0 items-center gap-1 pl-6 lg:flex xl:pl-10">
+          <ToolMenu label={groups.photo} items={["photoHead", "photoFace", "retouch"]} locale={locale} newLabel={t("new")} />
+          <ToolMenu label={groups.video} items={["videoFace", "videoHead"]} locale={locale} newLabel={t("new")} />
+        </div>
+
         {/* The middle links take whatever room is left and wrap onto a second line that is clipped, so on a
             narrow window (or a wide font, or zoom) the last links drop out instead of pushing the sign-in
             buttons off the screen. The logo and the right-hand group never shrink. */}
-        <div className="hidden h-6 min-w-0 flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-8 overflow-hidden px-6 lg:flex xl:gap-x-7">
-          <Link
-            href={translatedOrEnglish("/face-swap", locale)}
-            className="whitespace-nowrap text-sm font-semibold text-black transition-colors hover:text-neutral-700"
-          >
-            {t("photoFaceSwap")}
-          </Link>
-          <Link
-            href={translatedOrEnglish("/headswap-pro", locale)}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-black transition-colors hover:text-neutral-700"
-          >
-            {t("photoHeadSwap")}
-            <span className="hidden rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white min-[1600px]:inline">
-              {t("new")}
-            </span>
-          </Link>
-          <Link
-            href={translatedOrEnglish("/facestudio-v", locale)}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-black transition-colors hover:text-neutral-700"
-          >
-            {t("videoFaceSwap")}
-            <span className="hidden rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white min-[1600px]:inline">
-              {t("new")}
-            </span>
-          </Link>
-          <Link
-            href={translatedOrEnglish("/image-edit", locale)}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-black transition-colors hover:text-neutral-700"
-          >
-            {IMAGEEDIT_NAME}
-            <span className="hidden rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white min-[1600px]:inline">
-              {t("new")}
-            </span>
-          </Link>
-          <span aria-hidden className="hidden h-4 w-px bg-neutral-200 min-[1200px]:block" />
+        <div className="hidden h-6 min-w-0 flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-8 overflow-hidden px-6 lg:flex xl:gap-x-7" style={{ justifyContent: "flex-start" }}>
           {isEnglish && (
             <Link href="/#showcase-features" className="hidden whitespace-nowrap text-sm text-neutral-500 transition-colors hover:text-black min-[1700px]:inline">
               {t("showcase")}

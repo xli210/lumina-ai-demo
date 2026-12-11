@@ -166,6 +166,17 @@ function hintIcon(type: FeatureType) {
 
 export function FeatureShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  // The side dots belong to this section: shown only while it is on screen (they used to sit over the hero and the
+  // tool row at the top of the page, labelled with a desktop-app category).
+  const showcaseRef = useRef<HTMLElement>(null);
+  const [dotsShown, setDotsShown] = useState(false);
+  useEffect(() => {
+    const el = showcaseRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setDotsShown(e.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [visibleSet, setVisibleSet] = useState<Set<number>>(new Set());
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const glowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -235,9 +246,14 @@ export function FeatureShowcase() {
   }, []);
 
   return (
-    <section id="showcase-features" className="relative">
+    <section id="showcase-features" ref={showcaseRef} className="relative">
       {/* Sticky nav dots */}
-      <div className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex">
+      <div
+        className={`fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 transition-opacity duration-300 lg:flex ${
+          dotsShown ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!dotsShown}
+      >
         {features.map((f, i) => (
           <button
             key={f.id}

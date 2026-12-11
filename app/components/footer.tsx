@@ -266,6 +266,7 @@ export function Footer() {
     { href: tr("/face-swap"), label: t("photoFaceSwap") },
     { href: tr("/headswap-pro"), label: t("photoHeadSwap") },
     { href: tr("/facestudio-v"), label: t("videoFaceSwap") },
+    { href: tr("/video-head-swap"), label: g.videoHead },
     { href: tr("/image-edit"), label: t("aiImageEdit") },
     { href: tr("/neo"), label: "Neo" },
     { href: "/apps/nanoface-vivid", label: "Vivid" },

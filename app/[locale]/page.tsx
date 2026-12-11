@@ -1,4 +1,5 @@
 import { BusinessStrip } from "../components/business-strip";
+import { ToolRow } from "../components/tool-row";
 import { BlackFridayTakeover } from "../components/black-friday-takeover";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -161,6 +162,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       <ContinueBar offsetClass="px-4 pt-16 -mb-20 sm:-mb-24" />
       <div className="pt-16 sm:pt-[4.5rem]">
         <FreeOfferStrip locale={locale} />
+        <ToolRow locale={locale} />
         <BlackFridayTakeover locale={locale} hubHref={translatedOrEnglish("/black-friday", locale)} />
       </div>
 

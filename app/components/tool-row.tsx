@@ -1,0 +1,42 @@
+import Link from "next/link";
+import type { AppLocale } from "@/lib/i18n/locales";
+import { TOOL_LAUNCH, TOOL_ORDER, TOOL_ROW } from "@/lib/home-tools";
+
+/**
+ * Home page, in the first screen (desktop: under the free offer, above the hero; phone: right after the hero): the five online tools in one row (two columns on a phone), video first, each
+ * straight into its tool with its price. So a visitor sees in one look everything the site does.
+ */
+export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppLocale; id?: string; className?: string }) {
+  const row = TOOL_ROW[locale];
+  return (
+    <section id={id} aria-label={row.heading} className={`relative z-10 px-4 py-6 sm:px-6 ${className}`}>
+      <div className="mx-auto max-w-6xl">
+        {/* Not a heading: the page H1 comes after this row on desktop, and the outline should stay as it was. */}
+        <p className="mb-3 text-lg font-semibold tracking-tight text-foreground">{row.heading}</p>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+          {TOOL_ORDER.map((id, i) => {
+            const c = row.cards[id];
+            return (
+              <li key={id} className={i === TOOL_ORDER.length - 1 ? "col-span-2 md:col-span-1" : undefined}>
+                <Link
+                  href={TOOL_LAUNCH[id]}
+                  className="flex h-full flex-col rounded-2xl border border-border/60 bg-muted/30 p-4 transition-colors hover:border-foreground/40 hover:bg-muted/50"
+                >
+                  <span className="text-base font-semibold leading-snug text-foreground">{c.title}</span>
+                  {/* Phone: only the wide last card (photo edit) keeps its line; it needs it most. */}
+                  <span
+                    className={`mt-1 flex-1 text-sm leading-snug text-muted-foreground ${i === TOOL_ORDER.length - 1 ? "block" : "hidden sm:block"}`}
+                  >
+                    {c.line}
+                  </span>
+                  {i !== TOOL_ORDER.length - 1 && <span className="flex-1 sm:hidden" />}
+                  <span className="mt-3 text-xs font-medium text-foreground/80">{c.price}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
