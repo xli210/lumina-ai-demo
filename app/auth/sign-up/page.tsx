@@ -60,7 +60,7 @@ function SignUpForm() {
     <AuthShowcase next={next} mode="signup">
       <div className="relative w-full max-w-md">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center text-center">
+        <div className="mb-6 flex flex-col items-center text-center">
           <h1 className="text-2xl font-bold text-foreground">
             {t("signupTitle")}
           </h1>
@@ -72,7 +72,7 @@ function SignUpForm() {
           </span>
         </div>
 
-        <div className="glass-strong rounded-2xl p-8">
+        <div>
           {errorMsg && (
             <div className="mb-6 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
               {errorMsg}

@@ -1,155 +1,164 @@
 "use client";
 
 /**
- * The sign-in and sign-up pages: the form on the right; on the left, real before / after results from HeadSwap Pro
- * under a title for the tool the visitor was heading to (the `next` address), so the page shows what the account is for.
- * Desktop: two columns. Phones: a short strip with one example above the form.
- * Every picture is an example already on the site; nothing is loaded from elsewhere.
+ * The sign-in and sign-up pages: the form in a glass panel in the middle, real before / after results from
+ * HeadSwap Pro around it, each with a short label.
+ * - Desktop (lg and up): the examples float in the four corners, behind and clear of the panel.
+ * - Phones and tablets: the form comes first; the examples follow in a two-column grid.
+ * Each example wipes from the original to the result on its own; moving the pointer (or a finger) across it moves the
+ * divider by hand. Everything stays still under prefers-reduced-motion.
+ * The pictures are our own HeadSwap Pro 2.0 examples, kept to these on purpose: the sign-in page shows no well-known faces.
  */
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type PointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Lock } from "lucide-react";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { Wordmark } from "@/app/components/wordmark";
 
-type Example = { before: string; after: string; w: number; h: number };
-type Topic = "head" | "face" | "all";
+type Example = { before: string; after: string; ratio: string; label: "scLabelHead" | "scLabelGroup" | "scLabelLight" | "scLabelAngle" };
 
-// Our own HeadSwap Pro 2.0 examples. Kept to these on purpose: the sign-in page shows no well-known faces.
 const HS = "/headswap-pro/";
 const EXAMPLES: Example[] = [
-  { before: HS + "pro2/likeness_in.webp", after: HS + "pro2/likeness_v2.webp", w: 896, h: 1120 },
-  { before: HS + "compare/grp1_body.webp", after: HS + "compare/grp1_pro.webp", w: 1600, h: 1068 },
-  { before: HS + "pro2/light2_in.webp", after: HS + "pro2/light2_v2.webp", w: 1200, h: 1500 },
-  { before: HS + "pro2/angle_in.webp", after: HS + "pro2/angle_v2.webp", w: 1200, h: 1500 },
+  { before: HS + "compare/grp1_body.webp", after: HS + "compare/grp1_pro.webp", ratio: "3 / 2", label: "scLabelGroup" },
+  { before: HS + "pro2/likeness_in.webp", after: HS + "pro2/likeness_v2.webp", ratio: "4 / 5", label: "scLabelHead" },
+  { before: HS + "pro2/light2_in.webp", after: HS + "pro2/light2_v2.webp", ratio: "4 / 5", label: "scLabelLight" },
+  { before: HS + "pro2/angle_in.webp", after: HS + "pro2/angle_v2.webp", ratio: "4 / 5", label: "scLabelAngle" },
+];
+// Where each example sits on desktop, in the same order: clear of the 440 px panel from 1024 px wide up.
+const SPOTS = [
+  "left-[3vw] top-[7vh] w-[min(22vw,420px)]",
+  "right-[7vw] top-[6vh] w-[min(16vw,270px)]",
+  "left-[8vw] bottom-[6vh] w-[min(16vw,270px)]",
+  "right-[3vw] bottom-[8vh] w-[min(18vw,300px)]",
 ];
 
-/** Which tool the visitor came from, by the address they are going back to. */
-function topicOf(next: string | null): Topic {
-  if (!next) return "all";
-  if (/^\/(headswap-pro|head-swap|video-head-swap)/.test(next) || /\/head-swap/.test(next)) return "head";
-  if (/^\/(face-studio|facestudio|face-swap|video-face-swap)/.test(next) || /\/face-swap/.test(next)) return "face";
-  return "all";
-}
-
-/** One example: the result, with the original wiping across it and back. */
-function BeforeAfter({ ex, labels, className = "" }: { ex: Example; labels: [string, string]; className?: string }) {
+/** One example: the result, the original over it; the divider wipes by itself until the pointer takes it. */
+function BeforeAfter({ ex, delay, labels }: { ex: Example; delay: number; labels: [string, string] }) {
+  const [pos, setPos] = useState<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  function follow(e: PointerEvent<HTMLDivElement>) {
+    const r = box.current?.getBoundingClientRect();
+    if (!r) return;
+    setPos(Math.max(0, Math.min(100, (100 * (e.clientX - r.left)) / r.width)));
+  }
+  const manual = pos !== null;
+  const style = { animationDelay: `-${delay}s` };
   return (
-    <div className={`auth-ba relative overflow-hidden rounded-2xl bg-black ${className}`}>
+    <div
+      ref={box}
+      className={`auth-ba relative w-full touch-pan-y select-none overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/10 ${manual ? "auth-manual" : ""}`}
+      style={{ aspectRatio: ex.ratio }}
+      onPointerMove={follow}
+      onPointerDown={follow}
+      onPointerLeave={() => setPos(null)}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={ex.after} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={ex.after} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={ex.before} alt="" className="auth-ba-before absolute inset-0 h-full w-full object-cover" />
-      <div className="auth-ba-line absolute inset-y-0 w-0.5 bg-white/90 shadow-[0_0_12px_rgba(255,255,255,.8)]" />
-      <span className="auth-ba-lb-b absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white">
+      <img
+        src={ex.before}
+        alt=""
+        draggable={false}
+        className="auth-ba-before absolute inset-0 h-full w-full object-cover"
+        style={manual ? { clipPath: `inset(0 0 0 ${pos}%)` } : style}
+      />
+      <div
+        className="auth-ba-line pointer-events-none absolute inset-y-0 w-0.5 bg-white/90 shadow-[0_0_12px_rgba(255,255,255,.8)]"
+        style={manual ? { left: `${pos}%` } : style}
+      />
+      <span className="auth-ba-lb-b absolute left-2.5 top-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white" style={manual ? undefined : style}>
         {labels[0]}
       </span>
-      <span className="auth-ba-lb-a absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">
+      <span className="auth-ba-lb-a absolute right-2.5 top-2.5 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground" style={manual ? undefined : style}>
         {labels[1]}
       </span>
     </div>
   );
 }
 
-export function AuthShowcase({ next, mode, children }: { next: string | null; mode: "login" | "signup"; children: ReactNode }) {
+function Card({ ex, delay, labels, label }: { ex: Example; delay: number; labels: [string, string]; label: string }) {
+  return (
+    <figure>
+      <BeforeAfter ex={ex} delay={delay} labels={labels} />
+      <figcaption className="mt-2 text-right text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</figcaption>
+    </figure>
+  );
+}
+
+export function AuthShowcase({ mode, children }: { next: string | null; mode: "login" | "signup"; children: ReactNode }) {
   const t = useTranslations("Ui.auth");
   const locale = useLocale() as AppLocale;
-  const topic = topicOf(next);
-  const set = EXAMPLES;
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  // A new example every 6 s (one wipe there and back), unless the pointer is on it or motion is reduced.
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    if (paused) return;
-    const id = window.setInterval(() => setI((k) => (k + 1) % set.length), 6000);
-    return () => window.clearInterval(id);
-  }, [paused, set.length]);
-
-  const ex = set[i];
   const labels: [string, string] = [t("scBefore"), t("scAfter")];
-  const kicker = topic === "head" ? t("scKickerHead") : topic === "face" ? t("scKickerFace") : t("scKickerAll");
-  const title = topic === "head" ? t("scTitleHead") : topic === "face" ? t("scTitleFace") : t("scTitleAll");
-  const points = [t("scPointCredits", { credits: SIGNUP_GRANT_CREDITS }), t("scPointPrivate"), t("scPointApps")];
+  const facts = [t("scPointCredits", { credits: SIGNUP_GRANT_CREDITS }), t("scPointPrivate")];
 
   return (
-    <div className="relative flex min-h-screen flex-col lg:flex-row">
+    <div className="relative min-h-screen overflow-hidden">
       <style>{`
-        .auth-ba-before { animation: auth-wipe 6s ease-in-out infinite; }
-        .auth-ba-line { animation: auth-sweep 6s ease-in-out infinite; }
-        .auth-ba-lb-b { animation: auth-lb-b 6s infinite; }
-        .auth-ba-lb-a { animation: auth-lb-a 6s infinite; }
-        .auth-ba:hover * { animation-play-state: paused; }
+        .auth-ba-before { animation: auth-wipe 7s ease-in-out infinite; }
+        .auth-ba-line { animation: auth-sweep 7s ease-in-out infinite; }
+        .auth-ba-lb-b { animation: auth-lb-b 7s infinite; }
+        .auth-ba-lb-a { animation: auth-lb-a 7s infinite; }
+        .auth-manual .auth-ba-before, .auth-manual .auth-ba-line, .auth-manual .auth-ba-lb-b, .auth-manual .auth-ba-lb-a { animation: none; }
+        .auth-manual .auth-ba-line, .auth-manual .auth-ba-lb-b, .auth-manual .auth-ba-lb-a { opacity: 1; }
+        .auth-float { animation: auth-float 9s ease-in-out infinite alternate; }
         @keyframes auth-wipe { 0%,12% { clip-path: inset(0 0 0 0); } 45%,62% { clip-path: inset(0 0 0 100%); } 95%,100% { clip-path: inset(0 0 0 0); } }
         @keyframes auth-sweep { 0%,12% { left: 0; opacity: 0; } 15% { opacity: 1; } 45% { left: 100%; opacity: 1; } 48%,59% { left: 100%; opacity: 0; } 62% { opacity: 1; } 95% { left: 0; opacity: 1; } 100% { left: 0; opacity: 0; } }
         @keyframes auth-lb-b { 0%,20%,88%,100% { opacity: 1; } 36%,72% { opacity: 0; } }
         @keyframes auth-lb-a { 0%,20%,88%,100% { opacity: 0; } 36%,72% { opacity: 1; } }
+        @keyframes auth-float { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
         @media (prefers-reduced-motion: reduce) {
-          .auth-ba * { animation: none !important; }
-          .auth-ba-before, .auth-ba-line, .auth-ba-lb-b { opacity: 0; }
-          .auth-ba-lb-a { opacity: 1; }
+          .auth-ba *, .auth-float { animation: none !important; }
+          .auth-ba:not(.auth-manual) .auth-ba-before, .auth-ba:not(.auth-manual) .auth-ba-line, .auth-ba:not(.auth-manual) .auth-ba-lb-b { opacity: 0; }
+          .auth-ba:not(.auth-manual) .auth-ba-lb-a { opacity: 1; }
         }
       `}</style>
 
-      {/* The examples: a column on desktop, a strip above the form on phones */}
-      <aside
-        className="relative overflow-hidden border-b border-border/60 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(99,102,241,.18)_0%,transparent_55%)] px-6 pb-6 pt-6 lg:flex lg:w-[52%] lg:flex-col lg:justify-between lg:border-b-0 lg:border-r lg:px-12 lg:py-10 xl:px-16"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <Link href={translatedOrEnglish("/", locale)} className="flex items-center" aria-label="NanoPocket">
-          <Wordmark className="h-6 w-auto text-foreground" />
-        </Link>
+      {/* Backdrop: a soft glow and a dot grid */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[140px]" />
+        <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]" />
+      </div>
 
-        <div className="mt-5 flex items-center gap-4 lg:mt-10 lg:block">
-          <BeforeAfter
-            key={ex.after}
-            ex={ex}
-            labels={labels}
-            className="h-28 w-28 flex-none sm:h-32 sm:w-40 lg:aspect-[4/3] lg:h-auto lg:max-h-[52vh] lg:w-full"
-          />
-          <div className="min-w-0 lg:mt-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">{kicker}</p>
-            <h2 className="mt-1 text-lg font-bold leading-snug text-foreground sm:text-xl lg:mt-2 lg:text-3xl">{title}</h2>
-            <ul className="mt-5 hidden flex-col gap-3 lg:flex">
-              {points.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            {mode === "login" && <p className="mt-2 text-sm text-emerald-400 lg:hidden">{points[0]}</p>}
+      {/* Desktop: the examples in the corners (under the panel layer, which lets the pointer through outside the panel) */}
+      <div aria-hidden="true" className="absolute inset-0 hidden lg:block">
+        {EXAMPLES.map((ex, k) => (
+          <div key={ex.after} className={`auth-float absolute ${SPOTS[k]}`} style={{ animationDelay: `-${k * 2.3}s` }}>
+            <Card ex={ex} delay={k * 1.8} labels={labels} label={t(ex.label)} />
           </div>
+        ))}
+      </div>
+
+      {/* The panel */}
+      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-8 sm:px-6 lg:py-12">
+        <div className="pointer-events-auto w-full max-w-[440px] rounded-3xl border border-white/10 bg-background/75 px-5 pb-6 pt-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl sm:px-8">
+          <Link href={translatedOrEnglish("/", locale)} className="mx-auto mb-5 flex w-fit items-center" aria-label="NanoPocket">
+            <Wordmark className="h-6 w-auto text-foreground" />
+          </Link>
+          {children}
         </div>
 
-        <div className="mt-8 hidden items-center gap-3 lg:flex">
-          {set.map((x, k) => (
-            <button
-              key={x.after}
-              type="button"
-              onClick={() => setI(k)}
-              aria-label={`${k + 1}`}
-              className={`h-14 w-14 overflow-hidden rounded-xl border-2 transition ${k === i ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={x.after} alt="" className="h-full w-full object-cover" loading="lazy" />
-            </button>
+        <ul className="pointer-events-auto mt-5 flex w-full max-w-[440px] flex-col gap-2 px-1 text-xs text-muted-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5">
+          {(mode === "login" ? facts : facts.slice(1)).map((f) => (
+            <li key={f} className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 flex-none text-emerald-400" />
+              {f}
+            </li>
           ))}
-          <span className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
-            <Lock className="h-3.5 w-3.5" />
+          <li className="flex items-center gap-2">
+            <Lock className="h-3.5 w-3.5 flex-none" />
             {t("scSecure")}
-          </span>
-        </div>
-      </aside>
+          </li>
+        </ul>
 
-      {/* The form */}
-      <main className="relative flex flex-1 items-center justify-center px-6 py-10 lg:py-12">{children}</main>
+        {/* Phones and tablets: the examples under the form */}
+        <section className="pointer-events-auto mt-10 grid w-full max-w-[560px] grid-cols-2 items-start gap-3 lg:hidden">
+          {EXAMPLES.map((ex, k) => (
+            <Card key={ex.after} ex={ex} delay={k * 1.8} labels={labels} label={t(ex.label)} />
+          ))}
+        </section>
+      </div>
     </div>
   );
 }

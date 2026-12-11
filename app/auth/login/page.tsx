@@ -70,14 +70,14 @@ function LoginForm() {
     <AuthShowcase next={next} mode="login">
       <div className="relative w-full max-w-md">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center text-center">
+        <div className="mb-6 flex flex-col items-center text-center">
           <h1 className="text-2xl font-bold text-foreground">{t("loginTitle")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("loginSubtitle")}
           </p>
         </div>
 
-        <div className="glass-strong rounded-2xl p-8">
+        <div>
           {/* Success message (e.g. after password reset) */}
           {successMsg && (
             <div className="mb-6 rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-600 dark:text-emerald-400">
