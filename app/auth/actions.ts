@@ -224,9 +224,10 @@ export async function signInWithGoogle(next?: string) {
     provider: "google",
     options: {
       redirectTo: `${siteUrl}/auth/callback`,
+      // Google asks for permission the first time only; after that a returning user just picks their account.
+      // No "consent" prompt and no offline access: the site never uses Google's own tokens, only the sign-in.
       queryParams: {
-        access_type: "offline",
-        prompt: "consent",
+        prompt: "select_account",
       },
     },
   });
