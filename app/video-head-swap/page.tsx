@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
@@ -116,20 +117,99 @@ const jsonLd = [
   },
 ];
 
-const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
-const listItem = "ml-5 list-disc text-sm leading-relaxed text-muted-foreground";
+const MEDIA = "/facestudio-v/media/cmp";
+/** Straight into the studio in head swap mode (signed-out visitors sign in first and come back here). */
+const LAUNCH_FAST = "/facestudio-v/launch?m=head_fast";
+const LAUNCH_BEST = "/facestudio-v/launch?m=head";
+const LAUNCH_FACE = "/facestudio-v/launch?m=fast";
+
+/** Section heading: a statement, then a quieter second line (the /facestudio-v page's style). */
+function SectionHead({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <h2 className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+      {title}
+      {sub && <span className="block text-neutral-500">{sub}</span>}
+    </h2>
+  );
+}
+
+const CHANGES: ReadonlyArray<{ label: string; head: string; face: string; headNew: boolean }> = [
+  { label: "Face", head: "From the photo", face: "From the photo", headNew: true },
+  { label: "Hair and hairline", head: "From the photo", face: "Kept from the video", headNew: true },
+  { label: "Head shape", head: "From the photo", face: "Kept from the video", headNew: true },
+  { label: "Expression and mouth movement", head: "Kept from the video", face: "Kept from the video", headNew: false },
+  { label: "Body, clothes, background, other people", head: "Kept", face: "Kept", headNew: false },
+  { label: "Original sound", head: "Kept", face: "Kept", headNew: false },
+];
+
+const STEPS: ReadonlyArray<{ title: string; text: string }> = [
+  { title: "Upload a clip", text: "Up to 12 seconds. One person, large in the frame, works best." },
+  { title: "Add one photo", text: "Sharp and front-facing, with the hair visible: the head in the photo is the head you get." },
+  { title: "Pick Fast or Best", text: "The price is shown before it starts. If a video fails, the credits come back." },
+];
+
+const MOUTH_FIX = [
+  { src: "mf_city", caption: "Rooftop video call, in English (Headswap Best)" },
+  { src: "mf_cereal", caption: "Food vlog, in Chinese (Headswap Fast)" },
+];
+
+/** More head swaps, each as the original clip | the head swap, with the one reference photo. Stock footage (Pexels). */
+const HSG = "/facestudio-v/media/hsg";
+const EXAMPLES: ReadonlyArray<{ key: string; title: string; ref: string }> = [
+  { key: "cross_gender", title: "Man to woman: the cap goes, her hair and glasses come in", ref: "ref_woman" },
+  { key: "side_profile", title: "In profile, head down: the red hair becomes a new haircut", ref: "ref_ai_man" },
+  { key: "hands_face", title: "Hands in front of the face stay in front", ref: "ref_woman" },
+  { key: "low_angle", title: "Shot from below, against the sky", ref: "ref_woman" },
+  { key: "guitar_sing", title: "Coloured stage light and smoke", ref: "ref_man" },
+  { key: "band_multi", title: "Singing behind the mic: mouth and microphone kept", ref: "ref_man" },
+];
+
+function Ctas({ center = false }: { center?: boolean }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${center ? "justify-center" : ""}`}>
+      <Link
+        href={LAUNCH_FAST}
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-black transition-colors hover:bg-neutral-200"
+      >
+        Swap a head in a video
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+      <Link
+        href={LAUNCH_BEST}
+        className="inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/[0.08]"
+      >
+        Use Headswap Best
+      </Link>
+    </div>
+  );
+}
+
+function Tag({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <span
+      className={`rounded-full px-2.5 py-1 text-xs font-medium backdrop-blur ${light ? "bg-white/90 text-black" : "bg-black/60 text-white"}`}
+    >
+      {children}
+    </span>
+  );
+}
 
 export default function VideoHeadSwapPage() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen bg-black">
       {jsonLd.map((d, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
       ))}
       <Navbar />
-      <article className="px-6 pb-20 pt-28">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
-          <p className="text-base leading-relaxed text-muted-foreground">
+      <article className="pb-24 pt-24 lg:pt-32">
+        {/* First screen. Phone order: heading, buttons, demo, then the answer paragraph (CSS order only). */}
+        <header className="mx-auto flex max-w-6xl flex-col px-6">
+          <p className="mb-4 text-center text-sm font-medium text-neutral-400">Video head swap · {FACESTUDIO_V_NAME}</p>
+          <h1 className="mx-auto max-w-4xl text-balance text-center text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
+            {H1}
+          </h1>
+          <p className="order-last mx-auto mt-10 max-w-2xl text-[15px] leading-7 text-neutral-400 lg:order-none lg:mt-6 lg:text-center">
+            {/* Answer-first for the question ChatGPT answered without us on 12/11 (commit 691d7a2): keep the figures here. */}
             To change the whole head in a video, not just the face, use a head swap: {FACESTUDIO_V_NAME} replaces one
             person&apos;s face, hair and head shape with the head from one photo, in the browser, and keeps the body, clothes,
             background, everyone else in the shot and the original sound as filmed. It runs on two diffusion models, Headswap
@@ -138,96 +218,262 @@ export default function VideoHeadSwapPage() {
             be up to 12 seconds, without the watermark; for anything longer, a face swap runs up to 60 seconds and keeps the
             original hair.
           </p>
-          <Link
-            href={FACESTUDIO_V_PAGE}
-            className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            Open {FACESTUDIO_V_NAME}
-          </Link>
+          <div className="mt-8">
+            <Ctas center />
+            <p className="mt-4 text-center text-xs text-neutral-500">
+              The exact price is shown before a video starts. Runs in{" "}
+              <Link href={FACESTUDIO_V_PAGE} className="underline-offset-4 hover:text-neutral-300 hover:underline">{FACESTUDIO_V_NAME}</Link>, in your browser.
+            </p>
+          </div>
 
-          <h2 className={h2}>The same clip, both models</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {CLIPS.map((c) => (
-              <figure key={c.src}>
-                <video
-                  src={`/facestudio-v/media/cmp/${c.src}.mp4`}
-                  poster={`/facestudio-v/media/cmp/${c.src}.jpg`}
-                  controls
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  className="w-full rounded-xl border border-border/60"
-                />
-                <figcaption className="mt-2 text-xs text-muted-foreground">{c.label}</figcaption>
+          {/* Your video + one photo -> the result. */}
+          <figure className="relative mt-12 lg:mt-16">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4">
+              <div className="relative overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 sm:rounded-3xl">
+                <video src={`${MEDIA}/hd2_orig.mp4`} poster={`${MEDIA}/hd2_orig.jpg`} muted loop autoPlay playsInline preload="metadata" className="block h-auto w-full" />
+                <div className="absolute left-3 top-3"><Tag>Your video</Tag></div>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/25 sm:rounded-3xl">
+                <video src={`${MEDIA}/hd2_best.mp4`} poster={`${MEDIA}/hd2_best.jpg`} muted loop autoPlay playsInline preload="metadata" className="block h-auto w-full" />
+                <div className="absolute left-3 top-3"><Tag light>Head swap</Tag></div>
+              </div>
+            </div>
+            {/* The one photo, between the two clips. */}
+            <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${MEDIA}/hd2_ref.jpg`}
+                alt="The one reference photo"
+                width={112}
+                height={112}
+                className="h-16 w-16 rounded-full object-cover shadow-2xl ring-4 ring-black sm:h-28 sm:w-28"
+              />
+              <span className="rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">One photo</span>
+            </div>
+            <figcaption className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-neutral-500">
+              Straight hair in the video, curls in the photo: the hair, hairline and head shape come from the photo; her smile,
+              the body and the park stay. AI-generated test render (Headswap Best) on stock footage.
+            </figcaption>
+          </figure>
+        </header>
+
+        <section className="mx-auto mt-28 max-w-6xl px-6">
+          <SectionHead title="More head swaps." sub="Each from one photo." />
+          <div className="mt-10 grid gap-x-4 gap-y-8 md:grid-cols-2">
+            {EXAMPLES.map((e) => (
+              <figure key={e.key}>
+                <div className="relative overflow-hidden rounded-3xl bg-neutral-900 ring-1 ring-white/10">
+                  <video
+                    src={`${HSG}/${e.key}.mp4`}
+                    poster={`${HSG}/${e.key}.jpg`}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    preload="none"
+                    width={800}
+                    height={500}
+                    className="block aspect-[8/5] h-auto w-full"
+                  />
+                  <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-between">
+                    <Tag>Original</Tag>
+                    <Tag light>Head swap</Tag>
+                  </div>
+                  {/* The one photo, on the seam between the two halves. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${HSG}/${e.ref}.jpg`}
+                    alt=""
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    className="absolute bottom-3 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full object-cover ring-[3px] ring-black sm:h-14 sm:w-14"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-neutral-300">{e.title}</figcaption>
               </figure>
             ))}
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            AI-generated test renders on stock footage, with a reference photo of a stock model.
+          <p className="mt-6 text-xs text-neutral-500">
+            Left: the stock clip. Right: the head swap, from the photo in the circle. AI-generated test renders on stock footage.
           </p>
+        </section>
 
-          <h2 className={h2}>Headswap Best and Headswap Fast</h2>
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+        <section className="mx-auto mt-28 max-w-5xl px-6">
+          <SectionHead title="Head swap or face swap?" sub="One changes the face. The other, everything above the neck." />
+          <p className="mt-6 max-w-2xl text-[15px] leading-7 text-neutral-400">
+            A face swap changes the face and keeps the hair and head shape from the video. A head swap redraws all of it from
+            your photo, which is why the woman above ends up with curls.
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/25">
+              <h3 className="text-xl font-semibold text-white">Head swap</h3>
+              <p className="mt-1 text-sm text-neutral-400">Up to 12 s (3 s free) · minutes for a few seconds</p>
+              <dl className="mt-6 space-y-3">
+                {CHANGES.map((r) => (
+                  <div key={r.label} className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-3 text-sm">
+                    <dt className="text-neutral-400">{r.label}</dt>
+                    <dd className={r.headNew ? "font-medium text-white" : "text-neutral-300"}>{r.head}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href={LAUNCH_FAST} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:underline">
+                Swap a head <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="rounded-3xl bg-white/[0.02] p-7 ring-1 ring-white/10">
+              <h3 className="text-xl font-semibold text-white">Face swap</h3>
+              <p className="mt-1 text-sm text-neutral-400">Up to 60 s (5 s free) · seconds with Fast</p>
+              <dl className="mt-6 space-y-3">
+                {CHANGES.map((r) => (
+                  <div key={r.label} className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-3 text-sm">
+                    <dt className="text-neutral-400">{r.label}</dt>
+                    <dd className="text-neutral-300">{r.face}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href={LAUNCH_FACE} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-300 hover:text-white hover:underline">
+                Open face swap <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-neutral-400">
+            Pick the head swap when the hair and head shape matter, or for a completely new look in a short clip. Pick the face
+            swap for a different face with the same hair and expression, or for a long clip: it takes far less time.
+          </p>
+        </section>
+
+        <section className="mx-auto mt-28 max-w-5xl px-6">
+          <SectionHead title="Three steps." sub="No install, no editing." />
+          <ol className="mt-10 grid gap-4 sm:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="rounded-3xl bg-white/[0.03] p-7 ring-1 ring-white/10">
+                <span className="text-4xl font-semibold tabular-nums tracking-tight text-neutral-600">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 text-lg font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <Ctas />
+          </div>
+        </section>
+
+        <section className="mx-auto mt-28 max-w-6xl px-6">
+          <SectionHead title="The same clip, both models." sub="Headswap Best and Headswap Fast." />
+          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {CLIPS.map((c) => (
+              <figure key={c.src} className="relative overflow-hidden rounded-3xl bg-neutral-900 ring-1 ring-white/10">
+                <video
+                  src={`${MEDIA}/${c.src}.mp4`}
+                  poster={`${MEDIA}/${c.src}.jpg`}
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="block h-auto w-full"
+                />
+                <figcaption className="absolute left-3 top-3"><Tag light={c.src !== "hd2_orig"}>{c.label}</Tag></figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-neutral-500">AI-generated test renders on stock footage, with a reference photo of a stock model.</p>
+
+          <div className="mt-10 overflow-x-auto rounded-3xl ring-1 ring-white/10">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border text-left text-muted-foreground">
-                  <th className="px-4 py-3 font-medium" />
-                  <th className="px-4 py-3 font-medium">Headswap Best</th>
-                  <th className="px-4 py-3 font-medium">Headswap Fast</th>
+                <tr className="border-b border-white/10 text-left">
+                  <th className="px-6 py-4 font-medium text-neutral-500" />
+                  <th className="px-6 py-4 font-semibold text-white">Headswap Best</th>
+                  <th className="px-6 py-4 font-semibold text-white">Headswap Fast</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARISON.map((row) => (
-                  <tr key={row.label} className="border-b border-border/50 last:border-0">
-                    <th scope="row" className="px-4 py-3 text-left font-normal text-muted-foreground">{row.label}</th>
-                    <td className="px-4 py-3 tabular-nums text-foreground">{row.best}</td>
-                    <td className="px-4 py-3 tabular-nums text-foreground">{row.fast}</td>
+                  <tr key={row.label} className="border-b border-white/[0.06] last:border-0">
+                    <th scope="row" className="px-6 py-4 text-left font-normal text-neutral-400">{row.label}</th>
+                    <td className="px-6 py-4 tabular-nums text-neutral-200">{row.best}</td>
+                    <td className="px-6 py-4 tabular-nums text-neutral-200">{row.fast}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-xs leading-relaxed text-neutral-500">
             Credits are for 1080p, one person, 30 fps. Times were measured on our GPUs with the models already loaded and do not
             include any wait in the queue. Headswap Fast&apos;s quality may be slightly lower than Headswap Best&apos;s. The exact
             price of your clip is shown before you start.
           </p>
+        </section>
 
-          <h2 className={h2}>Head swap or face swap?</h2>
-          <ul className="space-y-2">
-            <li className={listItem}><strong className="text-foreground">Head swap</strong>: the hair and head shape matter, or you want a completely new look. Short clips, up to 12 seconds.</li>
-            <li className={listItem}><strong className="text-foreground">Face swap</strong>: you want a different face with the same hair and expression, or the clip is long. Up to 60 seconds, and it takes far less time.</li>
-          </ul>
-
-          <h2 className={h2}>Where it works best, and where it does not</h2>
-          <ul className="space-y-2">
-            <li className={listItem}>Use a sharp, front-facing reference photo with the whole face visible.</li>
-            <li className={listItem}>The face in the video should be large enough to see clearly, and not covered by hands, microphones or props.</li>
-            <li className={listItem}>In heavy lens flare or strong backlight the head can be lost for a moment.</li>
-            <li className={listItem}>If two people are equally prominent, the studio asks you to choose instead of guessing.</li>
-          </ul>
-
-          <h2 className={h2}>Questions</h2>
-          <div className="space-y-5">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <h3 className="text-base font-semibold text-foreground">{f.q}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-              </div>
+        <section className="mx-auto mt-28 max-w-6xl px-6">
+          <SectionHead title="Talking clips stay in sync." sub="Mouth fix, after the head swap." />
+          <p className="mt-6 max-w-2xl text-[15px] leading-7 text-neutral-400">
+            A head swap can blur the mouth or move it a beat late. Mouth fix checks each speaking part against the original video
+            and redraws the mouth from the original sound where it no longer matches. Checking a finished video is free.{" "}
+            <Link href="/fix-lip-sync-after-face-swap" className="font-medium text-white underline-offset-4 hover:underline">How Mouth fix works</Link>
+          </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {MOUTH_FIX.map((c) => (
+              <figure key={c.src}>
+                <div className="relative overflow-hidden rounded-3xl bg-neutral-900 ring-1 ring-white/10">
+                  <video src={`${MEDIA}/${c.src}.mp4`} poster={`${MEDIA}/${c.src}.jpg`} controls playsInline preload="none" className="block h-auto w-full" />
+                  <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-between">
+                    <Tag>Headswap only</Tag>
+                    <Tag light>Mouth fix</Tag>
+                  </div>
+                </div>
+                <figcaption className="mt-3 text-xs text-neutral-500">{c.caption} · with sound</figcaption>
+              </figure>
             ))}
           </div>
+        </section>
 
-          <div className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
+        <section className="mx-auto mt-28 max-w-3xl px-6">
+          <SectionHead title="Where it works best." sub="And where it does not." />
+          <ul className="mt-8 space-y-3 text-[15px] leading-7 text-neutral-400">
+            <li>Use a sharp, front-facing reference photo with the whole face visible.</li>
+            <li>The face in the video should be large enough to see clearly, and not covered by hands, microphones or props.</li>
+            <li>In heavy lens flare or strong backlight the head can be lost for a moment.</li>
+            <li>If two people are equally prominent, the studio asks you to choose instead of guessing.</li>
+          </ul>
+        </section>
+
+        <section className="mx-auto mt-28 max-w-3xl px-6">
+          <SectionHead title="Questions." />
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium text-white">
+                  <h3>{f.q}</h3>
+                  <span aria-hidden="true" className="text-xl leading-none text-neutral-500 transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-400">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto mt-28 max-w-5xl px-6">
+          <div className="rounded-[2rem] bg-white/[0.04] px-6 py-14 text-center ring-1 ring-white/10 sm:px-12">
+            <p className="text-balance text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">Try it on your own clip.</p>
+            <p className="mx-auto mb-8 mt-3 max-w-md text-sm text-neutral-400">
+              {SIGNUP_GRANT_CREDITS} free credits for new accounts: a 3-second head swap (with a watermark), no card.
+            </p>
+            <Ctas center />
+          </div>
+
+          <div className="mx-auto mt-12 max-w-3xl text-sm leading-relaxed text-neutral-500">
             <p>
-              Working with a photo instead? <Link href="/headswap-pro" className="font-medium text-primary hover:underline">{HEADSWAP_PRO_NAME}</Link> is
-              our tool for images, and <Link href="/head-swap" className="font-medium text-primary hover:underline">AI head swap online</Link> compares every head swap we offer, photo and video. How diffusion differs from a GAN is in{" "}
-              <Link href="/blog/diffusion-head-swap-vs-gan-face-swap" className="font-medium text-primary hover:underline">Diffusion Head Swap vs GAN Face Swap</Link>,
-              and live job figures are on the <Link href="/data/face-swap-stats" className="font-medium text-primary hover:underline">statistics page</Link>.
+              Working with a photo instead? <Link href="/headswap-pro" className="text-neutral-300 underline-offset-4 hover:underline">{HEADSWAP_PRO_NAME}</Link> is
+              our tool for images, and <Link href="/head-swap" className="text-neutral-300 underline-offset-4 hover:underline">AI head swap online</Link> compares every head swap we offer, photo and video. How diffusion differs from a GAN is in{" "}
+              <Link href="/blog/diffusion-head-swap-vs-gan-face-swap" className="text-neutral-300 underline-offset-4 hover:underline">Diffusion Head Swap vs GAN Face Swap</Link>,
+              and live job figures are on the <Link href="/data/face-swap-stats" className="text-neutral-300 underline-offset-4 hover:underline">statistics page</Link>.
             </p>
             <p className="mt-3">Use a face only if you have the right to. NanoPocket asks you to confirm it before a video starts.</p>
           </div>
-        </div>
+        </section>
       </article>
       <Footer />
     </main>

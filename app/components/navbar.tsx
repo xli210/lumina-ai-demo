@@ -9,7 +9,7 @@ import { NavbarAuth } from "./navbar-auth";
 import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
-import { NAV_GROUP_LABEL, TOOL_PAGE, TOOL_ROW, type ToolId } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL, TOOL_ICON, TOOL_PAGE, TOOL_ROW, type ToolId } from "@/lib/home-tools";
 
 /** Tools with a NEW badge in the menus. */
 const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);
@@ -28,25 +28,33 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
         <ChevronDown className="h-3.5 w-3.5 text-neutral-500 transition-transform group-hover:rotate-180" aria-hidden="true" />
       </button>
       <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="w-80 rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
-          {items.map((id) => (
-            <Link
-              key={id}
-              href={translatedOrEnglish(TOOL_PAGE[id], locale)}
-              className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-100"
-            >
-              <span className="flex items-center gap-2 text-sm font-semibold text-black">
-                {cards[id].title}
-                {id === "retouch" && <span className="text-xs font-medium text-neutral-500">{IMAGEEDIT_NAME}</span>}
-                {NEW_TOOLS.has(id) && (
-                  <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
-                    {newLabel}
+        <div className="w-[22rem] rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
+          {items.map((id) => {
+            const Icon = TOOL_ICON[id];
+            return (
+              <Link
+                key={id}
+                href={translatedOrEnglish(TOOL_PAGE[id], locale)}
+                className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-100"
+              >
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700">
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-black">
+                    {cards[id].title}
+                    {id === "retouch" && <span className="text-xs font-medium text-neutral-500">{IMAGEEDIT_NAME}</span>}
+                    {NEW_TOOLS.has(id) && (
+                      <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
+                        {newLabel}
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
-              <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{cards[id].line}</span>
-            </Link>
-          ))}
+                  <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{cards[id].line}</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

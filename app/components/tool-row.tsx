@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { AppLocale } from "@/lib/i18n/locales";
-import { TOOL_LAUNCH, TOOL_ORDER, TOOL_ROW } from "@/lib/home-tools";
+import { TOOL_ICON, TOOL_LAUNCH, TOOL_ORDER, TOOL_ROW } from "@/lib/home-tools";
 
 /**
  * Home page, in the first screen (desktop: under the free offer, above the hero; phone: right after the hero): the five online tools in one row (two columns on a phone), video first, each
@@ -16,12 +16,16 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           {TOOL_ORDER.map((id, i) => {
             const c = row.cards[id];
+            const Icon = TOOL_ICON[id];
             return (
               <li key={id} className={i === TOOL_ORDER.length - 1 ? "col-span-2 md:col-span-1" : undefined}>
                 <Link
                   href={TOOL_LAUNCH[id]}
                   className="flex h-full flex-col rounded-2xl border border-border/60 bg-muted/30 p-4 transition-colors hover:border-foreground/40 hover:bg-muted/50"
                 >
+                  <span className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 bg-background/40 text-foreground/80">
+                    <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
                   <span className="text-base font-semibold leading-snug text-foreground">{c.title}</span>
                   {/* Phone: only the wide last card (photo edit) keeps its line; it needs it most. */}
                   <span

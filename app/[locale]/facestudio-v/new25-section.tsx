@@ -58,7 +58,7 @@ export function New25Section({
         <p className="mb-5 text-xs text-muted-foreground">{c.limit}</p>
         <div className="flex flex-wrap items-center gap-4">
           <Button asChild className="rounded-full bg-foreground text-background">
-            <Link href={FACESTUDIO_V_LAUNCH}>
+            <Link href={`${FACESTUDIO_V_LAUNCH}?m=head_fast`}>
               {c.ctaFast} <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
