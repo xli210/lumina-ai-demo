@@ -116,6 +116,10 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
           >
             {c.cta}
           </Link>
+          <aside className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5">
+            <p className="text-sm font-semibold text-foreground">{c.firstClip.heading}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.firstClip.body}</p>
+          </aside>
 
           <h2 className={h2}>{c.demoHeading}</h2>
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">

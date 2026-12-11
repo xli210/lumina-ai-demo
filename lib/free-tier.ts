@@ -21,6 +21,9 @@ import { PRODUCTS } from "@/lib/products";
 
 /** Longest face swap video an account that has never topped up can make, in seconds (Fast and Best quality). */
 export const FREE_VIDEO_FACE_SWAP_SECONDS = 5;
+/** The most a never-topped-up account pays for a Fast face swap video at 1080p (studio STUDIO_FREE_FAST_CREDITS: the
+ *  quote is capped there), so the sign-up credits make several Fast clips. Best quality (Neo) has no such cap. */
+export const FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS = 20;
 /** Longest head swap video for such an account, and its price at 1080p in each mode. */
 export const FREE_VIDEO_HEAD_SWAP_SECONDS = 3;
 export const FREE_VIDEO_HEAD_SWAP_FAST_CREDITS = 50;

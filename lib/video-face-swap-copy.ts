@@ -18,6 +18,7 @@ import {
   FACESTUDIO_V_NEO_TIME_10S,
 } from "@/lib/facestudio-v";
 import {
+  FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS,
   FREE_VIDEO_FACE_SWAP_SECONDS,
   FREE_VIDEO_HEAD_SWAP_BEST_CREDITS,
   FREE_VIDEO_HEAD_SWAP_FAST_CREDITS,
@@ -25,7 +26,7 @@ import {
 } from "@/lib/free-tier";
 
 export const VIDEO_FACE_SWAP_PATH = "/video-face-swap";
-export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-04";
+export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-11";
 
 /** The languages this page exists in: English at /video-face-swap, Portuguese at /pt-BR/video-face-swap (TRANSLATED_PAGES). */
 export const VIDEO_FACE_SWAP_LANGS = ["en", "pt-BR"] as const;
@@ -52,6 +53,8 @@ export interface VideoFaceSwapCopy {
   h1: string;
   answer: string;
   cta: string;
+  /** Under the button: what the sign-up credits make, so a first visitor does not spend them all on one costly clip. */
+  firstClip: { heading: string; body: string };
   demoHeading: string;
   demoBefore: string;
   demoAfter: string;
@@ -75,6 +78,9 @@ export interface VideoFaceSwapCopy {
   more: string;
 }
 
+/** Fast clips the sign-up credits make on a free account (1080p, at the capped price). */
+const FREE_FAST_CLIPS = Math.floor(SIGNUP_GRANT_CREDITS / FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS);
+
 export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> = {
   en: {
     title: "Free AI Video Face Swap Online: 1080p or 4K, Sound Kept",
@@ -90,6 +96,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     h1: "Free AI video face swap online, in 1080p or 4K",
     answer: `NanoPocket's ${FACESTUDIO_V_NAME} replaces one person's face in a video with the face from a photo, in the browser, and keeps everyone else, the background and the original sound as filmed. Free: a new account gets ${SIGNUP_GRANT_CREDITS} credits on sign-up (email, no card), which make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K, in Fast or in Best quality (${FACESTUDIO_V_NEO_NAME}, our diffusion video model). Free videos carry a moving NanoPocket watermark and wait behind paid ones; one top-up removes the watermark from new videos and allows clips up to ${FULL} seconds. A 10-second 1080p clip in Fast is about ${FACESTUDIO_V_FAST_10S_CREDITS} credits, and every price is shown before the video starts.`,
     cta: "Try a free video face swap",
+    firstClip: {
+      heading: "Your free credits: start with Fast",
+      body: `On a free account a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second Fast clip in 1080p costs at most ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} credits, so the ${SIGNUP_GRANT_CREDITS} sign-up credits make about ${FREE_FAST_CLIPS} Fast clips: enough to try a few videos and photos and keep the best. Best quality (${FACESTUDIO_V_NEO_NAME}) costs more, and a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap is ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} credits with Headswap Fast or ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} with Headswap Best, most of the free credits in one clip. The price is shown before every video starts, and a video that fails costs nothing.`,
+    },
     demoHeading: "One clip, before and after",
     demoBefore: "Original clip (1280×720)",
     demoAfter: `${FACESTUDIO_V_NEO_NAME} result (1080p)`,
@@ -161,7 +171,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "Is it really free, and do I need a card?",
-        a: `The ${SIGNUP_GRANT_CREDITS} sign-up credits are free and need only an email, no card. They make one ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip, or a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap, and the same balance also works in the photo tools. There is no subscription: after that you buy credits, which never expire.`,
+        a: `The ${SIGNUP_GRANT_CREDITS} sign-up credits are free and need only an email, no card. They make about ${FREE_FAST_CLIPS} ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clips in Fast (at most ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} credits each at 1080p), fewer in Best quality, or one ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap, and the same balance also works in the photo tools. There is no subscription: after that you buy credits, which never expire.`,
       },
       {
         q: "Does the free video have a watermark?",
@@ -205,6 +215,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     h1: "Face swap em vídeo grátis com IA, em 1080p ou 4K",
     answer: `O ${FACESTUDIO_V_NAME} da NanoPocket troca o rosto de uma pessoa num vídeo pelo rosto de uma foto, no navegador, e mantém as outras pessoas, o fundo e o som original como foram filmados. Grátis: uma conta nova recebe ${SIGNUP_GRANT_CREDITS} créditos no cadastro (e-mail, sem cartão), que fazem um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, no modo Fast ou em Melhor qualidade (${FACESTUDIO_V_NEO_NAME}, nosso modelo de difusão para vídeo). Os vídeos gratuitos têm uma marca d'água da NanoPocket em movimento e esperam atrás dos pagos; uma recarga remove a marca dos novos vídeos e libera clipes de até ${FULL} segundos. Um clipe de 10 segundos em 1080p no Fast custa cerca de ${FACESTUDIO_V_FAST_10S_CREDITS} créditos, e o preço aparece antes de o vídeo começar.`,
     cta: "Testar face swap em vídeo grátis",
+    firstClip: {
+      heading: "Seus créditos grátis: comece pelo Fast",
+      body: `Numa conta grátis, um clipe Fast de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p custa no máximo ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} créditos, então os ${SIGNUP_GRANT_CREDITS} créditos do cadastro fazem cerca de ${FREE_FAST_CLIPS} clipes no Fast: dá para testar alguns vídeos e fotos e ficar com o melhor. A Melhor qualidade (${FACESTUDIO_V_NEO_NAME}) custa mais, e uma troca da cabeça inteira de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos custa ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} créditos no Headswap Fast ou ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} no Headswap Best, a maior parte dos créditos grátis num só clipe. O preço aparece antes de cada vídeo começar, e um vídeo que falha não custa nada.`,
+    },
     demoHeading: "Um clipe, antes e depois",
     demoBefore: "Clipe original (1280×720)",
     demoAfter: `Resultado do ${FACESTUDIO_V_NEO_NAME} (1080p)`,
@@ -276,7 +290,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "É grátis mesmo? Preciso de cartão?",
-        a: `Os ${SIGNUP_GRANT_CREDITS} créditos do cadastro são grátis e pedem só um e-mail, sem cartão. Eles fazem um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos, ou uma troca de cabeça de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos, e o mesmo saldo vale nas ferramentas de foto. Não há assinatura: depois você compra créditos, que não expiram.`,
+        a: `Os ${SIGNUP_GRANT_CREDITS} créditos do cadastro são grátis e pedem só um e-mail, sem cartão. Eles fazem cerca de ${FREE_FAST_CLIPS} clipes de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos no Fast (no máximo ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} créditos cada em 1080p), menos na Melhor qualidade, ou uma troca de cabeça de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos, e o mesmo saldo vale nas ferramentas de foto. Não há assinatura: depois você compra créditos, que não expiram.`,
       },
       {
         q: "O vídeo grátis tem marca d'água?",
