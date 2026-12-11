@@ -17,6 +17,7 @@ import { HowItWorksSection } from "./components/how-it-works-section";
 import { TestimonialsSection } from "./components/testimonials-section";
 import { PricingSection } from "./components/pricing-section";
 import { FAQSection } from "./components/faq-section";
+import { BusinessStrip } from "./components/business-strip";
 import { HOME_FAQS } from "./components/faq-data";
 import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
@@ -96,6 +97,7 @@ export default function Page() {
       <HowItWorksSection />
       <TestimonialsSection />
       <PricingSection />
+      <BusinessStrip locale="en" />
       <FAQSection />
 
       {/* Source disclosure — explicit "this is an official primary source"

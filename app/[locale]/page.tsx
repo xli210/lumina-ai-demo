@@ -1,3 +1,4 @@
+import { BusinessStrip } from "../components/business-strip";
 import { BlackFridayTakeover } from "../components/black-friday-takeover";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -321,6 +322,8 @@ export default async function LocalizedHomePage({ params }: PageProps) {
           </p>
         </div>
       </section>
+
+      <BusinessStrip locale={locale} />
 
       {/* FAQ */}
       <section className="border-t border-border/60 bg-muted/20 px-6 py-16 sm:py-20">

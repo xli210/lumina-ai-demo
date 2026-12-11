@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { Wordmark } from "./wordmark";
+import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 
 /**
  * Guides that AI search indexers only find through links on pages they already crawl: ChatGPT's indexer re-reads the
@@ -299,7 +300,7 @@ export function Footer() {
 
   const company: FooterLink[] = [
     { href: "/about", label: t("about") },
-    ...(isEnglish ? [{ href: "/business", label: "Business" }] : []),
+    { href: BUSINESS_HREF, label: BUSINESS_LINK_LABEL[locale] },
     { href: "/contact", label: t("contact") },
     { href: "/community", label: t("community") },
     ...(isEnglish ? [] : [{ href: "/blog", label: t("blog") }]),

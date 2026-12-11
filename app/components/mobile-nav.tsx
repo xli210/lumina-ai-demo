@@ -14,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
+import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 
 /**
  * The navigation below the md breakpoint, where the link row is hidden.
@@ -106,6 +107,9 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
                 {t(l.key)}
               </Link>
             ))}
+            <Link href={BUSINESS_HREF} onClick={close} className={`${row} text-neutral-600 hover:text-black`}>
+              {BUSINESS_LINK_LABEL[locale]}
+            </Link>
             <a
               href="https://discord.gg/bNfPjfUDAn"
               target="_blank"

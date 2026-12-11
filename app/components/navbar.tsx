@@ -7,6 +7,7 @@ import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 import { Wordmark } from "./wordmark";
 import { NavbarAuth } from "./navbar-auth";
 import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
+import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 
 // Static markup only: the signed-in state is resolved in the browser
 // (navbar-auth.tsx) so the page HTML is the same for every visitor.
@@ -63,6 +64,13 @@ export function Navbar() {
             </span>
           </Link>
           <span aria-hidden className="hidden h-4 w-px bg-neutral-200 min-[1200px]:block" />
+          {/* First after the products, so it is the first secondary link to show when the row has room. */}
+          <Link
+            href={BUSINESS_HREF}
+            className="hidden whitespace-nowrap text-sm font-medium text-neutral-700 transition-colors hover:text-black min-[1200px]:inline"
+          >
+            {BUSINESS_LINK_LABEL[locale]}
+          </Link>
           {isEnglish && (
             <Link href="/#showcase-features" className="hidden whitespace-nowrap text-sm text-neutral-500 transition-colors hover:text-black min-[1700px]:inline">
               {t("showcase")}
