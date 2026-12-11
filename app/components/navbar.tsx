@@ -21,7 +21,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
         <Link href={home} className="flex shrink-0 items-center">
           <Wordmark className="h-5 w-auto text-black sm:h-6" />
         </Link>
@@ -64,13 +64,6 @@ export function Navbar() {
             </span>
           </Link>
           <span aria-hidden className="hidden h-4 w-px bg-neutral-200 min-[1200px]:block" />
-          {/* First after the products, so it is the first secondary link to show when the row has room. */}
-          <Link
-            href={BUSINESS_HREF}
-            className="hidden whitespace-nowrap text-sm font-medium text-neutral-700 transition-colors hover:text-black min-[1200px]:inline"
-          >
-            {BUSINESS_LINK_LABEL[locale]}
-          </Link>
           {isEnglish && (
             <Link href="/#showcase-features" className="hidden whitespace-nowrap text-sm text-neutral-500 transition-colors hover:text-black min-[1700px]:inline">
               {t("showcase")}
@@ -112,6 +105,13 @@ export function Navbar() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* Top right, next to Sign in, where businesses look for it; this group never shrinks, so it shows on every desktop width. */}
+          <Link
+            href={BUSINESS_HREF}
+            className="hidden whitespace-nowrap text-sm font-medium text-neutral-700 transition-colors hover:text-black lg:inline"
+          >
+            {BUSINESS_LINK_LABEL[locale]}
+          </Link>
           {blackFriday && (
             <Link
               href={translatedOrEnglish("/black-friday", locale)}

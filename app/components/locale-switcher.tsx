@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { useLocale } from "next-intl";
-import { Globe } from "lucide-react";
+import { ChevronDown, Globe } from "lucide-react";
 import { LOCALES, LOCALE_COOKIE, LOCALE_LABELS, localeSwitchHref, usesLocaleCookie, type AppLocale } from "@/lib/i18n/locales";
 
 function rememberLocale(locale: string) {
@@ -21,8 +21,10 @@ function rememberLocale(locale: string) {
  *  - We use plain anchor tags with `hrefLang` so crawlers see clear
  *    cross-language signals on every page that includes the switcher.
  *
- * `layout="rows"` stacks the languages in two short rows of four, so eight
- * languages fit in the desktop navbar without widening it. `layout="wrap"`
+ * `layout="menu"` is the desktop navbar: the current language with a small list that opens on hover or focus. The
+ * links stay in the HTML (hidden with CSS, not added on click), so crawlers still see every language from every page;
+ * it leaves room in the bar for the product links and "API & Business" (2026-12-11).
+ * `layout="rows"` stacks the languages in two short rows of four. `layout="wrap"`
  * (the default) flows them on one line and wraps, for the phone menu.
  */
 export function LocaleSwitcher({
@@ -30,7 +32,7 @@ export function LocaleSwitcher({
   layout = "wrap",
 }: {
   className?: string;
-  layout?: "rows" | "wrap";
+  layout?: "menu" | "rows" | "wrap";
 }) {
   const pathname = usePathname() ?? "/";
 
@@ -70,6 +72,41 @@ export function LocaleSwitcher({
 
   const linkClass = (isCurrent: boolean) =>
     isCurrent ? "font-semibold text-black" : "text-neutral-500 transition-colors hover:text-black";
+
+  if (layout === "menu") {
+    return (
+      <div className={`group relative ${className}`}>
+        <button
+          type="button"
+          aria-haspopup="true"
+          className="flex items-center gap-1 rounded-full px-2 py-1 text-xs text-neutral-600 transition-colors hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+        >
+          <Globe className="h-3.5 w-3.5 shrink-0 text-neutral-400" aria-hidden="true" />
+          {LOCALE_LABELS[currentLocale]}
+          <ChevronDown className="h-3 w-3 text-neutral-400" aria-hidden="true" />
+        </button>
+        <div className="invisible absolute right-0 top-full z-50 pt-1 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <div className="grid min-w-[9rem] gap-0.5 rounded-xl border border-neutral-200 bg-white p-1.5 text-xs shadow-lg">
+            {LOCALES.map((loc) => {
+              const isCurrent = loc === currentLocale;
+              return (
+                <a
+                  key={loc}
+                  href={hrefFor(loc)}
+                  hrefLang={loc}
+                  onClick={choose(loc)}
+                  aria-current={isCurrent ? "true" : undefined}
+                  className={`rounded-lg px-2.5 py-1.5 hover:bg-neutral-100 ${linkClass(isCurrent)}`}
+                >
+                  {LOCALE_LABELS[loc]}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (layout === "rows") {
     return (
