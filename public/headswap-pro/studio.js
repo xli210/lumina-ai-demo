@@ -30,11 +30,19 @@
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------------------------------------------------------------- the examples (all on this site, one run each, no retouching)
-  var P = "/headswap-pro/pro2/", C = "/headswap-pro/compare/";
+  var P = "/headswap-pro/pro2/", C = "/headswap-pro/compare/", N = "/headswap-pro/demos/";
   function D(id, title, cat, likes, after, before, head, w, h, cx, cy, sz, note) {
     return { id: id, title: title, cat: cat, likes: likes, after: after, before: before, head: head, w: w, h: h, cx: cx, cy: cy, sz: sz, note: note };
   }
   var DEMOS = [
+    D("astro", "Inside a space helmet", "Cinematic", 2140, N + "astro_v2.webp", N + "astro_in.webp", N + "astro_ref.webp", 1600, 900, 49, 40, 13,
+      "A face behind a curved visor, in the suit\u2019s own light. A front-facing reference becomes a three-quarter profile inside the helmet."),
+    D("dunk", "Mid-air dunk", "Action", 1876, N + "dunk_v2.webp", N + "dunk_in.webp", N + "dunk_ref.webp", 1596, 1600, 55, 27, 6,
+      "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump."),
+    D("cream", "Beauty ad shot", "Ads", 1652, N + "cream_v2.webp", N + "cream_in.webp", N + "cream_ref.webp", 1058, 1600, 42, 32, 44,
+      "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light."),
+    D("hood", "New look, same pose", "Portraits", 1503, N + "hood_v2.webp", N + "hood_in.webp", N + "hood_ref.webp", 1058, 1600, 49, 35, 38,
+      "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot."),
     D("likeness", "Headscarf portrait", "Portraits", 1284, P + "likeness_v2.webp", P + "likeness_in.webp", P + "likeness_ref.webp", 896, 1120, 50, 44, 40,
       "A different face and hair under the same headscarf. Her likeness comes from the new head; the scarf, light and colours stay as shot."),
     D("blend1", "One friend in a group", "Group", 962, P + "blend1_v2.webp", P + "blend1_in.webp", P + "blend1_ref.webp", 1064, 1330, 52, 28, 28,

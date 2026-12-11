@@ -654,5 +654,16 @@
   "One person · {n} take": "1人 · {n} パターン",
   "One person · {n} takes": "1人 · {n} パターン",
   "Group · {n} take": "グループ · {n} パターン",
-  "Group · {n} takes": "グループ · {n} パターン"
+  "Group · {n} takes": "グループ · {n} パターン",
+  "Cinematic": "シネマ風",
+  "Action": "アクション",
+  "Ads": "広告",
+  "Inside a space helmet": "宇宙服のヘルメットの中",
+  "Mid-air dunk": "空中ダンク",
+  "Beauty ad shot": "コスメ広告の写真",
+  "New look, same pose": "新しい見た目、同じポーズ",
+  "A face behind a curved visor, in the suit’s own light. A front-facing reference becomes a three-quarter profile inside the helmet.": "曲面のバイザー越しの顔を、宇宙服そのものの光で。正面の参照写真が、ヘルメットの中で斜めの横顔になります。",
+  "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump.": "カメラから遠く、素早く動く小さな頭を、アリーナの照明の下で。新しい頭はジャンプの角度に合わせて変わります。",
+  "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light.": "顔の近くに手と商品がある広告写真。容器と指は手前に残り、肌は明るいスタジオの光になじみます。",
+  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "髪型・頭の形・ひげが変わり、パーカー・光・背景は撮影時のままです。"
 }
