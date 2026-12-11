@@ -664,5 +664,13 @@
   "A face behind a curved visor, in the suit’s own light. A front-facing reference becomes a three-quarter profile inside the helmet.": "Ein Gesicht hinter einem gewölbten Visier, im Licht des Anzugs. Aus einem frontalen Referenzfoto wird im Helm ein Dreiviertelprofil.",
   "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump.": "Ein kleiner, schnell bewegter Kopf weit weg von der Kamera, im Hallenlicht. Der neue Kopf folgt dem Winkel des Sprungs.",
   "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light.": "Ein Produktfoto mit Händen am Gesicht: Tiegel und Finger bleiben davor, die Haut passt zum hellen Studiolicht.",
-  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "Andere Haare, Kopfform und Bart; Hoodie, Licht und Hintergrund bleiben genau wie aufgenommen."
+  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "Andere Haare, Kopfform und Bart; Hoodie, Licht und Hintergrund bleiben genau wie aufgenommen.",
+  "Swap one person, keep everyone else": "Eine Person tauschen, alle anderen bleiben",
+  "Five friends in one photo. You choose who changes: only the man in the middle gets a new head, and the other four faces stay pixel for pixel the original.": "Fünf Freunde auf einem Foto. Du bestimmst, wer sich ändert: Nur der Mann in der Mitte bekommt einen neuen Kopf, die anderen vier Gesichter bleiben pixelgenau wie im Original.",
+  "Only this person changes": "Nur diese Person ändert sich",
+  "Unchanged": "Unverändert",
+  "Choose exactly who changes in a group photo.": "Wähle in einem Gruppenfoto genau aus, wer sich ändert.",
+  "Everyone else stays pixel for pixel the original.": "Alle anderen bleiben pixelgenau wie im Original.",
+  "Up to 6 people, each with their own new head.": "Bis zu 6 Personen, jede mit ihrem eigenen neuen Kopf.",
+  "Try Group mode": "Gruppenmodus testen"
 }

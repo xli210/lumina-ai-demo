@@ -81,6 +81,16 @@ main { max-width: 1640px !important; padding: 0 20px 40px !important; }
 .st-ring .pg { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--st-accent); animation: st-ping 1.6s ease-out infinite; }
 .st-tag { position: absolute; top: 100%; margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 3px 9px 3px 3px; border-radius: 999px; background: rgba(10,10,11,.86); border: 1px solid var(--st-accent); color: #fff; font: 600 11px/1.2 var(--font); }
 .st-tag img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+/* group example: the faces that were left alone */
+.st-tag.up { top: auto; bottom: 100%; left: 50%; margin: 0 0 6px; transform: translateX(-50%); }
+.st-keep .ok { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(52,211,153,.95); box-shadow: 0 0 0 3px rgba(52,211,153,.2); }
+.st-keep .ok::after { content: "\2713"; position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #10b981; color: #fff; font: 700 10px/16px var(--font); text-align: center; }
+.st-ktag { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; white-space: nowrap; padding: 2px 7px; border-radius: 999px; background: rgba(6,78,59,.92); border: 1px solid rgba(52,211,153,.6); color: #d1fae5; font: 600 10px/1.2 var(--font); }
+.st-points { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+.st-points li { position: relative; padding-left: 22px; color: #e4e4ea; font-size: .84rem; line-height: 1.45; }
+.st-points li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: rgba(16,185,129,.18); color: #34d399; font: 700 10px/16px var(--font); text-align: center; }
+.st-cta { align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: var(--st-accent); color: #fff; font-weight: 600; font-size: .84rem; text-decoration: none; }
+.st-cta:hover { filter: brightness(1.1); }
 .st-badge { position: absolute; top: 10px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; }
 .st-badge.cat { left: 10px; background: rgba(10,10,11,.6); color: #d4d4d8; }
 .st-badge.o { right: 10px; background: rgba(10,10,11,.78); color: #fff; }
@@ -167,7 +177,7 @@ main { max-width: 1640px !important; padding: 0 20px 40px !important; }
   .st-wall { columns: 2; column-gap: 8px; }
   .st-card { border-radius: 14px; margin-bottom: 8px; }
   .st-card-foot { padding: 7px 8px; font-size: 12px; }
-  .st-tag { display: none; }
+  .st-tag, .st-ktag { display: none; }
   .st-feat-box { width: 100%; height: 300px; }
   .st-head h2 { font-size: 1.25rem; }
   .st-chips { flex-wrap: nowrap; overflow-x: auto; }

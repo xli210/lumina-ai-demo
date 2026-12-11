@@ -665,5 +665,13 @@
   "A face behind a curved visor, in the suit’s own light. A front-facing reference becomes a three-quarter profile inside the helmet.": "曲面のバイザー越しの顔を、宇宙服そのものの光で。正面の参照写真が、ヘルメットの中で斜めの横顔になります。",
   "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump.": "カメラから遠く、素早く動く小さな頭を、アリーナの照明の下で。新しい頭はジャンプの角度に合わせて変わります。",
   "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light.": "顔の近くに手と商品がある広告写真。容器と指は手前に残り、肌は明るいスタジオの光になじみます。",
-  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "髪型・頭の形・ひげが変わり、パーカー・光・背景は撮影時のままです。"
+  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "髪型・頭の形・ひげが変わり、パーカー・光・背景は撮影時のままです。",
+  "Swap one person, keep everyone else": "一人だけ入れ替え、他の人はそのまま",
+  "Five friends in one photo. You choose who changes: only the man in the middle gets a new head, and the other four faces stay pixel for pixel the original.": "5人の友人の集合写真。誰を変えるかはあなたが選べます。新しい頭になるのは真ん中の男性だけで、他の4人の顔は元の写真とピクセル単位で同じです。",
+  "Only this person changes": "この人だけ変更",
+  "Unchanged": "変更なし",
+  "Choose exactly who changes in a group photo.": "集合写真で変える人を正確に選べます。",
+  "Everyone else stays pixel for pixel the original.": "他の人は元の写真とピクセル単位で同じ。",
+  "Up to 6 people, each with their own new head.": "最大6人まで、それぞれに新しい頭を。",
+  "Try Group mode": "グループモードを試す"
 }

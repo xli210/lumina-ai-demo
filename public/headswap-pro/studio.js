@@ -34,9 +34,18 @@
   function D(id, title, cat, likes, after, before, head, w, h, cx, cy, sz, note) {
     return { id: id, title: title, cat: cat, likes: likes, after: after, before: before, head: head, w: w, h: h, cx: cx, cy: cy, sz: sz, note: note };
   }
+  function more(d, extra) { for (var k in extra) d[k] = extra[k]; return d; }
   var DEMOS = [
     D("astro", "Inside a space helmet", "Cinematic", 2140, N + "astro_v2.webp", N + "astro_in.webp", N + "astro_ref.webp", 1600, 900, 49, 40, 13,
       "A face behind a curved visor, in the suit\u2019s own light. A front-facing reference becomes a three-quarter profile inside the helmet."),
+    // Group: pick one person, the rest of the photo stays as shot. keep = the faces left alone [x %, y %, size % of width].
+    more(D("grp1", "Swap one person, keep everyone else", "Group", 2318, C + "grp1_pro.webp", C + "grp1_body.webp", C + "grp_face.webp", 1600, 1068, 49, 32, 9,
+      "Five friends in one photo. You choose who changes: only the man in the middle gets a new head, and the other four faces stay pixel for pixel the original."), {
+      tag: "Only this person changes",
+      keep: [[11.8, 32.3, 8], [35.3, 31.4, 8], [66.4, 38.9, 8], [82, 35.1, 8]],
+      points: ["Choose exactly who changes in a group photo.", "Everyone else stays pixel for pixel the original.", "Up to 6 people, each with their own new head."],
+      cta: { href: "/headswap-pro/group.html", page: "group.html", text: "Try Group mode" }
+    }),
     D("dunk", "Mid-air dunk", "Action", 1876, N + "dunk_v2.webp", N + "dunk_in.webp", N + "dunk_ref.webp", 1596, 1600, 55, 27, 6,
       "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump."),
     D("cream", "Beauty ad shot", "Ads", 1652, N + "cream_v2.webp", N + "cream_in.webp", N + "cream_ref.webp", 1058, 1600, 42, 32, 44,
@@ -49,8 +58,6 @@
       "Only the man on the right changes. The background behind his new head is rebuilt, so no trace of the old hair is left."),
     D("light2", "Neon light", "Lighting", 1102, P + "light2_v2.webp", P + "light2_in.webp", P + "light2_ref.webp", 1200, 1500, 31, 40, 34,
       "The new head is lit by the scene: cyan neon on one side, deep shadow on the other, from a reference shot in daylight."),
-    D("grp1", "Best man, new face", "Group", 731, C + "grp1_pro.webp", C + "grp1_body.webp", C + "grp_face.webp", 1600, 1068, 50, 31, 9,
-      "Five men in a row, one head changed. Everyone else is pixel for pixel the original."),
     D("angle", "Steep downward angle", "Angles", 655, P + "angle_v2.webp", P + "angle_in.webp", P + "angle_ref.webp", 1200, 1500, 52, 29, 34,
       "A front-facing reference, a head turned down and to the side: the original pose is kept."),
     D("ex2", "Mirror selfie", "Portraits", 870, C + "ex2_v2.webp", C + "ex2_body.webp", C + "ex2_face.webp", 1400, 925, 62, 38, 15,
@@ -99,13 +106,25 @@
     r.style.left = d.cx + "%"; r.style.top = d.cy + "%"; r.style.width = d.sz + "%";
     r.appendChild(el("div", "sp")); r.appendChild(el("div", "pg"));
     if (withTag) {
-      var t = el("span", "st-tag");
-      t.style[d.cx < 55 ? "left" : "right"] = "70%";
+      var t = el("span", d.keep ? "st-tag up" : "st-tag");   // with neighbours marked below, the tag goes above the head
+      if (!d.keep) t.style[d.cx < 55 ? "left" : "right"] = "70%";
       t.appendChild(img(d.head, ""));
-      t.appendChild(document.createTextNode("New head"));
+      t.appendChild(document.createTextNode(d.tag || "New head"));
       r.appendChild(t);
     }
     return r;
+  }
+  // the changed head's ring, plus a green mark on every face that was left alone
+  function marks(d, withTag) {
+    var out = [ring(d, withTag)];
+    (d.keep || []).forEach(function (k) {
+      var m = el("div", "st-ring st-keep");
+      m.style.left = k[0] + "%"; m.style.top = k[1] + "%"; m.style.width = k[2] + "%";
+      m.appendChild(el("div", "ok"));
+      if (withTag) m.appendChild(el("span", "st-ktag", "Unchanged"));
+      out.push(m);
+    });
+    return out;
   }
   function card(d, i) {
     var c = el("article", "st-card");
@@ -113,10 +132,10 @@
     pic.type = "button";
     pic.setAttribute("aria-label", d.title);
     pic.appendChild(img(d.after, d.title));
-    var b = img(d.before, "", "st-b"), line = el("div", "st-line"), r = ring(d, true);
+    var b = img(d.before, "", "st-b"), line = el("div", "st-line");
     var o = el("span", "st-badge o", "Original"), n = el("span", "st-badge n", "Pro 2.0");
     var delay = "-" + ((i * 1.7) % 7).toFixed(1) + "s";
-    [b, line, r, o, n].forEach(function (x) { x.style.animationDelay = delay; pic.appendChild(x); });
+    [b, line].concat(marks(d, !d.keep), [o, n]).forEach(function (x) { x.style.animationDelay = delay; pic.appendChild(x); });
     pic.appendChild(el("span", "st-badge cat", d.cat));
     pic.addEventListener("click", function () { openViewer(exampleView(d)); });
     c.appendChild(pic);
@@ -164,13 +183,19 @@
       stage.appendChild(img(d.after, d.title));
       stage.appendChild(img(d.before, "", "st-b"));
       stage.appendChild(el("div", "st-line"));
-      stage.appendChild(ring(d, true));
+      marks(d, true).forEach(function (m) { stage.appendChild(m); });
       stage.addEventListener("click", function () { openViewer(exampleView(d)); });
       box.appendChild(stage);
       info.innerHTML = "";
       var k1 = el("span", "st-kicker"); k1.appendChild(el("i")); k1.appendChild(document.createTextNode("Featured")); info.appendChild(k1);
       info.appendChild(el("h3", null, d.title));
       info.appendChild(el("p", null, d.note));
+      if (d.points) {
+        var ul = el("ul", "st-points");
+        d.points.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+        info.appendChild(ul);
+      }
+      if (d.cta) { var go = el("a", "st-cta", d.cta.text); go.href = d.cta.href; info.appendChild(go); }
       var prog = el("div", "st-prog"); prog.appendChild(el("i")); info.appendChild(prog);
       var dots = el("div", "st-dots");
       featured.forEach(function (x, j) {
@@ -363,6 +388,8 @@
     if (v.demo) {
       var tryIt = el("button", "st-btn", "Try it with my photo"); tryIt.type = "button";
       tryIt.addEventListener("click", function () {
+        var cta = v.demo.cta;
+        if (cta && location.pathname.slice(-cta.page.length) !== cta.page) { location.href = cta.href; return; }
         close();
         var target = document.querySelector(".studio-left");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -665,5 +665,13 @@
   "A face behind a curved visor, in the suit’s own light. A front-facing reference becomes a three-quarter profile inside the helmet.": "弧形面罩后面的脸,用的是宇航服自身的光线。正脸的参考照片,在头盔里变成了四分之三侧脸。",
   "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump.": "离镜头很远、快速运动的小小人头,在球馆灯光下。新头跟着起跳的角度变化。",
   "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light.": "手拿产品贴近脸的广告照:面霜罐和手指依然在脸前面,皮肤和明亮的影棚光线一致。",
-  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "发型、头型和胡子都换了;卫衣、光线和背景跟拍摄时一模一样。"
+  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "发型、头型和胡子都换了;卫衣、光线和背景跟拍摄时一模一样。",
+  "Swap one person, keep everyone else": "只换一个人，其他人保持不变",
+  "Five friends in one photo. You choose who changes: only the man in the middle gets a new head, and the other four faces stay pixel for pixel the original.": "一张五个好友的合影。换谁由你决定：只有中间这位换了新头像，其他四张脸与原图逐像素一致。",
+  "Only this person changes": "只换这一位",
+  "Unchanged": "未改动",
+  "Choose exactly who changes in a group photo.": "在合影中精确选择要换的人。",
+  "Everyone else stays pixel for pixel the original.": "其他人与原图逐像素一致。",
+  "Up to 6 people, each with their own new head.": "最多 6 人，每人可换各自的新头像。",
+  "Try Group mode": "试试合影模式"
 }

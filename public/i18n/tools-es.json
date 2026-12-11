@@ -664,5 +664,13 @@
   "A face behind a curved visor, in the suit’s own light. A front-facing reference becomes a three-quarter profile inside the helmet.": "Una cara tras un visor curvo, con la luz del propio traje. Una referencia de frente se convierte en un perfil de tres cuartos dentro del casco.",
   "A small, fast-moving head far from the camera, under arena light. The new head follows the angle of the jump.": "Una cabeza pequeña que se mueve rápido, lejos de la cámara, bajo la luz del pabellón. La nueva cabeza sigue el ángulo del salto.",
   "A product shot with hands at the face: the jar and fingers stay in front, and the skin matches the bright studio light.": "Una foto de producto con las manos en la cara: el frasco y los dedos siguen delante y la piel coincide con la luz brillante del estudio.",
-  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "Otro pelo, otra forma de cabeza y otra barba; la sudadera, la luz y el fondo quedan exactamente como se fotografiaron."
+  "Different hair, head shape and beard; the hoodie, light and backdrop stay exactly as shot.": "Otro pelo, otra forma de cabeza y otra barba; la sudadera, la luz y el fondo quedan exactamente como se fotografiaron.",
+  "Swap one person, keep everyone else": "Cambia a una persona y deja a los demás igual",
+  "Five friends in one photo. You choose who changes: only the man in the middle gets a new head, and the other four faces stay pixel for pixel the original.": "Cinco amigos en una foto. Tú eliges quién cambia: solo el hombre del centro recibe una cabeza nueva, y las otras cuatro caras quedan idénticas al original, píxel a píxel.",
+  "Only this person changes": "Solo cambia esta persona",
+  "Unchanged": "Sin cambios",
+  "Choose exactly who changes in a group photo.": "Elige exactamente quién cambia en una foto de grupo.",
+  "Everyone else stays pixel for pixel the original.": "Los demás quedan idénticos al original, píxel a píxel.",
+  "Up to 6 people, each with their own new head.": "Hasta 6 personas, cada una con su propia cabeza nueva.",
+  "Try Group mode": "Probar el modo Grupo"
 }
