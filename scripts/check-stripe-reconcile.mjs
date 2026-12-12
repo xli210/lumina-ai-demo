@@ -2,7 +2,7 @@
 // Whether a Stripe payment counts as delivered: a license for an app purchase,
 // credits in the ledger for a credit pack.
 import assert from "node:assert/strict";
-import { CREDIT_TOPUP_KIND, classifyDelivery, summarizeRevenue } from "../lib/stripe-reconcile-classify.ts";
+import { CREDIT_TOPUP_KIND, chunk, classifyDelivery, summarizeRevenue } from "../lib/stripe-reconcile-classify.ts";
 
 // the case that was wrong: a credit pack, credited, has no license and is fine
 let d = classifyDelivery({ metadataKind: CREDIT_TOPUP_KIND, licenseKey: null, creditsGranted: 500 });
@@ -65,5 +65,11 @@ assert.deepEqual([r.total.count, r.total.gross, r.byProduct.length, r.byPack.len
 r = summarizeRevenue([pay({ amount: 100, product_id: null }), pay({ kind: "credits", amount: 100, pack_id: null, credits_granted: 100 })]);
 assert.equal(r.byProduct[0].id, "unknown");
 assert.equal(r.byPack[0].id, "unknown");
+
+// ---- payments are looked up in batches: none lost, none repeated, none over the size
+const many = Array.from({ length: 210 }, (_, i) => `pi_${i}`);
+assert.deepEqual(chunk(many, 100).map((b) => b.length), [100, 100, 10]);
+assert.deepEqual(chunk(many, 100).flat(), many);
+assert.deepEqual(chunk([], 100), []);
 
 console.log("stripe reconcile: all checks passed");

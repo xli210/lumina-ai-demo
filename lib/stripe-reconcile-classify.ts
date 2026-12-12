@@ -18,6 +18,16 @@ export type PaymentKind = "license" | "credits";
 /** The value the checkout sets in metadata.kind for a credit pack (app/actions/credits.ts). */
 export const CREDIT_TOPUP_KIND = "credit_topup";
 
+/**
+ * Splits a list into runs of at most `size`. Looking payments up by id puts every
+ * id in the request URL, so a long list has to go out in several requests.
+ */
+export function chunk<T>(items: readonly T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
 export interface DeliveryFacts {
   /** metadata.kind of the checkout session, when the session could be read. */
   metadataKind: string | null | undefined;

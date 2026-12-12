@@ -4,7 +4,7 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { stripePaymentKey } from "@/lib/credits";
-import { classifyDelivery, type PaymentKind } from "@/lib/stripe-reconcile-classify";
+import { chunk, classifyDelivery, type PaymentKind } from "@/lib/stripe-reconcile-classify";
 
 /**
  * Reconciles what Stripe collected against what the licenses table delivered.
@@ -25,8 +25,17 @@ import { classifyDelivery, type PaymentKind } from "@/lib/stripe-reconcile-class
  * The caller is responsible for the admin check.
  */
 
-/** How many payment intents to walk back. Roughly a year at low volume. */
-const PAYMENT_LIMIT = 200;
+/**
+ * A stop for a runaway list, not a window: the totals on the page are only true
+ * when every payment is read. Failed and expired attempts count towards it too.
+ * This was 200 until December 2026, when the 201st attempt started pushing the
+ * oldest sales out and the totals went down after a sale. If it is ever reached,
+ * `truncated` is set and the page says so.
+ */
+const PAYMENT_LIMIT = 10_000;
+
+/** Payment ids per database lookup; they travel in the request URL. */
+const LOOKUP_SIZE = 100;
 
 export interface ReconciledPayment {
   payment_intent_id: string;
@@ -124,6 +133,13 @@ export interface StripeUnavailable {
 
 export type StripeReconcileResult = StripeReconciliation | StripeUnavailable;
 
+function lookupFailed(table: string, message: string): StripeUnavailable {
+  return {
+    configured: false,
+    reason: `Stripe answered, but the ${table} could not be read to match the payments: ${message}`,
+  };
+}
+
 /** The event the license handler is driven by. */
 const CHECKOUT_EVENT = "checkout.session.completed";
 
@@ -143,8 +159,11 @@ async function sessionsByPaymentIntent(
 ): Promise<Map<string, Stripe.Checkout.Session>> {
   const byIntent = new Map<string, Stripe.Checkout.Session>();
 
+  // Only a completed session can belong to a succeeded payment. Skipping the
+  // abandoned ones, which are most of them, keeps this to a few requests.
   for await (const session of stripe.checkout.sessions.list({
     limit: 100,
+    status: "complete",
   })) {
     const intent =
       typeof session.payment_intent === "string"
@@ -222,17 +241,18 @@ export async function reconcileStripe(): Promise<StripeReconcileResult> {
     sessions = new Map();
   }
 
-  // One query for every payment at once. An empty `in` list would match
-  // nothing, but Supabase also rejects it, so guard the call entirely.
+  // Looked up in batches. A failed lookup must not be read as "no license" or
+  // "no credits", which would report paid customers as never served.
   const admin = createAdminClient();
   const ids = succeededIntents.map((pi) => pi.id);
   const licenseByIntent = new Map<string, string>();
 
-  if (ids.length > 0) {
-    const { data } = await admin
+  for (const batch of chunk(ids, LOOKUP_SIZE)) {
+    const { data, error } = await admin
       .from("licenses")
       .select("license_key, stripe_payment_intent_id")
-      .in("stripe_payment_intent_id", ids);
+      .in("stripe_payment_intent_id", batch);
+    if (error) return lookupFailed("licenses", error.message);
 
     for (const row of data ?? []) {
       if (row.stripe_payment_intent_id) {
@@ -244,13 +264,14 @@ export async function reconcileStripe(): Promise<StripeReconcileResult> {
   // Credit packs are delivered as a `purchase` entry in the credit ledger,
   // keyed on the payment intent, not as a license.
   const creditsByIntent = new Map<string, number>();
-  if (ids.length > 0) {
-    const keyToIntent = new Map(ids.map((id) => [stripePaymentKey(id), id]));
-    const { data } = await admin
+  for (const batch of chunk(ids, LOOKUP_SIZE)) {
+    const keyToIntent = new Map(batch.map((id) => [stripePaymentKey(id), id]));
+    const { data, error } = await admin
       .from("credit_ledger")
       .select("idempotency_key, amount")
       .eq("kind", "purchase")
       .in("idempotency_key", [...keyToIntent.keys()]);
+    if (error) return lookupFailed("credit ledger", error.message);
     for (const row of data ?? []) {
       const intent = keyToIntent.get(String(row.idempotency_key));
       if (intent) creditsByIntent.set(intent, Number(row.amount));

@@ -1124,6 +1124,17 @@ export default async function AdminLicensesPage() {
           hide the fact that someone paid and got nothing.
         */}
         <div className="flex flex-col gap-12">
+          {recon.configured && recon.truncated && (
+            <div className="glass flex items-start gap-3 rounded-2xl border border-amber-500/40 p-6">
+              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <p className="text-sm text-foreground">
+                Not every payment was read: Stripe holds more than this page
+                loads, so the oldest are missing and the totals below are too
+                low.
+              </p>
+            </div>
+          )}
+
           <Reconciliation recon={recon} />
 
           {recon.configured && recon.undelivered.length > 0 && (
