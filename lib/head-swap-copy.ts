@@ -78,9 +78,9 @@ export interface HeadSwapCopy {
 
 export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
   en: {
-    title: "AI Head Swap Online: Whole Head with Hair, Photo and Video",
+    title: "Free AI Head Swap Online: Photo and Video, Hair Included",
     keywords: ["ai head swap", "head swap online", "head swap with hair", "whole head swap", "video head swap", "photo head swap", "free head swap"],
-    description: `Swap a whole head, face, hair and head shape, in a photo or a video, in your browser. ${HEADSWAP_PRO_NAME} for photos, Headswap Best and Fast for video. Free to try with ${SIGNUP_GRANT_CREDITS} credits, in full resolution or 1080p/4K.`,
+    description: `Swap a whole head, hair included, in a photo or video, in your browser. Free: ${SIGNUP_GRANT_CREDITS} credits on sign-up (email, no card) make ${PRO_FREE} photo head swaps or a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second video.`,
     h1: "AI head swap online: the whole head, with the hair, in photos and video",
     answer: `A head swap replaces a person's whole head (face, hair and head shape) with the one in a reference photo, while the body, clothes, background and everyone else stay as they were. A face swap changes only the face and keeps the original hair. NanoPocket does head swaps in the browser for photos (${HEADSWAP_PRO_NAME}, and the head mode of ${FACE_STUDIO_NAME}) and for video (Headswap Best and Headswap Fast in ${FACESTUDIO_V_NAME}). All of them are diffusion models. A new account gets ${SIGNUP_GRANT_CREDITS} free credits, enough for ${PRO_FREE} photo head swaps at the photo's own resolution or a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second video head swap in 1080p or 4K.`,
     cta: "Try a head swap free",
