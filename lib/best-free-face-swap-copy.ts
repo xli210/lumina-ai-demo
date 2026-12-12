@@ -24,7 +24,7 @@ import {
 } from "@/lib/free-tier";
 
 export const BEST_FREE_PATH = "/best-free-face-swap";
-export const BEST_FREE_MODIFIED = "2026-11-28";
+export const BEST_FREE_MODIFIED = "2026-12-12";
 /** The day the rivals' own pages were read for the figures below. */
 export const RIVALS_READ = "2026-11-28";
 

@@ -33,7 +33,7 @@ import {
 } from "@/lib/free-tier";
 
 export const HEAD_SWAP_PATH = "/head-swap";
-export const HEAD_SWAP_MODIFIED = "2026-12-04";
+export const HEAD_SWAP_MODIFIED = "2026-12-12";
 /** Longest video head swap on an account that has topped up. */
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12;
 

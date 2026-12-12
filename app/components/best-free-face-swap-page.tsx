@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
-import { FreeTierBlock } from "./free-tier-block";
+import { FreeTierNote } from "./free-tier-note";
+import { BEST_FREE_NOTE } from "@/lib/free-tier-notes";
 import {
   BEST_FREE_COPY,
   BEST_FREE_MODIFIED,
@@ -163,7 +164,7 @@ export function BestFreeFaceSwapPage({ lang }: { lang: Lang }) {
         </div>
       </article>
 
-      <FreeTierBlock lang={lang} signUpHref="/auth/sign-up?next=%2Fface-studio%2Flaunch" compareLink={false} />
+      <FreeTierNote copy={BEST_FREE_NOTE[lang]} lang={lang} signUpHref="/auth/sign-up?next=%2Fface-studio%2Flaunch" />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-6xl">

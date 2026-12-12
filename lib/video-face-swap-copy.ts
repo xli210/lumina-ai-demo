@@ -26,7 +26,7 @@ import {
 } from "@/lib/free-tier";
 
 export const VIDEO_FACE_SWAP_PATH = "/video-face-swap";
-export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-11";
+export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-12";
 
 /** The languages this page exists in: English at /video-face-swap, Portuguese at /pt-BR/video-face-swap (TRANSLATED_PAGES). */
 export const VIDEO_FACE_SWAP_LANGS = ["en", "pt-BR", "zh-CN"] as const;

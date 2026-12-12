@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
-import { FreeTierBlock } from "../components/free-tier-block";
+import { FreeTierNote } from "../components/free-tier-note";
+import { GROUP_FREE_NOTE } from "@/lib/free-tier-notes";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_STUDIO_NAME, FACE_SWAP_CREDITS, HEAD_SWAP_CREDITS, SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { DAILY_FREE_DEFAULT_CAP, DAILY_FREE_FACE_SWAPS, DAILY_FREE_RESET_LABEL, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
@@ -27,7 +28,7 @@ import { PHOTO_FACE_SWAP_MAX_SIZE } from "@/lib/free-tier";
 
 const PATH = "/group-face-swap";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-04";
+const MODIFIED = "2026-12-12";
 const TITLE = "Group Photo Face Swap: Change One Person or Up to Six";
 const H1 = "Face swap in a group photo: change only the people you pick";
 const DESCRIPTION = `Swap one face in a group photo and leave everyone else untouched, or up to ${FACESTUDIO_MAX_FACES} faces in one render, each from its own photo. ${FACE_SWAP_CREDITS} credits per face replaced; one face a day free. Whole-head and video too.`;
@@ -284,7 +285,7 @@ export default function Page() {
         </div>
       </article>
 
-      <FreeTierBlock lang="en" signUpHref="/auth/sign-up?next=%2Fface-studio%2Flaunch" />
+      <FreeTierNote copy={GROUP_FREE_NOTE} lang="en" signUpHref="/auth/sign-up?next=%2Fface-studio%2Flaunch" />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

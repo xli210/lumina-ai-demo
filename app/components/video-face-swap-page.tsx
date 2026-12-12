@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
-import { FreeTierBlock } from "./free-tier-block";
+import { FreeTierNote } from "./free-tier-note";
+import { VIDEO_FREE_NOTE } from "@/lib/free-tier-notes";
 import {
   VIDEO_FACE_SWAP_COPY,
   VIDEO_FACE_SWAP_DEMO,
@@ -230,8 +231,8 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
         </div>
       </article>
 
-      {/* The all-tools free table has English and Portuguese copy only; the Chinese page states its video limits above. */}
-      {lang !== "zh-CN" && <FreeTierBlock lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />}
+      {/* The note has English and Portuguese copy only; every language states its video limits in the table above. */}
+      {lang !== "zh-CN" && <FreeTierNote copy={VIDEO_FREE_NOTE[lang]} lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />}
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

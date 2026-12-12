@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
-import { FreeTierBlock } from "./free-tier-block";
+import { FreeTierNote } from "./free-tier-note";
+import { HEAD_SWAP_FREE_NOTE } from "@/lib/free-tier-notes";
 import { HEAD_SWAP_COPY, HEAD_SWAP_MODIFIED, HEAD_SWAP_PATH, type HeadSwapLang } from "@/lib/head-swap-copy";
 import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib/i18n/locales";
 
 /**
  * /head-swap and its translations (/pt-BR, /es, /de, /ja, /zh-CN): the same page in each language. Copy is in lib/head-swap-copy.ts.
- * The free-tier block exists only in English and Portuguese, so the other languages leave it out; their answer and FAQ
+ * The free-credits note exists only in English and Portuguese, so the other languages leave it out; their answer and FAQ
  * already state the free credits. Tool links go to the page in the same language where one exists.
  */
 
@@ -151,7 +152,7 @@ export function HeadSwapPage({ lang }: { lang: Lang }) {
         </div>
       </article>
 
-      {(lang === "en" || lang === "pt-BR") && <FreeTierBlock lang={lang} signUpHref="/auth/sign-up?next=%2Fheadswap-pro%2Findex.html" />}
+      {(lang === "en" || lang === "pt-BR") && <FreeTierNote copy={HEAD_SWAP_FREE_NOTE[lang]} lang={lang} signUpHref="/auth/sign-up?next=%2Fheadswap-pro%2Findex.html" />}
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">
