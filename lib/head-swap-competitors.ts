@@ -5,8 +5,10 @@
  *
  * Read 2026-12-12 by a research pass; spot-checked by hand the same day: Magic Hour head swap page (3 free a day, no
  * sign-up, no watermark, "whole head, including hair"), iSamurai pricing (ReImagine 10 s / 30 s / 1 min / 2 min by plan,
- * paid only, Kohai $9.90) and iMideo video head swap (up to 120 s, 480p or 720p). The rest (AKOOL, oVideo, Oiiyao,
- * Magic Hour's plan prices) are from the research pass only: RE-READ THEM ON THE DAY THE PAGE SHIPS, and bump the date.
+ * paid only, Kohai $9.90) and iMideo video head swap (up to 120 s, 480p or 720p). Re-read by hand on 2026-12-13 before
+ * release: Magic Hour pricing (Creator $19, or $12/month billed $144 yearly), oVideo (Starter $10, no free swaps, Premium
+ * up to 30 s, 720p/1080p), AKOOL (/apps "Swap the whole head in your video"; Starter $12 billed yearly $144, 1080P, free
+ * plan up to 720P). Re-read all of them before changing the date.
  * Dollar prices are fine here: they are competitors' plan prices (the "prices in credits only" rule is about our tools).
  */
 
@@ -81,9 +83,9 @@ export const OTHER_HEAD_SWAP_TOOLS: OtherHeadSwapTool[] = [
     pricing: "https://akool.com/pricing",
     photo: "Not stated",
     video: "Yes: “Swap the whole head in your video”; length not stated",
-    videoRes: "Up to 720p with a watermark on the free plan; 1080p from Starter",
+    videoRes: "Up to 720p on the free plan; 1080p from Starter",
     wholeHead: "“Entire head”; hair not mentioned",
-    free: "Free plan: 720p with a full-screen watermark; head swap on it not stated",
+    free: "Free plan up to 720p; whether it includes head swap is not stated",
     paid: "Starter $12/month billed yearly, personal licence",
     phone: "Web",
   },
