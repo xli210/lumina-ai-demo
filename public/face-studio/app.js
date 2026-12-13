@@ -1293,6 +1293,15 @@
     }, 700);
   }
 
+  const HEAD_HANDOFF_URL = "/headswap-pro/index.html?model=v2&from=fs";
+  /** The body photo and the one reference of a one-person swap, kept for HeadSwap Pro to open with. True when there was exactly one. */
+  function handOffPhotos() {
+    const refs = refFiles.filter(Boolean);
+    if (!bodyFile || refs.length !== 1 || !window.npHandoff) return false;
+    window.npHandoff.put("headswap", { photo: bodyFile, head: refs[0] });
+    return true;
+  }
+
   function showResult(jobId, elapsed, watermarked, freeResult) {
     // No cache-busting query: a job id is unique to one render, and the route sends
     // "private, max-age=86400", so re-reading the image (reload, pan, compare) reuses
@@ -1314,7 +1323,11 @@
       if (ok) document.getElementById("video-nudge-credits").textContent =
         `You have ${creditsAvailable.toLocaleString("en-US")} credits, enough for a short clip in Fast mode. `;
     }
-    if (window.npNextTools) window.npNextTools(document.getElementById("next-tools"), "face", ["video"]);
+    // One person swapped: HeadSwap Pro can take the same two photos, so its links open with them in place (public/np-handoff.js).
+    const one = handOffPhotos();
+    const headNudge = document.getElementById("head-nudge");
+    if (headNudge) headNudge.hidden = true;
+    if (window.npNextTools) window.npNextTools(document.getElementById("next-tools"), "face", ["video"], one ? { head: HEAD_HANDOFF_URL } : null);
     if (window.npResultFeedback) {
       window.npResultFeedback(document.getElementById("result-rating"), {
         service: "facestudio",
@@ -1324,6 +1337,11 @@
         detail: { seconds: Math.round(elapsed || 0) },
         // The vendor still gets its like / dislike, as from the old bar.
         onRate: (r) => sendFeedback(r === "good" ? "up" : "down"),
+        // "Not good" on a one-person result: offer the whole head, with these photos (shown only then; "Good" hides it again).
+        onChange: (r) => {
+          if (!headNudge || !one) return;
+          headNudge.hidden = r !== "bad";                       // (right under the rating, where the reasons open)
+        },
       });
     }
     resultSection.hidden = false;

@@ -421,6 +421,8 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
         <span>Now try it on a video. <span id="videoNudgeCredits"></span>Video FaceSwap 2.5 Online swaps a face or the whole head in a clip, and shows the price before it starts. <a href="/facestudio-v/launch" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','video_nudge_click',{from:'headswap'})">Try a video</a></span>
       </div>
       <div id="resultRating" hidden></div>
+      <!-- After "Not good": the other model on the same photos, same price (one click picks it; Swap again starts it) -->
+      <div class="notice" id="modelTry" hidden><span id="modelTryText"></span> <button type="button" class="btn-reuse" id="modelTryGo"></button></div>
       <div id="nextTools" hidden></div>
       <div class="stage" id="stage"></div>
       <div class="thumbs" id="thumbs"></div>
@@ -448,6 +450,7 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
      entitlement token (window.HS_ENTITLEMENT or async window.HS_GET_ENTITLEMENT()) -->
 <script src="/out-of-credits.js"></script>
 <script src="/my-faces.js"></script>
+<script src="/np-handoff.js"></script>
 <script src="config.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -489,7 +492,23 @@ function updateUsedUp() {
 // "How was this result?", stored against this swap's job (public/result-feedback.js)
 function rateResult(j) {
   if (!window.npResultFeedback || !S.lastJob) return;
-  window.npResultFeedback($("resultRating"), { service: "headswap-pro", job: S.lastJob, kind: "photo", watermark: !!j.watermarked, detail: { variations: j.n || 1 } });
+  $("modelTry").hidden = true;
+  window.npResultFeedback($("resultRating"), { service: "headswap-pro", job: S.lastJob, kind: "photo", watermark: !!j.watermarked, detail: { variations: j.n || 1 },
+    onChange: (r) => { if (r === "bad") offerOtherModel(); else $("modelTry").hidden = true; } });
+}
+// "Not good": the other model on these same photos. One click chooses it and brings up the button that starts it (its price is on it, as always).
+function offerOtherModel() {
+  const other = S.model === "v2" ? "v1" : "v2";
+  $("modelTryText").textContent = other === "v1" ? "Each model sees a face a little differently. Try Nano HeadSwap Pro 1.0 on the same photos, at the same price."
+    : "Nano HeadSwap Pro 2.0 gives a truer likeness. Try it on the same photos, at the same price.";
+  $("modelTryGo").textContent = other === "v1" ? "Use Pro 1.0" : "Use Pro 2.0";
+  $("modelTry").hidden = false;
+  $("modelTryGo").onclick = () => {
+    if (S.job) return;
+    setModel(other); $("modelTry").hidden = true;
+    if (window.gtag) window.gtag("event", "model_try_click", { to: other });
+    $("go").scrollIntoView({ behavior: "smooth", block: "center" }); $("go").focus({ preventScroll: true });
+  };
 }
 if (window.HS_PRICING_URL) { $("wmLink").href = window.HS_PRICING_URL; $("wmLink2").href = window.HS_PRICING_URL; }
 
@@ -655,6 +674,11 @@ function clearError() { $("errorBox").hidden = true; }
   if (signedIn) {
     try { const b = await (await fetch("/api/credits/balance", { credentials: "include" })).json(); showCredits(b.available); } catch (e) { showCredits(); }
     try { const e = await apiRetry("/api/entitlement"); $("wmNotice").hidden = !e.watermark; } catch (e) {}
+    // Sent here from Face Studio's result (its "Try HeadSwap Pro 2.0" or next-tool link): the same two photos, already chosen there (public/np-handoff.js).
+    if (new URLSearchParams(location.search).get("from") === "fs" && window.npHandoff) {
+      const d = await window.npHandoff.take("headswap");
+      if (d && d.photo && d.head && !S.photo && !S.head) { onHead(d.head); onPhoto(d.photo); toast("Your two photos from Face Studio are in place."); }
+    }
     // (no GPU warm-up on opening: it queued with no GPU to run it, and cost GPU time when it ran)
   } else { showCredits(); }
 })();

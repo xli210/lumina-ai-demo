@@ -4,6 +4,7 @@
  * translates the words as they are added; a read that fails leaves the row out and the result as it was.
  *
  *   window.npNextTools(hostElement, "face", ["video"])   host, this tool, tools another note on the page already offers
+ *   window.npNextTools(host, "face", ["video"], { head: "/headswap-pro/index.html?from=fs" })   a tool's own link for one of them (photos handed over)
  */
 (function () {
   "use strict";
@@ -27,7 +28,7 @@
     host.appendChild(a);
   }
 
-  window.npNextTools = function (host, current, skip) {
+  window.npNextTools = function (host, current, skip, hrefs) {
     if (!host) return;
     fetch("/api/credits/start", { credentials: "same-origin" })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -43,7 +44,7 @@
         var lead = document.createElement("span");
         lead.textContent = `Also with your ${s.available} credits:`;
         host.appendChild(lead);
-        tools.forEach(function (t) { link(host, t.href, LABEL[t.id](t.price), t.id, current); });
+        tools.forEach(function (t) { link(host, (hrefs && hrefs[t.id]) || t.href, LABEL[t.id](t.price), t.id, current); });
         link(host, "/start", "See all tools", "all", current);
       })
       .catch(function () { /* the result is what matters */ });

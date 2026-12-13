@@ -12,6 +12,7 @@
  *     detail: { size: "1080p" },               anything else worth keeping with the answer (short strings or numbers)
  *     post: function (body) { return promise }  how to send it (default: POST /api/result-feedback on this site)
  *     onRate: function (rating) {}              told of the first tap ("good" | "bad")
+ *     onChange: function (rating) {}            told of every tap, a change of mind included (a tool offers a better mode after "Not good")
  *   })
  *
  * The English words are translated where they appear: public/i18n/tools-<locale>.json on this site, and the studio's
@@ -147,6 +148,7 @@
       msg.textContent = "";
       post(body()).catch(function () { msg.textContent = "Could not send. Try again."; });
       if (first && typeof o.onRate === "function") { try { o.onRate(r); } catch (e) { /* the rating is sent anyway */ } }
+      if (typeof o.onChange === "function") { try { o.onChange(r); } catch (e) { /* the rating is sent anyway */ } }
       if (window.gtag) window.gtag("event", "result_rating", { service: o.service, rating: r });
       showMore();
     }

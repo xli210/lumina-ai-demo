@@ -328,6 +328,11 @@
 
         <!-- "How was this result?", stored per job (public/result-feedback.js); it also sends the old like/dislike to the GPU vendor -->
         <div id="result-rating" hidden></div>
+        <!-- After "Not good" on a one-person result: the whole head in HeadSwap Pro 2.0, with this result's two photos already in place (public/np-handoff.js). -->
+        <div class="wm-callout wm-callout-video" id="head-nudge" hidden>
+          <p><strong>Doesn't look like the person?</strong> <span>Nano HeadSwap Pro 2.0 swaps the whole head, hair and head shape included, and keeps real skin texture. It opens with these two photos in place, and shows the price before it starts.</span></p>
+          <a class="wm-btn" id="head-nudge-go" href="/headswap-pro/index.html?model=v2&amp;from=fs" target="_blank" rel="noopener" onclick="window.gtag&amp;&amp;gtag('event','head_nudge_click',{from:'face_studio'})">Try HeadSwap Pro 2.0</a>
+        </div>
 
         <!-- Cross-link: people looking at a result are the most engaged we have -->
         <div id="next-tools" hidden></div>
@@ -350,6 +355,7 @@
   <script src="app.js"></script>
 <a href="/contact" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,18,24,.92);color:#e8eef5;font:500 14px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&#9998; Feedback</a>
 <script src="/invite-button.js" defer></script>
+<script src="/np-handoff.js" defer></script>
 <script src="/next-tools.js" defer></script>
 <script src="/result-feedback.js" defer></script>
 </body>
