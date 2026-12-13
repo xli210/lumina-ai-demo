@@ -677,7 +677,10 @@ function clearError() { $("errorBox").hidden = true; }
     // Sent here from Face Studio's result (its "Try HeadSwap Pro 2.0" or next-tool link): the same two photos, already chosen there (public/np-handoff.js).
     if (new URLSearchParams(location.search).get("from") === "fs" && window.npHandoff) {
       const d = await window.npHandoff.take("headswap");
-      if (d && d.photo && d.head && !S.photo && !S.head) { onHead(d.head); onPhoto(d.photo); toast("Your two photos from Face Studio are in place."); }
+      if (d && d.photo && d.head && !S.photo && !S.head) {
+        onHead(d.head); onPhoto(d.photo); toast("Your two photos from Face Studio are in place.");
+        $("photoDrop").scrollIntoView({ behavior: "smooth", block: "start" });      // the examples fill the first screen: go straight to the photos (Swap is just below them)
+      }
     }
     // (no GPU warm-up on opening: it queued with no GPU to run it, and cost GPU time when it ran)
   } else { showCredits(); }
