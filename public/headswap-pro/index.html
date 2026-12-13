@@ -1078,7 +1078,9 @@ setModel(S.model);
 
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 update();
-recoverJob();
+// Not when sent here from Face Studio with two photos (?from=fs): the person came for a new swap, and a restored earlier one would take the photo's place.
+// That earlier swap stays under Recent and in My images.
+if (new URLSearchParams(location.search).get("from") !== "fs") recoverJob();
 </script>
 <script src="/invite-button.js" defer></script>
 <script src="/next-tools.js" defer></script>
