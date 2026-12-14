@@ -834,3 +834,6 @@ main {
     align-items: flex-start;
   }
 }
+
+button.btn-download { font-family: inherit; cursor: pointer; }
+button.btn-download:disabled { opacity: .5; cursor: wait; }

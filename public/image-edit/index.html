@@ -5,6 +5,7 @@
 <script src="/i18n/tools.js?v=4"></script>
 <script src="/result-feedback.js" defer></script>
 <script src="/out-of-credits.js"></script>
+<script src="/np-handoff.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nanopocket SpotEdit</title>
 <link rel="icon" href="/image-edit/logo.png">
@@ -869,7 +870,18 @@ async function loadRecent() {
 }
 
 update();
-recoverJob();
+// Sent here by "Fix a detail" on a Face Studio or HeadSwap Pro result (?from=fs / ?from=hs): that result is the photo, already chosen there
+// (public/np-handoff.js). The person came to edit it, so an earlier edit is not restored over it.
+(function startWithHandoff() {
+  const from = new URLSearchParams(location.search).get("from");
+  if ((from !== "fs" && from !== "hs") || !window.npHandoff) { recoverJob(); return; }
+  window.npHandoff.take("spotedit").then((d) => {
+    if (!d || !d.photo || S.job || S.file) { recoverJob(); return; }
+    onPhoto(d.photo);
+    drop.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("prompt").focus({ preventScroll: true }), 300);
+  });
+})();
 loadRecent();
 
 // ---------- showcase: before/after sliders and "Try this request"

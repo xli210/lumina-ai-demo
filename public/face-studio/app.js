@@ -1731,6 +1731,33 @@
     return { load, getAfterDataUrl };
   })();
 
+  // "Fix a detail": the result as shown (with any brought-back regions) opens in SpotEdit as its photo (public/np-handoff.js).
+  const SPOTEDIT_HANDOFF_URL = "/image-edit/index.html?from=fs";
+  const btnFixDetail = document.getElementById("btn-fix-detail");
+  if (btnFixDetail) {
+    btnFixDetail.addEventListener("click", async () => {
+      if (!currentJobId || !window.npHandoff) return;
+      btnFixDetail.disabled = true;
+      const w = window.open("", "_blank");   // opened on the click itself, so it is not blocked while the image is read
+      try {
+        const dataUrl = compareView.getAfterDataUrl();
+        const res = await fetch(dataUrl || API_BASE + `/result/${currentJobId}`);
+        if (!res.ok) throw new Error("result " + res.status);
+        const blob = await res.blob();
+        const type = ["image/jpeg", "image/png", "image/webp"].includes(blob.type) ? blob.type : "image/png";
+        await window.npHandoff.put("spotedit", { photo: new File([blob], "nanopocket-face-swap." + type.split("/")[1], { type }) });
+        if (window.gtag) window.gtag("event", "spotedit_nudge_click", { from: "face_studio" });
+        if (w) w.location.href = SPOTEDIT_HANDOFF_URL; else location.href = SPOTEDIT_HANDOFF_URL;
+      } catch (e) {
+        if (w) w.close();
+        console.warn("fix a detail", e);
+        alert("We could not open this result in SpotEdit. Download it and upload it there.");
+      } finally {
+        btnFixDetail.disabled = false;
+      }
+    });
+  }
+
   // Wire download to export the current after composite (post-bring-back).
   if (btnDownload) {
     btnDownload.addEventListener("click", (e) => {
