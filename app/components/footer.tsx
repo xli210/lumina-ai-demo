@@ -57,6 +57,7 @@ const FOOTER_COMPARE: { href: string; label: string }[] = [
 ];
 
 const FOOTER_PHOTO_EDITING: { href: string; label: string }[] = [
+  { href: "/edit-one-part-of-a-photo", label: "Edit one part, keep the rest" },
   { href: "/blog/remove-objects-from-photos-with-ai", label: "Remove an object from a photo" },
   { href: "/blog/replace-objects-in-photos-with-ai", label: "Replace an object in a photo" },
   { href: "/blog/change-text-in-photos-with-ai", label: "Change the text on a sign" },

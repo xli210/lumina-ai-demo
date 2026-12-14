@@ -128,6 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-07"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
