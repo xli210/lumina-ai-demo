@@ -11,6 +11,7 @@ import { DirectorsCut } from "./directors-cut";
 import { CUT_COPY } from "./cut-copy";
 import { SkinTestNote } from "../components/skin-test-note";
 import { HS_COPY, HS_LOCALES, HS_TRANSLATED, type HsLocale } from "./copy";
+import { HS_TOPUP } from "./topup-copy";
 
 /**
  * The launch page for Nano HeadSwap Pro, laid out like a product keynote: a full-screen opening, a few big
@@ -68,6 +69,7 @@ function Cta({ open, label, soon, className = "" }: { open: boolean; label: stri
 export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
   const c = HS_COPY[locale];
   const cut = CUT_COPY[locale];
+  const t = HS_TOPUP[locale];
   const open = unavailableReason() === null;
 
   const faq = [...c.faq, { q: c.batch.q, a: c.batch.a }];
@@ -124,6 +126,17 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
             </a>
           </div>
           <p className="mt-6 text-xs tracking-wide text-white/50">{c.heroNote}</p>
+          {open && (
+            <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-white/15 bg-black/40 px-5 py-4 text-left backdrop-blur">
+              <p className="text-sm font-semibold text-white/90">{t.heading}</p>
+              <ul className="mt-2 space-y-1">
+                {t.points.map((pt) => (
+                  <li key={pt} className="ml-5 list-disc text-sm leading-relaxed text-white/65">{pt}</li>
+                ))}
+              </ul>
+              <Link href="/credits" className="mt-2 inline-block text-sm font-medium text-white underline-offset-4 hover:underline">{t.link}</Link>
+            </div>
+          )}
           {c.toolNote && <p className="mt-2 text-xs tracking-wide text-white/40">{c.toolNote}</p>}
         </div>
       </section>

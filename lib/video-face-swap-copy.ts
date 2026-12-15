@@ -9,6 +9,7 @@
  * The skin figures are the two video clips of /data/face-swap-skin-test (2026-11-25); re-run that test before changing them.
  */
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { CREDIT_PACKS, totalCredits } from "@/lib/credit-packs";
 import {
   FACESTUDIO_V_FAST_10S_CREDITS,
   FACESTUDIO_V_MAX_SECONDS,
@@ -34,6 +35,14 @@ export type VideoFaceSwapLang = (typeof VIDEO_FACE_SWAP_LANGS)[number];
 
 const FULL = FACESTUDIO_V_MAX_SECONDS.full;
 const HEAD_FULL = FACESTUDIO_V_MAX_SECONDS.head;
+/** The smallest pack, for "what one top-up gets" near the top of the page (2026-12-15: ChatGPT sign-ups landing here
+ *  almost never paid; most made one free clip and left with credits unspent, never reaching a reason to top up). */
+const STARTER = CREDIT_PACKS.find((p) => p.id === "starter")!;
+const STARTER_USD = `$${(STARTER.priceInCents / 100).toFixed(0)}`;
+const STARTER_CREDITS = totalCredits(STARTER);
+/** 5-second Headswap Fast clip at 1080p, as on /video-head-swap. */
+const HEAD_FAST_5S = 102;
+const STARTER_HEAD_CLIPS = Math.floor(STARTER_CREDITS / HEAD_FAST_5S);
 const FAST_PER_MIN = FACESTUDIO_V_FAST_10S_CREDITS * 6;
 
 /** Skin-detail score of Neo vs Magic Hour's free video output, per clip of the 2026-11-25 test (mean of three crops). */
@@ -55,6 +64,8 @@ export interface VideoFaceSwapCopy {
   cta: string;
   /** Under the button: what the sign-up credits make, so a first visitor does not spend them all on one costly clip. */
   firstClip: { heading: string; body: string };
+  /** Next to firstClip: what the smallest pack adds, as facts (no deadline, no discount). */
+  topUp: { heading: string; points: string[]; link: string };
   demoHeading: string;
   demoBefore: string;
   demoAfter: string;
@@ -99,6 +110,17 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     firstClip: {
       heading: "Your free credits: start with Fast",
       body: `On a free account a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second Fast clip in 1080p costs at most ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} credits, so the ${SIGNUP_GRANT_CREDITS} sign-up credits make about ${FREE_FAST_CLIPS} Fast clips: enough to try a few videos and photos and keep the best. Best quality (${FACESTUDIO_V_NEO_NAME}) costs more, and a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap is ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} credits with Headswap Fast or ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} with Headswap Best, most of the free credits in one clip. The price is shown before every video starts, and a video that fails costs nothing.`,
+    },
+    topUp: {
+      heading: `One top-up, from ${STARTER_USD} (${STARTER_CREDITS} credits), changes:`,
+      points: [
+        "No watermark on new videos",
+        `Face swaps up to ${FULL} seconds, whole-head swaps up to ${HEAD_FULL} seconds`,
+        `Enough for about ${STARTER_HEAD_CLIPS} five-second head swaps (Headswap Fast), or Neo, our highest quality`,
+        "Your videos go first in the line and are kept 7 days",
+        "No subscription; credits never expire",
+      ],
+      link: "See credit packs",
     },
     demoHeading: "One clip, before and after",
     demoBefore: "Original clip (1280×720)",
@@ -223,6 +245,17 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       heading: "Seus créditos grátis: comece pelo Fast",
       body: `Numa conta grátis, um clipe Fast de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p custa no máximo ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} créditos, então os ${SIGNUP_GRANT_CREDITS} créditos do cadastro fazem cerca de ${FREE_FAST_CLIPS} clipes no Fast: dá para testar alguns vídeos e fotos e ficar com o melhor. A Melhor qualidade (${FACESTUDIO_V_NEO_NAME}) custa mais, e uma troca da cabeça inteira de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos custa ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} créditos no Headswap Fast ou ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} no Headswap Best, a maior parte dos créditos grátis num só clipe. O preço aparece antes de cada vídeo começar, e um vídeo que falha não custa nada.`,
     },
+    topUp: {
+      heading: `Uma recarga, a partir de ${STARTER_USD} (${STARTER_CREDITS} créditos), muda:`,
+      points: [
+        "Sem marca d'água nos vídeos novos",
+        `Troca de rosto de até ${FULL} segundos, troca da cabeça inteira de até ${HEAD_FULL} segundos`,
+        `Dá para cerca de ${STARTER_HEAD_CLIPS} trocas de cabeça de cinco segundos (Headswap Fast), ou o Neo, nossa qualidade mais alta`,
+        "Seus vídeos passam à frente na fila e ficam guardados por 7 dias",
+        "Sem assinatura; os créditos não expiram",
+      ],
+      link: "Ver pacotes de créditos",
+    },
     demoHeading: "Um clipe, antes e depois",
     demoBefore: "Clipe original (1280×720)",
     demoAfter: `Resultado do ${FACESTUDIO_V_NEO_NAME} (1080p)`,
@@ -338,6 +371,17 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     firstClip: {
       heading: "免费积分怎么用：先用极速（Fast）",
       body: `免费账号做一段 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒的 1080p 极速视频，最多扣 ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} 积分，所以注册送的 ${SIGNUP_GRANT_CREDITS} 积分大约能做 ${FREE_FAST_CLIPS} 段：可以多试几个视频和照片，留下效果最好的。最佳画质（${FACESTUDIO_V_NEO_NAME}）更贵；${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒的整头替换，Headswap Fast 要 ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} 积分，Headswap Best 要 ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} 积分，一段就用掉大半免费积分。每个视频开始前都会显示价格，失败不扣积分。`,
+    },
+    topUp: {
+      heading: `充值一次（${STARTER_USD} 起，${STARTER_CREDITS} 积分）就能：`,
+      points: [
+        "新视频不再有水印",
+        `视频换脸最长 ${FULL} 秒，整头替换最长 ${HEAD_FULL} 秒`,
+        `够做大约 ${STARTER_HEAD_CLIPS} 段 5 秒的换头视频（Headswap Fast），或用最高画质的 Neo`,
+        "你的视频优先排队，成品保留 7 天",
+        "不是订阅，积分永不过期",
+      ],
+      link: "查看积分包",
     },
     demoHeading: "同一段视频，换脸前后",
     demoBefore: "原视频（1280×720）",

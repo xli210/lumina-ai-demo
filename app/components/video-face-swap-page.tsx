@@ -122,6 +122,17 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
             <p className="text-sm font-semibold text-foreground">{c.firstClip.heading}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.firstClip.body}</p>
           </aside>
+          <aside className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-5">
+            <p className="text-sm font-semibold text-foreground">{c.topUp.heading}</p>
+            <ul className="mt-2 space-y-1">
+              {c.topUp.points.map((pt) => (
+                <li key={pt} className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">{pt}</li>
+              ))}
+            </ul>
+            <Link href={translatedOrEnglish("/pricing", lang)} className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+              {c.topUp.link}
+            </Link>
+          </aside>
 
           <h2 className={h2}>{c.demoHeading}</h2>
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
