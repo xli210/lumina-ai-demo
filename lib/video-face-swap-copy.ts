@@ -9,7 +9,7 @@
  * The skin figures are the two video clips of /data/face-swap-skin-test (2026-11-25); re-run that test before changing them.
  */
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
-import { CREDIT_PACKS, totalCredits } from "@/lib/credit-packs";
+import { CREDIT_PACKS, bonusPercent, totalCredits } from "@/lib/credit-packs";
 import {
   FACESTUDIO_V_FAST_10S_CREDITS,
   FACESTUDIO_V_MAX_SECONDS,
@@ -43,6 +43,11 @@ const STARTER_CREDITS = totalCredits(STARTER);
 /** 5-second Headswap Fast clip at 1080p, as on /video-head-swap. */
 const HEAD_FAST_5S = 102;
 const STARTER_HEAD_CLIPS = Math.floor(STARTER_CREDITS / HEAD_FAST_5S);
+/** The bigger packs and their bonus, e.g. "$20 → 2,160 (+8%)", for the "bigger packs add more" line. */
+const BONUS_PACKS = CREDIT_PACKS.filter((p) => p.bonusCredits > 0)
+  .map((p) => `$${(p.priceInCents / 100).toFixed(0)} → ${totalCredits(p).toLocaleString("en-US")} (+${bonusPercent(p)}%)`)
+  .join(", ");
+
 const FAST_PER_MIN = FACESTUDIO_V_FAST_10S_CREDITS * 6;
 
 /** Skin-detail score of Neo vs Magic Hour's free video output, per clip of the 2026-11-25 test (mean of three crops). */
@@ -119,6 +124,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         `Enough for about ${STARTER_HEAD_CLIPS} five-second head swaps (Headswap Fast), or Neo, our highest quality`,
         "Your videos go first in the line and are kept 7 days",
         "No subscription; credits never expire",
+        `Bigger packs add bonus credits: ${BONUS_PACKS}`,
       ],
       link: "See credit packs",
     },
@@ -253,6 +259,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         `Dá para cerca de ${STARTER_HEAD_CLIPS} trocas de cabeça de cinco segundos (Headswap Fast), ou o Neo, nossa qualidade mais alta`,
         "Seus vídeos passam à frente na fila e ficam guardados por 7 dias",
         "Sem assinatura; os créditos não expiram",
+        `Pacotes maiores dão créditos de bônus: ${BONUS_PACKS}`,
       ],
       link: "Ver pacotes de créditos",
     },
@@ -380,6 +387,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         `够做大约 ${STARTER_HEAD_CLIPS} 段 5 秒的换头视频（Headswap Fast），或用最高画质的 Neo`,
         "你的视频优先排队，成品保留 7 天",
         "不是订阅，积分永不过期",
+        `充得越多送得越多：${BONUS_PACKS}`,
       ],
       link: "查看积分包",
     },
