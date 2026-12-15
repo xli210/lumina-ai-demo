@@ -13,7 +13,7 @@ import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
  * Ours, from app/apps/nano-facestudio-pro (1.2): native arm64 on Metal, signed and notarized, M1 or newer (M4 or newer
  * recommended), macOS 14+, 16 GB memory minimum (24 GB+ recommended), 40 GB free during setup (~25 GB after); Face Swap
  * about 10 s per 2816 x 1536 photo on an M5 with 24 GB, 20-23 s on an M4 with 16 GB; photos only; one licence covers
- * Windows and Mac; licence checked every 7 days, works up to 14 days offline. Intel Macs are not supported.
+ * Windows and Mac (same tools on both, incl. Head Swap: owner 12/15); licence checked every 7 days, works up to 14 days offline. Intel Macs are not supported.
  * Others, read 2026-12-15: FaceFusion docs (macOS supported, manual install with Conda/Python, paid macOS installer $30
  * on its site 12/1); Deep-Live-Cam GitHub README (open source, AGPL-3.0, Python + Homebrew setup, CoreML on Apple
  * Silicon, built for live webcam and video). Never name the models we use.
@@ -27,8 +27,8 @@ const IMG = "/images/nano-facestudio";
 
 const TITLE = "Offline Face Swap App for Mac (Apple Silicon), No Upload";
 const H1 = "A face swap app that runs offline on your Mac";
-const DESCRIPTION = `Nano FaceStudio Pro is a native Apple Silicon app (M1 or newer, macOS 14+) that swaps faces in photos on your Mac, with nothing uploaded: up to 16 faces per photo, batch, mask and retouching tools. ${PRO_PRICE} once, no subscription, Windows included.`;
-const ANSWER = `If you want to swap faces in photos on a Mac without uploading them, Nano FaceStudio Pro is a native Apple Silicon app: it installs like any Mac app (signed and notarized by Apple), runs on the Mac's own chip with no Python or Terminal setup, and keeps your photos on your disk. It needs an M1 or newer and macOS 14 Sonoma or later; a face swap on a 2816 x 1536 photo takes about 10 seconds on an M5 with 24 GB and 20 to 23 seconds on an M4 with 16 GB. It finds up to 16 faces in a photo, swaps a whole folder in one batch, and adds mask, expression, skin, light and 4x upscale tools. It costs ${PRO_PRICE} once, with no subscription and no watermark, and the same licence covers Windows. It works on photos, not video, and not on Intel Macs.`;
+const DESCRIPTION = `Nano FaceStudio Pro is a native Apple Silicon app (M1 or newer, macOS 14+) that swaps faces in photos on your Mac, with nothing uploaded: up to 16 faces per photo, batch, head swap, mask and retouching tools. ${PRO_PRICE} once, no subscription, Windows included.`;
+const ANSWER = `If you want to swap faces in photos on a Mac without uploading them, Nano FaceStudio Pro is a native Apple Silicon app: it installs like any Mac app (signed and notarized by Apple), runs on the Mac's own chip with no Python or Terminal setup, and keeps your photos on your disk. It needs an M1 or newer and macOS 14 Sonoma or later; a face swap on a 2816 x 1536 photo takes about 10 seconds on an M5 with 24 GB and 20 to 23 seconds on an M4 with 16 GB. It finds up to 16 faces in a photo, swaps a whole folder in one batch, swaps the whole head with the hair on photos of one person, and adds mask, expression, skin, light and 4x upscale tools. It costs ${PRO_PRICE} once, with no subscription and no watermark, and the same licence covers Windows. It works on photos, not video, and not on Intel Macs.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -72,6 +72,7 @@ const ROWS: ReadonlyArray<{ label: string; pro: string; ff: string; dlc: string 
   { label: "Interface", pro: "A Mac window", ff: "A local page in your browser", dlc: "A small desktop window started from Terminal" },
   { label: "Photos or video", pro: "Photos", ff: "Photos and video", dlc: "Live webcam and video, also photos" },
   { label: "Faces in one photo", pro: "Up to 16, found automatically", ff: "Choose which faces to swap", dlc: "One face, or a map of several" },
+  { label: "Whole head with hair", pro: "Yes, on photos of one person", ff: "No, the face only", dlc: "No, the face only" },
   { label: "Batch of photos", pro: "A whole folder, in the app", ff: "From the command line", dlc: "Not its focus" },
   { label: "Retouching tools", pro: "Mask brush, expression, skin restore, light, 4x upscale, crop", ff: "Face enhancers and masks you configure", dlc: "A face enhancer option" },
   { label: "Cost", pro: `${PRO_PRICE} once`, ff: "Free code, or the paid installer", dlc: "Free code" },
@@ -104,6 +105,10 @@ const FAQ = [
   {
     q: "Do I need Python or Terminal?",
     a: "No. It installs and opens like any other Mac app, signed and notarized by Apple. FaceFusion and Deep-Live-Cam, the open-source options, are installed with Python from Terminal unless you buy FaceFusion's installer.",
+  },
+  {
+    q: "Can it swap the whole head, with the hair, on a Mac?",
+    a: "Yes. The Mac version has the same tools as the Windows version, Head Swap included: on a photo of one person it replaces the whole head from your reference photo, so the hair, hairline and head shape change too, while the body, clothes and background stay. FaceFusion and Deep-Live-Cam swap the face only.",
   },
   {
     q: "Can it swap faces in videos on a Mac?",
