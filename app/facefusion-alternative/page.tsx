@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
-import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
+import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
 
 /**
  * /facefusion-alternative (2026-12-15): the /video-face-swap pattern for the desktop apps (Nano FaceStudio Pro, paid;
@@ -25,17 +25,20 @@ import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
 const URL_ = "https://nanopocket.ai/facefusion-alternative";
 const MODIFIED = "2026-12-15";
 const READ_ON = "December 15, 2026";
-const PRO_PRICE = `$${(FACESTUDIO_PRO_REGULAR_PRICE_CENTS / 100).toFixed(2)}`;
 const IMG = "/images/nano-facestudio";
 
 const TITLE = "FaceFusion Alternative: Local Face Swap App, No Python";
 const H1 = "A FaceFusion alternative that installs like a normal app";
-const DESCRIPTION = `Local face swap on your own computer without Python, Conda or FFmpeg: Nano FaceStudio Pro swaps up to 16 faces per photo, in batches, with mask, expression and upscale tools, on Windows (NVIDIA) and Apple Silicon Mac, ${PRO_PRICE} one-time. Free Nano FaceSwap does photos and video with no limits.`;
-const ANSWER = `If you want to face swap on your own computer, as with FaceFusion, but without setting up Python, Conda and FFmpeg, NanoPocket makes two desktop apps that install like any other program. Nano FaceStudio Pro (photos, Windows with an NVIDIA GPU or an Apple Silicon Mac) swaps up to 16 faces in one photo, runs a whole set of photos in one batch, and adds mask, expression, skin, light and 4x upscale tools in the same window, for ${PRO_PRICE} once, no subscription and no watermark. Nano FaceSwap (Windows, NVIDIA) is free and swaps faces in photos and videos with no length limit, no watermark and output up to 4K. Both run on your GPU, so your photos are not uploaded. FaceFusion stays the better choice if you want open code, Linux, AMD or Intel graphics, or every setting in reach.`;
+const DESCRIPTION = (): string => `Local face swap on your own computer without Python, Conda or FFmpeg: Nano FaceStudio Pro swaps up to 16 faces per photo, in batches, with mask, expression and upscale tools, on Windows (NVIDIA) and Apple Silicon Mac, ${facestudioProPriceText({ suffix: "one-time", short: true })}. Free Nano FaceSwap does photos and video with no limits.`;
+const ANSWER = (): string => `If you want to face swap on your own computer, as with FaceFusion, but without setting up Python, Conda and FFmpeg, NanoPocket makes two desktop apps that install like any other program. Nano FaceStudio Pro (photos, Windows with an NVIDIA GPU or an Apple Silicon Mac) swaps up to 16 faces in one photo, runs a whole set of photos in one batch, and adds mask, expression, skin, light and 4x upscale tools in the same window, for ${facestudioProPriceText()}, no subscription and no watermark. Nano FaceSwap (Windows, NVIDIA) is free and swaps faces in photos and videos with no length limit, no watermark and output up to 4K. Both run on your GPU, so your photos are not uploaded. FaceFusion stays the better choice if you want open code, Linux, AMD or Intel graphics, or every setting in reach.`;
 
-export const metadata: Metadata = {
+/** Re-rendered every 10 minutes, so the Black Friday price of Nano FaceStudio Pro comes and goes with the sale. */
+export const revalidate = 600;
+
+export function generateMetadata(): Metadata {
+  return {
   title: TITLE,
-  description: DESCRIPTION,
+  description: DESCRIPTION(),
   keywords: [
     "facefusion alternative",
     "facefusion alternative without python",
@@ -51,11 +54,12 @@ export const metadata: Metadata = {
     type: "article",
     url: URL_,
     title: TITLE,
-    description: DESCRIPTION,
+    description: DESCRIPTION(),
   },
-};
+  };
+}
 
-const ROWS: ReadonlyArray<{ label: string; ff: string; pro: string; free: string }> = [
+const ROWS = (): ReadonlyArray<{ label: string; ff: string; pro: string; free: string }> => ([
   {
     label: "Getting started",
     ff: "Install Conda, Python 3.12, Git and FFmpeg, clone the code and run its installer, or buy the paid installer for Windows or macOS",
@@ -69,10 +73,10 @@ const ROWS: ReadonlyArray<{ label: string; ff: string; pro: string; free: string
   { label: "Many photos at once", ff: "Batch runs from the command line", pro: "Batch: one face across a whole set of photos, in the app", free: "One at a time" },
   { label: "Other tools", ff: "Face enhancers, masks and frame processors you configure", pro: "Mask brush, expression edit, skin restore, light, 4x upscale, crop", free: "Face swap only" },
   { label: "Watermark", ff: "None", pro: "None", free: "None" },
-  { label: "Cost", ff: "Free code; paid installers ($20 Windows, $30 macOS on its site, Dec 1)", pro: `${PRO_PRICE} once; Windows and Mac on one licence`, free: "Free" },
+  { label: "Cost", ff: "Free code; paid installers ($20 Windows, $30 macOS on its site, Dec 1)", pro: `${facestudioProPriceText()}; Windows and Mac on one licence`, free: "Free" },
   { label: "Internet", ff: "Only to install and download models", pro: "To install; licence checked every 7 days, works up to 14 days offline", free: "To install and activate" },
   { label: "Code", ff: "Open source", pro: "Closed", free: "Closed" },
-];
+]);
 
 const WHEN_FF = [
   "You use Linux, or an AMD or Intel graphics card: FaceFusion supports them, our apps do not.",
@@ -88,10 +92,10 @@ const STEPS = [
   "Open a photo, pick the reference face and press Swap. In FaceStudio Pro, add a whole folder to run it as a batch.",
 ];
 
-const FAQ = [
+const FAQ = () => ([
   {
     q: "What is a good FaceFusion alternative that doesn't need Python?",
-    a: `Nano FaceStudio Pro for photos (Windows with NVIDIA, or Apple Silicon Mac; ${PRO_PRICE} once) and the free Nano FaceSwap for photos and video (Windows with NVIDIA). Both install as normal apps with a desktop window, run on your own GPU and add no watermark. FaceFusion's own docs say its manual install is not recommended for beginners.`,
+    a: `Nano FaceStudio Pro for photos, on Windows with NVIDIA or an Apple Silicon Mac, at ${facestudioProPriceText()}, and the free Nano FaceSwap for photos and video (Windows with NVIDIA). Both install as normal apps with a desktop window, run on your own GPU and add no watermark. FaceFusion's own docs say its manual install is not recommended for beginners.`,
   },
   {
     q: "Is there a FaceFusion alternative for Mac?",
@@ -113,7 +117,7 @@ const FAQ = [
     q: "Did FaceFusion pay for or review this page?",
     a: `No. We make NanoPocket. FaceFusion's facts come from its own documentation and releases page, read on ${READ_ON}, and its site on December 1, 2026. If something here is wrong, tell us and we will correct it.`,
   },
-];
+]);
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
 const listItem = "ml-5 text-sm leading-relaxed text-muted-foreground";
@@ -135,7 +139,7 @@ export default function Page() {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: H1,
-      description: DESCRIPTION,
+      description: DESCRIPTION(),
       url: URL_,
       inLanguage: "en",
       datePublished: MODIFIED,
@@ -149,7 +153,7 @@ export default function Page() {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       inLanguage: "en",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: FAQ().map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ];
 
@@ -166,7 +170,7 @@ export default function Page() {
             By NanoPocket, the maker of Nano FaceStudio Pro and Nano FaceSwap · FaceFusion&rsquo;s facts from its own docs and releases, read on{" "}
             <time dateTime={MODIFIED}>{READ_ON}</time> · FaceFusion did not pay for or review this page
           </p>
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER()}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/apps/nano-facestudio-pro" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               See Nano FaceStudio Pro
@@ -200,7 +204,7 @@ export default function Page() {
                 </tr>
               </thead>
               <tbody>
-                {ROWS.map((r) => (
+                {ROWS().map((r) => (
                   <tr key={r.label} className="border-b border-border/50 align-top last:border-0">
                     <th scope="row" className="w-44 px-4 py-3 text-left font-medium text-foreground">{r.label}</th>
                     <td className={td}>{r.ff}</td>
@@ -239,7 +243,7 @@ export default function Page() {
         <div className="mx-auto max-w-6xl">
           <h2 className={h2}>Questions</h2>
           <div className="space-y-5">
-            {FAQ.map((f) => (
+            {FAQ().map((f) => (
               <div key={f.q}>
                 <h3 className="text-base font-semibold text-foreground">{f.q}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>

@@ -39,3 +39,16 @@ export function facestudioProPrice(): FacestudioProPrice {
     endsLabel: BLACK_FRIDAY_ENDS_LABEL,
   };
 }
+
+/**
+ * The price as a phrase for page copy, e.g. "$49.90 once (sale price until Dec 24, 11:59 pm PT; $69.90 after)"
+ * during the sale and "$69.90 once" otherwise. `short` gives "$49.90 once until Dec 24 ($69.90 after)" for meta
+ * descriptions. Pages that use it must render at request time (export const revalidate), not at build.
+ */
+export function facestudioProPriceText(opts: { suffix?: string; short?: boolean } = {}): string {
+  const pr = facestudioProPrice();
+  const suffix = opts.suffix ?? "once";
+  if (!pr.sale) return `$${pr.regular} ${suffix}`;
+  if (opts.short) return `$${pr.price} ${suffix} until ${pr.endsLabel.split(",")[0]} ($${pr.regular} after)`;
+  return `$${pr.price} ${suffix} (sale price until ${pr.endsLabel}; $${pr.regular} after)`;
+}

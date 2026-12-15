@@ -4,13 +4,15 @@ import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-dai
 import { FREE_ALLOWANCE_SHORT } from "@/lib/face-studio-facts";
 import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
+import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
 
-const PRO_PRICE = `$${(FACESTUDIO_PRO_REGULAR_PRICE_CENTS / 100).toFixed(2)}`;
 import {
   ProductLandingShell,
   type ProductLandingData,
 } from "@/app/components/product-landing-shell";
+
+/** Re-rendered every 10 minutes, so the Black Friday price of Nano FaceStudio Pro comes and goes with the sale. */
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title:
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
   },
 };
 
-const data: ProductLandingData = {
+const data = (): ProductLandingData => ({
   slug: "nano-faceswap",
   productMeta: {
     sku: "NPK-FSW-104",
@@ -251,7 +253,7 @@ const data: ProductLandingData = {
       index: "06",
       eyebrow: "When you need more",
       title: "What Nano FaceStudio Pro adds for photos.",
-      lead: `Nano FaceSwap stays free. For photo work that goes further, Nano FaceStudio Pro is the paid local app: ${PRO_PRICE} once, no subscription, still on your own computer with nothing uploaded.`,
+      lead: `Nano FaceSwap stays free. For photo work that goes further, Nano FaceStudio Pro is the paid local app: ${facestudioProPriceText()}, no subscription, still on your own computer with nothing uploaded.`,
       bullets: [
         "Runs on Apple Silicon Macs too: one licence covers Windows and Mac",
         "Up to 16 faces found per photo, and batch swaps across a whole folder",
@@ -259,7 +261,7 @@ const data: ProductLandingData = {
         "Mask brush, expression edit, skin restore, light and 4x upscale",
         "Photos only: keep free Nano FaceSwap for video",
       ],
-      hint: `Nano FaceStudio Pro · ${PRO_PRICE} one-time · Windows + Mac`,
+      hint: `Nano FaceStudio Pro · ${facestudioProPriceText({ suffix: "one-time", short: true })} · Windows + Mac`,
     },
   ],
   faqs: [
@@ -289,7 +291,7 @@ const data: ProductLandingData = {
     },
     {
       q: "Should I get this or Nano FaceStudio Pro?",
-      a: `Start with Nano FaceSwap (this app): it is free, does photos and videos up to 4K, with no usage limit and no watermark, on Windows with an NVIDIA GPU. Get Nano FaceStudio Pro (${PRO_PRICE} once) if you work on a Mac with Apple Silicon, swap many faces or whole folders of photos, want whole-head swaps with the hair, or need the mask, expression, skin, light and 4x upscale tools in the same window. Pro is for photos; keep Nano FaceSwap for video. Both run on your own computer. Nano FaceStudio Online, the browser edition, gives every signed-in NanoPocket account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day and new accounts ${FREE_ALLOWANCE_SHORT}; free photos come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark.`,
+      a: `Start with Nano FaceSwap (this app): it is free, does photos and videos up to 4K, with no usage limit and no watermark, on Windows with an NVIDIA GPU. Get Nano FaceStudio Pro, ${facestudioProPriceText({ short: true })}, if you work on a Mac with Apple Silicon, swap many faces or whole folders of photos, want whole-head swaps with the hair, or need the mask, expression, skin, light and 4x upscale tools in the same window. Pro is for photos; keep Nano FaceSwap for video. Both run on your own computer. Nano FaceStudio Online, the browser edition, gives every signed-in NanoPocket account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day and new accounts ${FREE_ALLOWANCE_SHORT}; free photos come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark.`,
     },
     {
       q: "Do my photos and videos stay private?",
@@ -310,8 +312,8 @@ const data: ProductLandingData = {
       variant: "secondary",
     },
   },
-};
+});
 
 export default function NanoFaceSwapPage() {
-  return <ProductLandingShell data={data} />;
+  return <ProductLandingShell data={data()} />;
 }
