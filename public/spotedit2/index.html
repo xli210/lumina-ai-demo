@@ -163,7 +163,7 @@
   <header class="bar">
     <a class="brand" href="#home" aria-label="SpotEdit 2.0 home"><i></i><span>SpotEdit 2.0</span></a>
     <div class="seg" role="group" aria-label="Editor"><a href="#edit-photo" data-m="photo">Photo</a><a href="#edit-clothes" data-m="clothes">Clothes</a><a href="#edit-face" data-m="face">Face</a></div>
-    <div class="row"><a class="btn small" id="save" hidden>Download</a></div>
+    
   </header>
   <main class="work">
     <div id="fnTop" class="fntop"></div>
@@ -175,7 +175,7 @@
         <div class="recent"></div>
         <div class="samples"></div>
       </div>
-      <div class="canvas" id="canvas" hidden><button type="button" class="newpic" id="newPhoto" title="Upload another photo" aria-label="New photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>New photo</span></button><div class="scroller" id="scroller"><div class="fit"><div class="cmp"></div><canvas id="mask" hidden></canvas></div></div><div class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-" aria-label="Zoom out">−</button><output aria-live="polite">100%</output><button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="fit">Fit</button></div><div class="busy" hidden><b></b><span></span></div></div>
+      <div class="canvas" id="canvas" hidden><div class="pictools"><button type="button" class="newpic" id="newPhoto" title="Upload another photo" aria-label="New photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>New photo</span></button><a class="newpic" id="save" hidden title="Download this version" aria-label="Download"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Download</span></a></div><div class="scroller" id="scroller"><div class="fit"><div class="cmp"></div><canvas id="mask" hidden></canvas></div></div><div class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-" aria-label="Zoom out">−</button><output aria-live="polite">100%</output><button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="fit">Fit</button></div><div class="busy" hidden><b></b><span></span></div></div>
       <div class="strip" id="strip" hidden></div>
     </section>
     <aside class="panel" id="panel"></aside>

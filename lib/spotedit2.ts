@@ -91,6 +91,7 @@ export function decideSpotEdit2Settlement(reserved: number, job: SpotEdit2Job, o
   if ("error" in job) return { action: "unreachable", message: job.error };
   if (!job.found) return { action: "release", reason: "gateway_job_missing" };
   if (job.status === "error") return { action: "release", reason: "edit_failed" };
+  if (job.status === "cancelled") return { action: "release", reason: "cancelled" };
   if (job.status !== "done") return { action: "wait" };
   if (owedWatermark && job.watermarked !== true) return { action: "release", reason: "watermark_missing" };
   if ((job.billable_images ?? 0) < 1) return { action: "release", reason: "edit_failed" };

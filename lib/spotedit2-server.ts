@@ -73,8 +73,8 @@ export type SpotEdit2SettleOutcome =
   | { status: "refunded"; reason: string }
   | { status: "held"; note?: string };
 
-/** An edit that never got as far as a job is given back after this long: past a GPU start and the page's retries. */
-const NO_JOB_GRACE_MS = 12 * 60 * 1000;
+/** An edit that never got as far as a job is given back after this long: past a GPU start (the gateway waits up to 7 min). */
+const NO_JOB_GRACE_MS = 9 * 60 * 1000;
 
 /** Charge or release one open reservation by what the gateway says about its job. Safe to repeat: only an open hold changes. */
 export async function settleSpotEdit2Hold(hold: CreditHoldRecord, abandon = false): Promise<SpotEdit2SettleOutcome> {

@@ -8,6 +8,9 @@
 :where(#site,#studio) h1,:where(#site,#studio) h2,:where(#site,#studio) h3,:where(#site,#studio) h4,:where(#site,#studio) h5,:where(#site,#studio) h6{font-size:revert;font-weight:revert;margin:revert}
 :where(#site,#studio) a{color:revert;text-decoration:revert}
 :where(#site,#studio) button,:where(#site,#studio) input,:where(#site,#studio) select,:where(#site,#studio) textarea{margin:revert;padding:revert;line-height:revert}
+/* <hr> gets height 0 from the Tailwind base: the before/after line is an <hr> stretched by top/bottom, so it vanished
+   and its round handle sat at the top */
+:where(#site,#studio) hr{height:revert;color:revert;border-top-width:revert}
 :where(#site,#studio) img,:where(#site,#studio) svg,:where(#site,#studio) video,:where(#site,#studio) canvas{display:revert;vertical-align:revert}
 :where(#site,#studio) img,:where(#site,#studio) video{max-width:revert;height:revert}
 :where(#site,#studio) *,:where(#site,#studio) ::before,:where(#site,#studio) ::after{border-width:revert;border-style:revert;border-color:revert}
@@ -36,10 +39,11 @@ html:root{scroll-padding-top:calc(var(--np-nav) + 12px)}
 #studio .panel .act{position:sticky;bottom:0;z-index:4;background:#fff;padding:10px 0 4px;box-shadow:0 -16px 16px -16px #0004}
 @media(max-width:860px){#studio .panel .act{position:static;box-shadow:none;padding:0}}
 
-/* New photo, on the picture (top left; the zoom buttons are top right) */
-#studio .newpic{position:absolute;left:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:38px;margin:0;padding:0 14px 0 12px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:600 14px/1 Figtree,"Segoe UI",system-ui,sans-serif;box-shadow:0 2px 10px #0003;cursor:pointer}
+/* New photo and Download, on the picture (top left; the zoom buttons are top right) */
+#studio .pictools{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:8px}
+#studio .newpic{display:inline-flex;text-decoration:none;align-items:center;gap:6px;height:38px;margin:0;padding:0 14px 0 12px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:600 14px/1 Figtree,"Segoe UI",system-ui,sans-serif;box-shadow:0 2px 10px #0003;cursor:pointer}
 #studio .newpic:hover{background:var(--soft)}
-@media(max-width:560px){#studio .newpic{left:6px;top:6px;height:34px;padding:0 10px}#studio .newpic span{display:none}}
+@media(max-width:560px){#studio .pictools{left:6px;top:6px;gap:6px}#studio .newpic{height:34px;padding:0 10px}#studio .newpic span{display:none}}
 
 /* phones: what sticks under the editor's bar starts below the site's navbar too */
 @media(max-width:860px){html.app .isface .view:has(#canvas:not([hidden])){top:calc(var(--np-nav) + var(--np-bar,58px))}html:root #landFace{top:calc(var(--np-nav) + 8px)}}
