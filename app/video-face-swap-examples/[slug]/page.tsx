@@ -60,7 +60,10 @@ export default async function VideoExamplePage({ params }: Props) {
   if (!v) notFound();
 
   const url = `${BASE}${videoExamplePath(v)}`;
-  const others = VIDEO_EXAMPLES.filter((o) => o.slug !== v.slug).slice(0, 6);
+  // The next six clips after this one (wrapping round), so each watch page links a different set
+  // rather than every page repeating the same six titles.
+  const at = VIDEO_EXAMPLES.findIndex((o) => o.slug === v.slug);
+  const others = Array.from({ length: Math.min(6, VIDEO_EXAMPLES.length - 1) }, (_, i) => VIDEO_EXAMPLES[(at + 1 + i) % VIDEO_EXAMPLES.length]);
 
   const videoJsonLd = {
     "@context": "https://schema.org",
@@ -140,10 +143,7 @@ export default async function VideoExamplePage({ params }: Props) {
           <div className="mb-12 rounded-2xl border border-border/60 bg-muted/30 p-6">
             <h2 className="mb-2 text-xl font-bold text-foreground">Make one like this</h2>
             <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Upload a video and a clear photo of the new face, pick the person to change, and {FACESTUDIO_V_NAME}{" "}
-              does the rest in your browser. New accounts get {SIGNUP_GRANT_CREDITS} free credits, enough to try a
-              short clip; after that each video is paid in credits at a price shown before it starts, with no
-              subscription.
+              {SIGNUP_GRANT_CREDITS} free credits at sign-up, enough for a short clip like this one.
             </p>
             <Button asChild className="rounded-full bg-foreground text-background">
               <Link href={FACESTUDIO_V_PAGE}>

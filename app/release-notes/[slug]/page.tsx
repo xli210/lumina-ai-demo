@@ -85,9 +85,9 @@ export default async function AppReleaseNotesPage({
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                {app.app}
+                {app.app} Release Notes
               </h1>
-              <p className="text-muted-foreground">Release Notes & Changelog</p>
+              <p className="text-muted-foreground">Changelog: every version, newest first</p>
             </div>
           </div>
 
