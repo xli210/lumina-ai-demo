@@ -63,7 +63,7 @@ const MAC_SPECS = (): ReadonlyArray<[string, string]> => ([
   ["Speed", "Face swap on a 2816 x 1536 photo: about 10 s on an M5 with 24 GB, 20-23 s on an M4 with 16 GB"],
   ["Build", "Native arm64 on Metal, no Rosetta; signed and notarized by Apple"],
   ["Internet", "To install and download the models once; the licence is checked every 7 days and works up to 14 days offline"],
-  ["Licence", `${facestudioProPriceText()}, no subscription; covers Windows (NVIDIA) and Mac`],
+  ["Licence", `${facestudioProPriceText({ plain: true })}, no subscription; covers Windows (NVIDIA) and Mac`],
 ]);
 
 const ROWS = (): ReadonlyArray<{ label: string; pro: string; ff: string; dlc: string }> => ([
@@ -100,7 +100,7 @@ const STEPS = [
 const FAQ = () => ([
   {
     q: "Is there a face swap app for Mac that works offline?",
-    a: `Yes. Nano FaceStudio Pro is a native Apple Silicon app that swaps faces in photos on the Mac itself, with nothing uploaded. It needs an M1 or newer and macOS 14 or later, and costs ${facestudioProPriceText()}. It goes online to install, to download its models once and to check the licence every 7 days; it works up to 14 days without internet.`,
+    a: `Yes. Nano FaceStudio Pro is a native Apple Silicon app that swaps faces in photos on the Mac itself, with nothing uploaded. It needs an M1 or newer and macOS 14 or later, and costs ${facestudioProPriceText({ plain: true })}. It goes online to install, to download its models once and to check the licence every 7 days; it works up to 14 days without internet.`,
   },
   {
     q: "Does it work on an M1 or M2 MacBook Air?",
@@ -120,7 +120,7 @@ const FAQ = () => ([
   },
   {
     q: "Is it a subscription?",
-    a: `No. It is ${facestudioProPriceText()}, with no monthly fee and no per-photo charge, and the licence covers both the Mac and the Windows version.`,
+    a: `No. It is ${facestudioProPriceText({ plain: true })}, with no monthly fee and no per-photo charge, and the licence covers both the Mac and the Windows version.`,
   },
   {
     q: "Are my photos uploaded?",

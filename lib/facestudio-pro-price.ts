@@ -45,9 +45,11 @@ export function facestudioProPrice(): FacestudioProPrice {
  * during the sale and "$69.90 once" otherwise. `short` gives "$49.90 once until Dec 24 ($69.90 after)" for meta
  * descriptions. Pages that use it must render at request time (export const revalidate), not at build.
  */
-export function facestudioProPriceText(opts: { suffix?: string; short?: boolean } = {}): string {
+export function facestudioProPriceText(opts: { suffix?: string; short?: boolean; plain?: boolean } = {}): string {
   const pr = facestudioProPrice();
   const suffix = opts.suffix ?? "once";
+  // plain: just what checkout charges now, for a page that already states the sale terms elsewhere.
+  if (opts.plain) return `$${pr.price} ${suffix}`;
   if (!pr.sale) return `$${pr.regular} ${suffix}`;
   if (opts.short) return `$${pr.price} ${suffix} until ${pr.endsLabel.split(",")[0]} ($${pr.regular} after)`;
   return `$${pr.price} ${suffix} (sale price until ${pr.endsLabel}; $${pr.regular} after)`;
