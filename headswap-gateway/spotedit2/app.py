@@ -13,9 +13,14 @@ server adds the key and passes /api/* through:
     GET /api/health   {"ok": true}
 
 - One kept-alive connection pool to RunPod: a slider step costs ~150 ms instead of ~800 ms with a new TLS handshake each time.
-- Sticky worker: a photo opened for sliders lives in one worker's memory. RunPod puts the worker's id in X-Runpod-Worker-Id;
-  this server keeps it in a cookie and sends it back (soft pin: if that worker is gone RunPod picks another one, and the
-  page opens the photo again there).
+- Sticky worker: a photo, its open face and its jobs and results live in one worker's memory, and the endpoint can run
+  more than one worker. RunPod names the worker in X-Runpod-Worker-Id; this server remembers which worker has each photo,
+  job and result file and sends every request about one of them to that worker (a soft pin: if the worker is gone RunPod
+  picks another one, which answers 410, and the page uploads the photo again). A cookie is the fallback; it is not sent
+  across sites, and the page (nanopocket.ai) and this service (onrender.com) are different sites.
+- POST /api/photo/from-result {file}: a result of this account's becomes a new photo on the same worker, from the worker's
+  own copy, which is never watermarked. The page uses it to edit a version again: the picture it shows to an account that
+  has never bought credits is watermarked, and uploading that would bake the mark into the photo.
 - Cold start: while no worker runs, RunPod answers "no workers available" (or holds the request up to 2 min). Requests are
   retried here for up to SF_START_WAIT seconds (default 420), so the page only sees a slow first answer.
 
@@ -68,8 +73,10 @@ COOKIE = "sf_worker"
 ENTITLEMENT_SECRET = os.environ.get("HS_ENTITLEMENT_SECRET", "")
 WATERMARK_MODE = os.environ.get("SF_WATERMARK_MODE", "credits")
 TIERS = sorted((float(a), int(b)) for a, b in (x.split(":") for x in os.environ.get("SF_CREDIT_TIERS", "4:10,12:15,24:20,60:25").split(",")))
-# photo id -> {w, h, credits}; job id -> {credits, wm, uid, hold, photo, kind, worker, t, status}; result file -> watermark?
+# photo id -> {w, h, credits, worker}; job id -> {credits, wm, uid, hold, photo, kind, worker, t, status};
+# result file -> {wm, uid, worker}
 PHOTOS, JOBS, FILES = {}, {}, {}
+LAST_WORKER = {}                      # account -> the worker it last used: a new upload (a reference image, say) goes there too
 HOLDS = {}                            # reservation id -> job id, or "" while its edit is being started: one ticket, one job
 MARKED = OrderedDict()                # result file -> watermarked JPEG bytes (a few, so a page that shows one picture often doesn't redo it)
 MARKED_MAX_BYTES = 48 * 1024 * 1024   # the cache of marked pictures, at most
@@ -182,7 +189,9 @@ def health():
 @app.get("/api/gpu")
 def gpu(request: Request):
     """ready = a worker answers; starting = none yet (this request makes RunPod start one)"""
-    h = {"X-Runpod-Worker-Id": request.cookies[COOKIE]} if request.cookies.get(COOKIE) else {}
+    with LOCK:
+        w = LAST_WORKER.get(account(request)) or request.cookies.get(COOKIE)
+    h = {"X-Runpod-Worker-Id": w} if w else {}
     try:
         r = RP.get(BASE + "/ping", headers=h, timeout=4)
         return {"gpu": "ready" if r.status_code == 200 else "starting"}
@@ -201,7 +210,7 @@ def _job_status(job, j):
         if st == "done":
             for k in ("url", "download_url", "draft_url", "mask_url"):
                 if isinstance(j.get(k), str) and j[k].startswith("/api/file/"):
-                    FILES[j[k][len("/api/file/"):]] = meta["wm"]
+                    FILES[j[k][len("/api/file/"):]] = dict(wm=meta["wm"], uid=meta["uid"], worker=meta.get("worker"))
             first = meta.get("status") != "done"
             meta["status"] = "done"
         elif st == "error" and meta.get("status") != "done":
@@ -251,6 +260,22 @@ def _ticket(request: Request, uid: str):
     return t
 
 
+def _pinned(path, form):
+    """the worker that has what this request is about (its photo, job or result file), or None"""
+    with LOCK:
+        if path in ("face/open", "face/live", "edit"):
+            rec = PHOTOS.get(form.get("photo_id"))
+        elif path == "refine":
+            rec = JOBS.get(form.get("job"))
+        elif path.startswith("job/"):
+            rec = JOBS.get(path[4:])
+        elif path.startswith("file/"):
+            rec = FILES.get(path[5:])
+        else:
+            rec = None
+        return (rec or {}).get("worker")
+
+
 def _price(path, form):
     """this edit's price and the photo it is for (a refine is the same edit again inside the user's area: priced as the edit it redoes)"""
     with LOCK:
@@ -260,6 +285,34 @@ def _price(path, form):
             photo = (JOBS.get(form.get("job")) or {}).get("photo")
         ph = PHOTOS.get(photo)
     return (ph["credits"] if ph else TIERS[-1][1]), photo     # unknown size (the gateway restarted): the top price, never free
+
+
+@app.post("/api/photo/from-result")
+async def photo_from_result(request: Request):
+    """a result of this account's as a new photo, on the worker that made it, from its clean copy (see the top)"""
+    uid = account(request)
+    form = await request.form()
+    name = str(form.get("file") or "")
+    with LOCK:
+        f = dict(FILES.get(name) or {})
+    if not f or f.get("uid") != uid or not name.endswith(".jpg"):
+        return JSONResponse({"detail": "That result is not available here any more."}, status_code=404)
+    h = {"X-Runpod-Worker-Id": f["worker"]} if f.get("worker") else {}
+    try:
+        got = await anyio.to_thread.run_sync(lambda: RP.get(f"{BASE}/api/file/{name}", headers=h, timeout=60))
+        if got.status_code != 200 or runpod_waiting(got):
+            return JSONResponse({"detail": "That result is no longer on the GPU server."}, status_code=410)
+        up = await anyio.to_thread.run_sync(lambda: RP.post(f"{BASE}/api/photo", files={"file": (name, got.content, "image/jpeg")}, headers=h))
+    except httpx.HTTPError:
+        return JSONResponse({"detail": "The GPU server did not answer. Please try again."}, status_code=503)
+    if up.status_code != 200:
+        return Response(up.content, status_code=up.status_code, headers={k: v for k, v in up.headers.items() if k.lower() in PASS_HEADERS})
+    worker = up.headers.get("x-runpod-worker-id") or f.get("worker")
+    if worker:
+        with LOCK:
+            LAST_WORKER[uid] = worker
+    content, _, _ = bill("photo", {}, up, uid, None, worker)
+    return Response(content, media_type="application/json")
 
 
 @app.api_route("/api/{path:path}", methods=["GET", "POST"])
@@ -272,7 +325,8 @@ async def proxy(path: str, request: Request):
         if owner and owner != uid:
             return JSONResponse({"detail": "That edit belongs to another account."}, status_code=403)
     paid_edit = request.method == "POST" and path in ("edit", "refine")
-    form = await request.form() if paid_edit else {}
+    # the form fields name the photo or job (small; an upload's file is not read here)
+    form = await request.form() if request.method == "POST" and path in ("edit", "refine", "face/open", "face/live") else {}
     ticket = None
     if paid_edit:
         ticket = _ticket(request, uid)
@@ -286,7 +340,9 @@ async def proxy(path: str, request: Request):
                 return JSONResponse({"detail": "That reservation was already used. Please try again.", "reason": "ticket_used"}, status_code=402)
             HOLDS[ticket["hold"]] = ""        # taken while this edit starts; given back below if no job comes of it
     h = {k: v for k, v in request.headers.items() if k.lower() == "content-type"}
-    w = request.cookies.get(COOKIE)
+    with LOCK:
+        last = LAST_WORKER.get(uid)
+    w = _pinned(path, form) or last or request.cookies.get(COOKIE)
     if w:
         h["X-Runpod-Worker-Id"] = w
     url = f"{BASE}/api/{path}" + (f"?{request.url.query}" if request.url.query else "")
@@ -321,6 +377,9 @@ async def proxy(path: str, request: Request):
     if extra:
         out.headers["X-Watermarked"] = extra
     rw = r.headers.get("x-runpod-worker-id")
+    if rw and uid:
+        with LOCK:
+            LAST_WORKER[uid] = rw
     if rw and rw != w:
         # host-only cookie on the API's host, path / : sent with the page's fetches and <img> loads (same site as nanopocket.ai)
         out.set_cookie(COOKIE, rw, max_age=1800, path="/", httponly=True, samesite="lax",
@@ -335,7 +394,7 @@ def bill(path, form, r, uid, ticket, worker):
         w, h = int(j.get("w") or 0), int(j.get("h") or 0)
         if j.get("id") and w and h:
             with LOCK:
-                PHOTOS[j["id"]] = dict(w=w, h=h, credits=credits_for(w, h))
+                PHOTOS[j["id"]] = dict(w=w, h=h, credits=credits_for(w, h), worker=worker)
             j.update(credits=credits_for(w, h), mp=round(w * h / 1e6, 1))
         return json.dumps(j).encode(), None, None
     if path in ("edit", "refine"):
@@ -364,7 +423,7 @@ def bill(path, form, r, uid, ticket, worker):
     if path.startswith("file/"):
         name = path[5:]
         with LOCK:
-            wm = FILES.get(name, True)              # a result this gateway didn't hand out (e.g. after a restart): marked
+            wm = (FILES.get(name) or {}).get("wm", True)     # a result this gateway didn't hand out (e.g. after a restart): marked
         if name.endswith(".jpg") and wm:
             return marked(name, r.content), "1", None
         return r.content, None, None
@@ -380,6 +439,8 @@ def _forget():
             for job in [k for k, v in JOBS.items() if v["t"] < cut]:
                 HOLDS.pop(JOBS[job]["hold"], None)
                 del JOBS[job]
+            if len(LAST_WORKER) > 5000:
+                LAST_WORKER.clear()
             if len(PHOTOS) > 5000:
                 for k in list(PHOTOS)[: len(PHOTOS) - 5000]:
                     del PHOTOS[k]

@@ -63,6 +63,9 @@ window.SF_SETTLE=async(h,abandon)=>{
     await new Promise(r=>setTimeout(r,2000));
   }
 };
+// phones: the editor's bar sticks under the site's navbar, and what sticks under it (the picture in Face) needs its height
+const bar=document.querySelector("#studio .bar"),barH=()=>{if(bar&&bar.offsetHeight)document.documentElement.style.setProperty("--np-bar",bar.offsetHeight+"px")};
+if(bar){if(window.ResizeObserver)new ResizeObserver(barH).observe(bar);addEventListener("resize",barH);addEventListener("hashchange",()=>setTimeout(barH,50));addEventListener("load",()=>setTimeout(barH,50));document.addEventListener("click",()=>setTimeout(barH,50))}
 // a page closed while an edit runs: ask once more as it goes, so an edit that ends right then is not left to the later sweep
 addEventListener("pagehide",()=>{for(const id of open){try{navigator.sendBeacon("/api/spotedit/settle",new Blob([JSON.stringify({hold_id:id})],{type:"application/json"}))}catch(e){}}});
 })();
