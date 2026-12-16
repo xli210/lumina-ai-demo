@@ -7,7 +7,9 @@ import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-dai
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME } from "@/lib/headswap-pro";
 import { CUT_COPY } from "@/app/headswap-pro/cut-copy";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
-import { IMAGEEDIT_NAME, IMAGEEDIT_PRICE_RANGE } from "@/lib/imageedit";
+import { IMAGEEDIT_PRICE_RANGE } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
+import { SPOTEDIT2_CARD } from "@/lib/spotedit2-card-copy";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 
 /**
@@ -45,8 +47,11 @@ export async function OnlineToolCards({ locale }: { locale: AppLocale }) {
     { key: "faceStudio", name: FACE_STUDIO_NAME, href: translatedOrEnglish("/face-studio", locale), Icon: ImageIcon },
     { key: "headSwap", name: HEADSWAP_PRO_LATEST_NAME, href: translatedOrEnglish("/headswap-pro", locale), Icon: UserRoundCog },
     { key: "video", name: FACESTUDIO_V_NAME, href: translatedOrEnglish(FACESTUDIO_V_PAGE, locale), Icon: Clapperboard },
-    { key: "imageEdit", name: IMAGEEDIT_NAME, href: translatedOrEnglish("/image-edit", locale), Icon: Wand2 },
+    // SpotEdit 2.0 (2026-12-16) took the photo edit card from 1.0; its page is English only, so every language links there.
+    { key: "imageEdit", name: SPOTEDIT2_NAME, href: SPOTEDIT2_PATH, Icon: Wand2 },
   ];
+  const se2 = SPOTEDIT2_CARD[locale];
+  const se2Price = se2.price.replace("{from}", String(SPOTEDIT2_CREDITS_FROM)).replace("{max}", String(SPOTEDIT2_CREDITS_MAX));
 
   return (
     <div>
@@ -58,29 +63,30 @@ export async function OnlineToolCards({ locale }: { locale: AppLocale }) {
             <div className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border ${accents[key]}`}>
               <Icon className="h-5 w-5" />
             </div>
-            {key === "headSwap" && (
-              <p className="mb-2 inline-flex w-fit items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-500">
-                {hs2.eyebrow.split(" · ")[0]}
+            {(key === "headSwap" || key === "imageEdit") && (
+              <p className="mb-2 inline-flex w-fit self-start items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-500">
+                {key === "headSwap" ? hs2.eyebrow.split(" · ")[0] : se2.badge}
               </p>
             )}
             <h3 className="mb-2 text-lg font-bold text-foreground">{name}</h3>
-            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{key === "headSwap" ? hs2.heroLine : t(`${key}.blurb`)}</p>
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{key === "headSwap" ? hs2.heroLine : key === "imageEdit" ? se2.blurb : t(`${key}.blurb`)}</p>
             <ul className="mb-4 space-y-2 text-sm text-muted-foreground">
               {([1, 2, 3] as const).map((n) => (
                 <li key={n} className="flex gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{t(`${key}.bullet${n}`)}</span>
+                  <span>{key === "imageEdit" ? se2.bullets[n - 1] : t(`${key}.bullet${n}`)}</span>
                 </li>
               ))}
             </ul>
-            <p className="mb-5 text-sm font-medium text-foreground">{t(`${key}.price`, PRICE_PARAMS)}</p>
+            <p className="mb-5 text-sm font-medium text-foreground">{key === "imageEdit" ? se2Price : t(`${key}.price`, PRICE_PARAMS)}</p>
+            {key === "imageEdit" && se2.englishOnly && <p className="-mt-3 mb-5 text-xs text-muted-foreground">{se2.englishOnly}</p>}
             <Link href={href} className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline-offset-4 hover:underline">
               {t("openCta")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         ))}
       </div>
-      <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">{t("watermarkNote", PRICE_PARAMS)} {t("englishNote")}</p>
+      <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">{se2.watermarkNote} {t("englishNote")}</p>
     </div>
   );
 }

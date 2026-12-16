@@ -30,7 +30,7 @@ import {
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
-import { IMAGEEDIT_CREDITS_PER_EDIT } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDITS_FROM } from "@/lib/spotedit2";
 import { FreeOfferStrip } from "@/app/components/free-offer-strip";
 
 const BASE_URL = "https://nanopocket.ai";
@@ -46,7 +46,8 @@ const FREE = {
   swaps: Math.floor(SIGNUP_GRANT_CREDITS / FACE_SWAP_CREDITS),
   faceCredits: FACE_SWAP_CREDITS,
   headswaps: Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE),
-  edits: Math.floor(SIGNUP_GRANT_CREDITS / IMAGEEDIT_CREDITS_PER_EDIT),
+  /** AI photo edits: SpotEdit 2.0 (2026-12-16), at its price for a photo up to 4 MP. */
+  edits: Math.floor(SIGNUP_GRANT_CREDITS / SPOTEDIT2_CREDITS_FROM),
 };
 
 interface PageProps {

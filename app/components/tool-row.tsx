@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { TOOL_ICON, TOOL_LAUNCH, TOOL_ORDER, TOOL_ROW } from "@/lib/home-tools";
+import { SPOTEDIT2_CARD } from "@/lib/spotedit2-card-copy";
 
 /**
  * Home page, in the first screen (desktop: under the free offer, above the hero; phone: right after the hero): the five online tools in one row (two columns on a phone), video first, each
@@ -23,8 +24,16 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
                   href={TOOL_LAUNCH[id]}
                   className="flex h-full flex-col rounded-2xl border border-border/60 bg-muted/30 p-4 transition-colors hover:border-foreground/40 hover:bg-muted/50"
                 >
-                  <span className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 bg-background/40 text-foreground/80">
-                    <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="mb-2.5 flex items-start justify-between gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 bg-background/40 text-foreground/80">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    {/* SpotEdit 2.0 went live 2026-12-16: its card says so in every language. */}
+                    {id === "retouch" && (
+                      <span className="whitespace-nowrap rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-500">
+                        {SPOTEDIT2_CARD[locale].badge}
+                      </span>
+                    )}
                   </span>
                   <span className="text-base font-semibold leading-snug text-foreground">{c.title}</span>
                   {/* Phone: only the wide last card (photo edit) keeps its line; it needs it most. */}

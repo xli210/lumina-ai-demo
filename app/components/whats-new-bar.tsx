@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, Video, ArrowRight, X, Palette, Wand2, ScanFace, Gift, UserRoundCog, AudioLines } from "lucide-react";
-import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
+import { Sparkles, Video, ArrowRight, X, Palette, Wand2 } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
-import { BLACK_FRIDAY_ENDS_LABEL, NEO_SALE_ENDS_AT, NEO_SALE_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
-import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
+import { BLACK_FRIDAY_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
 
 interface WhatsNewItem {
   id: string;
@@ -31,87 +29,6 @@ const ITEMS: WhatsNewItem[] = [
     text: "SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. From 10 credits an edit",
     href: "/image-edit",
   },
-  {
-    id: "video-faceswap-mouth-fix",
-    label: "NEW",
-    labelClassName: "bg-violet-100 text-violet-700 ring-violet-200",
-    icon: AudioLines,
-    iconClassName: "text-violet-600",
-    text: `${FACESTUDIO_V_NAME} — new: Mouth fix. Where a swapped mouth no longer matches the words, it is drawn again from the original sound. A free check comes first; you pay only for the frames it changes`,
-    href: "/facestudio-v#mouthfix",
-  },
-  {
-    id: "headswap-pro-2",
-    label: "NEW MODEL",
-    labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
-    icon: UserRoundCog,
-    iconClassName: "text-sky-600",
-    text: `${HEADSWAP_PRO_LATEST_NAME} is live: a truer likeness, no seams in group photos and the light of your scene, plus group swaps with a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people. Same ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits an image`,
-    href: "/headswap-pro",
-  },
-  {
-    id: "facestudio-daily-free",
-    label: "FREE DAILY",
-    labelClassName: "bg-emerald-100 text-emerald-700 ring-emerald-200",
-    icon: Gift,
-    iconClassName: "text-emerald-600",
-    text: "New: 1 free photo face swap every day for every signed-in account, and free photos have no watermark (up to 1536 px, a small nanopocket.ai mark in the corner)",
-    href: "/face-studio",
-  },
-  {
-    id: "video-faceswap-neo",
-    label: "NEW MODEL",
-    labelClassName: "bg-rose-100 text-rose-700 ring-rose-200",
-    icon: Sparkles,
-    iconClassName: "text-rose-600",
-    text: `Neo is live: our first in-house multi-step diffusion video model now makes every Best quality video, and the face looks like your photo.`,
-    href: "/neo",
-  },
-  {
-    id: "video-faceswap-sharper-face",
-    label: "NEW",
-    labelClassName: "bg-emerald-100 text-emerald-700 ring-emerald-200",
-    icon: ScanFace,
-    iconClassName: "text-emerald-600",
-    text: `${FACESTUDIO_V_NAME} — new: Sharper face for head swaps. Small or distant faces come out with real hair, skin and eye detail. +20% credits`,
-    href: "/facestudio-v",
-  },
-  {
-    id: "nano-facestudio-v-trial",
-    label: "NEW MODEL",
-    labelClassName: "bg-rose-100 text-rose-700 ring-rose-200",
-    icon: Video,
-    iconClassName: "text-rose-600",
-    text: `${FACESTUDIO_V_NAME} — new: Headswap Fast, the whole head about 40% faster and for about 35% fewer credits than Headswap Best`,
-    href: "/facestudio-v",
-  },
-  {
-    id: "nano-imageedit-2-online-launch",
-    label: "NEW",
-    labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
-    icon: Wand2,
-    iconClassName: "text-sky-600",
-    text: "SpotEdit 1.0 — retouch at full resolution · every other pixel stays identical",
-    href: "/spotedit-1",
-  },
-  {
-    id: "nano-facestudio-online-live",
-    label: "LIVE",
-    labelClassName: "bg-purple-100 text-purple-700 ring-purple-200",
-    icon: ScanFace,
-    iconClassName: "text-purple-600",
-    text: "Nano FaceStudio Online — swap up to 6 faces in one photo, in your browser",
-    href: "/face-studio",
-  },
-  {
-    id: "nano-imageenh-pro-3",
-    label: "NEW",
-    labelClassName: "bg-amber-100 text-amber-700 ring-amber-200",
-    icon: Sparkles,
-    iconClassName: "text-amber-600",
-    text: "Nano ImageEnh Pro 3.0 — now on Mac (M2–M5)",
-    href: "/apps/nano-imageenh-pro",
-  },
 ];
 
 // Bumped each time the announcements change, so people who dismissed the
@@ -132,7 +49,9 @@ const ITEMS: WhatsNewItem[] = [
 // v20: Nano HeadSwap Pro 2.0 (2026-12-04).
 // v21: Mouth fix for Video FaceSwap (2026-12-07).
 // v22: SpotEdit 2.0 (2026-12-15).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v22";
+// v23: only SpotEdit 2.0 and the sale (or Nano FaceStudio Pro 1.2 after it) are left, so the new tool is not lost among
+// older news (owner 2026-12-16); a bar dismissed before shows again.
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v23";
 
 
 /**
@@ -254,12 +173,8 @@ export function WhatsNewBar() {
   if (!visible) return null;
 
   const pro = facestudioProItem();
-  // Nano HeadSwap Pro 2.0 leads (launched 2026-12-04), then the sale when one is on. Neo's launch offer is named only
-  // until it ends (the bar renders after mount, so this is the viewer's clock).
-  const neoOffer = Date.now() < NEO_SALE_ENDS_AT;
-  const items = (pro.first ? [ITEMS[0], pro.item, ...ITEMS.slice(1)] : [...ITEMS.slice(0, 2), pro.item, ...ITEMS.slice(2)]).map((i) =>
-    i.id === "video-faceswap-neo" && neoOffer ? { ...i, text: `${i.text} Launch offer: 30% fewer credits until ${NEO_SALE_ENDS_LABEL}` } : i,
-  );
+  // SpotEdit 2.0 leads (launched 2026-12-16), then the sale while it is on, otherwise Nano FaceStudio Pro 1.2.
+  const items = [...ITEMS, pro.item];
   const scrolling = overflowing && !reduceMotion;
   // A second copy lets the loop run without a jump.
   const shown = scrolling ? [...items, ...items] : items;
