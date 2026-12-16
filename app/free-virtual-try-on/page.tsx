@@ -32,8 +32,8 @@ const FREE_TRYONS = Math.floor(SIGNUP_GRANT_CREDITS / EDIT_CREDITS_4MP);
 
 const TITLE = "Free Virtual Try-On: Clothes From a Product Photo, Nothing Else Changed";
 const H1 = "Free virtual try-on: put clothes from any product photo on your own photo";
-const DESCRIPTION = `Upload your photo and a product photo: NanoPocket's online try-on dresses you in about 10 seconds at your photo's full size (up to 60 MP), keeps your face, pose and background from the original, and lets you keep editing. ${SIGNUP_GRANT_CREDITS} free credits at sign-up, about ${FREE_TRYONS} try-ons.`;
-const ANSWER = `Upload a photo of yourself and a photo of the clothes, from any shop page, to the Clothes editor of NanoPocket SpotEdit 2.0, and say what it replaces. About 10 seconds later you are wearing it, at your photo's original size (up to 60 megapixels, never scaled down), and everything you did not ask to change comes from your original photo: your face, your pose, your hands and the background. A new account gets ${SIGNUP_GRANT_CREDITS} free credits with no card, enough for about ${FREE_TRYONS} try-ons on photos up to 4 MP, and a try-on that fails costs nothing. Unlike a try-on-only tool, you can keep going on the same photo: add a bag or a scarf, print a logo, change one person's coat in a group photo, try a new hair colour, or move 14 expression sliders that preview live in about 0.15 seconds, free. Results carry a NanoPocket watermark until your first credit purchase. On a Windows PC with an NVIDIA GPU, the free Nano ImageTryon app does try-ons on your own computer with no usage limit and no upload.`;
+const DESCRIPTION = `Try clothes on free: ${SIGNUP_GRANT_CREDITS} free credits at sign-up, no card, about ${FREE_TRYONS} free try-ons. Upload your photo and a product photo; in about 10 seconds you wear it at your photo's full size (up to 60 MP), with your face, pose and background kept from the original.`;
+const ANSWER = `Yes, you can try clothes on for free. Upload a photo of yourself and a photo of the clothes, from any shop page, to the Clothes editor of NanoPocket SpotEdit 2.0, and say what it replaces. About 10 seconds later you are wearing it, at your photo's original size (up to 60 megapixels, never scaled down), and everything you did not ask to change comes from your original photo: your face, your pose, your hands and the background. A new account gets ${SIGNUP_GRANT_CREDITS} free credits with no card, enough for about ${FREE_TRYONS} try-ons on photos up to 4 MP, and a try-on that fails costs nothing. Unlike a try-on-only tool, you can keep going on the same photo: add a bag or a scarf, print a logo, change one person's coat in a group photo, try a new hair colour, or move 14 expression sliders that preview live in about 0.15 seconds, free. Results carry a NanoPocket watermark until your first credit purchase. On a Windows PC with an NVIDIA GPU, the free Nano ImageTryon app does try-ons on your own computer with no usage limit and no upload.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -72,6 +72,15 @@ const BEYOND: ReadonlyArray<{ before: string; after: string; ref?: string; title
   { before: "lead", after: "lead_a_scarf", title: "Accessories", prompt: "Tie a silk scarf with a colorful pattern around her neck. Keep her face, pose and everything else exactly as it is." },
   { before: "coffee", after: "coffee_logo", ref: "ref_logo", title: "Your logo on the clothes", prompt: "Print the logo from image 2, exactly as it looks, on the chest of the white jacket." },
   { before: "lead", after: "lead_h_pink", title: "Then the hair", prompt: "Change her hair color to pastel pink. Keep her face, pose and everything else exactly as it is." },
+];
+
+/** What costs nothing, shown as the first thing after the answer (owner 12/16: the free offer must be up front). */
+const FREE_ITEMS: ReadonlyArray<{ big: string; small: string }> = [
+  { big: `${SIGNUP_GRANT_CREDITS} free credits`, small: "At sign-up, no card needed" },
+  { big: `About ${FREE_TRYONS} free try-ons`, small: "On photos up to 4 MP" },
+  { big: "Failed try-ons are free", small: "Only a finished result is charged" },
+  { big: "Free live previews", small: "14 expression sliders, about 0.15 s each" },
+  { big: "Free Windows app", small: "Nano ImageTryon, no usage limit" },
 ];
 
 const STEPS = [
@@ -177,10 +186,25 @@ export default function Page() {
             By NanoPocket, the maker of SpotEdit and Nano ImageTryon · every picture below is an unretouched result · speeds measured on our GPUs, December 2026 ·{" "}
             <time dateTime={MODIFIED}>{READ_ON}</time>
           </p>
+          <ul className="mb-6 flex flex-wrap gap-3" aria-label="What is free">
+            {FREE_ITEMS.map((f) => (
+              <li
+                key={f.big}
+                className="rounded-xl border px-4 py-2.5"
+                style={{
+                  background: "hsl(var(--primary) / 0.16)",
+                  borderColor: "hsl(var(--primary) / 0.6)",
+                }}
+              >
+                <span className="block text-sm font-semibold text-foreground">{f.big}</span>
+                <span className="block text-xs text-muted-foreground">{f.small}</span>
+              </li>
+            ))}
+          </ul>
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={TRYON} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-              Try clothes on now
+              Try clothes on free
             </a>
             <Link href="/apps/nano-imagetryon" className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
               Free Windows app: Nano ImageTryon
