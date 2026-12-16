@@ -8,7 +8,7 @@ import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME } from "@/lib/
 import { CUT_COPY } from "@/app/headswap-pro/cut-copy";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { IMAGEEDIT_PRICE_RANGE } from "@/lib/imageedit";
-import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME, SPOTEDIT2_PATH, spotedit2CreditsRangeNow, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { SPOTEDIT2_CARD } from "@/lib/spotedit2-card-copy";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 
@@ -51,7 +51,14 @@ export async function OnlineToolCards({ locale }: { locale: AppLocale }) {
     { key: "imageEdit", name: SPOTEDIT2_NAME, href: SPOTEDIT2_PATH, Icon: Wand2 },
   ];
   const se2 = SPOTEDIT2_CARD[locale];
-  const se2Price = se2.price.replace("{from}", String(SPOTEDIT2_CREDITS_FROM)).replace("{max}", String(SPOTEDIT2_CREDITS_MAX));
+  const se2Now = spotedit2CreditsRangeNow();
+  const se2Price = spotedit2LaunchOn()
+    ? se2.launchPrice
+        .replace("{from}", String(se2Now.from))
+        .replace("{max}", String(se2Now.max))
+        .replace("{rfrom}", String(SPOTEDIT2_CREDITS_FROM))
+        .replace("{rmax}", String(SPOTEDIT2_CREDITS_MAX))
+    : se2.price.replace("{from}", String(SPOTEDIT2_CREDITS_FROM)).replace("{max}", String(SPOTEDIT2_CREDITS_MAX));
 
   return (
     <div>

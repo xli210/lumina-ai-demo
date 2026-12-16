@@ -181,3 +181,8 @@ const GROUP_SAMPLES = { photo: ["room", "coffee", "group", "car"], clothes: ["le
 // Credits per finished edit by the photo's size (megapixels = width x height / 1e6); the gateway's SF_CREDIT_TIERS must match.
 const CREDIT_TIERS = [[4, 10], [12, 15], [24, 20], [60, 25]];
 const creditsFor = (w, h) => { const mp = w * h / 1e6; return (CREDIT_TIERS.find(([top]) => mp <= top) || CREDIT_TIERS[CREDIT_TIERS.length - 1])[1]; };
+// nanopocket.ai launch price (lib/spotedit2.ts): until Dec 24, 11:59 pm PT a finished edit is charged 30% less. The page still
+// reserves creditsFor() (the gateway's own price); the site charges chargeFor() when it settles and gives the rest back.
+const LAUNCH_OFF = 30, LAUNCH_ENDS_AT = Date.parse("2026-12-25T07:59:59Z");
+const launchOn = () => Date.now() <= LAUNCH_ENDS_AT;
+const chargeFor = (w, h) => { const c = creditsFor(w, h); return launchOn() ? Math.round(c * (100 - LAUNCH_OFF) / 100) : c; };

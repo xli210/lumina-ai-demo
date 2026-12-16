@@ -51,6 +51,36 @@ export function isSpotEdit2Price(v: unknown): v is number {
   return typeof v === "number" && SPOTEDIT2_CREDIT_TIERS.some(([, c]) => c === v);
 }
 
+/**
+ * Launch price (owner 2026-12-16): every finished edit is charged 30% less until the end of Black Friday, Dec 24, 11:59 pm
+ * PT, the same deadline as the sale, so there is one date to remember. The page still reserves the regular price, because
+ * the gateway refuses a ticket worth less than its own price for the photo; the settlement then charges the launch price
+ * and gives the rest back (lib/spotedit2-server.ts). A hold made while the offer is on keeps it, even if it settles later.
+ * public/spotedit2/data.js shows the same numbers on the page.
+ */
+export const SPOTEDIT2_LAUNCH_PERCENT_OFF = 30;
+export const SPOTEDIT2_LAUNCH_ENDS_AT = Date.parse("2026-12-25T07:59:59Z");
+export const SPOTEDIT2_LAUNCH_ENDS_LABEL = "Dec 24, 11:59 pm PT";
+
+export function spotedit2LaunchOn(now: number = Date.now()): boolean {
+  return now <= SPOTEDIT2_LAUNCH_ENDS_AT;
+}
+
+/** A regular price at the launch discount: 10 → 7, 15 → 11, 20 → 14, 25 → 18. */
+export function spotedit2LaunchCredits(credits: number, percentOff: number = SPOTEDIT2_LAUNCH_PERCENT_OFF): number {
+  return Math.round((credits * (100 - percentOff)) / 100);
+}
+
+/** What a finished edit at this regular price is charged right now. */
+export function spotedit2ChargeNow(credits: number, now: number = Date.now()): number {
+  return spotedit2LaunchOn(now) ? spotedit2LaunchCredits(credits) : credits;
+}
+
+/** The cheapest and dearest charge right now, for the places that quote a range. */
+export function spotedit2CreditsRangeNow(now: number = Date.now()): { from: number; max: number } {
+  return { from: spotedit2ChargeNow(SPOTEDIT2_CREDITS_FROM, now), max: spotedit2ChargeNow(SPOTEDIT2_CREDITS_MAX, now) };
+}
+
 /** The prices as one line, for the places that quote them all. */
 export const SPOTEDIT2_PRICE_TEXT = "10 credits up to 4 MP, 15 up to 12 MP, 20 up to 24 MP, 25 up to 60 MP";
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Coins, Film, Laptop, Palette, Sparkles } from "lucide-react";
+import { ArrowRight, Coins, Film, Laptop, Palette, Sparkles, Wand2 } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
 import {
   BLACK_FRIDAY_APP_PRICE_CENTS,
@@ -10,6 +10,7 @@ import {
   blackFridayUpcoming,
   formatUsdCents,
 } from "@/lib/black-friday";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_LAUNCH_PERCENT_OFF, SPOTEDIT2_PATH, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { blackFridayCopy, type BlackFridayTakeoverCopy } from "@/lib/black-friday-copy";
 import { CREDIT_PACKS, formatPackListPrice, packChargeCents } from "@/lib/credit-packs";
 import { BlackFridayCountdown } from "./black-friday-countdown";
@@ -55,8 +56,22 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
     { href: `${hubHref}#facestudio-v-pro`, icon: Film, title: c.tiles.vPro.title, line: c.tiles.vPro.line, price: vpro.now, was: vpro.regular, tag: c.tiles.vPro.tag },
     { href: `${hubHref}#credits`, icon: Coins, title: c.tiles.credits.title, line: c.tiles.credits.line, price: bigPackSale, was: undefined, tag: `−${MAX_PACK_OFF}%` },
     { href: `${hubHref}#apps`, icon: Laptop, title: c.tiles.apps.title, line: c.tiles.apps.line, price: `from ${appsFrom}`, was: undefined, tag: "−30%" },
+
   ];
+  // SpotEdit 2.0's launch price (lib/spotedit2.ts) leads while it is on: the newest thing in the sale.
+  const se2 = on && spotedit2LaunchOn();
+  if (se2)
+    tiles.unshift({
+      href: SPOTEDIT2_PATH,
+      icon: Wand2,
+      title: "SpotEdit 2.0",
+      line: `New photo, clothes and face editor · ${SPOTEDIT2_LAUNCH_PERCENT_OFF}% off every edit`,
+      price: `${spotedit2LaunchCredits(SPOTEDIT2_CREDITS_FROM)} credits`,
+      was: `${SPOTEDIT2_CREDITS_FROM}`,
+      tag: `−${SPOTEDIT2_LAUNCH_PERCENT_OFF}%`,
+    });
   const ticker = [
+    ...(se2 ? [`New: SpotEdit 2.0 · ${SPOTEDIT2_LAUNCH_PERCENT_OFF}% off every edit`] : []),
     `FaceStudio Pro 1.2 · ${studio.now}`,
     `New: FaceStudio V Pro · ${vpro.now} launch price`,
     `Credits up to ${MAX_PACK_OFF}% off`,
@@ -185,7 +200,7 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
       </div>
 
       {/* Offer tiles */}
-      <div className="mx-auto grid max-w-7xl gap-4 px-6 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:pb-20">
+      <div className={`mx-auto grid max-w-7xl gap-4 px-6 pb-16 sm:grid-cols-2 lg:pb-20 ${se2 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         {tiles.map((t) => (
           <Link
             key={t.href}

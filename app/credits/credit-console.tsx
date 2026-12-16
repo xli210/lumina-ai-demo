@@ -1,5 +1,7 @@
 "use client";
 
+import { SPOTEDIT2_LAUNCH_ENDS_LABEL, spotedit2LaunchOn } from "@/lib/spotedit2";
+import { blackFridayCopy } from "@/lib/black-friday-copy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -275,6 +277,8 @@ function FirstTopUpCard() {
       `${fill(c.blackFriday, { member: FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, regular: FACESTUDIO_PRICE_PER_FACE.face_swap })} (Black Friday, until ${BLACK_FRIDAY_ENDS_LABEL})`,
     );
   }
+  // SpotEdit 2.0's launch price (lib/spotedit2.ts), for everyone while it is on.
+  if (spotedit2LaunchOn()) lines.push(`${blackFridayCopy(locale).spotEdit.bannerLine} (until ${SPOTEDIT2_LAUNCH_ENDS_LABEL})`);
   return (
     <div className="mb-5 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-4">
       <p className="text-sm font-semibold text-foreground">{c.title}</p>

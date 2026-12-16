@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Coins, Film, Laptop, Palette, ScanFace, Sparkles, Tag } from "lucide-react";
+import { ArrowRight, Check, Coins, Film, Laptop, Palette, ScanFace, Sparkles, Tag, Wand2 } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,13 @@ import {
 } from "@/lib/black-friday";
 import { CREDIT_PACKS, formatPackListPrice, packChargeCents, packPercentOff, totalCredits } from "@/lib/credit-packs";
 import type { BlackFridayCopy } from "@/lib/black-friday-copy";
+import {
+  SPOTEDIT2_CREDITS_FROM,
+  SPOTEDIT2_LAUNCH_ENDS_LABEL,
+  SPOTEDIT2_PATH,
+  spotedit2LaunchCredits,
+  spotedit2LaunchOn,
+} from "@/lib/spotedit2";
 import { FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, memberFaceSwapPriceOn } from "@/lib/facestudio";
 
 
@@ -245,6 +252,29 @@ export function BlackFridayPage({ c, href }: { c: BlackFridayCopy; href: (path: 
               </Link>
             </Button>
           </article>
+
+          {/* 3b. SpotEdit 2.0 launch price (lib/spotedit2.ts), until the sale ends */}
+          {spotedit2LaunchOn(now) && (
+            <article className={card} id="spotedit">
+              <Badge>{c.spotEdit.badge}</Badge>
+              <h3 className="flex items-start gap-3 text-2xl font-bold text-foreground">
+                <Wand2 className="mt-1 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                {c.spotEdit.title}
+              </h3>
+              <p className="mt-3 flex items-baseline gap-3">
+                <span className="text-lg text-muted-foreground line-through">{SPOTEDIT2_CREDITS_FROM} credits</span>
+                <span className="text-3xl font-bold text-foreground">{spotedit2LaunchCredits(SPOTEDIT2_CREDITS_FROM)} credits</span>
+                <span className="text-sm text-muted-foreground">{c.spotEdit.unit}</span>
+              </p>
+              <p className="mt-2 text-sm font-medium text-amber-600 dark:text-amber-300">Until {SPOTEDIT2_LAUNCH_ENDS_LABEL}</p>
+              <p className="my-4 text-foreground/85">{c.spotEdit.body}</p>
+              <Button asChild className="rounded-full">
+                <Link href={SPOTEDIT2_PATH}>
+                  {c.spotEdit.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </article>
+          )}
 
           {/* 4. Neo launch week */}
           {neoOn && (

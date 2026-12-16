@@ -11,6 +11,9 @@ import {
   SPOTEDIT2_SERVICE,
   isSpotEdit2Price,
   spotedit2MaxOpen,
+  SPOTEDIT2_LAUNCH_PERCENT_OFF,
+  spotedit2LaunchCredits,
+  spotedit2LaunchOn,
 } from "@/lib/spotedit2";
 import { editTicket, reconcileSpotEdit2Holds, spotedit2Unavailable } from "@/lib/spotedit2-server";
 
@@ -40,6 +43,7 @@ export async function POST(req: NextRequest) {
   const price = body.credits;
   if (!isSpotEdit2Price(price)) return privateJson({ detail: "Unknown price for this photo." }, 400);
   const kind = body.kind === "refine" ? "refine" : "edit";
+  const launch = spotedit2LaunchOn();
 
   try {
     // The welcome credits and the free top-up are paid out first, so a new account's first edits come out of them.
@@ -73,14 +77,18 @@ export async function POST(req: NextRequest) {
       amount: price,
       service: SPOTEDIT2_SERVICE,
       ttlSeconds: SPOTEDIT2_HOLD_TTL_SECONDS,
-      estimate: { model: "spotedit-2", kind, watermark: !paid, price_version: 1 },
+      // launch_off: the settlement charges this much less than the reserved price (lib/spotedit2.ts).
+      estimate: { model: "spotedit-2", kind, watermark: !paid, price_version: 1, ...(launch ? { launch_off: SPOTEDIT2_LAUNCH_PERCENT_OFF } : {}) },
     });
     if (!hold.ok || !hold.hold_id) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);
       const pack = suggestPack(shortfall);
+      const cost = launch
+        ? `This edit needs ${price} credits free to start and is charged ${spotedit2LaunchCredits(price)} at the launch price; you have ${hold.available}.`
+        : `This edit costs ${price} credits and you have ${hold.available}.`;
       return privateJson(
         {
-          detail: `This edit costs ${price} credits and you have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}${suggestionSentence(shortfall)}`,
+          detail: `${cost} ${autoTopUpNote(hold.autoTopUp)}${suggestionSentence(shortfall)}`,
           reason: "insufficient_credits",
           required: price,
           available: hold.available,

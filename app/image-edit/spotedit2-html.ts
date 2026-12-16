@@ -13,4 +13,4 @@ export const SPOTEDIT2_JSONLD: string[] = [
 ];
 
 /** Cache-busting version of app.css, data.js and app.js. */
-export const SPOTEDIT2_ASSET_VERSION = "da0072808008";
+export const SPOTEDIT2_ASSET_VERSION = "9e9c692ae141";

@@ -29,6 +29,8 @@ export interface BlackFridayCopy {
   apps: { badge: string; title: string; body: string; trialNote: string; cta: string };
   finePrintHeading: string;
   finePrint: string[];
+  /** SpotEdit 2.0's launch price (lib/spotedit2.ts), shown while it is on. bannerLine is added to the banner; unit follows the price. */
+  spotEdit: { badge: string; title: string; body: string; cta: string; bannerLine: string; unit: string };
   banner: { title: string; body: string; cta: string };
   /** The homepage's full-width Black Friday section. Prices are filled in by the page, in English. */
   takeover?: BlackFridayTakeoverCopy;
@@ -160,6 +162,14 @@ const en: BlackFridayCopy = {
       apps: { title: "Desktop apps", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
   },
+  spotEdit: {
+    badge: "New · launch price",
+    title: "SpotEdit 2.0: 30% fewer credits on every edit",
+    body: "Our new photo editor changes only the spot you name: clothes from a product photo, hair colour, a face's expression, a stranger in the background. Your photo comes back at its own size, up to 60 MP, in about 10 seconds. Until the end of Black Friday, every finished edit costs 30% fewer credits, and failed edits stay free. It stacks with the credit pack discount.",
+    cta: "Open SpotEdit 2.0",
+    bannerLine: "New: SpotEdit 2.0 at 30% off every edit.",
+    unit: "per edit, up to 4 MP",
+  },
   banner: {
     title: "Black Friday: a whole month of offers",
     body: "FaceStudio Pro 1.2 with batch swap and Mac, the new FaceStudio V Pro, up to 30% off credits, 30% off the other apps.",
@@ -268,6 +278,14 @@ const zhCN: BlackFridayCopy = {
       credits: { title: "积分包", line: "积分包越大，折扣越大" },
       apps: { title: "桌面应用", line: "ImageEdit、VideoEnhance、ImageEnh、VideoGen" },
     },
+  },
+  spotEdit: {
+    badge: "新上线 · 上市价",
+    title: "SpotEdit 2.0：每次编辑少扣 30% 积分",
+    body: "我们的新修图工具只改你指定的地方：用商品图换衣服、改发色、调表情、去掉背景里的路人。照片按原尺寸返回，最高 60 MP，大约 10 秒。黑五结束前，每次完成的编辑少扣 30% 积分，失败的编辑照样免费，还可以和积分包折扣叠加。",
+    cta: "打开 SpotEdit 2.0",
+    bannerLine: "新上线：SpotEdit 2.0 每次编辑七折。",
+    unit: "每次编辑，4 MP 以内",
   },
   banner: {
     title: "Black Friday：整整一个月的优惠",
@@ -378,6 +396,14 @@ const ja: BlackFridayCopy = {
       apps: { title: "デスクトップアプリ", line: "ImageEdit、VideoEnhance、ImageEnh、VideoGen" },
     },
   },
+  spotEdit: {
+    badge: "新登場 · 発売記念価格",
+    title: "SpotEdit 2.0：すべての編集が 30% 少ないクレジットで",
+    body: "新しい写真編集ツールは、指定した部分だけを変えます。商品写真からの服の着せ替え、髪の色、表情、背景に写り込んだ人の削除など。写真は元のサイズ（最大 60 MP）のまま、約 10 秒で戻ります。ブラックフライデー終了まで、完了した編集はすべて 30% 少ないクレジットで、失敗した編集は引き続き無料です。クレジットパックの割引とも併用できます。",
+    cta: "SpotEdit 2.0 を開く",
+    bannerLine: "新登場：SpotEdit 2.0 の編集が 30% オフ。",
+    unit: "1 回の編集（4 MP まで）",
+  },
   banner: {
     title: "Black Friday：まる1か月のオファー",
     body: "一括スワップと Mac 対応の FaceStudio Pro 1.2、新しい FaceStudio V Pro、クレジット最大 30% オフ、その他のアプリ 30% オフ。",
@@ -486,6 +512,14 @@ const ko: BlackFridayCopy = {
       credits: { title: "크레딧 팩", line: "팩이 클수록 할인도 커집니다" },
       apps: { title: "데스크톱 앱", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
+  },
+  spotEdit: {
+    badge: "신규 · 출시 기념가",
+    title: "SpotEdit 2.0: 모든 편집 크레딧 30% 할인",
+    body: "새 사진 편집기는 지정한 부분만 바꿉니다. 상품 사진으로 옷 입혀 보기, 머리 색, 표정, 배경 속 낯선 사람 지우기까지. 사진은 원래 크기(최대 60 MP) 그대로 약 10초 만에 돌아옵니다. 블랙 프라이데이가 끝날 때까지 완료된 모든 편집은 크레딧이 30% 적게 들고, 실패한 편집은 계속 무료입니다. 크레딧 팩 할인과 함께 적용됩니다.",
+    cta: "SpotEdit 2.0 열기",
+    bannerLine: "신규: SpotEdit 2.0 모든 편집 30% 할인.",
+    unit: "편집당, 4 MP까지",
   },
   banner: {
     title: "Black Friday: 한 달 내내 이어지는 혜택",
@@ -596,6 +630,14 @@ const es: BlackFridayCopy = {
       apps: { title: "Apps de escritorio", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
   },
+  spotEdit: {
+    badge: "Nuevo · precio de lanzamiento",
+    title: "SpotEdit 2.0: un 30% menos de créditos en cada edición",
+    body: "Nuestro nuevo editor de fotos cambia solo la parte que indicas: ropa a partir de una foto de producto, color de pelo, la expresión de una cara, un desconocido al fondo. Tu foto vuelve a su tamaño original, hasta 60 MP, en unos 10 segundos. Hasta el final del Black Friday, cada edición terminada cuesta un 30% menos de créditos, y las ediciones fallidas siguen siendo gratis. Se suma al descuento de los paquetes de créditos.",
+    cta: "Abrir SpotEdit 2.0",
+    bannerLine: "Nuevo: SpotEdit 2.0 con un 30% de descuento en cada edición.",
+    unit: "por edición, hasta 4 MP",
+  },
   banner: {
     title: "Black Friday: un mes entero de ofertas",
     body: "FaceStudio Pro 1.2 con cambio por lotes y Mac, el nuevo FaceStudio V Pro, hasta un 30% menos en créditos y un 30% menos en las demás apps.",
@@ -704,6 +746,14 @@ const ptBR: BlackFridayCopy = {
       credits: { title: "Pacotes de créditos", line: "Quanto maior o pacote, maior o desconto" },
       apps: { title: "Apps para desktop", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
+  },
+  spotEdit: {
+    badge: "Novo · preço de lançamento",
+    title: "SpotEdit 2.0: 30% menos créditos em cada edição",
+    body: "Nosso novo editor de fotos muda só o ponto que você indicar: roupa a partir de uma foto de produto, cor do cabelo, a expressão de um rosto, um desconhecido ao fundo. Sua foto volta no tamanho original, até 60 MP, em cerca de 10 segundos. Até o fim da Black Friday, cada edição concluída custa 30% menos créditos, e edições que falham continuam grátis. Soma-se ao desconto dos pacotes de créditos.",
+    cta: "Abrir o SpotEdit 2.0",
+    bannerLine: "Novo: SpotEdit 2.0 com 30% de desconto em cada edição.",
+    unit: "por edição, até 4 MP",
   },
   banner: {
     title: "Black Friday: um mês inteiro de ofertas",
@@ -814,6 +864,14 @@ const de: BlackFridayCopy = {
       apps: { title: "Desktop-Apps", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
   },
+  spotEdit: {
+    badge: "Neu · Einführungspreis",
+    title: "SpotEdit 2.0: 30 % weniger Credits für jede Bearbeitung",
+    body: "Unser neuer Foto-Editor ändert nur die Stelle, die du nennst: Kleidung aus einem Produktfoto, Haarfarbe, den Gesichtsausdruck, einen Fremden im Hintergrund. Dein Foto kommt in seiner Originalgröße zurück, bis 60 MP, in etwa 10 Sekunden. Bis zum Ende des Black Friday kostet jede fertige Bearbeitung 30 % weniger Credits, fehlgeschlagene Bearbeitungen bleiben kostenlos. Das gilt zusätzlich zum Rabatt auf Credit-Pakete.",
+    cta: "SpotEdit 2.0 öffnen",
+    bannerLine: "Neu: SpotEdit 2.0 mit 30 % Rabatt auf jede Bearbeitung.",
+    unit: "pro Bearbeitung, bis 4 MP",
+  },
   banner: {
     title: "Black Friday: ein ganzer Monat voller Angebote",
     body: "FaceStudio Pro 1.2 mit Stapeltausch und Mac, das neue FaceStudio V Pro, bis zu 30% Rabatt auf Credits, 30% auf die anderen Apps.",
@@ -922,6 +980,14 @@ const fr: BlackFridayCopy = {
       credits: { title: "Packs de crédits", line: "Plus le pack est grand, plus la remise l'est aussi" },
       apps: { title: "Applications de bureau", line: "ImageEdit, VideoEnhance, ImageEnh, VideoGen" },
     },
+  },
+  spotEdit: {
+    badge: "Nouveau · prix de lancement",
+    title: "SpotEdit 2.0 : 30 % de crédits en moins sur chaque modification",
+    body: "Notre nouvel éditeur photo ne change que la zone que vous indiquez : un vêtement à partir d'une photo produit, la couleur des cheveux, l'expression d'un visage, un inconnu à l'arrière-plan. Votre photo revient à sa taille d'origine, jusqu'à 60 MP, en une dizaine de secondes. Jusqu'à la fin du Black Friday, chaque modification terminée coûte 30 % de crédits en moins, et les modifications échouées restent gratuites. La remise s'ajoute à celle des packs de crédits.",
+    cta: "Ouvrir SpotEdit 2.0",
+    bannerLine: "Nouveau : SpotEdit 2.0 à −30 % sur chaque modification.",
+    unit: "par modification, jusqu'à 4 MP",
   },
   banner: {
     title: "Black Friday : un mois entier d'offres",

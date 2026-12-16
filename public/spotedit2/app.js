@@ -291,8 +291,8 @@ function demoCards(f) {     // real before / after results for this function; a 
 }
 // Every action that makes a full-quality result costs one edit, priced by the photo's size (data.js CREDIT_TIERS, the gateway
 // uses the same table). Samples and the preview site cost nothing; slider previews are free.
-const cost = () => !LIVE() || S.sample || !S.w ? "" : ` · ${creditsFor(S.w, S.h)} credits`;
-const priceNote = () => !LIVE() || S.sample || !S.w ? null : el("p", { className: "hint price", textContent: `${creditsFor(S.w, S.h)} credits per edit for this photo (${(S.w * S.h / 1e6).toFixed(1)} MP). A failed edit is free. Accounts that have never bought credits get a NanoPocket.ai watermark.` });
+const cost = () => !LIVE() || S.sample || !S.w ? "" : ` · ${chargeFor(S.w, S.h)} credits`;
+const priceNote = () => !LIVE() || S.sample || !S.w ? null : el("p", { className: "hint price", textContent: `${launchOn() ? `${chargeFor(S.w, S.h)} credits per edit for this photo at the launch price, 30% off until Dec 24 (then ${creditsFor(S.w, S.h)}). ${creditsFor(S.w, S.h)} are set aside while it runs and the rest comes back` :`${creditsFor(S.w, S.h)} credits per edit for this photo`} (${(S.w * S.h / 1e6).toFixed(1)} MP). A failed edit is free. Accounts that have never bought credits get a NanoPocket.ai watermark.` });
 function photoPanel(has) {
   const fx = F(), ta = el("textarea", { id: "ask", value: S.text, maxLength: 2000, placeholder: fx.ph || fx.ex[0] }); ta.oninput = () => { S.text = ta.value; go.disabled = !ready(); hint(); };
   const ready = () => has && S.text.trim() && !busy;

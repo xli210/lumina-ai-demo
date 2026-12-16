@@ -21,7 +21,15 @@ import {
   IMAGE_EDIT_WELCOME_CREDITS,
   IMAGE_EDIT_WARM_SECONDS,
 } from "@/lib/image-edit-facts";
-import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_PRICE_TEXT } from "@/lib/spotedit2";
+import {
+  SPOTEDIT2_CREDIT_TIERS,
+  SPOTEDIT2_CREDITS_FROM,
+  SPOTEDIT2_LAUNCH_ENDS_LABEL,
+  SPOTEDIT2_LAUNCH_PERCENT_OFF,
+  SPOTEDIT2_PRICE_TEXT,
+  spotedit2LaunchCredits,
+  spotedit2LaunchOn,
+} from "@/lib/spotedit2";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import {
   FACESTUDIO_V_NAME,
@@ -122,7 +130,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/image-edit",
       "SpotEdit 2.0 — AI photo, clothes and face editor you drive with text or a reference picture (live, new 2026-12-15)",
-      `Photo (remove, add, replace, colour, relight, background, text and logos), Clothes (virtual try-on from a product photo, new outfits, logos, accessories) and Face (14 expression sliders with live preview, hair colour, hairstyle, glasses, hats, makeup) editors, each with Custom. Describe the change or add a reference picture as image 2. Most edits take about 10 seconds (7 to 17 s on the GPU) and come back at the photo's original size as a high-quality JPEG; everything outside the edit is kept from the original. Uploads: JPEG, PNG or WebP up to 60 MP and 40 MB. Price per finished edit by photo size: ${SPOTEDIT2_PRICE_TEXT}; Edit photo, Generate again, Apply with this area and Save this expression each count as one edit, slider previews are free, a failed edit costs nothing. New accounts get ${IMAGE_EDIT_WELCOME_CREDITS} free credits; results from an account that has never bought credits carry a watermark; no subscription. Sign-in needed to edit. The earlier version, SpotEdit 1.0 (${BASE}/spotedit-1), is still available.`,
+      `Photo (remove, add, replace, colour, relight, background, text and logos), Clothes (virtual try-on from a product photo, new outfits, logos, accessories) and Face (14 expression sliders with live preview, hair colour, hairstyle, glasses, hats, makeup) editors, each with Custom. Describe the change or add a reference picture as image 2. Most edits take about 10 seconds (7 to 17 s on the GPU) and come back at the photo's original size as a high-quality JPEG; everything outside the edit is kept from the original. Uploads: JPEG, PNG or WebP up to 60 MP and 40 MB. Price per finished edit by photo size: ${SPOTEDIT2_PRICE_TEXT}${spotedit2LaunchOn() ? ` (launch price until ${SPOTEDIT2_LAUNCH_ENDS_LABEL}: ${SPOTEDIT2_LAUNCH_PERCENT_OFF}% fewer credits per finished edit, ${SPOTEDIT2_CREDIT_TIERS.map(([, c]) => spotedit2LaunchCredits(c)).join("/")} credits)` : ""}; Edit photo, Generate again, Apply with this area and Save this expression each count as one edit, slider previews are free, a failed edit costs nothing. New accounts get ${IMAGE_EDIT_WELCOME_CREDITS} free credits; results from an account that has never bought credits carry a watermark; no subscription. Sign-in needed to edit. The earlier version, SpotEdit 1.0 (${BASE}/spotedit-1), is still available.`,
     ),
     bullet(
       "/spotedit-1",

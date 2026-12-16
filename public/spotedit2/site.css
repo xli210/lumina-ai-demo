@@ -51,3 +51,5 @@ html:root{scroll-padding-top:calc(var(--np-nav) + 12px)}
 
 /* the site's Feedback tab sits bottom right, over the editor's buttons: shown on the page, not in the editor */
 html.app [data-feedback-button]{display:none}
+/* nanopocket.ai: the launch price line (app/image-edit/page.tsx) sits under the navbar and takes over its top padding; hidden in the editor. */
+.se2-launch{padding:calc(var(--np-nav) + 10px) 20px 10px;background:#fff4d6;color:#3d2c00;font:500 14px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;text-align:center}.se2-launch p{margin:0 auto;max-width:1100px}.se2-launch a{color:inherit;text-decoration:underline}.se2-launch+.se2-root #site{padding-top:0}html.app .se2-launch{display:none}

@@ -9,6 +9,7 @@ import {
   SPOTEDIT2_TICKET_TTL_SECONDS,
   decideSpotEdit2Settlement,
   isSpotEdit2JobId,
+  spotedit2LaunchCredits,
   type SpotEdit2Job,
 } from "@/lib/spotedit2";
 
@@ -95,12 +96,16 @@ export async function settleSpotEdit2Hold(hold: CreditHoldRecord, abandon = fals
       await releaseHold(hold.id, d.reason);
       return { status: "refunded", reason: d.reason };
     case "capture": {
+      // A hold made during the launch offer (lib/spotedit2.ts) is charged the launch price; the rest goes back.
+      const off = hold.estimate?.launch_off;
+      const amount =
+        typeof off === "number" && off > 0 && off < 100 ? Math.min(d.amount, spotedit2LaunchCredits(d.amount, off)) : d.amount;
       const r = await captureHold({
         holdId: hold.id,
-        actualAmount: d.amount,
+        actualAmount: amount,
         reference: { service: SPOTEDIT2_SERVICE, job: hold.job_ref },
       });
-      return { status: "settled", charged: r.charged ?? d.amount };
+      return { status: "settled", charged: r.charged ?? amount };
     }
   }
 }

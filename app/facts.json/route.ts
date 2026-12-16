@@ -25,7 +25,7 @@ import {
   HEADSWAP_PRO_VERSION,
 } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
-import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_NAME } from "@/lib/spotedit2";
+import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_LAUNCH_ENDS_AT, SPOTEDIT2_LAUNCH_PERCENT_OFF, SPOTEDIT2_NAME, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
 import { packChargeCents, packPercentOff } from "@/lib/credit-packs";
@@ -218,6 +218,15 @@ function buildFacts() {
         url: `${BASE}/image-edit`,
         does: "Edits photos, clothes (virtual try-on) and faces (expression, hair) from a written instruction or a reference picture; most edits in about 10 seconds at the photo's original size.",
         price_credits_per_edit_by_photo_size: SPOTEDIT2_CREDIT_TIERS.map(([up_to_mp, credits]) => ({ up_to_mp, credits })),
+        ...(spotedit2LaunchOn()
+          ? {
+              launch_price: {
+                percent_off: SPOTEDIT2_LAUNCH_PERCENT_OFF,
+                until: new Date(SPOTEDIT2_LAUNCH_ENDS_AT).toISOString(),
+                credits_per_edit_by_photo_size: SPOTEDIT2_CREDIT_TIERS.map(([up_to_mp, credits]) => ({ up_to_mp, credits: spotedit2LaunchCredits(credits) })),
+              },
+            }
+          : {}),
       },
       {
         name: IMAGEEDIT_NAME,
@@ -251,3 +260,6 @@ export function GET() {
     },
   });
 }
+
+/** Re-built every hour, so time-limited prices (the SpotEdit 2.0 launch price) end on their own. */
+export const revalidate = 3600;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { SPOTEDIT2_LAUNCH_ENDS_LABEL, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 
 /**
  * /free-virtual-try-on (2026-12-16). Logged-out ChatGPT, 12/16: "best free AI virtual try-on where I upload my photo and a
@@ -34,6 +35,9 @@ const TITLE = "Free Virtual Try-On: Clothes From a Product Photo, Nothing Else C
 const H1 = "Free virtual try-on: put clothes from any product photo on your own photo";
 const DESCRIPTION = `Try clothes on free: ${SIGNUP_GRANT_CREDITS} free credits at sign-up, no card, about ${FREE_TRYONS} free try-ons. Upload your photo and a product photo; in about 10 seconds you wear it at your photo's full size (up to 60 MP), with your face, pose and background kept from the original.`;
 const ANSWER = `Yes, you can try clothes on for free. Upload a photo of yourself and a photo of the clothes, from any shop page, to the Clothes editor of NanoPocket SpotEdit 2.0, and say what it replaces. About 10 seconds later you are wearing it, at your photo's original size (up to 60 megapixels, never scaled down), and everything you did not ask to change comes from your original photo: your face, your pose, your hands and the background. A new account gets ${SIGNUP_GRANT_CREDITS} free credits with no card, enough for about ${FREE_TRYONS} try-ons on photos up to 4 MP, and a try-on that fails costs nothing. Unlike a try-on-only tool, you can keep going on the same photo: add a bag or a scarf, print a logo, change one person's coat in a group photo, try a new hair colour, or move 14 expression sliders that preview live in about 0.15 seconds, free. Results carry a NanoPocket watermark until your first credit purchase. On a Windows PC with an NVIDIA GPU, the free Nano ImageTryon app does try-ons on your own computer with no usage limit and no upload.`;
+
+/** Re-rendered every 10 minutes, so the launch price line goes when the offer ends (lib/spotedit2.ts). */
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -201,6 +205,13 @@ export default function Page() {
               </li>
             ))}
           </ul>
+          {spotedit2LaunchOn() && (
+            <p className="mb-6 text-sm font-medium text-foreground">
+              Launch price until {SPOTEDIT2_LAUNCH_ENDS_LABEL}: a try-on on a photo up to 4 MP costs {spotedit2LaunchCredits(EDIT_CREDITS_4MP)} credits
+              instead of {EDIT_CREDITS_4MP}, so the {SIGNUP_GRANT_CREDITS} free credits cover about{" "}
+              {Math.floor(SIGNUP_GRANT_CREDITS / spotedit2LaunchCredits(EDIT_CREDITS_4MP))} try-ons.
+            </p>
+          )}
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={TRYON} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">

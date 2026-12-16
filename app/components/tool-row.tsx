@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { TOOL_ICON, TOOL_LAUNCH, TOOL_ORDER, TOOL_ROW } from "@/lib/home-tools";
 import { SPOTEDIT2_CARD } from "@/lib/spotedit2-card-copy";
+import { SPOTEDIT2_LAUNCH_PERCENT_OFF, spotedit2LaunchOn } from "@/lib/spotedit2";
 
 /**
  * Home page, in the first screen (desktop: under the free offer, above the hero; phone: right after the hero): the five online tools in one row (two columns on a phone), video first, each
@@ -32,6 +33,7 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
                     {id === "retouch" && (
                       <span className="whitespace-nowrap rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-500">
                         {SPOTEDIT2_CARD[locale].badge}
+                        {spotedit2LaunchOn() ? ` · −${SPOTEDIT2_LAUNCH_PERCENT_OFF}%` : ""}
                       </span>
                     )}
                   </span>

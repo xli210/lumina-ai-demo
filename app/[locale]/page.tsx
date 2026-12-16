@@ -54,6 +54,9 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+/** Re-rendered every 10 minutes, so time-limited prices on the tool cards (SpotEdit 2.0 launch price, lib/spotedit2.ts) end on their own. */
+export const revalidate = 600;
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {

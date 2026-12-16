@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 
 import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
-import { SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
+import Link from "next/link";
+import {
+  SPOTEDIT2_CREDIT_TIERS,
+  SPOTEDIT2_LAUNCH_ENDS_LABEL,
+  SPOTEDIT2_LAUNCH_PERCENT_OFF,
+  SPOTEDIT2_NAME,
+  SPOTEDIT2_PATH,
+  spotedit2LaunchCredits,
+  spotedit2LaunchOn,
+} from "@/lib/spotedit2";
+import { blackFridayOn } from "@/lib/black-friday";
 import { SPOTEDIT2_ASSET_VERSION, SPOTEDIT2_BODY, SPOTEDIT2_JSONLD } from "./spotedit2-html";
 import { SpotEdit2Boot } from "./spotedit2-boot";
 
@@ -58,6 +68,30 @@ export const metadata: Metadata = {
   icons: { icon: "/spotedit2/media/logo.png" },
 };
 
+/** Re-rendered every 10 minutes, so the launch price line goes when the offer ends (lib/spotedit2.ts). */
+export const revalidate = 600;
+
+/** The launch price, above the page while it lasts: each size's price now and after. */
+function LaunchPrice() {
+  if (!spotedit2LaunchOn()) return null;
+  const tiers = SPOTEDIT2_CREDIT_TIERS.map(([mp, c]) => `${spotedit2LaunchCredits(c)} credits up to ${mp} MP (then ${c})`).join(", ");
+  return (
+    <div className="se2-launch" role="note">
+      <p>
+        <strong>Launch price: every {SPOTEDIT2_NAME} edit costs {SPOTEDIT2_LAUNCH_PERCENT_OFF}% fewer credits until {SPOTEDIT2_LAUNCH_ENDS_LABEL}.</strong>{" "}
+        {tiers}. Failed edits stay free
+        {blackFridayOn() ? (
+          <>
+            , and it stacks with the <Link href="/black-friday#credits">Black Friday credit packs</Link>.
+          </>
+        ) : (
+          "."
+        )}
+      </p>
+    </div>
+  );
+}
+
 export default function SpotEdit2Page() {
   return (
     <>
@@ -74,6 +108,7 @@ export default function SpotEdit2Page() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: j }} />
       ))}
       <Navbar />
+      <LaunchPrice />
       <div className="se2-root" dangerouslySetInnerHTML={{ __html: SPOTEDIT2_BODY }} />
       <div className="se2-foot">
         <Footer />

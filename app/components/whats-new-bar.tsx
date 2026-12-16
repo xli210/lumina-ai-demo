@@ -1,5 +1,6 @@
 "use client";
 
+import { SPOTEDIT2_CREDITS_FROM, spotedit2ChargeNow, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Sparkles, Video, ArrowRight, X, Palette, Wand2 } from "lucide-react";
@@ -26,7 +27,9 @@ const ITEMS: WhatsNewItem[] = [
     labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
     icon: Wand2,
     iconClassName: "text-sky-600",
-    text: "SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. From 10 credits an edit",
+    text: spotedit2LaunchOn()
+      ? `SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. Launch price until Dec 24: from ${spotedit2ChargeNow(SPOTEDIT2_CREDITS_FROM)} credits an edit (then ${SPOTEDIT2_CREDITS_FROM})`
+      : `SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. From ${SPOTEDIT2_CREDITS_FROM} credits an edit`,
     href: "/image-edit",
   },
 ];
