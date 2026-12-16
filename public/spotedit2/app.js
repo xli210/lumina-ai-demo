@@ -88,9 +88,11 @@ const refCmp = compare($("#refs .cmp")); let refPick = ideaFor("bottle");
 
 $("#refTry").onclick = () => openIdea(refPick);
 // the three editors on the front page: a picture per group, every function a direct link into the editor
-const TOOL_PICS = { photo: "f_plant", clothes: "f_leather", face: "f_grouphair" };
+// [example, crop, where the slider stops]. The plant stands at the far left of a 3:2 photo, so its card keeps the left edge and stops near it
+const TOOL_PICS = { photo: ["f_plant", "0% 50%", 4], clothes: ["f_leather"], face: ["f_grouphair"] };
 for (const [g, v] of Object.entries(FUNCS)) {      // a real before / after slider per editor (drag it), then every function as a link
-  const r = ideaFor(TOOL_PICS[g]), box = el("div", { className: "cmp" }), c = compare(box); c.show(M(r.b), M(r.a), 50, false);
+  const [id, pos, to = 50] = TOOL_PICS[g], r = ideaFor(id), box = el("div", { className: "cmp" }), c = compare(box); c.show(M(r.b), M(r.a), to, false);
+  if (pos) { box.style.setProperty("--pos", pos); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); c.show(M(r.b), M(r.a), to); } }, { threshold: .6 }).observe(box); }   // wipe once from before to after when it comes into view
   $(".tools").append(el("article", { className: "tool", id: "tool-" + g }, box, el("h3", {}, el("a", { href: `#edit-${g}`, textContent: v.t })),
     el("ul", { className: "fnlinks" }, ...v.list.map(f => el("li", {}, el("a", { href: `#edit-${g}/${f.id}`, textContent: f.t }), el("span", { textContent: f.d })))),
     el("a", { className: "btn", href: `#edit-${g}`, textContent: "Open " + v.t })));
