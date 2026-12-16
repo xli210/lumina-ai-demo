@@ -21,6 +21,20 @@ server adds the key and passes /api/* through:
 - POST /api/photo/from-result {file}: a result of this account's becomes a new photo on the same worker, from the worker's
   own copy, which is never watermarked. The page uses it to edit a version again: the picture it shows to an account that
   has never bought credits is watermarked, and uploading that would bake the mark into the photo.
+- Lab GPU first (SF_LAB_KEY set; optional): our own GPU runs the same worker image behind a Cloudflare Tunnel (it connects
+  out, no open port; lab/ has how it runs there). It counts as one more worker, named "lab" in the records above. A health
+  check asks its /ping every SF_LAB_CHECK seconds (default 10); only the worker's own {"status": "healthy"} counts. While it
+  answers, an account with nothing on a worker yet goes there, and RunPod is not asked at all (no RunPod worker wakes up);
+  at most SF_LAB_MAX_SESSIONS accounts (default 4; 0 = no limit) at once, an account counting until it has been quiet
+  SF_LAB_IDLE seconds (default 180); the next new one goes to RunPod. While the lab doesn't answer, everything goes to
+  RunPod as before: a request about a photo there gets RunPod's 410 and the page uploads the photo again; an edit running
+  there is given up at once (status error: the site gives the credits back, and it is never charged later even if the lab
+  comes back and finishes it). A request that may have reached the lab (a read timeout) is not repeated on RunPod, so a
+  paid edit never runs twice. The tunnel's hostname is public, so every request carries X-Lab-Key (SF_LAB_KEY) and the
+  lab's front proxy refuses requests without it. Its URL: SF_LAB_URL when fixed (a named tunnel); otherwise the lab tells
+  it (a quick tunnel gets a new URL whenever it restarts): POST /api/lab/url {"url"} with X-Lab-Key, every minute and when
+  it changes; only https://*.trycloudflare.com (SF_LAB_URL_HOSTS), dropped when not told again for 5 minutes.
+  An account's last worker (LAST_WORKER) counts for SF_LAST_IDLE seconds (default 1800); after that it starts afresh.
 - Cold start: while no worker runs, RunPod answers "no workers available" (or holds the request up to 2 min). Requests are
   retried here for up to SF_START_WAIT seconds (default 420), so the page only sees a slow first answer.
 
@@ -47,7 +61,8 @@ Billing (the gateway keeps no balances; the site charges):
 
 Env: RUNPOD_API_KEY, HS_ENTITLEMENT_SECRET (both the HeadSwap Pro gateway's), and optional RUNPOD_FAST_ENDPOINT
      (default gmo6pksd9uho7f), SF_CREDIT_TIERS, SF_WATERMARK_MODE, SF_START_WAIT, SF_CORS_ORIGINS (comma list of the pages'
-     origins; default https://nanopocket.ai,https://www.nanopocket.ai).
+     origins; default https://nanopocket.ai,https://www.nanopocket.ai), SF_LAB_KEY, SF_LAB_URL, SF_LAB_URL_HOSTS,
+     SF_LAB_CHECK, SF_LAB_MAX_SESSIONS, SF_LAB_IDLE, SF_LAST_IDLE.
 Memory: the service has 512 MB. Watermarking streams through libvips (watermark.py), one picture at a time, and the cache of
      marked pictures is capped by size.
 """
@@ -78,6 +93,8 @@ TIERS = sorted((float(a), int(b)) for a, b in (x.split(":") for x in os.environ.
 # result file -> {wm, uid, worker}
 PHOTOS, JOBS, FILES = {}, {}, {}
 LAST_WORKER = {}                      # account -> the worker it last used: a new upload (a reference image, say) goes there too
+LAST_T = {}                           # account -> when it last used it
+LAST_IDLE = float(os.environ.get("SF_LAST_IDLE", "1800"))
 HOLDS = {}                            # reservation id -> job id, or "" while its edit is being started: one ticket, one job
 MARKED = OrderedDict()                # result file -> watermarked JPEG bytes (a few, so a page that shows one picture often doesn't redo it)
 MARKED_MAX_BYTES = 48 * 1024 * 1024   # the cache of marked pictures, at most
@@ -86,8 +103,22 @@ CORS = {o.strip().rstrip("/") for o in os.environ.get("SF_CORS_ORIGINS", "https:
 OPEN_PATHS = ("/api/file/", "/api/billing/")     # <img> loads results without headers; the site's backend asks about jobs
 FINAL = ("done", "error", "cancelled")
 
+LAB = "lab"                           # the worker name of our own GPU in the records
+LAB_KEY = os.environ.get("SF_LAB_KEY", "")
+LAB_URL = os.environ.get("SF_LAB_URL", "").strip().rstrip("/") if LAB_KEY else ""
+LAB_PUSHED = bool(LAB_KEY) and not LAB_URL     # the lab tells its URL (POST /api/lab/url)
+LAB_URL_HOSTS = tuple(h.strip() for h in os.environ.get("SF_LAB_URL_HOSTS", ".trycloudflare.com").split(",") if h.strip())
+LAB_CHECK = float(os.environ.get("SF_LAB_CHECK", "10"))
+LAB_MAX = int(os.environ.get("SF_LAB_MAX_SESSIONS", "4"))
+LAB_IDLE = float(os.environ.get("SF_LAB_IDLE", "180"))
+LAB_USERS = {}                        # account on the lab -> when it last asked something
+LAB_STATE = {"ok": False, "since": 0.0, "why": "not checked yet" if LAB_KEY else "off", "url": LAB_URL, "url_t": 0.0}
+LAB_DOWN = (502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 530)   # the tunnel or the lab's proxy: no worker behind it
+
 RP = httpx.Client(headers={"Authorization": f"Bearer {KEY}", "User-Agent": "spotedit2-gateway"},
                   timeout=httpx.Timeout(150, connect=20), limits=httpx.Limits(max_connections=64, max_keepalive_connections=32))
+LC = httpx.Client(headers={"X-Lab-Key": LAB_KEY, "User-Agent": "spotedit2-gateway"}, timeout=httpx.Timeout(150, connect=5),
+                  limits=httpx.Limits(max_connections=64, max_keepalive_connections=32)) if LAB_KEY else None
 app = FastAPI(docs_url=None, redoc_url=None)
 
 
@@ -153,6 +184,95 @@ def marked(name, data):
     return b
 
 
+def lab_ok():
+    return LAB_STATE["ok"]
+
+
+def lab_mark(ok, why=""):
+    if LAB_STATE["ok"] != ok:
+        log("lab_up" if ok else "lab_down", why=why[:200])
+        LAB_STATE.update(ok=ok, since=time.time())
+    LAB_STATE["why"] = why[:200]
+
+
+def lab_down_answer(r: httpx.Response) -> bool:
+    """an answer from the tunnel or the lab's proxy, not from the worker (the worker's errors are JSON with "detail")"""
+    return r.status_code in LAB_DOWN and "detail" not in r.text[:400].lower()
+
+
+def lab_check():
+    if LAB_PUSHED and LAB_STATE["url"] and time.time() - LAB_STATE["url_t"] > 300:
+        log("lab_url_stale", url=LAB_STATE["url"])     # the lab stopped telling its URL: it is not there any more
+        LAB_STATE["url"] = ""
+    if not LAB_STATE["url"]:
+        lab_mark(False, "no lab URL")
+        return
+    try:
+        r = LC.get(LAB_STATE["url"] + "/ping", timeout=5)
+        try:                              # the worker's own answer, not an empty 200 from something in between
+            healthy = r.status_code == 200 and r.json().get("status") == "healthy"
+        except ValueError:
+            healthy = False
+        lab_mark(healthy, f"ping {r.status_code}" + ("" if healthy or r.status_code != 200 else " (not the worker)"))
+    except httpx.HTTPError as e:
+        lab_mark(False, type(e).__name__)
+
+
+def _lab_watch():
+    while True:
+        lab_check()
+        time.sleep(LAB_CHECK)
+
+
+def lab_room(uid):
+    """may this account use the lab now? It may if it is there already, or if fewer than LAB_MAX accounts are"""
+    now = time.time()
+    with LOCK:
+        for u in [u for u, t in LAB_USERS.items() if now - t > LAB_IDLE]:
+            del LAB_USERS[u]
+        if uid in LAB_USERS or LAB_MAX <= 0 or len(LAB_USERS) < LAB_MAX:
+            if uid:
+                LAB_USERS[uid] = now
+            return True
+    return False
+
+
+def route(path, form, uid, cookie):
+    """where this request goes: LAB, a RunPod worker id, or "" (any RunPod worker)"""
+    w = _pinned(path, form)
+    if not w:
+        with LOCK:
+            w = LAST_WORKER.get(uid) if time.time() - LAST_T.get(uid, 0) < LAST_IDLE else None
+        w = w or cookie or None
+        if w != LAB and w:
+            return w                      # the account works on a RunPod worker: its photos are there
+        w = LAB if lab_ok() and lab_room(uid) else ""
+    if w == LAB and uid:
+        with LOCK:
+            LAB_USERS[uid] = time.time()
+    return w
+
+
+def send(where, method, path, **kw):
+    """one request to the lab or to RunPod (pinned to a worker when given) -> httpx.Response"""
+    if where == LAB:
+        if not LAB_STATE["url"]:
+            raise httpx.ConnectError("no lab URL")
+        return LC.request(method, f"{LAB_STATE['url']}{path}", **kw)
+    if where:
+        kw["headers"] = {**kw.get("headers", {}), "X-Runpod-Worker-Id": where}
+    return RP.request(method, f"{BASE}{path}", **kw)
+
+
+def lab_job_lost(job):
+    """a lab job whose lab can't be reached: given up now, so the site gives its credits back"""
+    with LOCK:
+        m = JOBS.get(job)
+        if m and m.get("status") not in FINAL:
+            m["status"] = "error"
+            log("lab_job_lost", job=job, uid=m["uid"], hold=m["hold"])
+
+
 def runpod_waiting(r: httpx.Response) -> bool:
     """RunPod's own "no worker yet" answers (the worker's answers are JSON with "detail", or images)"""
     if r.status_code not in (400, 404, 408, 429, 500, 502, 503, 504):
@@ -177,21 +297,23 @@ async def guard(request: Request, call_next):
     p = request.url.path
     if request.method == "OPTIONS":
         return cors(request, Response(status_code=204))
-    if p.startswith("/api/") and p != "/api/health" and not p.startswith(OPEN_PATHS) and not account(request):
+    if p.startswith("/api/") and p not in ("/api/health", "/api/lab/url") and not p.startswith(OPEN_PATHS) and not account(request):
         return cors(request, JSONResponse({"detail": "Sign in to NanoPocket.ai to edit photos.", "reason": "sign_in"}, status_code=401))
     return cors(request, await call_next(request))
 
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "secret": bool(ENTITLEMENT_SECRET), "jobs": len(JOBS)}
+    return {"ok": True, "secret": bool(ENTITLEMENT_SECRET), "jobs": len(JOBS),
+            "lab": {"on": LC is not None, "ok": lab_ok(), "why": LAB_STATE["why"], "since": int(LAB_STATE["since"]), "sessions": len(LAB_USERS)}}
 
 
 @app.get("/api/gpu")
 def gpu(request: Request):
     """ready = a worker answers; starting = none yet (this request makes RunPod start one)"""
-    with LOCK:
-        w = LAST_WORKER.get(account(request)) or request.cookies.get(COOKIE)
+    w = route("", {}, account(request), request.cookies.get(COOKIE))
+    if w == LAB:
+        return {"gpu": "ready"}       # the lab answered its last health check; RunPod is not woken
     h = {"X-Runpod-Worker-Id": w} if w else {}
     try:
         r = RP.get(BASE + "/ping", headers=h, timeout=4)
@@ -210,6 +332,8 @@ def _job_status(job, j):
         first = False
         if meta.get("status") == "cancelled":       # cancelled on the page: never billable, whatever the worker says now
             return dict(meta), False
+        if meta.get("status") == "error" and st == "done":
+            return dict(meta), False      # given up (its lab was gone): never billable, even if the lab finished it later
         if st == "done":
             for k in ("url", "download_url", "draft_url", "mask_url"):
                 if isinstance(j.get(k), str) and j[k].startswith("/api/file/"):
@@ -233,9 +357,11 @@ def billing(job: str):
     if not meta:
         return {"found": False}
     if meta.get("status") not in FINAL:
-        h = {"X-Runpod-Worker-Id": meta["worker"]} if meta.get("worker") else {}
+        lab_job = meta.get("worker") == LAB
         try:
-            r = RP.get(f"{BASE}/api/job/{job}", headers=h, timeout=20)
+            r = send(meta.get("worker") or "", "GET", f"/api/job/{job}", timeout=20)
+            if lab_job and lab_down_answer(r):
+                raise httpx.ConnectError("lab down")
             if r.status_code == 200:
                 m, first = _job_status(job, r.json())
                 if first:
@@ -247,7 +373,11 @@ def billing(job: str):
                     if job in JOBS and JOBS[job].get("status") not in FINAL:
                         JOBS[job]["status"] = "error"
                 meta["status"] = "error"
-        except (httpx.HTTPError, ValueError):
+        except httpx.HTTPError:
+            if lab_job:                       # the lab that has it is gone: given up, credits back
+                lab_job_lost(job)
+                meta["status"] = "error"
+        except ValueError:
             pass                              # not final: the site asks again later
     st = meta.get("status") or "running"
     return {"found": True, "status": st, "billable_images": 1 if st == "done" else 0, "credits": meta["credits"],
@@ -316,22 +446,44 @@ async def photo_from_result(request: Request):
         f = dict(FILES.get(name) or {})
     if not f or f.get("uid") != uid or not name.endswith(".jpg"):
         return JSONResponse({"detail": "That result is not available here any more."}, status_code=404)
-    h = {"X-Runpod-Worker-Id": f["worker"]} if f.get("worker") else {}
+    where = f.get("worker") or ""
+    if where == LAB and not lab_ok():
+        return JSONResponse({"detail": "That result is no longer on the GPU server."}, status_code=410)
     try:
-        got = await anyio.to_thread.run_sync(lambda: RP.get(f"{BASE}/api/file/{name}", headers=h, timeout=60))
+        got = await anyio.to_thread.run_sync(lambda: send(where, "GET", f"/api/file/{name}", timeout=60))
         if got.status_code != 200 or runpod_waiting(got):
             return JSONResponse({"detail": "That result is no longer on the GPU server."}, status_code=410)
-        up = await anyio.to_thread.run_sync(lambda: RP.post(f"{BASE}/api/photo", files={"file": (name, got.content, "image/jpeg")}, headers=h))
+        up = await anyio.to_thread.run_sync(lambda: send(where, "POST", "/api/photo", files={"file": (name, got.content, "image/jpeg")}))
     except httpx.HTTPError:
         return JSONResponse({"detail": "The GPU server did not answer. Please try again."}, status_code=503)
     if up.status_code != 200:
         return Response(up.content, status_code=up.status_code, headers={k: v for k, v in up.headers.items() if k.lower() in PASS_HEADERS})
-    worker = up.headers.get("x-runpod-worker-id") or f.get("worker")
+    worker = LAB if where == LAB else (up.headers.get("x-runpod-worker-id") or f.get("worker"))
     if worker:
         with LOCK:
-            LAST_WORKER[uid] = worker
+            LAST_WORKER[uid], LAST_T[uid] = worker, time.time()
     content, _, _ = bill("photo", {}, up, uid, None, worker)
     return Response(content, media_type="application/json")
+
+
+@app.post("/api/lab/url")
+async def lab_url(request: Request):
+    """the lab's current tunnel URL, told by the lab itself (X-Lab-Key)"""
+    if not LAB_PUSHED or not hmac.compare_digest(request.headers.get("x-lab-key", "").encode(), LAB_KEY.encode()):
+        return JSONResponse({"detail": "no"}, status_code=403)
+    try:
+        u = str((await request.json()).get("url") or "").strip().rstrip("/")
+    except Exception:  # noqa: BLE001
+        return JSONResponse({"detail": "bad body"}, status_code=422)
+    host = u[len("https://"):] if u.startswith("https://") else ""
+    if u and (not host or "/" in host or "@" in host or ":" in host or not host.endswith(LAB_URL_HOSTS)):
+        return JSONResponse({"detail": "not a lab URL"}, status_code=422)
+    changed = u != LAB_STATE["url"]
+    LAB_STATE.update(url=u, url_t=time.time())
+    if changed:
+        log("lab_url", url=u)
+        await anyio.to_thread.run_sync(lab_check)        # into use now, not at the next check
+    return {"ok": True, "lab_ok": lab_ok()}
 
 
 @app.api_route("/api/{path:path}", methods=["GET", "POST"])
@@ -359,18 +511,39 @@ async def proxy(path: str, request: Request):
                 return JSONResponse({"detail": "That reservation was already used. Please try again.", "reason": "ticket_used"}, status_code=402)
             HOLDS[ticket["hold"]] = ""        # taken while this edit starts; given back below if no job comes of it
     h = {k: v for k, v in request.headers.items() if k.lower() == "content-type"}
-    with LOCK:
-        last = LAST_WORKER.get(uid)
-    w = _pinned(path, form) or last or request.cookies.get(COOKIE)
-    if w:
-        h["X-Runpod-Worker-Id"] = w
-    url = f"{BASE}/api/{path}" + (f"?{request.url.query}" if request.url.query else "")
+    cookie = request.cookies.get(COOKIE)
+    where = route(path, form, uid, cookie)
+    lab_job = path.startswith("job/") and where == LAB
+    url = f"/api/{path}" + (f"?{request.url.query}" if request.url.query else "")
     t0, tries, job = time.time(), 0, None
     try:
-        while True:
+        if where == LAB:
+            if not lab_ok():
+                where = ""                    # its lab is down: RunPod (410 for a photo there; the page uploads it again)
+            else:
+                try:
+                    r = await anyio.to_thread.run_sync(lambda: send(LAB, request.method, url, content=body, headers=h))
+                    if lab_down_answer(r):
+                        lab_mark(False, f"{path}: {r.status_code}")
+                        where = ""
+                except (httpx.ConnectError, httpx.ConnectTimeout) as e:     # never reached the worker: safe to send to RunPod
+                    lab_mark(False, f"{path}: {type(e).__name__}")
+                    where = ""
+                except httpx.HTTPError as e:      # it may have reached the worker (a paid edit could have started): no second try
+                    log("lab_error", path=path, why=type(e).__name__)
+                    if not lab_job:
+                        return JSONResponse({"detail": "The editor didn't answer. Please try again."}, status_code=503)
+                    where = ""
+            if where == "":
+                if lab_job:                   # RunPod doesn't know a lab job: given up (credits back)
+                    lab_job_lost(path[4:])
+                    return JSONResponse({"id": path[4:], "status": "error",
+                                         "error": "The GPU running this edit stopped. Your credits were not charged. Please try again."})
+                log("lab_fallback", path=path)
+        while where != LAB:
             tries += 1
             try:
-                r = await anyio.to_thread.run_sync(lambda: RP.request(request.method, url, content=body, headers=h))
+                r = await anyio.to_thread.run_sync(lambda: send(where, request.method, url, content=body, headers=h))
                 if not runpod_waiting(r):
                     break
                 why = f"{r.status_code} {r.text[:120]}"
@@ -382,7 +555,7 @@ async def proxy(path: str, request: Request):
             await anyio.sleep(3)
         if tries > 1:
             log("waited_for_worker", path=path, seconds=round(time.time() - t0, 1), tries=tries)
-        wid = r.headers.get("x-runpod-worker-id") or w
+        wid = LAB if where == LAB else (r.headers.get("x-runpod-worker-id") or where or None)
         content, extra = r.content, None
         if r.status_code == 200:
             # in a thread: watermarking a big picture takes seconds and must not hold up the service's other requests
@@ -395,11 +568,11 @@ async def proxy(path: str, request: Request):
     out = Response(content, status_code=r.status_code, headers={k: v for k, v in r.headers.items() if k.lower() in PASS_HEADERS})
     if extra:
         out.headers["X-Watermarked"] = extra
-    rw = r.headers.get("x-runpod-worker-id")
+    rw = LAB if where == LAB else r.headers.get("x-runpod-worker-id")
     if rw and uid:
         with LOCK:
-            LAST_WORKER[uid] = rw
-    if rw and rw != w:
+            LAST_WORKER[uid], LAST_T[uid] = rw, time.time()
+    if rw and rw != cookie:
         # host-only cookie on the API's host, path / : sent with the page's fetches and <img> loads (same site as nanopocket.ai)
         out.set_cookie(COOKIE, rw, max_age=1800, path="/", httponly=True, samesite="lax",
                        secure=request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https")
@@ -460,6 +633,7 @@ def _forget():
                 del JOBS[job]
             if len(LAST_WORKER) > 5000:
                 LAST_WORKER.clear()
+                LAST_T.clear()
             if len(PHOTOS) > 5000:
                 for k in list(PHOTOS)[: len(PHOTOS) - 5000]:
                     del PHOTOS[k]
@@ -469,3 +643,5 @@ def _forget():
 
 
 threading.Thread(target=_forget, daemon=True).start()
+if LC is not None and LAB_CHECK > 0:      # SF_LAB_CHECK=0: no checks of its own (the tests call lab_check)
+    threading.Thread(target=_lab_watch, daemon=True).start()

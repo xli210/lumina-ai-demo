@@ -1,0 +1,25 @@
+# In front of the SpotEdit 2.0 worker on the lab GPU: the tunnel's hostname is public, so only requests that carry the
+# gateway's X-Lab-Key reach the worker. Listens on 127.0.0.1 only; cloudflared connects here.
+{
+	admin off
+	auto_https off
+}
+# Any Host (cloudflared passes the tunnel's hostname), bound to 127.0.0.1 only.
+http://:{$FRONT_PORT:8010} {
+	bind 127.0.0.1
+	@key header X-Lab-Key {$SF_LAB_KEY}
+	handle @key {
+		request_body {
+			max_size 64MB
+		}
+		reverse_proxy 127.0.0.1:{$WORKER_PORT:8000} {
+			flush_interval -1
+			transport http {
+				response_header_timeout 170s
+			}
+		}
+	}
+	handle {
+		respond "forbidden" 403
+	}
+}
