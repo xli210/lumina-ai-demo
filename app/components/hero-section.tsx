@@ -8,7 +8,7 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
-import { IMAGEEDIT_NAME } from "@/lib/imageedit";
+import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { NEO_SALE_END } from "./neo-sale-badge";
 import {
   ArrowRight,
@@ -77,8 +77,8 @@ const demoSlides: HeroSlide[] = [
     poster: "/videos/hero-spotedit-poster.jpg",
     type: "video",
     alt: "SpotEdit reel: a line of light sweeps across real photos and each named edit appears behind it, blurry guests cleared from a wedding, a man removed from a group, a T-shirt turned into a suit, braces removed",
-    prompt: "SpotEdit: only the spot you name changes",
-    model: IMAGEEDIT_NAME,
+    prompt: `${SPOTEDIT2_NAME}: only the spot you name changes, now in seconds`,
+    model: SPOTEDIT2_NAME,
     tag: "Photo Retouching",
     feature: "spotedit",
   },
@@ -401,24 +401,24 @@ export function HeroSection() {
                   <Wand2 className="h-3 w-3" />
                   New
                 </span>
-                {IMAGEEDIT_NAME}
+                {SPOTEDIT2_NAME}
               </p>
               <p className="text-balance text-lg font-bold leading-tight text-white md:text-2xl">
-                Retouch at full resolution. Only the spot you name changes.
+                Edit photos, clothes and faces in seconds. Only the spot you name changes.
               </p>
               <div className="flex items-center gap-4">
-                <Link href="/image-edit/launch" tabIndex={feature === "spotedit" ? 0 : -1}>
+                <Link href={SPOTEDIT2_LAUNCH} tabIndex={feature === "spotedit" ? 0 : -1}>
                   <Button size="sm" className="gap-1.5 rounded-full bg-white px-4 text-black hover:bg-neutral-100 sm:px-5">
                     Edit your photo
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link
-                  href="/image-edit#proof"
+                  href={`${SPOTEDIT2_PATH}#recipes`}
                   tabIndex={feature === "spotedit" ? 0 : -1}
                   className="text-xs font-medium text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-sm"
                 >
-                  See the pixel check
+                  See examples
                 </Link>
               </div>
             </div>
@@ -430,14 +430,14 @@ export function HeroSection() {
             aria-hidden={feature !== "spotedit"}
           >
             <Link
-              href="/image-edit"
+              href={SPOTEDIT2_PATH}
               tabIndex={feature === "spotedit" ? 0 : -1}
               className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-black shadow-lg"
             >
               <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide text-white">
                 New
               </span>
-              Try {IMAGEEDIT_NAME}
+              Try {SPOTEDIT2_NAME}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

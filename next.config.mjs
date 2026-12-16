@@ -53,6 +53,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // SpotEdit 2.0's static page is shown at /image-edit (app/image-edit/page.tsx), never at its file's own address.
+      { source: "/spotedit2", destination: "/image-edit", permanent: true },
+      { source: "/spotedit2/index.html", destination: "/image-edit", permanent: true },
       // Addresses Google found linked from outside the site (Search Console 404s, 2026-11-11).
       { source: "/faq", destination: "/#faq", permanent: true },
       // /video-face-swap (12/4) is the page that answers "video face swap"; the studio is one click from it.
@@ -99,7 +102,7 @@ const nextConfig = {
         // /headswap-pro only: /headswap-pro/config.js is read fresh (no-store) on purpose.
         // /status and /data/ are left out on purpose: they show live figures.
         source:
-          "/:path(|about|blog|face-swap|image-edit|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
+          "/:path(|about|blog|face-swap|image-edit|spotedit-1|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
         headers: PUBLIC_PAGE,
       },
       {

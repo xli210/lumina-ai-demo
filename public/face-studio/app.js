@@ -1732,7 +1732,7 @@
   })();
 
   // "Fix a detail": the result as shown (with any brought-back regions) opens in SpotEdit as its photo (public/np-handoff.js).
-  const SPOTEDIT_HANDOFF_URL = "/image-edit/index.html?from=fs";
+  const SPOTEDIT_HANDOFF_URL = "/image-edit?from=fs#edit-photo/custom";    // SpotEdit 2.0
   const btnFixDetail = document.getElementById("btn-fix-detail");
   if (btnFixDetail) {
     btnFixDetail.addEventListener("click", async () => {

@@ -9,7 +9,7 @@ import { CREDITS_PER_USD } from "@/lib/credits";
 import { FACE_STUDIO_NAME, FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
-import { IMAGEEDIT_CREDIT_TIERS, IMAGEEDIT_NAME } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_NAME } from "@/lib/spotedit2";
 import { BusinessForm } from "./business-form";
 
 export const metadata: Metadata = {
@@ -79,8 +79,8 @@ export default function BusinessPage() {
       price: "Priced per clip from its length and frame rate; the price is shown before the job starts",
     },
     {
-      tool: `${IMAGEEDIT_NAME} — photo retouching`,
-      price: IMAGEEDIT_CREDIT_TIERS.map(([mp, c]) => `${c} credits up to ${mp} MP`).join(", "),
+      tool: `${SPOTEDIT2_NAME} — photo, clothes and face editing`,
+      price: SPOTEDIT2_CREDIT_TIERS.map(([mp, c]) => `${c} credits up to ${mp} MP`).join(", "),
     },
   ];
 

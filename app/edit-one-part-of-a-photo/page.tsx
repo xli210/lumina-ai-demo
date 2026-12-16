@@ -103,7 +103,7 @@ type Row = { name: string; href?: string; outside: string; size: string; mask: s
 const ROWS: Row[] = [
   {
     name: IMAGE_EDIT_NAME,
-    href: "/image-edit",
+    href: "/spotedit-1",
     outside: "Identical to the upload, with a published pixel check",
     size: `Your photo's own size, up to ${IMAGE_EDIT_MAX_MP} MP`,
     mask: "Optional: a sentence is enough, a brush makes it exact",
@@ -196,7 +196,7 @@ export default function Page() {
       image: `https://nanopocket.ai${SPOTEDIT_PROOF.diff}`,
       author: { "@id": "https://nanopocket.ai#organization" },
       publisher: { "@id": "https://nanopocket.ai#organization" },
-      about: { "@type": "SoftwareApplication", name: IMAGE_EDIT_NAME, url: "https://nanopocket.ai/image-edit", applicationCategory: "MultimediaApplication" },
+      about: { "@type": "SoftwareApplication", name: IMAGE_EDIT_NAME, url: "https://nanopocket.ai/spotedit-1", applicationCategory: "MultimediaApplication" },
     },
     {
       "@context": "https://schema.org",
@@ -220,7 +220,7 @@ export default function Page() {
             <a href={EDITOR_URL} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Edit a photo in {IMAGE_EDIT_NAME}
             </a>
-            <Link href="/image-edit#examples" className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+            <Link href="/spotedit-1#examples" className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
               See real edits
             </Link>
           </div>
@@ -365,7 +365,7 @@ export default function Page() {
           <div className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
             <p>
               More:{" "}
-              <Link href="/image-edit" className="font-medium text-primary hover:underline">{IMAGE_EDIT_NAME}</Link>
+              <Link href="/spotedit-1" className="font-medium text-primary hover:underline">{IMAGE_EDIT_NAME}</Link>
               {" · "}
               <Link href="/blog/remove-objects-from-photos-with-ai" className="font-medium text-primary hover:underline">Remove an object from a photo</Link>
               {" · "}

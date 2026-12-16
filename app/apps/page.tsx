@@ -9,6 +9,7 @@ import { productPriceNote } from "@/lib/price-notes";
 import { appReleases } from "@/lib/release-data";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { IMAGE_EDIT_NAME } from "@/lib/image-edit-facts";
+import { SPOTEDIT1_PATH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
@@ -187,7 +188,7 @@ export default function AppsIndex() {
             <li><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME}</Link> (new model 2.0): swap the whole head in a portrait, give up to six people in a group photo new heads, up to four variations at a time, or put one head into up to 20 photos in a batch.</li>
             <li><Link href="/face-studio" className={textLink}>Nano FaceStudio Online</Link>: photo face swap and head swap, up to six faces.</li>
             <li><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link>: video face swap that changes only the person you choose.</li>
-            <li><Link href="/image-edit" className={textLink}>{IMAGE_EDIT_NAME}</Link>: edit a photo by describing the change, with every pixel outside the edit kept identical.</li>
+            <li><Link href={SPOTEDIT2_PATH} className={textLink}>{SPOTEDIT2_NAME}</Link> (new): edit photos, clothes and faces by describing the change or showing a reference picture, most edits in about 10 seconds. <Link href={SPOTEDIT1_PATH} className={textLink}>{IMAGE_EDIT_NAME}</Link> is still there, with every pixel outside the edit kept identical.</li>
           </ul>
         </section>
       </div>

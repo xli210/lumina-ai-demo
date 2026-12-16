@@ -120,7 +120,7 @@ A manual removal is a chain of small jobs: select the subject, feather the mask,
 |---|---|---|---|
 ${caseRows}
 
-See them with a before and after slider on the [${IMAGE_EDIT_NAME} page](/image-edit#examples).
+See them with a before and after slider on the [${IMAGE_EDIT_NAME} page](/spotedit-1#examples).
 
 Where this pays off most:
 
@@ -131,7 +131,7 @@ Where this pays off most:
 
 ## How can you prove no other pixel changed?
 
-Do not take our word for it. In [our published check](/image-edit#proof), the request "${SPOTEDIT_PROOF.prompt}" was reported as editing ${SPOTEDIT_PROOF.reportedEditedPct}% of the photo, and ${SPOTEDIT_PROOF.identicalPct}% of the pixels came back identical. The map at the top of this page shows where those pixels are: the outline of the man who was removed, plus a few specks close by.
+Do not take our word for it. In [our published check](/spotedit-1#proof), the request "${SPOTEDIT_PROOF.prompt}" was reported as editing ${SPOTEDIT_PROOF.reportedEditedPct}% of the photo, and ${SPOTEDIT_PROOF.identicalPct}% of the pixels came back identical. The map at the top of this page shows where those pixels are: the outline of the man who was removed, plus a few specks close by.
 
 To test your own file in Photoshop:
 

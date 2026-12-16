@@ -15,6 +15,7 @@ import {
   FREE_TOPUP_CREDITS,
 } from "@/lib/facestudio";
 import { IMAGE_EDIT_NAME, IMAGE_EDIT_PRICE_CREDITS } from "@/lib/image-edit-facts";
+import { SPOTEDIT1_PATH, SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_NAME, SPOTEDIT2_PATH, SPOTEDIT2_PRICE_TEXT } from "@/lib/spotedit2";
 import {
   DAILY_FREE_DEFAULT_CAP,
   DAILY_FREE_FACE_SWAPS,
@@ -41,7 +42,7 @@ const FACE = FACESTUDIO_PRICE_PER_FACE.face_swap;
 const HEAD = FACESTUDIO_PRICE_PER_FACE.head_swap;
 
 const TITLE = "Pricing: Free Apps, Pay-per-Use Credits";
-const DESCRIPTION = `Free desktop apps, online tools paid per use in credits, one-time Pro licences. Face swap from ${FACE} credits a face, photo edit ${IMAGE_EDIT_PRICE_CREDITS} credits. No subscription.`;
+const DESCRIPTION = `Free desktop apps, online tools paid per use in credits, one-time Pro licences. Face swap from ${FACE} credits a face, photo edit from ${SPOTEDIT2_CREDITS_FROM} credits. No subscription.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -81,7 +82,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I remove the watermark?",
-    a: `Renders from ${FACESTUDIO_V_NAME}, ${HEADSWAP_PRO_NAME} and ${IMAGE_EDIT_NAME} made on an account that has never bought credits carry a NanoPocket.ai watermark. Buying credits once, with any pack, removes it for good from the renders you make afterwards. Nano FaceStudio Online photos from such an account, including the daily free swap, have no watermark: they come out at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side with a small nanopocket.ai mark in one corner, and buying credits once gives full resolution without the mark. Free credits do not count as buying, and a render already made keeps the mark it was made with. The desktop apps have no watermark.`,
+    a: `Renders from ${FACESTUDIO_V_NAME}, ${HEADSWAP_PRO_NAME}, ${SPOTEDIT2_NAME} and ${IMAGE_EDIT_NAME} made on an account that has never bought credits carry a NanoPocket.ai watermark. Buying credits once, with any pack, removes it for good from the renders you make afterwards. Nano FaceStudio Online photos from such an account, including the daily free swap, have no watermark: they come out at up to ${FREE_PHOTO_MAX_SIDE} px on the longer side with a small nanopocket.ai mark in one corner, and buying credits once gives full resolution without the mark. Free credits do not count as buying, and a render already made keeps the mark it was made with. The desktop apps have no watermark.`,
   },
   {
     q: "Do credits work in the desktop apps?",
@@ -188,9 +189,17 @@ export default function PricingPage() {
                   <td className={td}>Priced per video from the mode, output size, clip length and number of people, and shown before you start.</td>
                   <td className={td}>A 10-second 1080p clip in Fast mode is about {FACESTUDIO_V_FAST_10S_CREDITS} credits. Requests are queued.</td>
                 </tr>
+                <tr className="border-b border-border">
+                  <td className={td}>
+                    <Link href={SPOTEDIT2_PATH} className={textLink}>{SPOTEDIT2_NAME}</Link>{" "}
+                    <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
+                  </td>
+                  <td className={td}>Per finished edit, by photo size: {SPOTEDIT2_PRICE_TEXT}.</td>
+                  <td className={td}>Edit photo, Generate again, Apply with this area and Save this expression each count as one edit; expression slider previews are free and a failed edit costs nothing. Full size, watermarked until the account has bought credits once.</td>
+                </tr>
                 <tr>
-                  <td className={td}><Link href="/image-edit" className={textLink}>{IMAGE_EDIT_NAME}</Link></td>
-                  <td className={td}>{IMAGE_EDIT_PRICE_CREDITS} credits per edit.</td>
+                  <td className={td}><Link href={SPOTEDIT1_PATH} className={textLink}>{IMAGE_EDIT_NAME}</Link></td>
+                  <td className={td}>From {IMAGE_EDIT_PRICE_CREDITS} credits per edit, by photo size.</td>
                   <td className={td}>Lossless PNG, watermarked until the account has bought credits once. For the object tools every pixel outside the edit stays identical.</td>
                 </tr>
               </tbody>
@@ -227,7 +236,7 @@ export default function PricingPage() {
                       </td>
                       <td className={td}>
                         {Math.floor(total / FACE).toLocaleString("en-US")} face swaps, or{" "}
-                        {Math.floor(total / IMAGE_EDIT_PRICE_CREDITS).toLocaleString("en-US")} photo edits
+                        {Math.floor(total / SPOTEDIT2_CREDITS_FROM).toLocaleString("en-US")} photo edits
                       </td>
                     </tr>
                   );
@@ -251,7 +260,7 @@ export default function PricingPage() {
             in all.
           </p>
           <p className={note}>
-            <strong className="text-foreground">The watermark:</strong> renders from {FACESTUDIO_V_NAME}, {HEADSWAP_PRO_NAME} and{" "}
+            <strong className="text-foreground">The watermark:</strong> renders from {FACESTUDIO_V_NAME}, {HEADSWAP_PRO_NAME}, {SPOTEDIT2_NAME} and{" "}
             {IMAGE_EDIT_NAME} made on an account that has never bought credits carry a NanoPocket.ai watermark. Buy credits once, with
             any pack, and it is removed for good from the renders you make afterwards. Free credits do not count as buying. Nano
             FaceStudio Online photos from such an account have no watermark: they come out at up to {FREE_PHOTO_MAX_SIDE} px on the

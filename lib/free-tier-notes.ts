@@ -10,7 +10,7 @@ import { FACE_STUDIO_NAME, FACE_SWAP_CREDITS, SIGNUP_FREE_SWAPS } from "@/lib/fa
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, DAILY_FREE_RESET_LABEL } from "@/lib/facestudio-daily-free-rules";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
-import { IMAGEEDIT_CREDITS_PER_EDIT, IMAGEEDIT_NAME } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDITS_FROM as IMAGEEDIT_CREDITS_PER_EDIT, SPOTEDIT2_NAME as IMAGEEDIT_NAME } from "@/lib/spotedit2";  // counted in SpotEdit 2.0 edits
 import { FREE_VIDEO_HEAD_SWAP_FAST_CREDITS, FREE_VIDEO_HEAD_SWAP_SECONDS } from "@/lib/free-tier";
 
 export interface FreeTierNoteCopy {

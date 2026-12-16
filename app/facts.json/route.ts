@@ -25,6 +25,7 @@ import {
   HEADSWAP_PRO_VERSION,
 } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_NAME } from "@/lib/spotedit2";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
 import { packChargeCents, packPercentOff } from "@/lib/credit-packs";
@@ -213,9 +214,15 @@ function buildFacts() {
         max_faces_per_photo: FACESTUDIO_MAX_FACES,
       },
       {
-        name: IMAGEEDIT_NAME,
+        name: SPOTEDIT2_NAME,
         url: `${BASE}/image-edit`,
-        does: "Edits a photo from a written instruction.",
+        does: "Edits photos, clothes (virtual try-on) and faces (expression, hair) from a written instruction or a reference picture; most edits in about 10 seconds at the photo's original size.",
+        price_credits_per_edit_by_photo_size: SPOTEDIT2_CREDIT_TIERS.map(([up_to_mp, credits]) => ({ up_to_mp, credits })),
+      },
+      {
+        name: IMAGEEDIT_NAME,
+        url: `${BASE}/spotedit-1`,
+        does: "Edits a photo from a written instruction; lossless PNG, pixels outside the edit identical.",
         price_credits_per_edit_by_photo_size: IMAGEEDIT_CREDIT_TIERS.map(([up_to_mp, credits]) => ({ up_to_mp, credits })),
       },
     ],

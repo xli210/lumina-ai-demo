@@ -16,7 +16,7 @@ import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { DAILY_FREE_DEFAULT_CAP, DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
-import { IMAGEEDIT_CREDITS_PER_EDIT, IMAGEEDIT_CREDIT_TIERS, IMAGEEDIT_MAX_MP, IMAGEEDIT_NAME } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDIT_TIERS as IMAGEEDIT_CREDIT_TIERS, SPOTEDIT2_CREDITS_FROM as IMAGEEDIT_CREDITS_PER_EDIT, SPOTEDIT2_MAX_MP as IMAGEEDIT_MAX_MP, SPOTEDIT2_NAME as IMAGEEDIT_NAME } from "@/lib/spotedit2";  // the free tier counts in SpotEdit 2.0 edits
 import { PRODUCTS } from "@/lib/products";
 
 /** Longest face swap video an account that has never topped up can make, in seconds (Fast and Best quality). */
@@ -93,7 +93,7 @@ export const FREE_TIER: Record<Lang, FreeTierCopy> = {
       {
         tool: `Photo retouching (${IMAGEEDIT_NAME})`,
         free: `${times(IMAGEEDIT_CREDITS_PER_EDIT)} edits of photos up to ${SPOTEDIT_SMALL_MP} MP`,
-        quality: `Native resolution up to ${IMAGEEDIT_MAX_MP} MP; only the spot you name changes`,
+        quality: `Original size up to ${IMAGEEDIT_MAX_MP} MP, most edits in about 10 seconds; only the spot you name changes`,
       },
     ],
     shared: `The ${SIGNUP_GRANT_CREDITS} credits are one balance shared by all the tools, so each line shows what they buy if spent on that tool alone. On top of them, ${FACE_STUDIO_NAME} gives every signed-in account ${DAILY_FREE_FACE_SWAPS} free photo face swap (one face) every day: the day runs midnight to midnight Pacific time, an unused one does not carry over, and the site gives out up to ${DAILY_FREE_DEFAULT_CAP} a day in all. A failed job costs nothing.`,
@@ -134,7 +134,7 @@ export const FREE_TIER: Record<Lang, FreeTierCopy> = {
       {
         tool: `Retoque de fotos (${IMAGEEDIT_NAME})`,
         free: `${times(IMAGEEDIT_CREDITS_PER_EDIT)} edições de fotos de até ${SPOTEDIT_SMALL_MP} MP`,
-        quality: `Resolução nativa até ${IMAGEEDIT_MAX_MP} MP; só muda o ponto que você descreve`,
+        quality: `Tamanho original até ${IMAGEEDIT_MAX_MP} MP, a maioria das edições em cerca de 10 segundos; só muda o ponto que você descreve`,
       },
     ],
     shared: `Os ${SIGNUP_GRANT_CREDITS} créditos são um saldo único para todas as ferramentas; cada linha mostra o que eles rendem se usados só naquela ferramenta. Além deles, o ${FACE_STUDIO_NAME} dá a toda conta conectada ${DAILY_FREE_FACE_SWAPS} troca de rosto em foto grátis (um rosto) por dia: o dia vai de meia-noite a meia-noite no horário do Pacífico, a troca não usada não se acumula, e o site distribui até ${DAILY_FREE_DEFAULT_CAP} por dia no total. Um trabalho que falha não custa nada.`,

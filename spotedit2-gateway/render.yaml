@@ -1,0 +1,25 @@
+# Render blueprint for the SpotEdit 2.0 gateway. Root directory of the service = this spotedit2-gateway/ folder.
+# Secrets (sync: false) are filled in on the Render dashboard, never committed.
+services:
+  - type: web
+    name: spotedit2-gateway
+    runtime: python
+    plan: starter            # one always-on instance: photo sizes, jobs and watermark decisions are in memory
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: RUNPOD_API_KEY            # the RunPod key (Settings > API keys)
+        sync: false
+      - key: RUNPOD_FAST_ENDPOINT      # the SpotEdit 2.0 load-balancer endpoint
+        value: "gmo6pksd9uho7f"
+      - key: HS_ENTITLEMENT_SECRET     # same value as HeadSwap Pro's gateway and the site (Vercel): signs X-HS-Entitlement and X-SE-Ticket
+        sync: false
+      - key: SF_CORS_ORIGINS
+        value: "https://nanopocket.ai,https://www.nanopocket.ai"
+      - key: SF_CREDIT_TIERS           # up to 4 MP 10 credits, up to 12 MP 15, up to 24 MP 20, up to 60 MP 25 (lib/spotedit2.ts must match)
+        value: "4:10,12:15,24:20,60:25"
+      - key: SF_WATERMARK_MODE
+        value: "credits"

@@ -34,10 +34,13 @@ import {
   HEADSWAP_PRO_TOOL_URL,
 } from "@/lib/headswap-pro";
 import {
-  IMAGEEDIT_CREDITS_PER_EDIT,
-  IMAGEEDIT_MAX_MP,
-  IMAGEEDIT_NAME,
-} from "@/lib/imageedit";
+  SPOTEDIT1_NAME,
+  SPOTEDIT2_CREDITS_FROM,
+  SPOTEDIT2_LAUNCH,
+  SPOTEDIT2_MAX_MP,
+  SPOTEDIT2_NAME,
+  SPOTEDIT2_PATH,
+} from "@/lib/spotedit2";
 import {
   FACESTUDIO_V_DEMO,
   FACESTUDIO_V_LAUNCH,
@@ -82,11 +85,11 @@ const HEADSWAP_PRO_POINTS = [
   "Full resolution; one top-up removes the watermark",
 ];
 
-const IMAGEEDIT_POINTS = [
-  "Add, remove or replace objects",
-  "Change the text on signs",
-  "Full resolution, up to 49 MP",
-  "Everything else stays pixel-identical",
+const SPOTEDIT2_POINTS = [
+  "Photo, Clothes and Face editors",
+  "Try on clothes from a product photo",
+  "Expression sliders, hair colour and hairstyle",
+  "Most edits in about 10 seconds, at full size",
 ];
 
 const PRO_POINTS = [
@@ -488,11 +491,12 @@ function SpotEditSpotlight() {
           Only the spot you name changes.
         </h3>
         <p className="mb-6 text-pretty text-muted-foreground">
-          Subtract the result from your original: the pixels outside the edit are identical. Your photo comes back at
-          its original size, up to {IMAGEEDIT_MAX_MP} MP.
+          Everything outside the edit is kept from your original, and {SPOTEDIT2_NAME} shows you the area it changed. Your
+          photo comes back at its original size, up to {SPOTEDIT2_MAX_MP} MP. {SPOTEDIT1_NAME}, which keeps every other pixel
+          identical in a lossless PNG, is still there.
         </p>
-        <Link href="/image-edit#proof" className={textLink}>
-          See the pixel check
+        <Link href={SPOTEDIT2_PATH} className={textLink}>
+          See {SPOTEDIT2_NAME}
           <span aria-hidden>→</span>
         </Link>
       </div>
@@ -629,12 +633,12 @@ export function AnnouncementSection() {
             pill="New"
             live
             highlight="Full-resolution retouching"
-            title={IMAGEEDIT_NAME}
-            lede="Describe the change and get your photo back at full resolution. Add, remove, replace, or change the text on a sign."
-            points={IMAGEEDIT_POINTS}
-            priceLine={`From ${IMAGEEDIT_CREDITS_PER_EDIT} credits per edit`}
-            cta={{ href: "/image-edit/launch", label: "Open the editor" }}
-            learnMore={{ href: "/image-edit", label: "Learn more" }}
+            title={SPOTEDIT2_NAME}
+            lede="Describe the change, or show it with a reference picture, and most edits come back in about 10 seconds at your photo's full size: face edits, try-on and reference-based edits."
+            points={SPOTEDIT2_POINTS}
+            priceLine={`From ${SPOTEDIT2_CREDITS_FROM} credits per edit, by photo size · a failed edit costs nothing`}
+            cta={{ href: SPOTEDIT2_LAUNCH, label: "Open the editor" }}
+            learnMore={{ href: SPOTEDIT2_PATH, label: "Learn more" }}
           />
 
           <ProductCard

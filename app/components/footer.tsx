@@ -270,7 +270,8 @@ export function Footer() {
     { href: tr("/headswap-pro"), label: t("photoHeadSwap") },
     { href: tr("/facestudio-v"), label: t("videoFaceSwap") },
     { href: tr("/video-head-swap"), label: g.videoHead },
-    { href: tr("/image-edit"), label: t("aiImageEdit") },
+    // SpotEdit 2.0 (English only for now) in every language
+    { href: "/image-edit", label: t("aiImageEdit") },
     { href: tr("/neo"), label: "Neo" },
     { href: "/apps/nanoface-vivid", label: "Vivid" },
     { href: tr("/pricing"), label: t("pricing") },

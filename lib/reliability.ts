@@ -46,7 +46,8 @@ export function classify(h: Pick<HoldRow, "status" | "estimate">): Outcome {
 export const SERVICE_LABELS: Record<string, string> = {
   facestudio: "Nano FaceStudio Online",
   "facestudio-v": "Video FaceSwap 2.5 Online",
-  imageedit: "SpotEdit",
+  imageedit: "SpotEdit 1.0",
+  spotedit2: "SpotEdit 2.0",
   "headswap-pro": "Nano HeadSwap Pro",
 };
 
