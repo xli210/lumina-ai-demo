@@ -275,7 +275,8 @@ function pendingPanel(h) {
     el("section", {}, el("h2", { textContent: "Being made" }), el("p", { className: "lead2" }, el("b", { id: "pendText", textContent: pendSay(h) })),
       h.prompt ? el("p", { className: "hint", textContent: "“" + h.prompt + "”" }) : null,
       el("p", { className: "hint", textContent: "Edits wait in line and run one after another as soon as a GPU is free. You don’t have to wait here: pick another version below to keep editing, or start a new photo. This one appears here when it’s ready." })),
-    el("section", { className: "foot" }, el("button", { className: "btn line", type: "button", textContent: "Keep editing " + (h.from?.label || "the version before"), onclick: () => pick(S.hist.indexOf(h.from) >= 0 ? S.hist.indexOf(h.from) : 0) })));
+    el("section", { className: "foot" }, el("button", { className: "btn line", type: "button", textContent: "Keep editing " + (h.from?.label || "the version before"), onclick: () => pick(S.hist.indexOf(h.from) >= 0 ? S.hist.indexOf(h.from) : 0) }),
+      el("button", { className: "link", type: "button", textContent: "Cancel this edit", onclick: () => cancelEdit(h) })));
 }
 function fnBar() {        // every function of the group, visible; the chosen one explained
   const f = F();
@@ -579,12 +580,22 @@ function submit(label, make, o = {}) {
   track(sess, p, make, o);
 }
 const sleep = ms => new Promise(y => setTimeout(y, ms));
+// nanopocket.ai: an edit still being made can be cancelled. It goes from the strip at once and its credits come back: before
+// it reaches the GPU the reservation is released, after that the gateway marks the job cancelled and the site releases it.
+const CANCELLED = () => Object.assign(Error("cancelled"), { cancelled: true, quiet: true });
+function cancelEdit(p) {
+  if (!p.pending || p.cancelled) return; p.cancelled = true; p.pending = false;
+  if (p.hold && !p.jobId) window.SF_SETTLE?.(p.hold, true);
+  for (const sess of SESS.concat(S)) { const i = sess.hist.indexOf(p); if (i < 0) continue; const cur = sess.hist[sess.cur]; sess.hist.splice(i, 1);
+    sess.cur = cur === p ? Math.max(0, sess.hist.indexOf(p.from)) : Math.max(0, sess.hist.indexOf(cur)); }
+  toast("Edit cancelled. Its credits are back."); draw();
+}
 async function track(sess, p, make, o) {
-  let hold = null, started = false;
+  let hold = null, started = false, job;
   try {
-    let job;
     // nanopocket.ai: the edit's credits are reserved first (SF_HOLD, config.js); the gateway takes the ticket and refuses an edit without one
-    if (window.SF_HOLD) { p.phase = "Reserving credits"; hold = await window.SF_HOLD({ credits: p.credits, kind: o.path ? "refine" : "edit" }); }
+    if (window.SF_HOLD) { p.phase = "Reserving credits"; hold = await window.SF_HOLD({ credits: p.credits, kind: o.path ? "refine" : "edit" }); p.hold = hold; }
+    if (p.cancelled) throw CANCELLED();
     const extra = hold ? { "X-SE-Ticket": hold.ticket } : null;
     for (let k = 0; ; k++) {            // the server forgot the photo (410: restarted or expired): upload it again once; Photo still loading (503): wait
       try { job = (await call(o.path || "/api/edit", o.path ? await make() : { engine: "fast", mode: p.mode, photo_id: await upload(p.from), ...(await make()) }, false, extra)).job; break; }
@@ -594,9 +605,9 @@ async function track(sess, p, make, o) {
         throw e;
       }
     }
-    started = true; if (hold) await window.SF_ATTACH?.(hold, job);
+    started = true; p.jobId = job; if (hold) await window.SF_ATTACH?.(hold, job);
     for (;;) {
-      await sleep(800); const s = await call("/api/job/" + job);
+      await sleep(800); if (p.cancelled) throw CANCELLED(); const s = await call("/api/job/" + job);
       p.phase = s.status === "queued" ? (s.ahead ? `${s.ahead} edit${s.ahead > 1 ? "s" : ""} ahead in line` : "Starting") : phaseText(s.phase);
       if (s.status === "error") throw Error(s.error);
       if (s.status === "done") {
@@ -606,6 +617,11 @@ async function track(sess, p, make, o) {
       if (Date.now() - p.t0 > 9e5) throw Error("This is taking too long. Please try again.");
     }
   } catch (e) {
+    if (p.cancelled) {          // cancelled: the version is already gone; a job that did start is stopped at the gateway, then settled
+      if (job) await call("/api/job/" + job + "/cancel", {}).catch(() => {});
+      if (hold && job) window.SF_SETTLE?.(hold);
+      return;
+    }
     // the gateway refused it (4xx before a job): the credits go back now; otherwise the site asks the gateway how it went
     if (hold) window.SF_SETTLE?.(hold, !started && e.status >= 400 && e.status < 500);
     const cur = sess.hist[sess.cur], i = sess.hist.indexOf(p); if (i >= 0) sess.hist.splice(i, 1);

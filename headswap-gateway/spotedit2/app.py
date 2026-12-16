@@ -37,7 +37,8 @@ Billing (the gateway keeps no balances; the site charges):
   up to 12 MP 15, up to 24 MP 20, up to 60 MP 25; MP = width x height / 1e6). /api/photo answers {"credits", "mp"};
   /api/edit and /api/refine answer {"credits"}. Slider previews (/api/face/live) are free.
 - The site settles a reservation by asking GET /api/billing/<job>: {"found", "status", "billable_images", "credits",
-  "watermarked"}. status "done" = charge (billable_images 1), "error" = give it back, anything else = not final yet.
+  "watermarked"}. status "done" = charge (billable_images 1), "error" or "cancelled" = give it back, anything else = not
+  final yet. POST /api/job/<job>/cancel (the page's Cancel) marks a job not yet done as cancelled.
   If the page stopped asking about the job (a closed tab), this asks the worker itself. found false (an unknown job, e.g.
   after a restart) = give it back. Each finished job is also logged once as event "billable" (uid, hold, job, credits).
 - Watermark: the ticket's "paid" (the account has ever bought credits, as the site's backend saw it when it reserved the
@@ -83,7 +84,7 @@ MARKED_MAX_BYTES = 48 * 1024 * 1024   # the cache of marked pictures, at most
 LOCK = threading.Lock()
 CORS = {o.strip().rstrip("/") for o in os.environ.get("SF_CORS_ORIGINS", "https://nanopocket.ai,https://www.nanopocket.ai").split(",") if o.strip()}
 OPEN_PATHS = ("/api/file/", "/api/billing/")     # <img> loads results without headers; the site's backend asks about jobs
-FINAL = ("done", "error")
+FINAL = ("done", "error", "cancelled")
 
 RP = httpx.Client(headers={"Authorization": f"Bearer {KEY}", "User-Agent": "spotedit2-gateway"},
                   timeout=httpx.Timeout(150, connect=20), limits=httpx.Limits(max_connections=64, max_keepalive_connections=32))
@@ -207,6 +208,8 @@ def _job_status(job, j):
             return None, False
         st = j.get("status")
         first = False
+        if meta.get("status") == "cancelled":       # cancelled on the page: never billable, whatever the worker says now
+            return dict(meta), False
         if st == "done":
             for k in ("url", "download_url", "draft_url", "mask_url"):
                 if isinstance(j.get(k), str) and j[k].startswith("/api/file/"):
@@ -285,6 +288,22 @@ def _price(path, form):
             photo = (JOBS.get(form.get("job")) or {}).get("photo")
         ph = PHOTOS.get(photo)
     return (ph["credits"] if ph else TIERS[-1][1]), photo     # unknown size (the gateway restarted): the top price, never free
+
+
+@app.post("/api/job/{job}/cancel")
+def cancel_job(job: str, request: Request):
+    """the page cancelled this edit: unless it is already done, it is never billed (the site gives the credits back).
+    The worker may still finish it; its result is then not used."""
+    uid = account(request)
+    with LOCK:
+        meta = JOBS.get(job)
+        if not meta or meta.get("uid") != uid:
+            return JSONResponse({"detail": "That edit is not yours or not known here."}, status_code=404)
+        if meta.get("status") != "done":
+            meta["status"] = "cancelled"
+        st = meta["status"]
+    log("cancelled", uid=uid, hold=meta["hold"], job=job, status=st)
+    return {"status": st}
 
 
 @app.post("/api/photo/from-result")

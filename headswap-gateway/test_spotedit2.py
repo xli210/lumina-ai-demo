@@ -74,6 +74,18 @@ check("another account's result cannot become its photo", client.post("/se2/api/
 check("an unknown result -> 404", client.post("/se2/api/photo/from-result", data={"file": "nope.jpg"}, headers=H).status_code == 404)
 check("another account cannot poll the job", client.get("/se2/api/job/jb1", headers={"X-HS-Entitlement": sign("v1", {"uid": "u2", "paid": False, "exp": int(time.time()) + 600})}).status_code == 403)
 
+# Cancel: a job not yet done is cancelled (never billed, given back); a done one stays done; only its owner may cancel
+se2.JOBS["jb2"] = {"credits": 10, "wm": True, "uid": "u1", "hold": "hy", "photo": "ph1", "kind": "edit", "worker": "wB", "t": time.time(), "status": "queued"}
+other = {"X-HS-Entitlement": sign("v1", {"uid": "u2", "paid": False, "exp": int(time.time()) + 600})}
+check("another account cannot cancel it", client.post("/se2/api/job/jb2/cancel", headers=other).status_code == 404)
+r = client.post("/se2/api/job/jb2/cancel", headers=H)
+check("cancel a queued edit", r.status_code == 200 and r.json()["status"] == "cancelled")
+b2 = client.get("/se2/api/billing/jb2").json()
+check("billing says cancelled, nothing billable", b2["status"] == "cancelled" and b2["billable_images"] == 0)
+m, first = se2._job_status("jb2", {"status": "done", "url": "/api/file/late.jpg"})
+check("a worker finishing it later does not make it billable", m["status"] == "cancelled" and not first)
+check("cancel after done keeps it done", client.post("/se2/api/job/jb1/cancel", headers=H).json()["status"] == "done")
+
 # the watermark: drawn the same way as the reference
 from PIL import Image  # noqa: E402
 from spotedit2 import watermark as wm  # noqa: E402
