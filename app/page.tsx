@@ -23,6 +23,7 @@ import { HOME_FAQS } from "./components/faq-data";
 import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { AT_A_GLANCE_JSON_LD, AtAGlanceSection } from "./components/at-a-glance-section";
+import { SpotEditVideo } from "./components/spotedit-video";
 import { CTASection } from "./components/cta-section";
 import { Footer } from "./components/footer";
 
@@ -90,6 +91,7 @@ export default function Page() {
       <HeroSection />
       <ToolRow locale="en" id="tools-phone" className="md:hidden" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
+      <SpotEditVideo />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
       <AnnouncementSection />
       <AtAGlanceSection />

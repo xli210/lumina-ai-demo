@@ -16,6 +16,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { ContinueBar } from "../components/continue-bar";
+import { SpotEditVideo } from "../components/spotedit-video";
 import { NeoAnnouncement } from "../components/neo-announcement";
 import { pageCopy } from "@/lib/i18n/page-copy";
 import { Button } from "@/components/ui/button";
@@ -234,6 +235,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
         </div>
       </section>
 
+      <SpotEditVideo locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
       {neo && <NeoAnnouncement c={neo} pageHref={translatedOrEnglish("/neo", locale)} />}
 
       {/* Why us */}
