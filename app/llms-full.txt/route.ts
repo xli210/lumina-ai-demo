@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { fillBlogPrices } from "@/lib/blog-price-tokens";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 import {
   DIFFERENTIATORS,
@@ -281,7 +282,7 @@ function buildLlmsFullTxt(): string {
       `Date: ${p.date}`,
       `Description: ${p.description}`,
       "",
-      p.content,
+      fillBlogPrices(p.content),
       "",
     ].join("\n");
   }).join("\n---\n\n");

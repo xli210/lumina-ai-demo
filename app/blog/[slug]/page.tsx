@@ -8,19 +8,10 @@ import { BLOG_POSTS } from "@/lib/blog-posts";
 import { zhGuideFor } from "@/lib/zh-guides";
 import { ptGuideFor } from "@/lib/pt-guides";
 import { renderMarkdown } from "../../components/markdown-content";
-import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
-import { facestudioVProPriceText, VPRO_ADDS } from "@/lib/facestudio-v-pro-price";
+import { fillBlogPrices as fillPrices } from "@/lib/blog-price-tokens";
 
-// Prices in a post ({{fsPro}}, {{vPro}}) are read from the product getters when the page renders, so a sale price
-// never outlives the sale. revalidate keeps the page cached but re-rendered at least hourly.
+// Prices in a post ({{fsPro}}, {{vPro}}) are filled from the product getters at render; re-rendered at least hourly.
 export const revalidate = 3600;
-function fillPrices(s: string): string {
-  if (!s.includes("{{")) return s;
-  return s
-    .replaceAll("{{fsPro}}", facestudioProPriceText({ suffix: "one-time", short: true }))
-    .replaceAll("{{vPro}}", facestudioVProPriceText({ suffix: "one-time", short: true }))
-    .replaceAll("{{vProAdds}}", VPRO_ADDS.map((x) => `- ${x}`).join("\n"));
-}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -176,6 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
               {fillPrices(post.cta?.body ??
                 "Download our AI tools and start creating locally — free apps and 7-day trials available.")}
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href={post.cta?.href ?? "/download"}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
@@ -185,11 +177,12 @@ export default async function BlogPostPage({ params }: Props) {
             {post.cta?.secondary && (
               <Link
                 href={post.cta.secondary.href}
-                className="ml-3 inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
               >
                 {post.cta.secondary.label}
               </Link>
             )}
+            </div>
           </div>
         </div>
       </article>
