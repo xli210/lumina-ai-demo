@@ -58,6 +58,22 @@ pre = client.options("/se2/api/edit", headers={"Origin": "https://nanopocket.ai"
 check("CORS preflight from nanopocket.ai", pre.status_code == 204 and pre.headers.get("access-control-allow-origin") == "https://nanopocket.ai")
 check("HeadSwap Pro swap still needs its ticket", client.post("/api/swap", data={"photo_id": "x", "face": 0}).status_code in (401, 402, 403, 422))
 
+# every request about a photo, job or result goes to the worker that has it
+se2 = __import__("spotedit2.app", fromlist=["app"])
+se2.PHOTOS["ph1"] = {"w": 100, "h": 100, "credits": 10, "worker": "wA"}
+se2.JOBS["jb1"] = {"credits": 10, "wm": True, "uid": "u1", "hold": "hx", "photo": "ph1", "kind": "edit", "worker": "wB", "t": time.time(), "status": "done"}
+se2.FILES["f1.jpg"] = {"wm": True, "uid": "u1", "worker": "wC"}
+check("face/live goes to the photo's worker", se2._pinned("face/live", {"photo_id": "ph1"}) == "wA")
+check("edit goes to the photo's worker", se2._pinned("edit", {"photo_id": "ph1"}) == "wA")
+check("refine goes to the job's worker", se2._pinned("refine", {"job": "jb1"}) == "wB")
+check("job polling goes to the job's worker", se2._pinned("job/jb1", {}) == "wB")
+check("a result file comes from its worker", se2._pinned("file/f1.jpg", {}) == "wC")
+check("an unknown photo is not pinned", se2._pinned("face/open", {"photo_id": "nope"}) is None)
+check("another account's result cannot become its photo", client.post("/se2/api/photo/from-result", data={"file": "f1.jpg"},
+      headers={"X-HS-Entitlement": sign("v1", {"uid": "u2", "paid": False, "exp": int(time.time()) + 600})}).status_code == 404)
+check("an unknown result -> 404", client.post("/se2/api/photo/from-result", data={"file": "nope.jpg"}, headers=H).status_code == 404)
+check("another account cannot poll the job", client.get("/se2/api/job/jb1", headers={"X-HS-Entitlement": sign("v1", {"uid": "u2", "paid": False, "exp": int(time.time()) + 600})}).status_code == 403)
+
 # the watermark: drawn the same way as the reference
 from PIL import Image  # noqa: E402
 from spotedit2 import watermark as wm  # noqa: E402

@@ -187,10 +187,11 @@ function route() {
   const h = `#edit-${grp}/${fn}`; if (location.hash !== h) history.replaceState(null, "", h);
   draw(); scrollTo(0, 0);
 }
-// Another function starts with an empty display: the photo and its versions stay in the strip, a click brings one back.
+// Another editor or function keeps working on the picture shown (your photo or the version you were on); only a sample,
+// which belongs to the function it shows, is put away. (nanopocket.ai: it used to start with an empty display.)
 function switchFn(g, f) {
   setFn(g, f); S.area = false; S.fix = null; S.v = null; S.fv = {}; S.lv = {}; S.text = ""; S.refs = []; forgetFaces(); clearMask();
-  if (S.sample) { run++; S = fresh(); } else if (S.hist.length) S.blank = true;
+  if (S.sample) { run++; S = fresh(); } else S.blank = false;
 }
 // Zoom: the picture is laid out larger inside a scrolling box, so the compare slider, the face boxes and the brush stay exact.
 let Z = 1; const ZMAX = 8, sc = $("#scroller");
@@ -240,7 +241,7 @@ function draw() {
 }
 
 const notice = () => S.hist.length && !S.sample && !LIVE() ? el("p", { className: "note", textContent: "Preview site: the Fast server isn't connected yet, so your own photo can't be edited here. The samples show real results." }) : null;
-const other = () => S.hist.length ? el("button", { className: "link", type: "button", textContent: "Use another photo", onclick: () => { if (!busy) { run++; S = fresh(); draw(); } } }) : null;
+// nanopocket.ai: no "Use another photo" in the panels; the New photo button is on the picture (#newPhoto, in .canvas)
 const pick = i => { if (busy || (S.cur === i && !S.blank)) return; S.blank = false; S.cur = i; S.v = null; S.fv = {}; S.lv = {}; S.show = "result"; S.fix = null; forgetFaces(); draw(); };
 const left = x => { const ms = x.t + DAY - Date.now(); return ms > 3600e3 ? Math.round(ms / 3600e3) + " h" : Math.max(1, Math.round(ms / 60e3)) + " min"; };
 function drawStrip() {      // this photo's versions (a spinner on the ones still being made), then the other photos of the last 24 h
@@ -308,15 +309,19 @@ function photoPanel(has) {
     has && !S.sample && fx.area !== false ? el("section", {}, el("h3", { textContent: "Where (optional)" }), el("p", { className: "hint", textContent: S.area ? "Paint over the part that may change; everything else stays as it is. Best for logos, small objects and one person in a group." : "Automatic: SpotEdit finds what to change from your words and keeps the rest of the photo." }),
       el("div", { className: "chips" }, areaBtn("Automatic", !S.area, () => { S.area = false; clearMask(); draw(); }), areaBtn("Select an area", S.area, () => { S.area = true; S.brush = "paint"; S.size = .04; sizeMask(); draw(); })),
       S.area ? brushTools() : null, S.area ? el("button", { className: "link", type: "button", textContent: "Clear the area", onclick: clearMask }) : null) : null,
-    S.sample ? null : el("section", { className: "foot" }, onResult ? startsFrom(h) : null, go, priceNote(),
+    // nanopocket.ai: only the main button stays in view at the bottom of the panel (.act); the rest is laid out in order
+    S.sample ? null : sec("foot", onResult ? startsFrom(h) : null),
+    S.sample ? null : el("div", { className: "act" }, go),
+    S.sample ? null : sec("foot", priceNote(),
       onResult && h.job && h.prompt ? el("div", { className: "again" }, el("button", { className: "btn line", type: "button", textContent: "Generate again" + cost(), disabled: busy, onclick: () => generateAgain(h) }), el("small", { textContent: "Same request on the same photo, a different result." })) : null, notice()),
     fx.custom ? el("section", { className: "guide" }, el("h3", { textContent: "Write your own request" }), el("ul", {}, ...["What to change, and where it is: “the lamp on the left table”.", "How it should look: colour, material, size, style.", "What must stay the same: “keep her face and everything else exactly as it is”.", "One big change per edit works best; do the next one on the result.", "Showing something? Add its picture and call it “image 2”."].map(t => el("li", { textContent: t })))) : null,
     !fx.ex.length ? null : el("section", {}, el("h3", { textContent: "Example requests" }), el("div", { className: "exs" }, ...fx.ex.map(t => el("button", { type: "button", className: "ex", textContent: t, onclick() { S.text = t; draw(); $("#ask")?.focus(); } }))),
       S.idea?.area && S.sample ? el("p", { className: "hint", textContent: "This example was made by selecting the area first, then asking." }) : null),
     demoCards(fx),
     S.sample ? el("section", {}, el("button", { className: "btn", type: "button", textContent: "Use this text on my photo", disabled: !S.text, onclick() { pending = { p: S.text, ref: S.refs[0]?.sample }; $("#file").click(); } })) : null,
-    other()].filter(Boolean));
+    ].filter(Boolean));
 }
+const sec = (cls, ...k) => k.some(Boolean) ? el("section", { className: cls }, ...k.filter(Boolean)) : null;     // a section, or none when it would be empty
 const areaBtn = (t, on, f) => el("button", { type: "button", textContent: t, "aria-pressed": on, onclick: f });
 function brushTools() {       // paint / erase and the brush size (share of the picture's long side)
   const r = el("input", { type: "range", min: 1, max: 15, step: .5, value: S.size * 100, id: "brushSize", oninput() { S.size = r.value / 100; dotSize(); } });
@@ -342,7 +347,7 @@ function facePanel(has) {
   if (has && !smp && h?.noFace) {
     $("#panel").replaceChildren(resultTools(h), el("section", {}, el("h2", { textContent: "No face found" }),
       el("p", { className: "hint", textContent: "The expression sliders need a face that is clearly visible. Pick another version below, or upload a photo with a face." }),
-      el("p", { className: "hint" }, "For other edits on this photo, use ", el("a", { href: "#edit-face/custom", textContent: "Face › Custom" }), " or ", el("a", { href: "#edit-photo", textContent: "Photo" }), ".")), other());
+      el("p", { className: "hint" }, "For other edits on this photo, use ", el("a", { href: "#edit-face/custom", textContent: "Face › Custom" }), " or ", el("a", { href: "#edit-photo", textContent: "Photo" }), ".")));
     faceSpr.clear(); paintLive(); return;
   }
   if (!smp && S.face != null) S.fv[S.face] = S.v ||= S.fv[S.face] || zero(); const v = S.v ||= zero(); let ui;
@@ -365,7 +370,9 @@ function facePanel(has) {
     !smp && LIVE() && has ? closeSection() : null,
     el("section", {}, el("h2", { textContent: "Shape the expression" }), note && has ? el("p", { className: "hint", textContent: note }) : null, el("div", { className: "chips" }, ...LOOKS.map(l => { const b = el("button", { type: "button", textContent: l[0], disabled: !has, onclick: () => look(l, b) }); return b; }))),
     has ? host : el("p", { className: "hint", textContent: "Fourteen sliders for the mouth, eyes and head appear once a photo is open." }),
-    has ? el("section", { className: "foot" }, notice(), preview, go, priceNote(), all, el("div", { className: "row" }, reset, other())) : null].filter(Boolean));
+    has ? sec("foot", notice(), preview) : null,
+    has ? el("div", { className: "act" }, go) : null,
+    has ? sec("foot", priceNote(), all, el("div", { className: "row" }, reset)) : null].filter(Boolean));
   faceSpr.clear(); paintLive();
   if (has) { ui = sliders(host, v, change, { solo: smp }); refresh(); if (smp) warmFaces(); else if (LIVE()) { faceBoxes(); if (moved(v)) livePreview(); } }
 }
@@ -512,7 +519,7 @@ async function keep(sess, x) {           // saves one version (its picture as a 
   try {
     x.key ||= sess.sid + "/" + sess.hist.indexOf(x) + "/" + Math.random().toString(36).slice(2, 6);
     const blob = x.blob || await (await fetch(x.url, creds(x.url))).blob(); x.blob ||= blob;
-    await tx("readwrite", st => st.put({ id: x.key, sid: sess.sid, st: sess.t, t: Date.now(), n: sess.hist.indexOf(x), label: x.label, blob, prompt: x.prompt || "", from: x.from?.key || null, before: sess.hist.find(h => h.url === x.before)?.key || null, w: sess.w, h: sess.h }));
+    await tx("readwrite", st => st.put({ id: x.key, sid: sess.sid, st: sess.t, t: Date.now(), n: sess.hist.indexOf(x), label: x.label, blob, file: fileOf(x) || null, prompt: x.prompt || "", from: x.from?.key || null, before: sess.hist.find(h => h.url === x.before)?.key || null, w: sess.w, h: sess.h }));
   } catch (e) { console.warn("not kept", e); }
 }
 async function restore() {               // on load: the photos of the last 24 h, older ones deleted
@@ -521,7 +528,7 @@ async function restore() {               // on load: the photos of the last 24 h
   const by = {}; for (const r of all.filter(r => r.st + DAY >= Date.now())) (by[r.sid] ||= []).push(r);
   for (const [sid, rs] of Object.entries(by).sort((a, b) => b[1][0].st - a[1][0].st)) {
     rs.sort((a, b) => a.n - b.n); const m = {};
-    const hist = rs.map(r => m[r.id] = { key: r.id, url: URL.createObjectURL(r.blob), blob: r.blob, label: r.label, prompt: r.prompt || undefined, restored: true });
+    const hist = rs.map(r => m[r.id] = { key: r.id, url: URL.createObjectURL(r.blob), blob: r.blob, label: r.label, prompt: r.prompt || undefined, file: r.file || undefined, restored: true });
     rs.forEach(r => { const x = m[r.id]; x.from = m[r.from]; x.before = m[r.before]?.url; if (x !== hist[0]) x.download = x.url; });
     SESS.push({ ...fresh(), sid, t: rs[0].st, w: rs[0].w, h: rs[0].h, hist });
   }
@@ -551,7 +558,14 @@ async function call(path, form, blob, extra) {
 }
 // nanopocket.ai: editing needs a signed-in account. The site's page (config.js) shows the sign-in prompt; the error is quiet (no toast).
 function signIn() { window.SF_SIGN_IN?.(); return Object.assign(Error("Sign in to edit photos."), { status: 401, quiet: true }); }
-async function upload(x) { if (!x.id) { x.blob ||= await (await fetch(x.url, creds(x.url))).blob(); x.id = (await call("/api/photo", { file: x.blob })).id; } return x.id; }
+// A version made here goes on to the next edit as the GPU server's own copy (nanopocket.ai): the picture shown to an
+// account that has never bought credits carries the watermark, and uploading that would bake the mark into the photo.
+// It is also quicker: nothing is downloaded and sent back. If the server no longer has it, the picture is uploaded.
+const fileOf = x => x.file || (/\/api\/file\/([\w.-]+\.jpg)$/.exec(x.url || "") || [])[1];
+async function upload(x) {
+  if (!x.id && fileOf(x)) { try { x.id = (await call("/api/photo/from-result", { file: fileOf(x) })).id; } catch (e) { if (e.status === 401 || e.status === 503) throw e; } }
+  if (!x.id) { x.blob ||= await (await fetch(x.url, creds(x.url))).blob(); x.id = (await call("/api/photo", { file: x.blob })).id; } return x.id;
+}
 // what the busy pill says: the server's steps in the user's words (no "draft" or "refining")
 const phaseText = p => !p ? "Editing" : /^Face (\d+) of (\d+)/.test(p) ? p.replace(/^(Face \d+ of \d+).*/, (m, a) => (+p.match(/of (\d+)/)[1] > 1 ? a : "Your face")) : /full size|area|refin/i.test(p) ? "Finishing the details" : "Editing";
 // Edits don't block the editor: each one becomes a version at once (the picture it starts from, with a spinner) and the
