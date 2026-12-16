@@ -55,7 +55,7 @@ export interface SweepSteps {
   settleVideo: () => Promise<unknown>;
   /** HeadSwap Pro's, as its gateway says. */
   settleHeadswap: () => Promise<unknown>;
-  /** SpotEdit's, as its worker says. */
+  /** SpotEdit's: 1.0 as its worker says, 2.0 as its gateway says. */
   settleEdits: () => Promise<unknown>;
   /** Nano FaceStudio Online's (photo face swap), as its gateway says (lib/facestudio-settle.ts). */
   settlePhotos: () => Promise<unknown>;

@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
-import { IMAGEEDIT_NAME } from "@/lib/imageedit";
+import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME } from "@/lib/spotedit2";
 
 /**
  * The quick way into every tool, bottom right, for everyone. For signed-in visitors it opens by itself
@@ -49,11 +49,11 @@ const NEW_TOOLS = [
     what: "New: Headswap Fast, the whole head in a video, faster and for fewer credits.",
   },
   {
-    href: "/image-edit/launch",
+    href: SPOTEDIT2_LAUNCH,
     icon: Wand2,
-    name: IMAGEEDIT_NAME,
+    name: SPOTEDIT2_NAME,
     badge: "New",
-    what: "Retouch at full resolution; only the spot you name changes.",
+    what: "Face edits, try-on and reference-based edits; most in about 10 seconds.",
   },
   {
     href: HEADSWAP_PRO_TOOL_URL,
@@ -93,7 +93,7 @@ export function QuickStart() {
   // On a phone the pill would cover the first screen's buttons: it appears once the page is scrolled.
   const scrolled = useScrolledPast();
   // SpotEdit's public pages speak to retouchers, and this button offers them face swaps.
-  const quiet = QUIET_PREFIXES.some((p) => pathname.startsWith(p)) || pathname.endsWith("/image-edit");
+  const quiet = QUIET_PREFIXES.some((p) => pathname.startsWith(p)) || pathname.endsWith("/image-edit") || pathname === "/spotedit-1";
 
   useEffect(() => {
     let cancelled = false;

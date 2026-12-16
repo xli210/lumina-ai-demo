@@ -3,17 +3,20 @@ import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
 import { FACESTUDIO_V_FAST_10S_CREDITS } from "@/lib/facestudio-v";
 import { IMAGEEDIT_CREDITS_PER_EDIT } from "@/lib/imageedit";
+import { SPOTEDIT1_PATH, SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_LAUNCH, SPOTEDIT2_PATH } from "@/lib/spotedit2";
+import { translatedOrEnglish } from "@/lib/i18n/locales";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
-import { Clapperboard, Film, ScanFace, UserRound, WandSparkles, type LucideIcon } from "lucide-react";
+import { Clapperboard, Film, ScanFace, UserRound, Wand2, WandSparkles, type LucideIcon } from "lucide-react";
 
 /**
- * The online tools as one set: photo or video, face or head, plus photo retouching (SpotEdit). The navbar groups
+ * The online tools as one set: photo or video, face or head, plus photo retouching (SpotEdit 2.0, and 1.0 beside it in the menus). The navbar groups
  * them under "AI Photo" and "AI Video", the mobile menu and the home page tool row use the same set and order, so a
  * visitor sees all five the same way everywhere (2026-12-11: the bar had no video head swap at all).
  * Prices come from the tools' own constants. Labels live here, not in messages/*.json, like lib/business-link.ts.
  */
 
-export type ToolId = "videoFace" | "videoHead" | "photoHead" | "photoFace" | "retouch";
+/** retouch is SpotEdit 2.0 (/image-edit); retouchV1 is SpotEdit 1.0, listed in the menus only. */
+export type ToolId = "videoFace" | "videoHead" | "photoHead" | "photoFace" | "retouch" | "retouchV1";
 
 export const NAV_GROUP_LABEL: Record<AppLocale, { photo: string; video: string }> = {
   en: { photo: "AI Photo", video: "AI Video" },
@@ -44,8 +47,19 @@ export const TOOL_PAGE: Record<ToolId, string> = {
   videoHead: "/video-head-swap",
   photoHead: "/headswap-pro",
   photoFace: "/face-swap",
-  retouch: "/image-edit",
+  retouch: SPOTEDIT2_PATH,
+  retouchV1: SPOTEDIT1_PATH,
 };
+
+/**
+ * A tool's page in a language. SpotEdit 2.0 is English only for now, so every language links to /image-edit; SpotEdit 1.0
+ * has its pages in every language at /<locale>/image-edit, and in English at /spotedit-1.
+ */
+export function toolHref(id: ToolId, locale: AppLocale): string {
+  if (id === "retouch") return SPOTEDIT2_PATH;
+  if (id === "retouchV1") return locale === "en" ? SPOTEDIT1_PATH : translatedOrEnglish("/image-edit", locale);
+  return translatedOrEnglish(TOOL_PAGE[id], locale);
+}
 
 /** Straight into the tool (home page tool row). Signed-out visitors meet sign-up first and come back here. */
 export const TOOL_LAUNCH: Record<ToolId, string> = {
@@ -53,7 +67,8 @@ export const TOOL_LAUNCH: Record<ToolId, string> = {
   videoHead: "/facestudio-v/launch?m=head_fast",
   photoHead: "/headswap-pro/index.html?model=v2",
   photoFace: "/face-studio",
-  retouch: "/image-edit/launch",
+  retouch: SPOTEDIT2_LAUNCH,
+  retouchV1: "/image-edit/launch",
 };
 
 /** One icon per tool, for the navbar menus and the home page cards. */
@@ -63,6 +78,7 @@ export const TOOL_ICON: Record<ToolId, LucideIcon> = {
   photoHead: UserRound,
   photoFace: ScanFace,
   retouch: WandSparkles,
+  retouchV1: Wand2,
 };
 
 /** Video first: buyers spend most on video. */
@@ -71,10 +87,14 @@ export const TOOL_ORDER: ToolId[] = ["videoFace", "videoHead", "photoHead", "pho
 type Card = { title: string; line: string; price: string };
 type Row = { heading: string; cards: Record<ToolId, Card> };
 
+/** In the menus the two SpotEdit versions sit under one small heading (the retouch card's title), named by version. */
+export const SPOTEDIT_MENU_TITLE: Partial<Record<ToolId, string>> = { retouch: "SpotEdit 2.0", retouchV1: "SpotEdit 1.0" };
+
 const V = FACESTUDIO_V_FAST_10S_CREDITS;
 const H = HEADSWAP_PRO_CREDITS_PER_IMAGE;
 const F = FACE_SWAP_CREDITS;
-const E = IMAGEEDIT_CREDITS_PER_EDIT;
+const E = SPOTEDIT2_CREDITS_FROM;
+const E1 = IMAGEEDIT_CREDITS_PER_EDIT;
 const D = DAILY_FREE_FACE_SWAPS;
 
 export const TOOL_ROW: Record<AppLocale, Row> = {
@@ -85,7 +105,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "Video head swap", line: "A diffusion model redraws face, hair and head shape; body and background stay.", price: "Price shown before it starts" },
       photoHead: { title: "Photo head swap", line: "A diffusion model draws a whole new head in the light of your photo.", price: `${H} credits an image` },
       photoFace: { title: "Photo face swap", line: "An AI model swaps up to 6 faces in one photo.", price: `${F} credits a face · ${D} free a day` },
-      retouch: { title: "AI photo edit", line: "Type any change, anywhere. The AI edits only that spot; every other pixel stays as it was.", price: `From ${E} credits` },
+      retouch: { title: "AI photo edit", line: "Face edit, try-on and reference-based edit. Describe the change; most edits take about 10 seconds.", price: `From ${E} credits` },
+      retouchV1: { title: "AI photo edit", line: "Type any change, anywhere. The AI edits only that spot; every other pixel stays as it was.", price: `From ${E1} credits` },
     },
   },
   "zh-CN": {
@@ -95,7 +116,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "视频换头", line: "扩散模型重绘脸、发型和头型，身体和背景不变。", price: "开始前显示价格" },
       photoHead: { title: "照片换头", line: "扩散模型画出整个新头，光线贴合原照片。", price: `每张 ${H} 积分` },
       photoFace: { title: "照片换脸", line: "AI 模型一次换掉照片里最多 6 张脸。", price: `每张脸 ${F} 积分 · 每天免费 ${D} 次` },
-      retouch: { title: "AI 修图", line: "一句话改任何地方，AI 只改那一处，其余像素原样不动。", price: `${E} 积分起` },
+      retouch: { title: "AI 修图", line: "人脸编辑、虚拟试穿、参考图编辑。一句话描述修改，大多约 10 秒完成。", price: `${E} 积分起` },
+      retouchV1: { title: "AI 修图", line: "一句话改任何地方，AI 只改那一处，其余像素原样不动。", price: `${E1} 积分起` },
     },
   },
   ja: {
@@ -105,7 +127,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "動画ヘッドスワップ", line: "拡散モデルが顔・髪・頭の形を描き直し、体と背景はそのまま。", price: "開始前に価格を表示" },
       photoHead: { title: "写真のヘッドスワップ", line: "拡散モデルが写真の光に合わせて頭ごと新しく描きます。", price: `1 枚 ${H} クレジット` },
       photoFace: { title: "写真の顔入れ替え", line: "AI モデルが 1 枚の写真で最大 6 人の顔を入れ替え。", price: `顔 1 つ ${F} クレジット · 毎日 ${D} 回無料` },
-      retouch: { title: "AI 写真編集", line: "どこでも言葉で指示。AI が変えるのはそこだけで、ほかのピクセルはそのまま。", price: `${E} クレジットから` },
+      retouch: { title: "AI 写真編集", line: "顔の編集、試着、参考画像での編集。変えたいことを書くだけで、多くは約 10 秒。", price: `${E} クレジットから` },
+      retouchV1: { title: "AI 写真編集", line: "どこでも言葉で指示。AI が変えるのはそこだけで、ほかのピクセルはそのまま。", price: `${E1} クレジットから` },
     },
   },
   ko: {
@@ -115,7 +138,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "동영상 헤드 스왑", line: "확산 모델이 얼굴, 머리카락, 머리 모양을 다시 그리고 몸과 배경은 그대로.", price: "시작 전에 가격 표시" },
       photoHead: { title: "사진 헤드 스왑", line: "확산 모델이 사진의 조명에 맞춰 머리 전체를 새로 그립니다.", price: `이미지당 ${H} 크레딧` },
       photoFace: { title: "사진 페이스 스왑", line: "AI 모델이 사진 한 장에서 최대 6명의 얼굴을 바꿉니다.", price: `얼굴당 ${F} 크레딧 · 매일 ${D}회 무료` },
-      retouch: { title: "AI 사진 편집", line: "어디든 말로 고치세요. AI가 그 부분만 바꾸고 나머지 픽셀은 그대로입니다.", price: `${E} 크레딧부터` },
+      retouch: { title: "AI 사진 편집", line: "얼굴 편집, 가상 피팅, 참고 이미지 편집. 바꿀 내용을 쓰면 대부분 약 10초.", price: `${E} 크레딧부터` },
+      retouchV1: { title: "AI 사진 편집", line: "어디든 말로 고치세요. AI가 그 부분만 바꾸고 나머지 픽셀은 그대로입니다.", price: `${E1} 크레딧부터` },
     },
   },
   es: {
@@ -125,7 +149,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "Cambio de cabeza en vídeo", line: "Un modelo de difusión redibuja cara, pelo y forma de la cabeza; cuerpo y fondo se quedan.", price: "Precio visible antes de empezar" },
       photoHead: { title: "Cambio de cabeza en fotos", line: "Un modelo de difusión dibuja una cabeza nueva con la luz de tu foto.", price: `${H} créditos por imagen` },
       photoFace: { title: "Cambio de cara en fotos", line: "Un modelo de IA cambia hasta 6 caras en una foto.", price: `${F} créditos por cara · ${D} gratis al día` },
-      retouch: { title: "Edición de fotos con IA", line: "Escribe cualquier cambio, en cualquier zona. La IA cambia solo esa zona; el resto de píxeles queda igual.", price: `Desde ${E} créditos` },
+      retouch: { title: "Edición de fotos con IA", line: "Edición de caras, prueba de ropa y edición con imagen de referencia. Describe el cambio; la mayoría tarda unos 10 s.", price: `Desde ${E} créditos` },
+      retouchV1: { title: "Edición de fotos con IA", line: "Escribe cualquier cambio, en cualquier zona. La IA cambia solo esa zona; el resto de píxeles queda igual.", price: `Desde ${E1} créditos` },
     },
   },
   "pt-BR": {
@@ -135,7 +160,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "Troca de cabeça em vídeo", line: "Um modelo de difusão redesenha rosto, cabelo e formato da cabeça; corpo e fundo ficam.", price: "Preço mostrado antes de começar" },
       photoHead: { title: "Troca de cabeça em fotos", line: "Um modelo de difusão desenha uma cabeça nova com a luz da sua foto.", price: `${H} créditos por imagem` },
       photoFace: { title: "Troca de rosto em fotos", line: "Um modelo de IA troca até 6 rostos em uma foto.", price: `${F} créditos por rosto · ${D} grátis por dia` },
-      retouch: { title: "Edição de fotos com IA", line: "Escreva qualquer mudança, em qualquer ponto. A IA muda só aquele ponto; o resto dos pixels fica igual.", price: `A partir de ${E} créditos` },
+      retouch: { title: "Edição de fotos com IA", line: "Edição de rosto, provador virtual e edição com imagem de referência. Descreva a mudança; a maioria leva cerca de 10 s.", price: `A partir de ${E} créditos` },
+      retouchV1: { title: "Edição de fotos com IA", line: "Escreva qualquer mudança, em qualquer ponto. A IA muda só aquele ponto; o resto dos pixels fica igual.", price: `A partir de ${E1} créditos` },
     },
   },
   de: {
@@ -145,7 +171,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "Kopftausch im Video", line: "Ein Diffusionsmodell zeichnet Gesicht, Haare und Kopfform neu; Körper und Hintergrund bleiben.", price: "Preis wird vor dem Start angezeigt" },
       photoHead: { title: "Kopftausch im Foto", line: "Ein Diffusionsmodell zeichnet einen neuen Kopf im Licht Ihres Fotos.", price: `${H} Credits pro Bild` },
       photoFace: { title: "Face Swap im Foto", line: "Ein KI-Modell tauscht bis zu 6 Gesichter in einem Foto.", price: `${F} Credits pro Gesicht · ${D} gratis pro Tag` },
-      retouch: { title: "KI-Fotobearbeitung", line: "Beliebige Änderung an beliebiger Stelle per Text. Die KI ändert nur diese Stelle, alle anderen Pixel bleiben gleich.", price: `Ab ${E} Credits` },
+      retouch: { title: "KI-Fotobearbeitung", line: "Gesichter bearbeiten, Kleidung anprobieren, mit Referenzbild bearbeiten. Änderung beschreiben; meist in etwa 10 s.", price: `Ab ${E} Credits` },
+      retouchV1: { title: "KI-Fotobearbeitung", line: "Beliebige Änderung an beliebiger Stelle per Text. Die KI ändert nur diese Stelle, alle anderen Pixel bleiben gleich.", price: `Ab ${E1} Credits` },
     },
   },
   fr: {
@@ -155,7 +182,8 @@ export const TOOL_ROW: Record<AppLocale, Row> = {
       videoHead: { title: "Échange de tête en vidéo", line: "Un modèle de diffusion redessine visage, cheveux et forme de la tête ; corps et décor restent.", price: "Prix affiché avant le départ" },
       photoHead: { title: "Échange de tête photo", line: "Un modèle de diffusion dessine une nouvelle tête dans la lumière de votre photo.", price: `${H} crédits par image` },
       photoFace: { title: "Face swap photo", line: "Un modèle d'IA change jusqu'à 6 visages sur une photo.", price: `${F} crédits par visage · ${D} gratuit par jour` },
-      retouch: { title: "Retouche photo IA", line: "Décrivez n'importe quel changement, n'importe où. L'IA ne change que cette zone ; les autres pixels restent identiques.", price: `Dès ${E} crédits` },
+      retouch: { title: "Retouche photo IA", line: "Retouche du visage, essayage virtuel et retouche d'après une image de référence. Décrivez le changement ; la plupart en 10 s environ.", price: `Dès ${E} crédits` },
+      retouchV1: { title: "Retouche photo IA", line: "Décrivez n'importe quel changement, n'importe où. L'IA ne change que cette zone ; les autres pixels restent identiques.", price: `Dès ${E1} crédits` },
     },
   },
 };

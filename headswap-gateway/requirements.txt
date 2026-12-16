@@ -3,3 +3,7 @@ uvicorn==0.34.0
 python-multipart==0.0.20
 boto3==1.35.90
 requests==2.32.3
+httpx==0.28.1
+pillow==11.3.0
+pyvips==3.2.0
+pyvips-binary==8.18.8

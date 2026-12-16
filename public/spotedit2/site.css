@@ -1,0 +1,31 @@
+/* nanopocket.ai: the SpotEdit 2.0 page under the site's navbar and footer (app/image-edit/page.tsx). Loaded before app.css.
+   The site's Tailwind base resets margins, lists, headings, links and images on every page; app.css was written for the
+   browser's defaults, so they are put back inside the page (same weight as the reset, and app.css, loaded later, still wins). */
+:root{--np-nav:61px}
+@media(min-width:640px){:root{--np-nav:69px}}
+:where(#site,#studio,.np-box) p,:where(#site,#studio) blockquote,:where(#site,#studio) dl,:where(#site,#studio) dd,:where(#site,#studio) figure,:where(#site,#studio) pre,:where(#site,#studio) hr{margin:revert}
+:where(#site,#studio) ul,:where(#site,#studio) ol,:where(#site,#studio) menu{list-style:revert;margin:revert;padding:revert}
+:where(#site,#studio) h1,:where(#site,#studio) h2,:where(#site,#studio) h3,:where(#site,#studio) h4,:where(#site,#studio) h5,:where(#site,#studio) h6{font-size:revert;font-weight:revert;margin:revert}
+:where(#site,#studio) a{color:revert;text-decoration:revert}
+:where(#site,#studio) button,:where(#site,#studio) input,:where(#site,#studio) select,:where(#site,#studio) textarea{margin:revert;padding:revert;line-height:revert}
+:where(#site,#studio) img,:where(#site,#studio) svg,:where(#site,#studio) video,:where(#site,#studio) canvas{display:revert;vertical-align:revert}
+:where(#site,#studio) img,:where(#site,#studio) video{max-width:revert;height:revert}
+:where(#site,#studio) *,:where(#site,#studio) ::before,:where(#site,#studio) ::after{border-width:revert;border-style:revert;border-color:revert}
+
+/* the layout's <body class="font-sans"> outweighs app.css's body font: the page's own font, on the page only (the navbar keeps the site's) */
+.se2-root,.gpuwake{font-family:Figtree,"Segoe UI",system-ui,sans-serif}
+
+/* under the site's fixed navbar */
+#site{padding-top:var(--np-nav)}
+/* the editor fills the window below the navbar (desktop); on phones it scrolls with the page, its bar sticking under the navbar */
+html.app #studio{position:fixed;top:var(--np-nav);left:0;right:0;bottom:0;height:auto}
+html.app .se2-foot{display:none}
+@media(max-width:860px){html.app #studio{position:static;margin-top:var(--np-nav);min-height:calc(100dvh - var(--np-nav))}html.app #studio .bar{top:var(--np-nav)}}
+html:root{scroll-padding-top:calc(var(--np-nav) + 12px)}
+
+/* the speed footnote the page's own footer carried */
+.se2-note{padding:20px var(--pad,18px) 36px;color:#605d56;font-size:13px;line-height:1.5}
+.se2-note p{margin:0;max-width:900px}
+
+/* app.css styles every h1-h3: not the site footer's headings */
+.se2-foot h3{font-family:inherit;line-height:inherit;text-wrap:inherit}

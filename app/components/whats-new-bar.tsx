@@ -23,6 +23,15 @@ interface WhatsNewItem {
 
 const ITEMS: WhatsNewItem[] = [
   {
+    id: "spotedit-2",
+    label: "NEW",
+    labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
+    icon: Wand2,
+    iconClassName: "text-sky-600",
+    text: "SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. From 10 credits an edit",
+    href: "/image-edit",
+  },
+  {
     id: "video-faceswap-mouth-fix",
     label: "NEW",
     labelClassName: "bg-violet-100 text-violet-700 ring-violet-200",
@@ -82,8 +91,8 @@ const ITEMS: WhatsNewItem[] = [
     labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
     icon: Wand2,
     iconClassName: "text-sky-600",
-    text: "SpotEdit — retouch at full resolution · only the spot you name changes",
-    href: "/image-edit",
+    text: "SpotEdit 1.0 — retouch at full resolution · every other pixel stays identical",
+    href: "/spotedit-1",
   },
   {
     id: "nano-facestudio-online-live",
@@ -122,7 +131,8 @@ const ITEMS: WhatsNewItem[] = [
 // v19: 1 free photo face swap a day, and no watermark on free Face Studio photos (2026-11-25).
 // v20: Nano HeadSwap Pro 2.0 (2026-12-04).
 // v21: Mouth fix for Video FaceSwap (2026-12-07).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v21";
+// v22: SpotEdit 2.0 (2026-12-15).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v22";
 
 
 /**

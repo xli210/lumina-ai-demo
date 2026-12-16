@@ -3,16 +3,15 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
-import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 import { Wordmark } from "./wordmark";
 import { NavbarAuth } from "./navbar-auth";
 import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
-import { NAV_GROUP_LABEL, TOOL_ICON, TOOL_PAGE, TOOL_ROW, type ToolId } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL, SPOTEDIT_MENU_TITLE, TOOL_ICON, TOOL_ROW, toolHref, type ToolId } from "@/lib/home-tools";
 
 /** Tools with a NEW badge in the menus. */
-const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);
+const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);  // retouch = SpotEdit 2.0
 
 /** A navbar group: opens on hover or keyboard focus (CSS only), each item with a one-line description. */
 function ToolMenu({ label, items, locale, newLabel }: { label: string; items: ToolId[]; locale: AppLocale; newLabel: string }) {
@@ -32,9 +31,15 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
           {items.map((id) => {
             const Icon = TOOL_ICON[id];
             return (
+              <div key={id}>
+              {/* The two SpotEdit versions under one small heading: "AI photo edit". */}
+              {id === "retouch" && (
+                <p className="mx-3 mt-1 border-t border-neutral-100 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+                  {cards.retouch.title}
+                </p>
+              )}
               <Link
-                key={id}
-                href={translatedOrEnglish(TOOL_PAGE[id], locale)}
+                href={toolHref(id, locale)}
                 className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-100"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700">
@@ -42,8 +47,7 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
                 </span>
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 text-sm font-semibold text-black">
-                    {cards[id].title}
-                    {id === "retouch" && <span className="text-xs font-medium text-neutral-500">{IMAGEEDIT_NAME}</span>}
+                    {SPOTEDIT_MENU_TITLE[id] ?? cards[id].title}
                     {NEW_TOOLS.has(id) && (
                       <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
                         {newLabel}
@@ -53,6 +57,7 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
                   <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{cards[id].line}</span>
                 </span>
               </Link>
+              </div>
             );
           })}
         </div>
@@ -79,10 +84,10 @@ export function Navbar() {
           <Wordmark className="h-5 w-auto text-black sm:h-6" />
         </Link>
 
-        {/* The tools, grouped the way they are made: Photo (face swap, head swap, retouch) and Video (face swap, head
+        {/* The tools, grouped the way they are made: Photo (face swap, head swap, retouch: SpotEdit 2.0 and 1.0) and Video (face swap, head
             swap). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
         <div className="hidden shrink-0 items-center gap-1 pl-6 lg:flex xl:pl-10">
-          <ToolMenu label={groups.photo} items={["photoHead", "photoFace", "retouch"]} locale={locale} newLabel={t("new")} />
+          <ToolMenu label={groups.photo} items={["photoHead", "photoFace", "retouch", "retouchV1"]} locale={locale} newLabel={t("new")} />
           <ToolMenu label={groups.video} items={["videoFace", "videoHead"]} locale={locale} newLabel={t("new")} />
         </div>
 

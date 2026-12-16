@@ -1084,7 +1084,7 @@ async function reuseResult() {
 $("reuse").onclick = reuseResult;
 $("reuse2").onclick = reuseResult;
 // ---------- "Fix a detail": the shown result opens in SpotEdit as its photo (public/np-handoff.js), for one small change with the rest kept as it is
-const SPOTEDIT_HANDOFF_URL = "/image-edit/index.html?from=hs";
+const SPOTEDIT_HANDOFF_URL = "/image-edit?from=hs#edit-photo/custom";    // SpotEdit 2.0
 async function fixDetail() {
   const r = S.results[S.sel]; if (!r || !window.npHandoff) return;
   const btn = $("fixDetail"); btn.disabled = true;

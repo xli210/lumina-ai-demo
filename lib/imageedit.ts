@@ -13,7 +13,8 @@
  * Nothing secret lives here. See docs/image-edit.md.
  */
 
-export const IMAGEEDIT_NAME = "SpotEdit";
+/** SpotEdit 1.0 since SpotEdit 2.0 (lib/spotedit2.ts) took over /image-edit on 2026-12-15; this editor is unchanged. */
+export const IMAGEEDIT_NAME = "SpotEdit 1.0";
 
 /** `service` on credit holds and ledger rows. */
 export const IMAGEEDIT_SERVICE = "imageedit";

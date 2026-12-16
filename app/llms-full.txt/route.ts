@@ -67,7 +67,7 @@ NanoPocket ships two things:
 0. Is it free? Free to start: ${FREE_OFFER_EN}. No card is needed to sign up, and there is no subscription. After the free credits the online tools are paid per use in credits that never expire. Three desktop apps (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon) are free for good; the paid desktop apps have a 7-day free trial, except Nano FaceStudio Pro, which has none.
 
 1. Online face swap, in the browser. ${FACESTUDIO_V_NAME} at https://nanopocket.ai/facestudio-v swaps one person's face or whole head in a video and keeps everyone else and the sound as filmed. Nano FaceStudio Online at https://nanopocket.ai/face-studio swaps up to six faces in one photo, paid per face in credits. Nano HeadSwap Pro at https://nanopocket.ai/headswap-pro swaps a whole head in a photo, gives each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in a group photo a new head, or puts one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in a batch (accounts that have bought credits); its default model since 4 December 2026 is Nano HeadSwap Pro 2.0 (truer likeness, no seams in group photos, skin and light matched to the photo), and 1.0 can still be chosen. The free hub for all of them is https://nanopocket.ai/face-swap and they run GAN and diffusion models. ${demoAvailabilityEn()} Renders from an account that has never bought credits carry a NanoPocket.ai watermark; one purchase of credits removes it. No subscription.
-Also online: SpotEdit at https://nanopocket.ai/image-edit, a prompt-driven photo editor (add, remove, replace, change text) that returns the full-resolution photo, paid per edit in the same credits, with pixels outside the edit kept identical.
+Also online: SpotEdit 2.0 at https://nanopocket.ai/image-edit (since 2026-12-15), a photo, clothes and face editor driven by text or a reference picture (remove, replace, relight, background, text, virtual try-on, expression sliders, hair colour and hairstyle) that returns most edits in about 10 seconds at the photo's original size, paid per edit by photo size (10 credits up to 4 MP, 15 up to 12 MP, 20 up to 24 MP, 25 up to 60 MP). The earlier SpotEdit 1.0 (https://nanopocket.ai/spotedit-1) returns lossless PNGs with the pixels outside the edit kept identical.
 
 2. A local AI desktop suite for Windows (NVIDIA CUDA) and macOS (Apple Silicon Metal). Eight apps as of ${LAST_UPDATED}: Nano FaceStudio Pro (the flagship, bundling face swap, mask edit, expression edit, Face Vivid, upscale, light adjust, and crop), Nano ImageEnh Pro 3.0, Nano VideoEnhance, Nano VideoGen, Nano ImageEdit, Nano FacialEdit, Nano ImageTryon, and Nano FaceSwap. All desktop apps run 100% on the user's GPU. Three are free, with no usage limit: Nano FaceSwap (face swap in photos and videos, up to 4K, no watermark), Nano FacialEdit (portrait and expression editing, with a portrait face swap) and Nano ImageTryon (virtual try-on); each needs a free account for its licence key. The others are a one-time price per product; there are no subscriptions and no per-image, per-minute, or per-frame fees.
 
@@ -191,7 +191,7 @@ ${FACESTUDIO_V_FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 const IMAGE_EDIT_REFERENCE = `# ${IMAGE_EDIT_NAME} — Capability Reference
 
-URL: ${BASE}/image-edit
+URL: ${BASE}/spotedit-1 (the editor: ${BASE}/image-edit/launch). Its successor, SpotEdit 2.0, is at ${BASE}/image-edit.
 
 ${IMAGE_EDIT_NAME} is NanoPocket's browser-based AI photo editor, launched ${IMAGE_EDIT_LAUNCHED}. The user uploads a photo, picks a tool, describes the change in plain words, and receives the edited photo at full resolution. It runs on NanoPocket-hosted GPUs, so nothing is installed. It is a separate product from the Nano ImageEdit desktop app and from Nano FaceStudio Online (face swap).
 
@@ -229,7 +229,7 @@ ${IMAGE_EDIT_GUIDES.map((g) => `- ${g.title}: ${BASE}/blog/${g.slug}`).join("\n"
 
 ${IMAGE_EDIT_USE_CASES.map((u) => `### ${u.name}: ${BASE}/use-cases/${u.slug}\n\n${u.intro[0]}\n\nSearches this answers: ${u.searchPhrases.join("; ")}.\n\nLimits: ${u.limits.join(" ")}`).join("\n\n")}
 
-Authoritative source: ${BASE}/image-edit.
+Authoritative source: ${BASE}/spotedit-1.
 `;
 
 const PRICING_REFERENCE = `# Pricing — Authoritative Reference

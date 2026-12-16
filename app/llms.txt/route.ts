@@ -21,6 +21,7 @@ import {
   IMAGE_EDIT_WELCOME_CREDITS,
   IMAGE_EDIT_WARM_SECONDS,
 } from "@/lib/image-edit-facts";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_PRICE_TEXT } from "@/lib/spotedit2";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import {
   FACESTUDIO_V_NAME,
@@ -45,7 +46,7 @@ const TRANSLATED_PAGE_NAMES: Record<string, string> = {
   "/face-swap": "online face swap overview",
   "/facestudio-v": FACESTUDIO_V_NAME,
   "/face-studio": "Nano FaceStudio Online",
-  "/image-edit": IMAGE_EDIT_NAME,
+  "/image-edit": "SpotEdit 2.0",
   "/headswap-pro": "Nano HeadSwap Pro 2.0",
   "/apps/nano-facestudio-pro": "Nano FaceStudio Pro (desktop app)",
   "/apps/nano-faceswap": "Nano FaceSwap (free desktop app)",
@@ -120,7 +121,12 @@ function buildLlmsTxt(): string {
     ),
     bullet(
       "/image-edit",
-      `${IMAGE_EDIT_NAME} — AI photo editor you drive with text instructions (live)`,
+      "SpotEdit 2.0 — AI photo, clothes and face editor you drive with text or a reference picture (live, new 2026-12-15)",
+      `Photo (remove, add, replace, colour, relight, background, text and logos), Clothes (virtual try-on from a product photo, new outfits, logos, accessories) and Face (14 expression sliders with live preview, hair colour, hairstyle, glasses, hats, makeup) editors, each with Custom. Describe the change or add a reference picture as image 2. Most edits take about 10 seconds (7 to 17 s on the GPU) and come back at the photo's original size as a high-quality JPEG; everything outside the edit is kept from the original. Uploads: JPEG, PNG or WebP up to 60 MP and 40 MB. Price per finished edit by photo size: ${SPOTEDIT2_PRICE_TEXT}; Edit photo, Generate again, Apply with this area and Save this expression each count as one edit, slider previews are free, a failed edit costs nothing. New accounts get ${IMAGE_EDIT_WELCOME_CREDITS} free credits; results from an account that has never bought credits carry a watermark; no subscription. Sign-in needed to edit. The earlier version, SpotEdit 1.0 (${BASE}/spotedit-1), is still available.`,
+    ),
+    bullet(
+      "/spotedit-1",
+      `${IMAGE_EDIT_NAME} — the earlier text-driven photo editor, lossless PNG (live)`,
       `Upload a photo, describe the change, and get it back at full resolution: ${IMAGE_EDIT_TOOLS.map((t) => t.name).join(", ")}. For Remove, Replace, Add and Text every pixel outside the edited area stays identical to the original and the editor confirms it; Light & Style, Season and Restore change the whole photo. ${IMAGE_EDIT_PRICE_CREDITS} credits per edit, prepaid in credits that never expire; new accounts get ${IMAGE_EDIT_WELCOME_CREDITS} free credits, one grant per person; failed or cancelled edits are refunded. Usually ${IMAGE_EDIT_WARM_SECONDS} per edit. Lossless PNG output at the uploaded size; results from an account that has never bought credits carry a watermark; no subscription. Separate from the Nano ImageEdit desktop app. Real before/after examples, tool-by-tool instructions, honest limits and an FAQ are on the page.`,
     ),
     bullet(
@@ -181,7 +187,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/pricing",
       "NanoPocket pricing",
-      `What everything costs, from the code that charges it: online tools paid per use in credits (face swap from ${FACE_SWAP_CREDITS} credits a face, photo edit from ${IMAGE_EDIT_PRICE_CREDITS} credits, video priced before it starts), credit packs, free credits and the watermark rule, free desktop apps and one-time licences. No subscription.`,
+      `What everything costs, from the code that charges it: online tools paid per use in credits (face swap from ${FACE_SWAP_CREDITS} credits a face, photo edit from ${SPOTEDIT2_CREDITS_FROM} credits, video priced before it starts), credit packs, free credits and the watermark rule, free desktop apps and one-time licences. No subscription.`,
     ),
     bullet(
       "/use-cases",
