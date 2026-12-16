@@ -2,7 +2,7 @@
  * SpotEdit 2.0 contract: safe to import from both client and server.
  *
  * The page is the static app in public/spotedit2/, shown at /image-edit (app/image-edit/page.tsx) under the site's own
- * navbar. Its API is the SpotEdit 2.0 gateway (spotedit2-gateway/, on Render at spotedit-api.nanopocket.ai), in front
+ * navbar. Its API is the SpotEdit 2.0 gateway (headswap-gateway/spotedit2/, served under /se2 by the HeadSwap Pro gateway), in front
  * of the RunPod load-balancer endpoint gmo6pksd9uho7f. Credits work as for HeadSwap Pro:
  *
  *   page ──► /api/spotedit/hold   reserve the edit's price  ──► ticket (e2, signed)

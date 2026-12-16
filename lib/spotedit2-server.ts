@@ -13,7 +13,7 @@ import {
 } from "@/lib/spotedit2";
 
 /**
- * The website's side of the SpotEdit 2.0 gateway (spotedit2-gateway/app.py).
+ * The website's side of the SpotEdit 2.0 gateway (headswap-gateway/spotedit2/app.py, served under /se2 by the HeadSwap Pro gateway).
  *
  *   entitlement  v1.<b64url {"uid","paid","exp"}>.<hex HMAC>                    a signed-in account (lib/headswap-pro-server.ts makes it)
  *   ticket       e2.<b64url {"uid","hold","credits","paid","exp"}>.<hex HMAC>    "credits are reserved for this one edit"
@@ -21,20 +21,20 @@ import {
  * Both are signed with HS_ENTITLEMENT_SECRET, the same value as on the gateway (and on HeadSwap Pro's).
  */
 
-const DEFAULT_GATEWAY = "https://spotedit-api.nanopocket.ai";
-
 function secret(): string | null {
   return process.env.HS_ENTITLEMENT_SECRET?.trim() || null;
 }
 
 /**
- * The gateway's address, for the page (config.js) and for settling. SPOTEDIT2_GATEWAY_URL overrides it; set it to
- * "off" to take the editor offline (the page then says it is not connected and shows only the samples).
+ * The gateway's address, for the page (config.js) and for settling. It runs inside the HeadSwap Pro gateway's service,
+ * under /se2 (headswap-gateway/app.py), so by default it is HEADSWAP_GATEWAY_URL + "/se2". SPOTEDIT2_GATEWAY_URL
+ * overrides it; "off" takes the editor offline (the page then says it is not connected and shows only the samples).
  */
 export function spotedit2Gateway(): string | null {
-  const raw = (process.env.SPOTEDIT2_GATEWAY_URL ?? DEFAULT_GATEWAY).trim().replace(/\/$/, "");
+  const hs = process.env.HEADSWAP_GATEWAY_URL?.trim().replace(/\/$/, "");
+  const raw = (process.env.SPOTEDIT2_GATEWAY_URL ?? (hs ? `${hs}/se2` : "")).trim().replace(/\/$/, "");
   if (raw === "off") return null;
-  return /^https:\/\//.test(raw) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(raw) ? raw : null;
+  return /^https:\/\//.test(raw) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(raw) ? raw : null;
 }
 
 export function spotedit2Unavailable(): string | null {

@@ -1,6 +1,9 @@
 """SpotEdit 2.0 gateway: the API that nanopocket.ai/image-edit talks to, in front of the RunPod load-balancer endpoint that
 runs the SpotEdit 2.0 worker (Photo, Clothes and Face editors, expression sliders, jobs).
 
+It runs inside the HeadSwap Pro gateway's service (../app.py sends every request under /se2/ here, with /se2 taken off),
+so it uses that service's RUNPOD_API_KEY and HS_ENTITLEMENT_SECRET; the paths below are as this app sees them.
+
 RunPod wants the account key on every request (Authorization: Bearer), so the browser can't call the endpoint itself; this
 server adds the key and passes /api/* through:
 
@@ -36,15 +39,15 @@ Billing (the gateway keeps no balances; the site charges):
   credits) decides it. Results are marked when this gateway serves /api/file/<name>.jpg (watermark.py, the same mark as
   SpotEdit 1.0), so the GPU server needs no change. SF_WATERMARK_MODE: "credits" (default), "always", "never".
 
-Env: RUNPOD_API_KEY, RUNPOD_FAST_ENDPOINT, HS_ENTITLEMENT_SECRET, SF_CREDIT_TIERS, SF_WATERMARK_MODE, SF_START_WAIT,
-     SF_CORS_ORIGINS (comma list, e.g. "https://nanopocket.ai,https://www.nanopocket.ai": pages on these origins may call this
-     API with cookies).
-Run:  uvicorn app:app --host 0.0.0.0 --port 8000
+Env: RUNPOD_API_KEY, HS_ENTITLEMENT_SECRET (both the HeadSwap Pro gateway's), and optional RUNPOD_FAST_ENDPOINT
+     (default gmo6pksd9uho7f), SF_CREDIT_TIERS, SF_WATERMARK_MODE, SF_START_WAIT, SF_CORS_ORIGINS (comma list of the pages'
+     origins; default https://nanopocket.ai,https://www.nanopocket.ai).
+Memory: the service has 512 MB. Watermarking streams through libvips (watermark.py), one picture at a time, and the cache of
+     marked pictures is capped by size.
 """
 import base64
 import hashlib
 import hmac
-import io
 import json
 import os
 import threading
@@ -57,7 +60,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 
 KEY = os.environ["RUNPOD_API_KEY"]
-ENDPOINT = os.environ["RUNPOD_FAST_ENDPOINT"]
+ENDPOINT = os.environ.get("RUNPOD_FAST_ENDPOINT", "gmo6pksd9uho7f")
 BASE = f"https://{ENDPOINT}.api.runpod.ai"
 START_WAIT = float(os.environ.get("SF_START_WAIT", "420"))
 PASS_HEADERS = ("content-type", "x-render-ms", "x-lane-ms", "cache-control", "content-disposition")
@@ -69,8 +72,9 @@ TIERS = sorted((float(a), int(b)) for a, b in (x.split(":") for x in os.environ.
 PHOTOS, JOBS, FILES = {}, {}, {}
 HOLDS = {}                            # reservation id -> job id, or "" while its edit is being started: one ticket, one job
 MARKED = OrderedDict()                # result file -> watermarked JPEG bytes (a few, so a page that shows one picture often doesn't redo it)
+MARKED_MAX_BYTES = 48 * 1024 * 1024   # the cache of marked pictures, at most
 LOCK = threading.Lock()
-CORS = {o.strip().rstrip("/") for o in os.environ.get("SF_CORS_ORIGINS", "").split(",") if o.strip()}
+CORS = {o.strip().rstrip("/") for o in os.environ.get("SF_CORS_ORIGINS", "https://nanopocket.ai,https://www.nanopocket.ai").split(",") if o.strip()}
 OPEN_PATHS = ("/api/file/", "/api/billing/")     # <img> loads results without headers; the site's backend asks about jobs
 FINAL = ("done", "error")
 
@@ -132,16 +136,11 @@ def marked(name, data):
         if name in MARKED:
             MARKED.move_to_end(name)
             return MARKED[name]
-    from PIL import Image
-    from watermark import apply_watermark
-    im = Image.open(io.BytesIO(data))
-    icc = im.info.get("icc_profile")
-    out = io.BytesIO()
-    apply_watermark(im.convert("RGB")).convert("RGB").save(out, "JPEG", quality=95, subsampling=0, **({"icc_profile": icc} if icc else {}))
-    b = out.getvalue()
+    from .watermark import mark_jpeg
+    b = mark_jpeg(data)
     with LOCK:
         MARKED[name] = b
-        while len(MARKED) > 24:
+        while MARKED and sum(len(v) for v in MARKED.values()) > MARKED_MAX_BYTES:
             MARKED.popitem(last=False)
     return b
 
@@ -311,7 +310,8 @@ async def proxy(path: str, request: Request):
         wid = r.headers.get("x-runpod-worker-id") or w
         content, extra = r.content, None
         if r.status_code == 200:
-            content, extra, job = bill(path, form, r, uid, ticket, wid)
+            # in a thread: watermarking a big picture takes seconds and must not hold up the service's other requests
+            content, extra, job = await anyio.to_thread.run_sync(lambda: bill(path, form, r, uid, ticket, wid))
     finally:
         if ticket and not job:
             with LOCK:

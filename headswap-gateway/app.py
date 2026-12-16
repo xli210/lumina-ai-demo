@@ -1260,3 +1260,26 @@ def admin_logs(request: Request, n: int = 100, level: str = "", event: str = "",
            and (not event or r.get("event") == event)
            and (not request_id or request_id in (r.get("request_id"), r.get("swap_request_id")))]
     return {"count": len(out[-n:]), "records": out[-max(1, min(n, 500)):]}
+
+
+# ------------------------------------------------------------------ SpotEdit 2.0 shares this service
+# Its gateway (spotedit2/app.py) is a separate app: every request under /se2/ goes to it with /se2 taken off, so
+# nanopocket.ai/image-edit talks to <this service>/se2/api/... with this service's RunPod key and entitlement secret.
+# Everything else, HeadSwap Pro's own routes and middleware included, is unchanged. If SpotEdit 2.0 cannot be loaded,
+# HeadSwap Pro keeps running and /se2/ answers 404.
+_headswap_app = app
+try:
+    from spotedit2.app import app as _spotedit2_app
+except Exception as _e:  # noqa: BLE001
+    _spotedit2_app = None
+    print(json.dumps({"event": "spotedit2_not_loaded", "error": f"{type(_e).__name__}: {_e}"[:300]}), flush=True)
+
+
+async def app(scope, receive, send):  # noqa: F811  (uvicorn app:app serves this)
+    if _spotedit2_app is not None and scope["type"] == "http":
+        path = scope.get("path", "")
+        if path.startswith("/se2/"):
+            raw = scope.get("raw_path") or path.encode()
+            scope = dict(scope, path=path[4:], raw_path=raw[4:] if raw.startswith(b"/se2/") else path[4:].encode())
+            return await _spotedit2_app(scope, receive, send)
+    return await _headswap_app(scope, receive, send)
