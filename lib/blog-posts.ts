@@ -19,7 +19,7 @@ export interface BlogPost {
   /** Lead image: shown under the title, used for Open Graph and the Article schema. */
   image?: { src: string; alt: string; width: number; height: number };
   /** Replaces the default "download our apps" call to action at the end. */
-  cta?: { title: string; body: string; href: string; label: string };
+  cta?: { title: string; body: string; href: string; label: string; secondary?: { href: string; label: string } };
 }
 
 export const BLOG_POSTS: BlogPost[] = [

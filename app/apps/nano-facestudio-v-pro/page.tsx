@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VPRO_ADDS } from "@/lib/facestudio-v-pro-price";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -173,7 +174,11 @@ const faqs = (p: Pricing): { q: string; a: string }[] => [
   },
   {
     q: "Can I try it before I buy?",
-    a: "There is no trial of the desktop app. You can try video face swap in your browser first with Nano FaceStudio-V Online at /facestudio-v.",
+    a: "There is no trial of the desktop app. You can try video face swap in your browser first with Nano FaceStudio-V Online at /facestudio-v. If you buy it and have not activated it yet, you can ask for a full refund within 14 days.",
+  },
+  {
+    q: "I already use the free Nano FaceSwap. What does V Pro add?",
+    a: `Nano FaceSwap stays free for photos and videos. V Pro adds: ${VPRO_ADDS.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join("; ")}.`,
   },
   {
     q: "What PC do I need?",
@@ -474,6 +479,7 @@ function Ctas({ p }: { p: Pricing }) {
           <Arrow />
         </Link>
       </div>
+      <p className="text-xs text-white/45">Installer digitally signed by NanoPocket AI LLC · Not activated yet? Full refund on request within 14 days.</p>
       <p className="text-sm text-white/55">
         Want to see video face swap first?{" "}
         <Link href={ONLINE_HREF} className="text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">

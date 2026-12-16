@@ -5,6 +5,7 @@ import { FREE_ALLOWANCE_SHORT } from "@/lib/face-studio-facts";
 import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
+import { facestudioVProPriceText, VPRO_ADDS } from "@/lib/facestudio-v-pro-price";
 
 import {
   ProductLandingShell,
@@ -263,6 +264,14 @@ const data = (): ProductLandingData => ({
       ],
       hint: `Nano FaceStudio Pro · ${facestudioProPriceText({ suffix: "one-time", short: true })} · Windows + Mac`,
     },
+    {
+      index: "07",
+      eyebrow: "When you need more",
+      title: "What Nano FaceStudio V Pro adds for video.",
+      lead: `Nano FaceSwap stays free for video too. Nano FaceStudio V Pro is the paid video app: ${facestudioVProPriceText()}, no subscription, on a Windows PC with an NVIDIA RTX 20 to 50 series card, nothing uploaded.`,
+      bullets: [...VPRO_ADDS],
+      hint: `Nano FaceStudio V Pro · ${facestudioVProPriceText({ suffix: "one-time", short: true })} · Windows`,
+    },
   ],
   faqs: [
     {
@@ -292,6 +301,10 @@ const data = (): ProductLandingData => ({
     {
       q: "Should I get this or Nano FaceStudio Pro?",
       a: `Start with Nano FaceSwap (this app): it is free, does photos and videos up to 4K, with no usage limit and no watermark, on Windows with an NVIDIA GPU. Get Nano FaceStudio Pro, ${facestudioProPriceText({ short: true })}, if you work on a Mac with Apple Silicon, swap many faces or whole folders of photos, want whole-head swaps with the hair, or need the mask, expression, skin, light and 4x upscale tools in the same window. Pro is for photos; keep Nano FaceSwap for video. Both run on your own computer. Nano FaceStudio Online, the browser edition, gives every signed-in NanoPocket account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day and new accounts ${FREE_ALLOWANCE_SHORT}; free photos come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark.`,
+    },
+    {
+      q: "Should I get this or Nano FaceStudio V Pro for video?",
+      a: `Start with Nano FaceSwap: it is free and swaps faces in videos of any length up to 4K, with no watermark. Get Nano FaceStudio V Pro, ${facestudioVProPriceText({ short: true })}, if you want Best quality, which also restores and upscales the whole picture; an enhance-only mode that improves a video without swapping; Fix a spot on the finished video; or a queue of up to 50 videos. V Pro needs an NVIDIA RTX 20 series card or newer with 8 GB of video memory.`,
     },
     {
       q: "Do my photos and videos stay private?",

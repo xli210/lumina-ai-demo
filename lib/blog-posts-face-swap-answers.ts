@@ -4,7 +4,6 @@ import { CREDIT_PACKS } from "@/lib/credit-packs";
 import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
-import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
 
 /**
  * Three guides that each answer one question people (and AI assistants) are asked about face swap:
@@ -31,7 +30,6 @@ import { FACESTUDIO_PRO_REGULAR_PRICE_CENTS } from "@/lib/products";
 const DATE = "2026-11-01";
 const MEDIA = "/facestudio-v/media/xc";
 
-const proPrice = `$${(FACESTUDIO_PRO_REGULAR_PRICE_CENTS / 100).toFixed(2)}`;
 const starter = CREDIT_PACKS.find((p) => p.id === "starter");
 const starterPrice = starter ? `$${starter.priceInCents / 100}` : "$5";
 
@@ -42,7 +40,7 @@ export const FACE_SWAP_ANSWER_POSTS: BlogPost[] = [
     description:
       "Which face swap tools run on your own computer instead of a website? The open-source options, the free NanoPocket desktop app, what each needs, and when the browser is the better choice.",
     date: DATE,
-    updated: "2026-12-02",
+    updated: "2026-12-16",
     keywords: [
       "face swap software for pc",
       "offline face swap",
@@ -58,10 +56,11 @@ export const FACE_SWAP_ANSWER_POSTS: BlogPost[] = [
       height: 676,
     },
     cta: {
-      title: "Run it on your own GPU",
-      body: "Nano FaceSwap is free, installs like any Windows program and keeps your photos and videos on your computer.",
+      title: "Start free, pay once if you need more",
+      body: "Nano FaceSwap is free and keeps your photos and videos on your computer. Nano FaceStudio V Pro adds Best quality, enhance-only and Fix a spot for video: {{vPro}}.",
       href: "/apps/nano-faceswap",
-      label: "See Nano FaceSwap",
+      label: "See Nano FaceSwap (free)",
+      secondary: { href: "/apps/nano-facestudio-v-pro", label: "See Nano FaceStudio V Pro" },
     },
     content: `## The short answer
 
@@ -75,7 +74,7 @@ The swap itself is computed on your graphics card, so your photos and videos nev
 
 | | Open-source projects (FaceFusion, Roop, Rope, DeepFaceLab) | Nano FaceSwap | Nano FaceStudio Pro | Nano FaceStudio V Pro |
 |---|---|---|---|---|
-| Cost | Free | Free licence key | One-time licence, ${proPrice} regular price | One-time licence ([current price](/apps/nano-facestudio-v-pro)) |
+| Cost | Free | Free licence key | {{fsPro}} | {{vPro}} |
 | System | Varies by project | Windows | Windows and Apple Silicon Mac | Windows |
 | Setup | You install and configure it yourself, usually with Python | One Windows installer | One installer | One Windows installer |
 | Media | Photos and video, depending on the project | Photos and video | Photos (image only) | Video and photos |
@@ -86,6 +85,18 @@ The swap itself is computed on your graphics card, so your photos and videos nev
 - **[Nano FaceSwap](/apps/nano-faceswap)** is the quick way to a local swap on Windows: a free licence key, no per-clip fees, and no Python to maintain.
 - **[Nano FaceStudio Pro](/apps/nano-facestudio-pro)** is the larger toolkit for photos: face swap, mask edit, expression editing, Face Vivid, upscale, light adjust and crop in one app. One licence covers Windows and macOS on Apple Silicon.
 - **[Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro)** is the video app: it replaces a person in a video on your own NVIDIA card, in Fast or Best quality at 1080p or 4K. It has no head swap, and there is no Mac version.
+
+## Free first: what the paid apps add
+
+Start with free Nano FaceSwap. The two paid apps are one-time licences, no subscription, for when you need more than a straight swap.
+
+For video: [Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro), for Windows, {{vPro}}. It adds:
+
+{{vProAdds}}
+
+For photos: [Nano FaceStudio Pro](/apps/nano-facestudio-pro), for Windows and Apple Silicon Mac, {{fsPro}}. It adds whole-head swap with the hair, up to 16 faces per photo and batches across a folder, a mask brush, expression edit, skin restore, light and 4x upscale.
+
+Bought a licence and have not activated it yet? You can ask for a full refund within 14 days ([Terms, section 5](/terms)).
 
 ## What it needs
 

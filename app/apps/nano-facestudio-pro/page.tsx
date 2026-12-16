@@ -398,6 +398,7 @@ export default function NanoFaceStudioProPage() {
               </svg>
             </Link>
           </div>
+          <p className="mt-4 text-xs text-white/45">Signed installers for Windows and Mac · Not activated yet? Full refund on request within 14 days.</p>
         </div>
       </section>
 
@@ -862,6 +863,7 @@ export default function NanoFaceStudioProPage() {
               </svg>
             </Link>
           </div>
+          <p className="mt-4 text-xs text-white/45">Signed installers for Windows and Mac · Not activated yet? Full refund on request within 14 days.</p>
 
           <p className="mt-10 text-[11px] uppercase tracking-[0.22em] text-white/40">
             {pr.sale ? (

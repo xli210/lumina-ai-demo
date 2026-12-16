@@ -8,6 +8,19 @@ import { BLOG_POSTS } from "@/lib/blog-posts";
 import { zhGuideFor } from "@/lib/zh-guides";
 import { ptGuideFor } from "@/lib/pt-guides";
 import { renderMarkdown } from "../../components/markdown-content";
+import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
+import { facestudioVProPriceText, VPRO_ADDS } from "@/lib/facestudio-v-pro-price";
+
+// Prices in a post ({{fsPro}}, {{vPro}}) are read from the product getters when the page renders, so a sale price
+// never outlives the sale. revalidate keeps the page cached but re-rendered at least hourly.
+export const revalidate = 3600;
+function fillPrices(s: string): string {
+  if (!s.includes("{{")) return s;
+  return s
+    .replaceAll("{{fsPro}}", facestudioProPriceText({ suffix: "one-time", short: true }))
+    .replaceAll("{{vPro}}", facestudioVProPriceText({ suffix: "one-time", short: true }))
+    .replaceAll("{{vProAdds}}", VPRO_ADDS.map((x) => `- ${x}`).join("\n"));
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -153,15 +166,15 @@ export default async function BlogPostPage({ params }: Props) {
             </figure>
           )}
 
-          <div className="prose-nano">{renderMarkdown(post.content)}</div>
+          <div className="prose-nano">{renderMarkdown(fillPrices(post.content))}</div>
 
           <div className="mt-12 rounded-2xl glass p-8 text-center">
             <h3 className="mb-2 text-lg font-bold text-foreground">
               {post.cta?.title ?? "Ready to try NanoPocket?"}
             </h3>
             <p className="mb-4 text-sm text-muted-foreground">
-              {post.cta?.body ??
-                "Download our AI tools and start creating locally — free apps and 7-day trials available."}
+              {fillPrices(post.cta?.body ??
+                "Download our AI tools and start creating locally — free apps and 7-day trials available.")}
             </p>
             <Link
               href={post.cta?.href ?? "/download"}
@@ -169,6 +182,14 @@ export default async function BlogPostPage({ params }: Props) {
             >
               {post.cta?.label ?? "Download Free"}
             </Link>
+            {post.cta?.secondary && (
+              <Link
+                href={post.cta.secondary.href}
+                className="ml-3 inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
+              >
+                {post.cta.secondary.label}
+              </Link>
+            )}
           </div>
         </div>
       </article>
