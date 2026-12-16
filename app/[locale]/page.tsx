@@ -235,8 +235,8 @@ export default async function LocalizedHomePage({ params }: PageProps) {
         </div>
       </section>
 
-      <SpotEditVideo locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
       {neo && <NeoAnnouncement c={neo} pageHref={translatedOrEnglish("/neo", locale)} />}
+      <SpotEditVideo locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
 
       {/* Why us */}
       <section className="border-y border-border/60 bg-muted/20 px-6 py-12 sm:py-16">

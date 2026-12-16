@@ -5,11 +5,13 @@ import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AppLocale } from "@/lib/i18n/locales";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * The SpotEdit 2.0 Short ("One photo, 82 edits", youtube.com/shorts/qR90ma4a0yE) on the homepages (app/page.tsx and app/[locale]/page.tsx).
  * Click to play: the page only loads the poster; the YouTube player (youtube-nocookie) is loaded when the visitor presses play,
  * so the homepage stays as fast as before and sets no YouTube cookies for people who do not watch.
+ * Plays and button clicks go to GA4 as spotedit_video_play / spotedit_video_cta (with the locale).
  * The comparison line says only what we measured: SpotEdit leaves every pixel outside the edit as it was, while general AI editors
  * such as Nano Banana redraw the whole picture (lib/blog-posts: Nano Banana Pro follows instructions well, so no "better at everything").
  */
@@ -17,7 +19,7 @@ export const SPOTEDIT_SHORT_ID = "qR90ma4a0yE";
 export const SPOTEDIT_SHORT_URL = `https://www.youtube.com/shorts/${SPOTEDIT_SHORT_ID}`;
 const POSTER = `https://i.ytimg.com/vi/${SPOTEDIT_SHORT_ID}/oar2.jpg`;
 
-type Copy = { kicker: string; title: string; body: string; compare: string; cta: string; watch: string; play: string };
+type Copy = { kicker: string; title: string; body: string; compare: string; cta: string; watch: string; play: string; tm: string };
 
 const COPY: Record<AppLocale, Copy> = {
   en: {
@@ -28,6 +30,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "Try SpotEdit 2.0",
     watch: "Watch on YouTube",
     play: "Play the SpotEdit 2.0 video",
+    tm: "Nano Banana is a Google product. NanoPocket is not affiliated with Google.",
   },
   "zh-CN": {
     kicker: "46 秒看懂 SpotEdit 2.0",
@@ -37,6 +40,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "试用 SpotEdit 2.0",
     watch: "在 YouTube 观看",
     play: "播放 SpotEdit 2.0 视频",
+    tm: "Nano Banana 是 Google 的产品，NanoPocket 与 Google 无关联。",
   },
   ja: {
     kicker: "46秒でわかる SpotEdit 2.0",
@@ -46,6 +50,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "SpotEdit 2.0 を試す",
     watch: "YouTube で見る",
     play: "SpotEdit 2.0 の動画を再生",
+    tm: "Nano Banana は Google の製品です。NanoPocket は Google と提携していません。",
   },
   ko: {
     kicker: "46초로 보는 SpotEdit 2.0",
@@ -55,6 +60,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "SpotEdit 2.0 사용해 보기",
     watch: "YouTube에서 보기",
     play: "SpotEdit 2.0 영상 재생",
+    tm: "Nano Banana는 Google 제품이며, NanoPocket은 Google과 제휴 관계가 없습니다.",
   },
   de: {
     kicker: "SpotEdit 2.0 in 46 Sekunden",
@@ -64,6 +70,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "SpotEdit 2.0 testen",
     watch: "Auf YouTube ansehen",
     play: "SpotEdit-2.0-Video abspielen",
+    tm: "Nano Banana ist ein Produkt von Google. NanoPocket ist nicht mit Google verbunden.",
   },
   fr: {
     kicker: "SpotEdit 2.0 en 46 secondes",
@@ -73,6 +80,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "Essayer SpotEdit 2.0",
     watch: "Voir sur YouTube",
     play: "Lire la vidéo SpotEdit 2.0",
+    tm: "Nano Banana est un produit Google. NanoPocket n'est pas affilié à Google.",
   },
   es: {
     kicker: "SpotEdit 2.0 en 46 segundos",
@@ -82,6 +90,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "Probar SpotEdit 2.0",
     watch: "Ver en YouTube",
     play: "Reproducir el vídeo de SpotEdit 2.0",
+    tm: "Nano Banana es un producto de Google. NanoPocket no está afiliado a Google.",
   },
   "pt-BR": {
     kicker: "SpotEdit 2.0 em 46 segundos",
@@ -91,6 +100,7 @@ const COPY: Record<AppLocale, Copy> = {
     cta: "Experimentar o SpotEdit 2.0",
     watch: "Ver no YouTube",
     play: "Reproduzir o vídeo do SpotEdit 2.0",
+    tm: "Nano Banana é um produto do Google. A NanoPocket não tem afiliação com o Google.",
   },
 };
 
@@ -112,12 +122,12 @@ export function SpotEditVideo({ locale = "en", toolHref = "/image-edit" }: { loc
           <p className="mb-6 max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base">{c.compare}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild className="rounded-full bg-foreground text-background">
-              <Link href={toolHref}>
+              <Link href={toolHref} onClick={() => trackEvent("spotedit_video_cta", { locale, to: "tool" })}>
                 {c.cta} <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <a href={SPOTEDIT_SHORT_URL} target="_blank" rel="noopener">
+              <a href={SPOTEDIT_SHORT_URL} target="_blank" rel="noopener" onClick={() => trackEvent("spotedit_video_cta", { locale, to: "youtube" })}>
                 {c.watch}
               </a>
             </Button>
@@ -135,7 +145,10 @@ export function SpotEditVideo({ locale = "en", toolHref = "/image-edit" }: { loc
                 className="absolute inset-0 h-full w-full"
               />
             ) : (
-              <button type="button" onClick={() => setPlaying(true)} aria-label={c.play} className="group absolute inset-0 h-full w-full">
+              <button type="button" onClick={() => {
+                  setPlaying(true);
+                  trackEvent("spotedit_video_play", { locale });
+                }} aria-label={c.play} className="group absolute inset-0 h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={POSTER} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-black/10 transition group-hover:bg-black/0" />
@@ -147,6 +160,7 @@ export function SpotEditVideo({ locale = "en", toolHref = "/image-edit" }: { loc
           </div>
         </div>
       </div>
+      <p className="mx-auto mt-2 max-w-5xl px-2 text-xs text-muted-foreground/70">{c.tm}</p>
     </section>
   );
 }

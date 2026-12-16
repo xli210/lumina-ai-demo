@@ -91,8 +91,8 @@ export default function Page() {
       <HeroSection />
       <ToolRow locale="en" id="tools-phone" className="md:hidden" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
-      <SpotEditVideo />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
+      <SpotEditVideo />
       <AnnouncementSection />
       <AtAGlanceSection />
       <DemoSection />
