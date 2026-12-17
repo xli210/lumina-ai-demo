@@ -689,5 +689,7 @@
   "We could not open the result in SpotEdit. Download it and upload it there.": "この結果を SpotEdit で開けませんでした。ダウンロードしてから SpotEdit にアップロードしてください。",
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "あなたは NanoPocket の最も大切なお客様のおひとりです。アカウントは NanoPocket Pro になり、一般アカウントにはない特典があります。",
   "See your perks": "特典を見る",
-  "Your other swaps are still running. This one starts as soon as one of them is done.": "ほかのスワップがまだ処理中です。どれか 1 つが終わり次第、これが自動的に始まります。"
+  "Your other swaps are still running. This one starts as soon as one of them is done.": "ほかのスワップがまだ処理中です。どれか 1 つが終わり次第、これが自動的に始まります。",
+  "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.": "クレジットのあるアカウントは、1 時間あたりの回数制限がなくなりました。必要なだけ交換できます。3 件処理中のときは、次の 1 件が空きを待って自動的に始まります。",
+  "Got it": "OK"
 }

@@ -688,5 +688,7 @@
   "We could not open the result in SpotEdit. Download it and upload it there.": "Não foi possível abrir o resultado no SpotEdit. Baixe-o e envie-o lá.",
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "Reconhecemos você como um dos nossos clientes mais fiéis: sua conta é NanoPocket Pro, com vantagens que contas comuns não têm.",
   "See your perks": "Ver suas vantagens",
-  "Your other swaps are still running. This one starts as soon as one of them is done.": "Suas outras trocas ainda estão em andamento. Esta começa sozinha assim que uma delas terminar."
+  "Your other swaps are still running. This one starts as soon as one of them is done.": "Suas outras trocas ainda estão em andamento. Esta começa sozinha assim que uma delas terminar.",
+  "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.": "Contas com créditos não têm mais limite por hora. Faça quantas trocas de cabeça precisar: com 3 em andamento, a próxima espera uma vaga e começa sozinha.",
+  "Got it": "Entendi"
 }

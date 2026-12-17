@@ -5,6 +5,9 @@
  * (lib/pro-member.ts, app/account/pro-member-card.tsx). Asks /api/pro once; for a Pro member, puts one line at the top
  * of the studio with a link to the perks. Nothing at all for anyone else, or if the call fails.
  * The sentence and the link are translated by /i18n/tools.js (public/i18n/tools-<locale>.json).
+ *
+ * Also, once per browser, for an account that has bought credits: the news that HeadSwap Pro no longer stops it with an hourly
+ * count (12/17, headswap-gateway HS_TICKETED_SWAPS_UNLIMITED) and that a 4th swap waits for a place instead of failing.
  */
 (function () {
   "use strict";
@@ -30,10 +33,32 @@
     box.appendChild(link);
     host.insertBefore(box, host.firstChild);
   }
+  var LIMIT_KEY = "np_hs_nolimit_seen_1217";
+  function showNoLimit() {
+    var host = document.querySelector(".studio-left");
+    try { if (!host || document.getElementById("noLimitNotice") || localStorage.getItem(LIMIT_KEY)) return; } catch (e) { return; }
+    var box = document.createElement("div");
+    box.id = "noLimitNotice";
+    box.setAttribute("style",
+      "display:flex;align-items:flex-start;gap:10px;margin:8px auto 0;max-width:720px;padding:12px 18px;" +
+      "border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;line-height:1.45");
+    var text = document.createElement("span");
+    text.setAttribute("style", "flex:1;color:var(--text-muted,#aaa)");
+    text.textContent = "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.";
+    var ok = document.createElement("button");
+    ok.type = "button";
+    ok.textContent = "Got it";
+    ok.setAttribute("style", "flex-shrink:0;background:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;padding:3px 12px;font-size:13px;cursor:pointer");
+    ok.onclick = function () { try { localStorage.setItem(LIMIT_KEY, "1"); } catch (e) {} box.remove(); };
+    box.appendChild(text);
+    box.appendChild(ok);
+    var pro = document.getElementById("proNotice");
+    if (pro && pro.nextSibling) host.insertBefore(box, pro.nextSibling); else host.insertBefore(box, host.firstChild);
+  }
   function check() {
     fetch("/api/pro", { credentials: "include" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.active) show(); })
+      .then(function (d) { if (d && d.active) show(); if (d && d.paid) showNoLimit(); })
       .catch(function () {});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);

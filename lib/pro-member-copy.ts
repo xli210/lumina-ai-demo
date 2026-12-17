@@ -16,6 +16,8 @@ export interface ProMemberCopy {
   /** {n} */
   batchBody: string;
   batchLink: string;
+  noLimitTitle: string;
+  noLimitBody: string;
   earlyTitle: string;
   earlyBody: string;
   question: string;
@@ -37,6 +39,8 @@ const EN: ProMemberCopy = {
   batchTitle: "Batch mode",
   batchBody: "Swap one head into up to {n} photos in one go, instead of one photo at a time.",
   batchLink: "Open Batch mode",
+  noLimitTitle: "No hourly limit in HeadSwap Pro",
+  noLimitBody: "Run as many head swaps as you need. When 3 are running, the next one waits for a place and starts by itself.",
   earlyTitle: "New tools first",
   earlyBody: "New tools open to Pro members before everyone else.",
   question: "What do you mostly use NanoPocket for?",
@@ -66,6 +70,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "批量模式",
     batchBody: "一次把同一个头换进最多 {n} 张照片，不用一张一张做。",
     batchLink: "打开批量模式",
+    noLimitTitle: "HeadSwap Pro 不限每小时次数",
+    noLimitBody: "需要多少就换多少。同时有 3 个在进行时，下一个会自动等待空位并开始。",
     earlyTitle: "新工具优先用",
     earlyBody: "新工具会先向 Pro 会员开放。",
     question: "你主要用 NanoPocket 做什么？",
@@ -92,6 +98,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "バッチモード",
     batchBody: "1 枚ずつではなく、同じ頭を最大 {n} 枚の写真に一度に差し替えられます。",
     batchLink: "バッチモードを開く",
+    noLimitTitle: "HeadSwap Pro の 1 時間あたりの制限なし",
+    noLimitBody: "必要なだけ交換できます。3 件処理中のときは、次の 1 件が空きを待って自動的に始まります。",
     earlyTitle: "新しいツールを先行利用",
     earlyBody: "新しいツールは Pro メンバーに先行して公開されます。",
     question: "NanoPocket は主に何に使っていますか？",
@@ -118,6 +126,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "일괄 모드",
     batchBody: "한 장씩 하지 않고, 같은 머리를 최대 {n}장의 사진에 한 번에 바꿉니다.",
     batchLink: "일괄 모드 열기",
+    noLimitTitle: "HeadSwap Pro 시간당 제한 없음",
+    noLimitBody: "필요한 만큼 교체하세요. 3개가 진행 중이면 다음 작업은 자리가 나기를 기다렸다가 자동으로 시작됩니다.",
     earlyTitle: "새 도구 먼저 사용",
     earlyBody: "새 도구는 Pro 회원에게 먼저 공개됩니다.",
     question: "NanoPocket을 주로 어디에 사용하시나요?",
@@ -144,6 +154,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "Modo por lotes",
     batchBody: "Pon la misma cabeza en hasta {n} fotos de una vez, en lugar de una foto cada vez.",
     batchLink: "Abrir el modo por lotes",
+    noLimitTitle: "Sin límite por hora en HeadSwap Pro",
+    noLimitBody: "Haz todos los cambios de cabeza que necesites. Con 3 en marcha, el siguiente espera su turno y empieza solo.",
     earlyTitle: "Herramientas nuevas primero",
     earlyBody: "Las herramientas nuevas se abren antes a los miembros Pro.",
     question: "¿Para qué usas NanoPocket principalmente?",
@@ -170,6 +182,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "Modo em lote",
     batchBody: "Coloque a mesma cabeça em até {n} fotos de uma vez, em vez de uma foto por vez.",
     batchLink: "Abrir o modo em lote",
+    noLimitTitle: "Sem limite por hora no HeadSwap Pro",
+    noLimitBody: "Faça quantas trocas de cabeça precisar. Com 3 em andamento, a próxima espera uma vaga e começa sozinha.",
     earlyTitle: "Ferramentas novas primeiro",
     earlyBody: "Ferramentas novas abrem primeiro para membros Pro.",
     question: "Para que você mais usa o NanoPocket?",
@@ -196,6 +210,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "Stapelmodus",
     batchBody: "Setze denselben Kopf in bis zu {n} Fotos auf einmal ein, statt ein Foto nach dem anderen.",
     batchLink: "Stapelmodus öffnen",
+    noLimitTitle: "Kein Stundenlimit in HeadSwap Pro",
+    noLimitBody: "Tausche so viele Köpfe, wie du brauchst. Laufen 3, wartet der nächste auf einen freien Platz und startet von selbst.",
     earlyTitle: "Neue Tools zuerst",
     earlyBody: "Neue Tools stehen Pro-Mitgliedern zuerst offen.",
     question: "Wofür nutzt du NanoPocket hauptsächlich?",
@@ -222,6 +238,8 @@ const COPY: Record<string, ProMemberCopy> = {
     batchTitle: "Mode par lot",
     batchBody: "Placez la même tête dans jusqu'à {n} photos en une fois, au lieu d'une photo à la fois.",
     batchLink: "Ouvrir le mode par lot",
+    noLimitTitle: "Aucune limite horaire dans HeadSwap Pro",
+    noLimitBody: "Faites autant d'échanges de tête que nécessaire. Quand 3 sont en cours, le suivant attend une place et démarre tout seul.",
     earlyTitle: "Nouveaux outils en avant-première",
     earlyBody: "Les nouveaux outils s'ouvrent d'abord aux membres Pro.",
     question: "À quoi vous sert principalement NanoPocket ?",

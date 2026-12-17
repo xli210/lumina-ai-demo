@@ -689,5 +689,7 @@
   "We could not open the result in SpotEdit. Download it and upload it there.": "无法在 SpotEdit 中打开这张结果。请先下载，再到 SpotEdit 上传。",
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "我们识别到你是 NanoPocket 最忠实的用户之一：你的账户已是 NanoPocket Pro，享有普通账户没有的权益。",
   "See your perks": "查看你的权益",
-  "Your other swaps are still running. This one starts as soon as one of them is done.": "你的其他换头任务还在进行。等其中一个完成，这一个就会自动开始。"
+  "Your other swaps are still running. This one starts as soon as one of them is done.": "你的其他换头任务还在进行。等其中一个完成，这一个就会自动开始。",
+  "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.": "有积分的账户不再有每小时次数限制。需要多少就换多少：同时有 3 个在进行时，下一个会自动等待空位并开始。",
+  "Got it": "知道了"
 }

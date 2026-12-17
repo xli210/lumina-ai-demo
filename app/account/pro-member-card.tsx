@@ -120,6 +120,10 @@ export function ProMemberCard({
           </p>
         </li>
         <li>
+          <p className="font-medium text-foreground">{c.noLimitTitle}</p>
+          <p className="mt-0.5 text-muted-foreground">{c.noLimitBody}</p>
+        </li>
+        <li>
           <p className="font-medium text-foreground">{c.earlyTitle}</p>
           <p className="mt-0.5 text-muted-foreground">{c.earlyBody}</p>
         </li>
