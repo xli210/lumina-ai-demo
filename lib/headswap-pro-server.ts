@@ -57,8 +57,28 @@ export function entitlementToken(userId: string, paid: boolean, ttlSeconds = 6 *
   return sign("v1", { uid: userId, paid, exp: Math.floor(now / 1000) + ttlSeconds });
 }
 
-export function swapTicket(userId: string, holdId: string, images: number, paid: boolean, now = Date.now()): string | null {
-  return sign("t1", { uid: userId, hold: holdId, n: images, paid, exp: Math.floor(now / 1000) + HEADSWAP_PRO_TICKET_TTL_SECONDS });
+/**
+ * The gateway's scheduler (headswap-gateway/scheduler.py) reads `tier` (its weight in the line: "pro" goes before "paid", "paid"
+ * before "free") and `kind` ("batch" items go after single swaps of the same account). Both optional: without them the gateway
+ * takes the tier from `paid`.
+ */
+export function swapTicket(
+  userId: string,
+  holdId: string,
+  images: number,
+  paid: boolean,
+  now = Date.now(),
+  extra: { tier?: "pro" | "paid" | "free"; kind?: string } = {}
+): string | null {
+  return sign("t1", {
+    uid: userId,
+    hold: holdId,
+    n: images,
+    paid,
+    ...(extra.tier ? { tier: extra.tier } : {}),
+    ...(extra.kind ? { kind: extra.kind } : {}),
+    exp: Math.floor(now / 1000) + HEADSWAP_PRO_TICKET_TTL_SECONDS,
+  });
 }
 
 /** What the gateway does with a token: here so the format can be tested end to end. */

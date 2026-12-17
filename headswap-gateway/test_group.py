@@ -83,7 +83,7 @@ class FakeS3:
 
 gw.s3 = FakeS3()
 gw.session.get = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no network in tests"))
-gw.rp_status = fake_status
+gw._rp_status = fake_status            # RunPod itself; rp_status (and the scheduler in front of it) stays real
 
 
 def check(name, cond):
@@ -255,8 +255,13 @@ one = r.json()["job"]
 check("a one-person result cannot be read back before the job is read as done", client.get(f"/api/result/{one}/0").status_code == 404)
 jd = client.get(f"/api/job/{one}").json()
 r = client.get(f"/api/result/{one}/0")
-check("then it can, with CORS for the site", jd["status"] == "done" and r.status_code == 200 and r.content.decode() == f"png:headswap/output/{one}/v1.png"
+worker_id = gw.SCHED.real(one) if gw.SCHED is not None and one.startswith(gw.scheduler.MARK) else one
+check("then it can, with CORS for the site", jd["status"] == "done" and r.status_code == 200 and r.content.decode() == f"png:headswap/output/{worker_id}/v1.png"
       and client.get(f"/api/result/{one}/0", headers={"Origin": "https://nanopocket.ai"}).headers.get("access-control-allow-origin") in ("*", "https://nanopocket.ai"))
+time.sleep(0.3)
+mine = sorted(dst for _, dst in COPIES if f"/{one}/" in dst)
+check("a scheduled swap is filed for My images under the page's job id (each result, and before)",   # (the fake worker makes one result)
+      worker_id == one or mine == [f"headswap/output/{one}/before.png", f"headswap/output/{one}/v1.png"])
 r = client.post("/api/swap", data={"photo_id": new_photo(), "face": 0, "variations": 1, "head_key": "hk"},
                 headers={"X-HS-Ticket": ticket(gw.MAX_TICKET_IMAGES + 1)})
 check("a ticket for more than people x takes allows -> 402", r.status_code == 402)

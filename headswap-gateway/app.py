@@ -67,6 +67,11 @@ card when it is free, RunPod at once when it is not; HS_LAB_SHARE does not apply
 waits in this server's line (job id "w-..." for its whole life; vendor "line" until it is sent), behind every paid swap, first come first
 served: the card takes the first one in line when it is free; one that has waited HS_FREE_WAIT_S goes to RunPod. Detection is never held.
 HS_FREE_WAIT_S=0: no line. A restart forgets the line (its jobs read as LOST, like any job of an earlier instance).
+Scheduler (scheduler.py, 2026-12-17; HS_SCHEDULER=0 turns it off): every swap with a ticket (and every swap step of a group) is taken,
+never refused, and waits here for a free GPU (the lab card, or one of HS_SCHED_RUNPOD_SLOTS at RunPod) instead of in RunPod's own line.
+Who goes next is weighted fair per account (the ticket's "tier": pro 4, paid 3, free 1; batch items after single swaps), one account runs
+at most HS_SCHED_PER_USER at once while others wait, and a swap that has waited HS_SCHED_AGING_S goes before fresher ones. Job ids start
+with "s-"; /api/job answers a waiting one with its position, ahead, wait_s and tier. The free line above is not used for these swaps.
 Two models: "v1" (Nano HeadSwap Pro 1.0, unchanged) and "v2" (Nano HeadSwap Pro 2.0). A worker that supports both takes the choice as
 input.model. POST /api/swap takes the form field "model"; without it HS_DEFAULT_MODEL applies ("v1"
 until the new page is live, so the old page and Batch behave exactly as before). A job only goes to the lab card when its model is in
@@ -108,6 +113,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
 import remote_queue
+import scheduler
 
 RUNPOD_KEY = os.environ["RUNPOD_API_KEY"]
 ENDPOINT = os.environ["RUNPOD_ENDPOINT_ID"]
@@ -159,6 +165,13 @@ LAB_SHARE = max(0.0, min(1.0, float(os.environ.get("HS_LAB_SHARE", "1"))))      
 # one that has waited that long goes to RunPod. 0 = no line (free swaps as before). Detection is never held.
 FREE_WAIT_S = max(0.0, float(os.environ.get("HS_FREE_WAIT_S", "45")))
 WAIT_MARK = "w-"                    # job id of a free swap in the line, kept for its whole life (WAITING maps it to the real job)
+# The scheduler (2026-12-17, scheduler.py): every swap with a ticket waits for its turn here and is sent only when a GPU is free,
+# weighted fair per account (Pro 4, credits 3, free 1), single swaps before batch items, nobody turned away. It replaces the free
+# line above for those swaps. HS_SCHEDULER=0: off (swaps go as before), without a code change.
+SCHED_ON = os.environ.get("HS_SCHEDULER", "1").strip() != "0"
+SCHED_RUNPOD_SLOTS = int(os.environ.get("HS_SCHED_RUNPOD_SLOTS", 3))       # RunPod workersMax of the endpoint
+SCHED_PER_USER = int(os.environ.get("HS_SCHED_PER_USER", 2))               # one account's swaps running at once while others wait
+SCHED_AGING_S = float(os.environ.get("HS_SCHED_AGING_S", 180))             # a swap that waited this long goes before the rest
 
 PHOTOS = {}        # photo id -> {"key", "job", "t", "faces", "width", "height", "default_face", "error", "rid", "uid"}
 UPLOADS = {}       # object key -> {"uid", "kind", "t", "size"}: what this server has issued an upload link for
@@ -182,6 +195,10 @@ class _Ctx:
     uid = property(lambda self: self._uid.get(), lambda self, v: self._uid.set(v))
     _paid = contextvars.ContextVar("paid", default=None)     # a swap: True / False (from its ticket or token); anything else: None
     paid = property(lambda self: self._paid.get(), lambda self, v: self._paid.set(v))
+    _tier = contextvars.ContextVar("tier", default=None)     # a swap with a ticket: "pro" | "paid" | "free" (the scheduler's tier); else None
+    tier = property(lambda self: self._tier.get(), lambda self, v: self._tier.set(v))
+    _lane = contextvars.ContextVar("lane", default="now")    # "bulk" for a batch item, "now" otherwise
+    lane = property(lambda self: self._lane.get(), lambda self, v: self._lane.set(v))
 
 
 _ctx = _Ctx()
@@ -433,6 +450,16 @@ def is_paid(ticket, reason) -> bool:
     return reason == "purchased"
 
 
+def ticket_tier(ticket, paid: bool) -> str:
+    """The scheduler's tier of a swap: what the site signed ("pro" for NanoPocket Pro), else from "paid"."""
+    t = ticket.get("tier") if isinstance(ticket, dict) else None
+    return t if t in scheduler.TIERS else ("paid" if paid else "free")
+
+
+def ticket_lane(ticket) -> str:
+    return "bulk" if isinstance(ticket, dict) and ticket.get("kind") == "batch" else "now"
+
+
 def rp_run(inp: dict, lab_ok: bool = True) -> str:
     inp = {**inp, "request_id": getattr(_ctx, "rid", None)}
     if getattr(_ctx, "uid", None):
@@ -440,6 +467,11 @@ def rp_run(inp: dict, lab_ok: bool = True) -> str:
     # the lab card runs an older image: a model it does not have (HS_LAB_MODELS) always goes to RunPod
     lab_ok = lab_ok and str(inp.get("model") or "v1") in LAB_MODELS
     paid = getattr(_ctx, "paid", None)
+    tier = getattr(_ctx, "tier", None)
+    if SCHED is not None and inp.get("action") == "swap" and tier is not None:
+        # a swap with a ticket: its turn comes from the scheduler (detection is never held)
+        return SCHED.add({**inp, "_lab_ok": bool(HYBRID is not None and lab_ok)}, user=_ctx.uid or "anon", tier=tier,
+                         lane=getattr(_ctx, "lane", "now"), est_s=SCHED.exec_s * max(1, int(inp.get("variations") or 1)))
     if HYBRID is not None and lab_ok and paid is True:
         # a paid swap: the lab card when it is free (ahead of any free swap waiting for it), RunPod at once when it is not
         return HYBRID.submit({**inp, "pipeline": LAB_PIPELINE})
@@ -514,6 +546,19 @@ def _rp_submit(inp: dict) -> str:
 
 
 def rp_status(jid: str) -> dict:
+    if jid.startswith(scheduler.MARK):
+        v = SCHED.view(jid) if SCHED is not None else None
+        if v is None:
+            return {"status": "LOST"}           # made before this gateway restarted
+        if v["state"] == "waiting":
+            SCHED.pump()
+            v = SCHED.view(jid)
+        if v["state"] == "waiting":
+            return {"status": "IN_QUEUE", "sched": v}
+        s = rp_status(v["job"])
+        if s.get("status") in ENDED:
+            SCHED.ended(jid)
+        return s
     if jid.startswith(WAIT_MARK):
         w = WAITING.get(jid)
         if w is None:
@@ -587,6 +632,51 @@ if LAB:
         alive_s=float(os.environ.get("HS_LAB_ALIVE_S", 30)), claim_s=float(os.environ.get("HS_LAB_CLAIM_S", 15)),
         max_depth=1, back_s=float(os.environ.get("HS_LAB_BACK_S", 120)), stall_s=float(os.environ.get("HS_LAB_STALL_S", 600)))
 
+ENDED = ("COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT", "LOST")
+
+
+def _sched_submit(payload: dict) -> str:
+    """Send a swap the scheduler picked: to the lab card (the hybrid queue, which falls back to RunPod) or to RunPod."""
+    to = payload.get("_sched_to")
+    inp = {k: v for k, v in payload.items() if not k.startswith("_")}
+    if to == "lab" and HYBRID is not None:
+        return HYBRID.submit({**inp, "pipeline": LAB_PIPELINE})
+    return _rp_submit(inp)
+
+
+def _sched_lab_free(payload: dict) -> bool:
+    return bool(payload.get("_lab_ok")) and HYBRID is not None and hasattr(HYBRID, "local_ok") \
+        and HYBRID.local_ok({**{k: v for k, v in payload.items() if not k.startswith("_")}, "pipeline": LAB_PIPELINE})
+
+
+def _sched_finished(real: str) -> bool:
+    return rp_status(real).get("status") in ENDED
+
+
+SCHED = None
+if SCHED_ON:
+    SCHED = scheduler.Scheduler(
+        _sched_submit, _sched_finished, lab_free=(_sched_lab_free if HYBRID is not None else None),
+        runpod_slots=SCHED_RUNPOD_SLOTS, per_user=SCHED_PER_USER, aging_s=SCHED_AGING_S, free_runpod_after_s=FREE_WAIT_S,
+        log=lambda event, level="info", **f: jlog(event, level=level, **f))
+
+
+def _sched_keeper():
+    k = 0
+    while True:
+        time.sleep(1)
+        k += 1
+        try:
+            SCHED.pump()
+            if k % 5 == 0:
+                SCHED.check_running()
+        except Exception as e:  # noqa: BLE001
+            jlog("sched_error", level="warning", error=repr(e)[:300])
+
+
+if SCHED is not None:
+    threading.Thread(target=_sched_keeper, daemon=True).start()
+
 
 def sweep_lab_jobs():
     """Sending a job the lab did not take to RunPod happens when somebody asks about it; a page that lost its connection stops asking, so this asks too."""
@@ -619,6 +709,9 @@ def vendor(jid: str) -> str:
     if jid.startswith(WAIT_MARK):
         w = WAITING.get(jid)
         return vendor(w["job"]) if w and w["job"] else "line"
+    if jid.startswith(scheduler.MARK):
+        real = SCHED.real(jid) if SCHED is not None else None
+        return vendor(real) if real else "line"
     if HYBRID is None:
         return "runpod"
     v, moved = HYBRID.vendor_of(jid)
@@ -680,6 +773,7 @@ def health():
             "watermark_mode": WATERMARK_MODE, "entitlement_secret_set": bool(ENTITLEMENT_SECRET), "ticket_required": TICKET_REQUIRED, "file_uploads": ALLOW_FILE_UPLOADS, "model": MODEL_ID,
             "default_model": DEFAULT_MODEL, "lab_models": sorted(LAB_MODELS),
             "free_line": {"wait_s": FREE_WAIT_S, "waiting": sum(1 for w in list(WAITING.values()) if w["job"] is None)},
+            "scheduler": (SCHED.stats() if SCHED is not None else None),
             "group": {"enabled": GROUP_ENABLED, "max_people": GROUP_MAX_PEOPLE, "parallel": GROUP_PARALLEL,
                       "running": sum(1 for g in list(GROUPS.values()) if not g["finished"])}}
 
@@ -828,6 +922,8 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
             wm, reason = (ticket.get("paid") is not True), ("purchased" if ticket.get("paid") is True else "never_purchased")
     _ctx.uid = uid
     _ctx.paid = is_paid(ticket, reason)
+    if ticket is not None:
+        _ctx.tier, _ctx.lane = ticket_tier(ticket, _ctx.paid), ticket_lane(ticket)
     st = PHOTOS.get(photo_id)
     if st is None:
         raise HTTPException(404, "This photo has expired. Please upload it again.")
@@ -895,7 +991,10 @@ def job(jid: str):
         j["last"] = status
         jlog("swap_progress", job=jid, status=status, elapsed_s=base["elapsed"])
     if status in ("IN_QUEUE", "UNREACHABLE"):
-        return {**base, "status": "queued", "phase": "Waiting for a GPU", "ahead": 0}
+        q = s.get("sched") or {}
+        # in the scheduler's line: its place, a time estimate and its tier, for the page
+        return {**base, "status": "queued", "phase": "Waiting for a GPU", "ahead": q.get("ahead", 0),
+                **({"wait_s": q["wait_s"], "tier": q["tier"], "position": q["position"]} if q else {})}
     if status == "IN_PROGRESS":
         p = s.get("output") if isinstance(s.get("output"), dict) else {}
         if p.get("phase") == "swapping":
@@ -932,6 +1031,9 @@ def job(jid: str):
             results.append({"url": r["url"], "seconds": r.get("seconds"), "size": r.get("size"),
                             "download_url": link(k, 86400, f"headswap-pro-{i + 1}.png") if k else r["url"]})
         if first:
+            if jid.startswith((scheduler.MARK, WAIT_MARK)):
+                # the worker filed it under its own job id; "My images" looks under the id the page was given
+                threading.Thread(target=keep_swap, args=(jid, out), daemon=True).start()
             w = out.get("worker") or {}
             jlog("swap_done", job=jid, vendor=vendor(jid), **timing, model=MODEL_ID, model_version=mv, billable_images=len(results), results=len(results),
                  pipeline=out.get("pipeline"),
@@ -1025,11 +1127,26 @@ def keep_take(gid: str, k: int, before_url, result_url):
         jlog("group_keep_failed", level="warning", job=gid, take=k + 1, error=repr(e)[:300])
 
 
+def keep_swap(jid: str, out: dict):
+    """A swap whose page id is not the worker's (the scheduler's s-..., the free line's w-...): copy its pictures inside the bucket
+    to <output prefix>/<page id>/v<i>.png and before.png, where the site's "My images" looks. A failed copy only costs that entry."""
+    try:
+        for i, r in enumerate(out.get("results") or []):
+            src = key_from_url(r.get("url", ""))
+            if src and src.count("/") >= 2:
+                s3.copy_object(Bucket=BUCKET, Key=f"{src.rsplit('/', 2)[0]}/{jid}/v{i + 1}.png", CopySource={"Bucket": BUCKET, "Key": src})
+        before = key_from_url(out.get("before_url") or "")
+        if before and before.count("/") >= 2:
+            s3.copy_object(Bucket=BUCKET, Key=f"{before.rsplit('/', 2)[0]}/{jid}/before.png", CopySource={"Bucket": BUCKET, "Key": before})
+    except Exception as e:  # noqa: BLE001
+        jlog("swap_keep_failed", level="warning", job=jid, error=repr(e)[:300])
+
+
 def run_take(gid: str, k: int):
     """One take of a group: every cast person, one after another, each into the result of the one before."""
     g = GROUPS[gid]
     t = g["takes"][k]
-    _ctx.rid, _ctx.uid, _ctx.paid = g["rid"], g["uid"], g.get("paid")
+    _ctx.rid, _ctx.uid, _ctx.paid, _ctx.tier = g["rid"], g["uid"], g.get("paid"), g.get("tier")
     with GROUP_SLOTS:
         t.update(status="running", t0=time.time())
         last = len(g["casts"]) - 1
@@ -1173,6 +1290,7 @@ async def group_swap(request: Request, photo_id: str = Form(...), casts: str = F
     g = {"t": time.time(), "photo": photo_id, "key": st["key"], "size": (st["width"], st["height"]), "casts": cast,
          "boxes": [f["box"] for f in st["faces"]], "mv": mv, "watermark": wm, "uid": uid, "rid": _ctx.rid, "finished": None,
          "paid": is_paid(ticket, reason),
+         "tier": (ticket_tier(ticket, is_paid(ticket, reason)) if ticket is not None else None),
          "hold": (str(ticket["hold"]) if ticket else None),
          "takes": [{"seed": (base + 7919 * k) % 2_147_483_647, "status": "queued", "step": 0, "phase": "waiting", "jobs": [], "gpu_s": 0.0,
                     "url": None, "size": None, "error": None} for k in range(n)]}

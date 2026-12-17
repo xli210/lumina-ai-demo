@@ -689,6 +689,9 @@
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "Vous faites partie de nos clients les plus fidèles : votre compte est NanoPocket Pro, avec des avantages que les comptes ordinaires n'ont pas.",
   "See your perks": "Voir vos avantages",
   "Your other swaps are still running. This one starts as soon as one of them is done.": "Vos autres échanges sont encore en cours. Celui-ci démarrera tout seul dès que l'un d'eux sera terminé.",
-  "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.": "Les comptes avec des crédits n'ont plus de limite horaire. Faites autant d'échanges de tête que nécessaire : quand 3 sont en cours, le suivant attend une place et démarre tout seul.",
-  "Got it": "Compris"
+  "No more hourly limit for accounts with credits. Run as many head swaps as you need: each one takes its place in line and starts by itself, with priority over free accounts.": "Plus de limite horaire pour les comptes avec crédits. Faites autant d'échanges de tête que nécessaire : chacun prend sa place dans la file et démarre tout seul, en priorité sur les comptes gratuits.",
+  "Got it": "Compris",
+  "Priority line · NanoPocket Pro · {n} ahead of you · about {s} s": "File prioritaire · NanoPocket Pro · {n} avant vous · environ {s} s",
+  "Priority line · {n} ahead of you · about {s} s": "File prioritaire · {n} avant vous · environ {s} s",
+  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "Dans la file · {n} avant vous · environ {s} s · les comptes avec crédits sont prioritaires"
 }

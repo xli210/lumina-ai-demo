@@ -408,6 +408,14 @@ async function apiRetry(url, opts) {
 }
 // The account's own swaps fill its places (3 at a time, 1 before a first purchase). The next one waits for a place here and
 // starts by itself, instead of failing (step 0 of the HeadSwap queue, 12/17). After 15 minutes it gives up with the server's words.
+/* The gateway's scheduler says where a waiting swap stands: its place, a time estimate and its tier. */
+function lineText(j) {
+  if (!j || j.position == null) return null;
+  const n = Math.max(0, j.ahead | 0), s = Math.max(5, j.wait_s | 0);
+  if (j.tier === "pro") return `Priority line · NanoPocket Pro · ${n} ahead of you · about ${s} s`;
+  if (j.tier === "paid") return `Priority line · ${n} ahead of you · about ${s} s`;
+  return `In line · ${n} ahead of you · about ${s} s · accounts with credits have priority`;
+}
 async function holdWhenFree(body, onWait, stopped) {
   const until = Date.now() + 15 * 60 * 1000;
   for (;;) {
@@ -812,7 +820,7 @@ async function runOne(it, k, total) {
     }
     if (!j || typeof j !== "object" || !j.status) { if (++blips <= 40) { await sleep(2000); continue; } it.error = LOST; break; }
     blips = 0;
-    let frac = 0.03, label = "Waiting for the GPU…";
+    let frac = 0.03, label = (j.status === "queued" && lineText(j)) || "Waiting for the GPU…";
     if (j.status === "running") {
       const per = Math.max(1, j.steps);
       frac = j.variation ? Math.max(0, (j.variation - 1) * per + j.step) / (j.n * per) : 0.03;

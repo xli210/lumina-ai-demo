@@ -578,6 +578,14 @@ const PRICE = Number(window.HS_CREDITS_PER_IMAGE || 20);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // The account's own swaps fill its places (3 at a time, 1 before a first purchase). The next one waits for a place here and
 // starts by itself, instead of failing (step 0 of the HeadSwap queue, 12/17). After 15 minutes it gives up with the server's words.
+/* The gateway's scheduler says where a waiting swap stands: its place, a time estimate and its tier. */
+function lineText(j) {
+  if (!j || j.position == null) return null;
+  const n = Math.max(0, j.ahead | 0), s = Math.max(5, j.wait_s | 0);
+  if (j.tier === "pro") return `Priority line · NanoPocket Pro · ${n} ahead of you · about ${s} s`;
+  if (j.tier === "paid") return `Priority line · ${n} ahead of you · about ${s} s`;
+  return `In line · ${n} ahead of you · about ${s} s · accounts with credits have priority`;
+}
 async function holdWhenFree(body, onWait, stopped) {
   const until = Date.now() + 15 * 60 * 1000;
   for (;;) {
@@ -961,7 +969,7 @@ async function poll() {
   emptyPolls = 0;
   const kind = S.photo && S.photo.faces.length > 1 ? "Group photo" : "Portrait";     // a new photo chosen while this swap runs clears S.photo
   if (j.status === "queued") {
-    showProgress(`Waiting for the GPU… ${j.phase && j.phase !== "Waiting for a GPU" ? "· " + j.phase : ""}`, 0.02);
+    showProgress(lineText(j) || `Waiting for the GPU… ${j.phase && j.phase !== "Waiting for a GPU" ? "· " + j.phase : ""}`, 0.02);
   } else if (j.status === "running") {
     const per = Math.max(1, j.steps);
     const done = Math.max(0, (j.variation - 1) * per + j.step);

@@ -70,13 +70,13 @@ export async function POST(req: NextRequest) {
     await reconcileOpenHolds(userId).catch((err: unknown) =>
       console.error("[headswap] reconcile failed:", err instanceof Error ? err.message : err)
     );
-    // Decided here from our own records, never from the request.
+    // Decided here from our own records, never from the request. NanoPocket Pro gets the highest weight in the gateway's line.
     let paid = false;
-    try {
-      paid = await hasEverPurchased(userId);
-    } catch (err: unknown) {
-      console.error("[headswap] purchase lookup failed:", err instanceof Error ? err.message : err);
-    }
+    let pro = false;
+    const [paidLookup, proLookup] = await Promise.allSettled([hasEverPurchased(userId), proStatusOf(userId)]);
+    if (paidLookup.status === "fulfilled") paid = paidLookup.value;
+    else console.error("[headswap] purchase lookup failed:", paidLookup.reason instanceof Error ? paidLookup.reason.message : paidLookup.reason);
+    if (proLookup.status === "fulfilled") pro = proLookup.value.active;
 
     const open = await countOpenHolds(HEADSWAP_PRO_SERVICE, userId);
     if (open >= headswapMaxOpen(paid)) {
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
         {
           detail:
             `You already have ${open} swap${open === 1 ? "" : "s"} running. Wait for ${open === 1 ? "it" : "one"} to finish first.` +
-            (paid ? "" : " Add credits once to run up to 3 at a time and skip the line when the GPUs are busy."),
+            (paid ? "" : ` Add credits once to run up to ${headswapMaxOpen(true)} at a time, with priority in the line when the GPUs are busy.`),
           reason: "too_many_open",
         },
         429
@@ -111,7 +111,6 @@ export async function POST(req: NextRequest) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);
       // NanoPocket Pro members (lib/pro-member.ts) are told they are recognised, and shown the pack that covers this
       // next to the bigger ones, with what each adds for them and that bigger means more credits per dollar.
-      const pro = (await proStatusOf(userId)).active;
       const options = pro ? proPackOptions(shortfall) : [];
       const pack = pro ? options[0].pack : suggestPack(shortfall);
       const offer = pro
@@ -131,7 +130,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const ticket = swapTicket(userId, hold.hold_id, images, paid);
+    const ticket = swapTicket(userId, hold.hold_id, images, paid, Date.now(), {
+      tier: pro ? "pro" : paid ? "paid" : "free",
+      ...(kind ? { kind } : {}),
+    });
     if (!ticket) return privateJson({ detail: "Could not prepare the swap." }, 500);
     return privateJson({ hold_id: hold.hold_id, ticket, credits: price, available: hold.available, watermark: !paid }, 200);
   } catch (err: unknown) {

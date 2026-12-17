@@ -690,6 +690,9 @@
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "あなたは NanoPocket の最も大切なお客様のおひとりです。アカウントは NanoPocket Pro になり、一般アカウントにはない特典があります。",
   "See your perks": "特典を見る",
   "Your other swaps are still running. This one starts as soon as one of them is done.": "ほかのスワップがまだ処理中です。どれか 1 つが終わり次第、これが自動的に始まります。",
-  "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.": "クレジットのあるアカウントは、1 時間あたりの回数制限がなくなりました。必要なだけ交換できます。3 件処理中のときは、次の 1 件が空きを待って自動的に始まります。",
-  "Got it": "OK"
+  "No more hourly limit for accounts with credits. Run as many head swaps as you need: each one takes its place in line and starts by itself, with priority over free accounts.": "クレジットのあるアカウントは 1 時間あたりの制限がなくなりました。必要なだけ交換できます。各交換は自動的に列に並んで始まり、無料アカウントより優先されます。",
+  "Got it": "OK",
+  "Priority line · NanoPocket Pro · {n} ahead of you · about {s} s": "優先キュー · NanoPocket Pro · 前に {n} 件 · 約 {s} 秒",
+  "Priority line · {n} ahead of you · about {s} s": "優先キュー · 前に {n} 件 · 約 {s} 秒",
+  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "通常キュー · 前に {n} 件 · 約 {s} 秒 · クレジットのあるアカウントが優先されます"
 }

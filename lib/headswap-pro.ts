@@ -59,9 +59,13 @@ export const HEADSWAP_PRO_2_SUMMARY_EN =
 export const HEADSWAP_PRO_GROUP_EN = `Group swap (/headswap-pro/group.html): a new head for each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one photo, ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person per take, or click just one person.`;
 
 export const HEADSWAP_PRO_HOLD_TTL_SECONDS = 60 * 60;
-/** Reservations an account may have open at once: each one is a GPU job. An account that has never bought credits gets one, so a few accounts cannot hold the line. */
-export const HEADSWAP_PRO_MAX_OPEN_FREE = 1;
-export const HEADSWAP_PRO_MAX_OPEN_PAID = 3;
+/**
+ * Reservations an account may have open at once. Since 12/17 the gateway's scheduler keeps the order (fair share per account,
+ * Pro > credits > free, at most 2 of one account running while others wait), so this is only a ceiling against runaway tabs,
+ * not what keeps the line moving.
+ */
+export const HEADSWAP_PRO_MAX_OPEN_FREE = 2;
+export const HEADSWAP_PRO_MAX_OPEN_PAID = 10;
 export function headswapMaxOpen(paid: boolean): number {
   return paid ? HEADSWAP_PRO_MAX_OPEN_PAID : HEADSWAP_PRO_MAX_OPEN_FREE;
 }

@@ -33,7 +33,7 @@
     box.appendChild(link);
     host.insertBefore(box, host.firstChild);
   }
-  var LIMIT_KEY = "np_hs_nolimit_seen_1217";
+  var LIMIT_KEY = "np_hs_nolimit_seen_1217b";
   function showNoLimit() {
     var host = document.querySelector(".studio-left");
     try { if (!host || document.getElementById("noLimitNotice") || localStorage.getItem(LIMIT_KEY)) return; } catch (e) { return; }
@@ -44,7 +44,7 @@
       "border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;line-height:1.45");
     var text = document.createElement("span");
     text.setAttribute("style", "flex:1;color:var(--text-muted,#aaa)");
-    text.textContent = "No more hourly limit for accounts with credits. Run as many head swaps as you need: when 3 are running, the next one waits for a place and starts by itself.";
+    text.textContent = "No more hourly limit for accounts with credits. Run as many head swaps as you need: each one takes its place in line and starts by itself, with priority over free accounts.";
     var ok = document.createElement("button");
     ok.type = "button";
     ok.textContent = "Got it";
