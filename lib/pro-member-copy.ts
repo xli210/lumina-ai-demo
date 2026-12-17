@@ -53,7 +53,7 @@ const EN: ProMemberCopy = {
   saved: "Thanks. Saved: {choice}.",
   change: "Change",
   failed: "That did not save. Please try again.",
-  rule: "Pro comes from the last 30 days: 3 or more top-ups, $50 or more in top-ups, or 150 or more photo jobs. It stays on while you keep using NanoPocket.",
+  rule: "Pro comes from the last 30 days: 3 or more top-ups adding up to $40 or more, $50 or more in top-ups, or 150 or more photo jobs. It stays on while you keep using NanoPocket.",
 };
 
 const COPY: Record<string, ProMemberCopy> = {
@@ -82,7 +82,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "谢谢，已保存：{choice}。",
     change: "修改",
     failed: "没有保存成功，请再试一次。",
-    rule: "Pro 按最近 30 天计算：充值 3 次及以上、充值满 $50，或照片任务达到 150 个。只要你继续使用，就一直有效。",
+    rule: "Pro 按最近 30 天计算：充值 3 次及以上且累计满 $40、充值满 $50，或照片任务达到 150 个。只要你继续使用，就一直有效。",
   },
   ja: {
     badge: "NanoPocket Pro",
@@ -108,7 +108,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "ありがとうございます。保存しました：{choice}。",
     change: "変更",
     failed: "保存できませんでした。もう一度お試しください。",
-    rule: "Pro は過去 30 日間で判定します：チャージ 3 回以上、チャージ合計 $50 以上、または写真ジョブ 150 件以上。使い続けている間は有効です。",
+    rule: "Pro は過去 30 日間で判定します：合計 $40 以上のチャージ 3 回以上、チャージ合計 $50 以上、または写真ジョブ 150 件以上。使い続けている間は有効です。",
   },
   ko: {
     badge: "NanoPocket Pro",
@@ -134,7 +134,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "감사합니다. 저장됨: {choice}.",
     change: "변경",
     failed: "저장하지 못했습니다. 다시 시도해 주세요.",
-    rule: "Pro는 최근 30일 기준입니다: 충전 3회 이상, 충전 합계 $50 이상, 또는 사진 작업 150건 이상. 계속 이용하시는 동안 유지됩니다.",
+    rule: "Pro는 최근 30일 기준입니다: 합계 $40 이상인 충전 3회 이상, 충전 합계 $50 이상, 또는 사진 작업 150건 이상. 계속 이용하시는 동안 유지됩니다.",
   },
   es: {
     badge: "NanoPocket Pro",
@@ -160,7 +160,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "Gracias. Guardado: {choice}.",
     change: "Cambiar",
     failed: "No se pudo guardar. Inténtalo de nuevo.",
-    rule: "Pro se basa en los últimos 30 días: 3 o más recargas, $50 o más en recargas, o 150 o más trabajos de foto. Sigue activo mientras sigas usando NanoPocket.",
+    rule: "Pro se basa en los últimos 30 días: 3 o más recargas que sumen $40 o más, $50 o más en recargas, o 150 o más trabajos de foto. Sigue activo mientras sigas usando NanoPocket.",
   },
   "pt-BR": {
     badge: "NanoPocket Pro",
@@ -186,7 +186,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "Obrigado. Salvo: {choice}.",
     change: "Alterar",
     failed: "Não foi possível salvar. Tente novamente.",
-    rule: "O Pro considera os últimos 30 dias: 3 ou mais recargas, $50 ou mais em recargas, ou 150 ou mais trabalhos de foto. Continua ativo enquanto você usar o NanoPocket.",
+    rule: "O Pro considera os últimos 30 dias: 3 ou mais recargas somando $40 ou mais, $50 ou mais em recargas, ou 150 ou mais trabalhos de foto. Continua ativo enquanto você usar o NanoPocket.",
   },
   de: {
     badge: "NanoPocket Pro",
@@ -212,7 +212,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "Danke. Gespeichert: {choice}.",
     change: "Ändern",
     failed: "Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
-    rule: "Pro richtet sich nach den letzten 30 Tagen: 3 oder mehr Aufladungen, $50 oder mehr an Aufladungen oder 150 oder mehr Foto-Aufträge. Es bleibt aktiv, solange du NanoPocket weiter nutzt.",
+    rule: "Pro richtet sich nach den letzten 30 Tagen: 3 oder mehr Aufladungen von zusammen mindestens $40, $50 oder mehr an Aufladungen oder 150 oder mehr Foto-Aufträge. Es bleibt aktiv, solange du NanoPocket weiter nutzt.",
   },
   fr: {
     badge: "NanoPocket Pro",
@@ -238,7 +238,7 @@ const COPY: Record<string, ProMemberCopy> = {
     saved: "Merci. Enregistré : {choice}.",
     change: "Modifier",
     failed: "L'enregistrement a échoué. Veuillez réessayer.",
-    rule: "Pro dépend des 30 derniers jours : 3 recharges ou plus, $50 ou plus de recharges, ou 150 travaux photo ou plus. Il reste actif tant que vous utilisez NanoPocket.",
+    rule: "Pro dépend des 30 derniers jours : 3 recharges ou plus totalisant $40 ou plus, $50 ou plus de recharges, ou 150 travaux photo ou plus. Il reste actif tant que vous utilisez NanoPocket.",
   },
 };
 

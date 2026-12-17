@@ -14,6 +14,8 @@ import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
  */
 export const PRO_WINDOW_DAYS = 30;
 export const PRO_MIN_PURCHASES = 3;
+/** The three top-ups must add up to at least this: three $5 Starter packs alone are not enough (owner, 12/17). */
+export const PRO_MIN_PURCHASES_PAID_CENTS = 4_000;
 export const PRO_MIN_PAID_CENTS = 5_000;
 export const PRO_MIN_PHOTO_JOBS = 150;
 
@@ -33,7 +35,7 @@ export type ProReason = "purchases" | "paid" | "photo_jobs";
 
 export function proReasons(a: ProActivity): ProReason[] {
   const reasons: ProReason[] = [];
-  if (a.purchases >= PRO_MIN_PURCHASES) reasons.push("purchases");
+  if (a.purchases >= PRO_MIN_PURCHASES && a.paidCents >= PRO_MIN_PURCHASES_PAID_CENTS) reasons.push("purchases");
   if (a.paidCents >= PRO_MIN_PAID_CENTS) reasons.push("paid");
   if (a.photoJobs >= PRO_MIN_PHOTO_JOBS) reasons.push("photo_jobs");
   return reasons;
