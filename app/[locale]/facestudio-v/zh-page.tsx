@@ -12,6 +12,7 @@ import zhCopy from "@/messages/pages/zh-CN.json";
 import { New25Section } from "./new25-section";
 import { SmallFacesSection } from "./small-faces-section";
 import { NeoSection } from "./neo-section";
+import { GlitchFixSection } from "./glitch-fix-section";
 import { MouthFixSection } from "./mouth-fix-section";
 
 // Video FaceSwap Online in Chinese. The English page is static HTML (public/facestudio-v/index.html);
@@ -190,6 +191,7 @@ export default function ZhVideoFaceSwapPage() {
         </div>
       </section>
 
+      <GlitchFixSection c={zhCopy.video.glitchfix} />
       <MouthFixSection c={zhCopy.video.mouthfix} />
 
       <NeoSection c={zhCopy.video.neo} />

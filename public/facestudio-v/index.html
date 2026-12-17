@@ -349,7 +349,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 
 <header class="top"><div class="wrap">
   <a class="logo" href="/" title="Back to NanoPocket"><i></i>Video FaceSwap 2.5 Online</a>
-  <nav><a href="/">&larr; NanoPocket home</a><a href="#mouthfix">Mouth fix</a><a href="#small">Small faces</a><a href="#new25">New in 2.5</a><a href="#hard">Results</a><a href="#how">How it works</a><a href="#choose">Choose who</a><a href="#features">Features</a><a href="#limits">Limits</a></nav>
+  <nav><a href="/">&larr; NanoPocket home</a><a href="#glitchfix">Glitch fix</a><a href="#mouthfix">Mouth fix</a><a href="#small">Small faces</a><a href="#new25">New in 2.5</a><a href="#hard">Results</a><a href="#how">How it works</a><a href="#choose">Choose who</a><a href="#features">Features</a><a href="#limits">Limits</a></nav>
   <a class="pill dark" href="#hard">See results</a>
 </div></header>
 
@@ -357,7 +357,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 
 <!-- 1. what is this, in one sentence and one picture -->
 <div class="hero">
-  <a class="n25-flag" href="#mouthfix"><b>New: Mouth fix</b><span>The swapped mouth matches the words again.</span></a> <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
+  <a class="n25-flag" href="#glitchfix"><b>New: Glitch fix</b><span>Fewer glitches when the head turns, in Fast.</span></a> <a class="n25-flag" href="#mouthfix"><b>New: Mouth fix</b><span>The swapped mouth matches the words again.</span></a> <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
   <span class="kicker">Video face swap<span class="ver">VERSION 2.5.0</span></span>
   <h1>Swap any face in a video.</h1>
   <p class="sub">Give it a video and a photo of the face you want. It replaces one person, in every frame, and leaves everything else exactly as it was filmed. New accounts get 100 free credits (email, no card): a 5-second clip in 1080p or 4K, or a 3-second whole-head swap. Free videos carry a moving watermark until your first top-up.</p>
@@ -376,6 +376,48 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 <!-- 1. new model: Neo, the engine behind Best quality (launch draft 2026-11-20), first after the hero.
      The likeness figures are SFace cosine to the reference photo, averaged over 100-frame cuts of our own test clips, the same photo
      for both engines (swap_pipelines/docs/RELEASE_NEO.md in Matrix). The demo clips: Pexels stock footage and Pexels model photos. -->
+<!-- New: Glitch fix (live 2026-12-17), a paid option of Fast. Clip: Pexels video 5474326, the new face from Pexels photo 30450838; both sides are
+     the same Fast swap step, without and with the production Glitch fix settings (bench renders before the final upscale). Flicker: frame-to-frame
+     change of the face area per second, mean of seconds 4-9 69.9 -> 28.6, whole clip 1.97 -> 1.01; likeness ArcFace 0.703 -> 0.682 (16 frames). -->
+<section id="glitchfix" class="v2p n25">
+  <div class="phero">
+    <div class="phero-in">
+      <p class="peyebrow">New: Glitch fix</p>
+      <h2>The head turns. The face holds steady.<span>Glitch fix, for Fast face swaps.</span></h2>
+      <p class="n25-lead">When the head turns towards profile, a quick face swap can shimmer from frame to frame, leave a dark or light rim along the cheek, draw an odd eye, or cut through the lines of a pair of glasses. Tick <b>Glitch fix</b> and Fast repairs each of these, and keeps the background around the face as it was filmed.</p>
+      <p class="pquality">For Fast, on accounts that have added credits. +20% of the swap&rsquo;s credits, at least 10; if it cannot be used on your video, those credits come back. The face can look a little less like your photo, so turn it on when you see glitches.</p>
+      <div class="pcta"><a class="pbtn" href="/facestudio-v/launch">Try Glitch fix</a> <a class="pbtn ghost" href="#gf-how">How to use it</a></div>
+    </div>
+  </div>
+  <div class="neo-g mf-g">
+    <figure style="max-width:860px;width:100%;margin-inline:auto"><div class="vv" data-pair><video src="/facestudio-v/media/cmp/gf_glasses.mp4" poster="/facestudio-v/media/cmp/gf_glasses.jpg" muted loop playsinline preload="none"></video><div class="lr"><span>Fast</span><span>Fast + Glitch fix</span></div></div><figcaption>Glasses on, the head turns to profile and back: watch the cheek edge and the glasses arm from 4 to 10 seconds</figcaption></figure>
+  </div>
+  <div class="neo-p">
+    <div class="box">
+      <h3>On this clip</h3>
+      <table>
+        <thead><tr><th></th><th scope="col">Fast</th><th scope="col" class="f">Glitch fix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Flicker while the head turns (4&ndash;10 s)</th><td>100</td><td class="f">41</td></tr>
+          <tr><th scope="row">Flicker over the whole clip</th><td>100</td><td class="f">51</td></tr>
+          <tr><th scope="row">Likeness to the photo</th><td>0.70</td><td class="f">0.68</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Flicker is how much the face area changes from one frame to the next, with Fast set to 100: lower is steadier. Likeness is scored by an independent face-recognition model, from 0 to 1. One of our own test clips; a measurement, not a benchmark.</p>
+    </div>
+    <div class="box" id="gf-how">
+      <h3>How to use it</h3>
+      <ul>
+        <li><b>When you start:</b> choose Fast and upload your video; tick <i>Glitch fix</i> under the output size.</li>
+        <li><b>What it fixes:</b> flicker when the head turns, dark or light rims around the face, odd-looking eyes and broken lines of glasses. The background around the face stays as filmed.</li>
+        <li><b>Price:</b> +20% of the swap, at least 10 credits: 10 more for a 10-second 1080p clip, 30 more for a minute. Shown on the button before you start.</li>
+        <li><b>Who:</b> accounts that have added credits, in Fast. A face that looks at the camera the whole time changes little.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mf-src">Demo clip: Pexels stock footage; the new face comes from a Pexels photo of another model. Both sides are the same Fast swap of the same frames, without and with Glitch fix, cropped to the face.</p>
+</section>
+
 <!-- New: Mouth fix (live 2026-12-07). Scores: SyncNet confidence, the same check the product runs; clips: Mixkit stock footage of real people,
      the new heads from photos of other stock actors, AI voices (the originals' mouths matched to those voices first). -->
 <section id="mouthfix" class="v2p n25">

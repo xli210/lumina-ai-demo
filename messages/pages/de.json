@@ -1,5 +1,27 @@
 {
   "video": {
+    "glitchfix": {
+      "navNew": "Neu: Glitch-Korrektur",
+      "h2": "Der Kopf dreht sich. Das Gesicht bleibt ruhig.",
+      "h2sub": "Glitch-Korrektur für den Fast-Face-Swap.",
+      "lead": "Dreht sich der Kopf ins Profil, kann ein schneller Face-Swap von Bild zu Bild flimmern, einen dunklen oder hellen Rand an der Wange lassen, ein seltsames Auge zeichnen oder die Linien einer Brille durchtrennen. Setze den Haken bei Glitch-Korrektur, und Fast behebt all das und lässt den Hintergrund rund um das Gesicht so, wie er gefilmt wurde.",
+      "quality": "Für Fast, für Konten, die schon Credits aufgeladen haben. +20 % der Credits des Swaps, mindestens 10; lässt sie sich bei deinem Video nicht anwenden, bekommst du diese Credits zurück. Das Gesicht kann deinem Foto etwas weniger ähneln, schalte sie also ein, wenn du Fehler siehst.",
+      "cta": "Glitch-Korrektur ausprobieren",
+      "before": "Fast",
+      "after": "Fast + Glitch-Korrektur",
+      "cap": "Mit Brille, der Kopf dreht sich ins Profil und zurück: achte von Sekunde 4 bis 10 auf die Wangenkante und den Brillenbügel",
+      "tableTitle": "Bei diesem Clip",
+      "rowTurn": "Flimmern bei der Kopfdrehung (4–10 s)",
+      "rowClip": "Flimmern über den ganzen Clip",
+      "rowLike": "Ähnlichkeit zum Foto",
+      "note": "Flimmern ist, wie stark sich der Gesichtsbereich von einem Bild zum nächsten ändert, mit Fast = 100: niedriger ist ruhiger. Die Ähnlichkeit bewertet ein unabhängiges Gesichtserkennungsmodell von 0 bis 1. Einer unserer eigenen Testclips; eine Messung, kein Benchmark.",
+      "howTitle": "So nutzt du sie",
+      "how1": "Beim Start: Fast wählen, Video hochladen und unter der Ausgabegröße den Haken bei Glitch-Korrektur setzen.",
+      "how2": "Was sie behebt: Flimmern bei Kopfdrehungen, dunkle oder helle Ränder ums Gesicht, seltsam wirkende Augen und unterbrochene Brillenlinien. Der Hintergrund ums Gesicht bleibt wie gefilmt.",
+      "how3": "Preis: +20 % des Swaps, mindestens 10 Credits: 10 mehr für einen 10-Sekunden-Clip in 1080p, 30 mehr für eine Minute. Steht vor dem Start auf dem Button.",
+      "how4": "Für wen: Konten, die schon Credits aufgeladen haben, im Modus Fast. Ein Gesicht, das die ganze Zeit in die Kamera schaut, ändert sich kaum.",
+      "source": "Demo-Clip: Stockmaterial von Pexels; das neue Gesicht stammt aus einem Pexels-Foto eines anderen Models. Beide Seiten sind derselbe Fast-Swap derselben Bilder, ohne und mit Glitch-Korrektur, auf das Gesicht zugeschnitten."
+    },
     "mouthfix": {
       "navNew": "Neu: Mund-Korrektur",
       "h2": "Neues Gesicht. Dieselben Worte.",

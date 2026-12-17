@@ -32,6 +32,15 @@ const ITEMS: WhatsNewItem[] = [
       : `SpotEdit 2.0 is live: face edits, try-on and reference-based edits, most in about 10 seconds. From ${SPOTEDIT2_CREDITS_FROM} credits an edit`,
     href: "/image-edit",
   },
+  {
+    id: "glitch-fix",
+    label: "NEW",
+    labelClassName: "bg-violet-100 text-violet-700 ring-violet-200",
+    icon: Video,
+    iconClassName: "text-violet-600",
+    text: "Glitch fix for Video FaceSwap Fast: less flicker when the head turns, no rims around the face, glasses lines kept whole",
+    href: "/facestudio-v#glitchfix",
+  },
 ];
 
 // Bumped each time the announcements change, so people who dismissed the
@@ -54,7 +63,8 @@ const ITEMS: WhatsNewItem[] = [
 // v22: SpotEdit 2.0 (2026-12-15).
 // v23: only SpotEdit 2.0 and the sale (or Nano FaceStudio Pro 1.2 after it) are left, so the new tool is not lost among
 // older news (owner 2026-12-16); a bar dismissed before shows again.
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v23";
+// v24: Glitch fix for Video FaceSwap Fast (2026-12-17).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v24";
 
 
 /**
@@ -176,7 +186,7 @@ export function WhatsNewBar() {
   if (!visible) return null;
 
   const pro = facestudioProItem();
-  // SpotEdit 2.0 leads (launched 2026-12-16), then the sale while it is on, otherwise Nano FaceStudio Pro 1.2.
+  // SpotEdit 2.0 leads (launched 2026-12-16), Glitch fix next (2026-12-17), then the sale while it is on, otherwise Nano FaceStudio Pro 1.2.
   const items = [...ITEMS, pro.item];
   const scrolling = overflowing && !reduceMotion;
   // A second copy lets the loop run without a jump.

@@ -245,6 +245,28 @@
     }
   },
   "video": {
+    "glitchfix": {
+      "navNew": "New: Glitch fix",
+      "h2": "The head turns. The face holds steady.",
+      "h2sub": "Glitch fix, for Fast face swaps.",
+      "lead": "When the head turns towards profile, a quick face swap can shimmer from frame to frame, leave a dark or light rim along the cheek, draw an odd eye, or cut through the lines of a pair of glasses. Tick Glitch fix and Fast repairs each of these, and keeps the background around the face as it was filmed.",
+      "quality": "For Fast, on accounts that have added credits. +20% of the swap's credits, at least 10; if it cannot be used on your video, those credits come back. The face can look a little less like your photo, so turn it on when you see glitches.",
+      "cta": "Try Glitch fix",
+      "before": "Fast",
+      "after": "Fast + Glitch fix",
+      "cap": "Glasses on, the head turns to profile and back: watch the cheek edge and the glasses arm from 4 to 10 seconds",
+      "tableTitle": "On this clip",
+      "rowTurn": "Flicker while the head turns (4–10 s)",
+      "rowClip": "Flicker over the whole clip",
+      "rowLike": "Likeness to the photo",
+      "note": "Flicker is how much the face area changes from one frame to the next, with Fast set to 100: lower is steadier. Likeness is scored by an independent face-recognition model, from 0 to 1. One of our own test clips; a measurement, not a benchmark.",
+      "howTitle": "How to use it",
+      "how1": "When you start: choose Fast and upload your video; tick Glitch fix under the output size.",
+      "how2": "What it fixes: flicker when the head turns, dark or light rims around the face, odd-looking eyes and broken lines of glasses. The background around the face stays as filmed.",
+      "how3": "Price: +20% of the swap, at least 10 credits: 10 more for a 10-second 1080p clip, 30 more for a minute. Shown on the button before you start.",
+      "how4": "Who: accounts that have added credits, in Fast. A face that looks at the camera the whole time changes little.",
+      "source": "Demo clip: Pexels stock footage; the new face comes from a Pexels photo of another model. Both sides are the same Fast swap of the same frames, without and with Glitch fix, cropped to the face."
+    },
     "mouthfix": {
       "navNew": "New: Mouth fix",
       "h2": "New face. Same words.",

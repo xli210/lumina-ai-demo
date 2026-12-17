@@ -222,6 +222,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         a: "Tick Mouth fix. A swap can blur the mouth or move it a beat late; Mouth fix checks each speaking part against the original video and redraws the mouth from the original sound where it no longer matches (SyncNet 3.5 after a head swap, 7.3 after the fix, 7.0 for the originals, on four test clips). It costs only the frames it changes, at least 20 credits, and checking a finished video is free. Details and clips: /fix-lip-sync-after-face-swap.",
       },
       {
+        q: "What if the face flickers when the head turns, or the glasses look broken?",
+        a: "Tick Glitch fix, an option of Fast for accounts that have added credits. It repairs flicker when the head turns, dark or light rims around the face, odd-looking eyes and broken lines of glasses, and keeps the background around the face as filmed. It adds 20% of the swap's credits, at least 10: 10 more for a 10-second 1080p clip, 30 more for a minute. If it cannot be used on your video, those credits come back. The face can look slightly less like your photo, so turn it on when you see glitches. Examples: /facestudio-v#glitchfix.",
+      },
+      {
         q: "Is there a free video face swap with no watermark and no time limit?",
         a: `Online, no: free clips here are ${FREE_VIDEO_FACE_SWAP_SECONDS} seconds with a moving watermark, and one top-up removes the mark and allows up to ${FULL} seconds. On a Windows PC with an NVIDIA graphics card, yes: our free desktop app Nano FaceSwap swaps faces in videos of any length with no watermark, in up to 4K, on your own computer, so nothing is uploaded. It needs a free NanoPocket account for the licence key. It uses an older, GAN-type model, so the online Best quality looks more like the photo. Download and details: /apps/nano-faceswap.`,
       },
@@ -357,6 +361,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         a: "Marque o Mouth fix. A troca pode borrar a boca ou atrasá-la em relação à fala; o Mouth fix compara cada trecho em que a pessoa fala com o vídeo original e redesenha a boca a partir do som original onde ela não bate mais (SyncNet 3,5 depois de uma troca de cabeça, 7,3 depois da correção, 7,0 nos originais, em quatro clipes de teste). Você paga só os quadros que ele muda, no mínimo 20 créditos, e verificar um vídeo pronto é grátis. Detalhes e clipes (em inglês): /fix-lip-sync-after-face-swap.",
       },
       {
+        q: "E se o rosto piscar quando a cabeça vira, ou os óculos saírem quebrados?",
+        a: "Marque a Correção de falhas (Glitch fix), uma opção do Fast para contas que já recarregaram créditos. Ela corrige a cintilação quando a cabeça vira, as bordas escuras ou claras em volta do rosto, olhos estranhos e as linhas quebradas dos óculos, e mantém o fundo em volta do rosto como foi filmado. Ela soma 20% aos créditos da troca, no mínimo 10: 10 a mais num clipe de 10 segundos em 1080p, 30 a mais num minuto. Se não puder ser usada no seu vídeo, esses créditos voltam. O rosto pode ficar um pouco menos parecido com a foto, então ligue quando vir falhas. Exemplo: /pt-BR/facestudio-v#glitchfix.",
+      },
+      {
         q: "Existe troca de rosto em vídeo grátis, sem marca d'água e sem limite de tempo?",
         a: `Online, não: aqui o clipe grátis tem ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos com uma marca d'água em movimento, e uma recarga tira a marca e libera até ${FULL} segundos. Num PC com Windows e placa de vídeo NVIDIA, sim: nosso app gratuito Nano FaceSwap troca rostos em vídeos de qualquer duração, sem marca d'água, em até 4K, no seu próprio computador, sem enviar nada. Ele pede uma conta NanoPocket grátis para a chave de licença. Usa um modelo mais antigo, do tipo GAN, então a qualidade Best online fica mais parecida com a foto. Download e detalhes: /pt-BR/apps/nano-faceswap.`,
       },
@@ -483,6 +491,10 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "换脸后嘴型和说话对不上怎么办？",
         a: "勾选 Mouth fix（嘴型修复）。换脸可能让嘴部模糊或慢半拍；Mouth fix 会逐段对照原视频，在嘴型和声音对不上的地方按原声重画嘴部（四段测试视频上，换头后 SyncNet 3.5，修复后 7.3，原视频 7.0）。只按它改动的帧收费，最少 20 积分，检查一个已完成的视频免费。详情和视频（英文）：/fix-lip-sync-after-face-swap。",
+      },
+      {
+        q: "转头时脸闪烁、眼镜断线怎么办？",
+        a: "勾选“瑕疵修复”（Glitch fix），这是 Fast 模式的选项，充值过积分的账户可用。它修复转头时的闪烁、脸部边缘的暗边或白边、不自然的眼睛和断开的眼镜线，并让脸周围的背景保持原样。费用是这次换脸积分的 20%，最少 10 积分：1080p 的 10 秒视频多 10 积分，1 分钟多 30 积分。如果你的视频用不上，这部分积分会退回。脸可能会稍微不那么像照片，所以看到瑕疵时再打开。示例：/zh-CN/facestudio-v#glitchfix。",
       },
       {
         q: "有没有免费、无水印、不限时长的视频换脸？",
