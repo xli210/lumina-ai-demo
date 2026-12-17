@@ -20,7 +20,7 @@
     name.textContent = "NanoPocket Pro";
     var text = document.createElement("span");
     text.setAttribute("style", "color:var(--text-muted,#aaa)");
-    text.textContent = "You use NanoPocket a lot, so your account has Pro perks.";
+    text.textContent = "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.";
     var link = document.createElement("a");
     link.href = "/account#pro";
     link.textContent = "See your perks";

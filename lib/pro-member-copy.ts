@@ -31,8 +31,8 @@ export interface ProMemberCopy {
 
 const EN: ProMemberCopy = {
   badge: "NanoPocket Pro",
-  title: "Your account is a NanoPocket Pro member",
-  intro: "You have used NanoPocket a lot in the last 30 days, so these perks are on for you. There is nothing to sign up for.",
+  title: "Thank you for being one of our most loyal customers",
+  intro: "We noticed how much you rely on NanoPocket, so your account is now NanoPocket Pro. We want to do our very best for you: Pro members get more than regular accounts, and the perks below are already on. There is nothing to sign up for.",
   activity: "Last 30 days: {purchases} top-ups, {jobs} photo jobs.",
   batchTitle: "Batch mode",
   batchBody: "Swap one head into up to {n} photos in one go, instead of one photo at a time.",
@@ -60,8 +60,8 @@ const COPY: Record<string, ProMemberCopy> = {
   en: EN,
   "zh-CN": {
     badge: "NanoPocket Pro",
-    title: "你的账户是 NanoPocket Pro 会员",
-    intro: "你最近 30 天用 NanoPocket 很多，所以这些权益已经为你开启。不需要另外申请。",
+    title: "感谢你成为我们最忠实的用户之一",
+    intro: "我们注意到你非常依赖 NanoPocket，所以你的账户已升级为 NanoPocket Pro。我们希望竭尽全力为你服务：Pro 会员享有比普通账户更多的权益，下面这些已经为你开启，无需另外申请。",
     activity: "最近 30 天：充值 {purchases} 次，照片任务 {jobs} 个。",
     batchTitle: "批量模式",
     batchBody: "一次把同一个头换进最多 {n} 张照片，不用一张一张做。",
@@ -86,8 +86,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   ja: {
     badge: "NanoPocket Pro",
-    title: "あなたのアカウントは NanoPocket Pro メンバーです",
-    intro: "この 30 日間 NanoPocket をたくさんご利用いただいたので、以下の特典が有効になっています。申し込みは不要です。",
+    title: "いつも NanoPocket をご愛用いただき、ありがとうございます",
+    intro: "NanoPocket をとても頼りにしていただいていることに気づき、あなたのアカウントを NanoPocket Pro にしました。全力でサポートしたいと考えています。Pro メンバーには一般アカウントより多くの特典があり、以下はすでに有効です。申し込みは不要です。",
     activity: "過去 30 日間：チャージ {purchases} 回、写真ジョブ {jobs} 件。",
     batchTitle: "バッチモード",
     batchBody: "1 枚ずつではなく、同じ頭を最大 {n} 枚の写真に一度に差し替えられます。",
@@ -112,8 +112,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   ko: {
     badge: "NanoPocket Pro",
-    title: "회원님의 계정은 NanoPocket Pro 회원입니다",
-    intro: "최근 30일 동안 NanoPocket을 많이 이용하셔서 아래 혜택이 적용되었습니다. 따로 신청할 필요가 없습니다.",
+    title: "NanoPocket의 가장 충성스러운 고객 중 한 분이 되어 주셔서 감사합니다",
+    intro: "NanoPocket을 많이 이용해 주시는 것을 알게 되어 계정을 NanoPocket Pro로 올려 드렸습니다. 최선을 다해 도와드리고 싶습니다. Pro 회원은 일반 계정보다 더 많은 혜택을 받으며, 아래 혜택은 이미 적용되어 있습니다. 따로 신청할 필요가 없습니다.",
     activity: "최근 30일: 충전 {purchases}회, 사진 작업 {jobs}건.",
     batchTitle: "일괄 모드",
     batchBody: "한 장씩 하지 않고, 같은 머리를 최대 {n}장의 사진에 한 번에 바꿉니다.",
@@ -138,8 +138,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   es: {
     badge: "NanoPocket Pro",
-    title: "Tu cuenta es miembro de NanoPocket Pro",
-    intro: "Has usado mucho NanoPocket en los últimos 30 días, así que estas ventajas están activas para ti. No hace falta inscribirse.",
+    title: "Gracias por ser uno de nuestros clientes más fieles",
+    intro: "Hemos visto lo mucho que confías en NanoPocket, así que tu cuenta ahora es NanoPocket Pro. Queremos darte el mejor servicio posible: los miembros Pro reciben más que las cuentas normales, y las ventajas de abajo ya están activas. No hace falta inscribirse.",
     activity: "Últimos 30 días: {purchases} recargas, {jobs} trabajos de foto.",
     batchTitle: "Modo por lotes",
     batchBody: "Pon la misma cabeza en hasta {n} fotos de una vez, en lugar de una foto cada vez.",
@@ -164,8 +164,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   "pt-BR": {
     badge: "NanoPocket Pro",
-    title: "Sua conta é membro do NanoPocket Pro",
-    intro: "Você usou muito o NanoPocket nos últimos 30 dias, por isso estas vantagens estão ativas para você. Não é preciso se inscrever.",
+    title: "Obrigado por ser um dos nossos clientes mais fiéis",
+    intro: "Percebemos o quanto você conta com o NanoPocket, então sua conta agora é NanoPocket Pro. Queremos fazer o máximo por você: membros Pro recebem mais do que contas comuns, e as vantagens abaixo já estão ativas. Não é preciso se inscrever.",
     activity: "Últimos 30 dias: {purchases} recargas, {jobs} trabalhos de foto.",
     batchTitle: "Modo em lote",
     batchBody: "Coloque a mesma cabeça em até {n} fotos de uma vez, em vez de uma foto por vez.",
@@ -190,8 +190,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   de: {
     badge: "NanoPocket Pro",
-    title: "Dein Konto ist NanoPocket-Pro-Mitglied",
-    intro: "Du hast NanoPocket in den letzten 30 Tagen viel genutzt, deshalb sind diese Vorteile für dich aktiv. Eine Anmeldung ist nicht nötig.",
+    title: "Danke, dass du einer unserer treuesten Kunden bist",
+    intro: "Wir haben gesehen, wie sehr du auf NanoPocket setzt, deshalb ist dein Konto jetzt NanoPocket Pro. Wir möchten alles für dich tun: Pro-Mitglieder bekommen mehr als normale Konten, und die Vorteile unten sind schon aktiv. Eine Anmeldung ist nicht nötig.",
     activity: "Letzte 30 Tage: {purchases} Aufladungen, {jobs} Foto-Aufträge.",
     batchTitle: "Stapelmodus",
     batchBody: "Setze denselben Kopf in bis zu {n} Fotos auf einmal ein, statt ein Foto nach dem anderen.",
@@ -216,8 +216,8 @@ const COPY: Record<string, ProMemberCopy> = {
   },
   fr: {
     badge: "NanoPocket Pro",
-    title: "Votre compte est membre NanoPocket Pro",
-    intro: "Vous avez beaucoup utilisé NanoPocket ces 30 derniers jours : ces avantages sont donc activés pour vous. Aucune inscription n'est nécessaire.",
+    title: "Merci d'être l'un de nos clients les plus fidèles",
+    intro: "Nous avons remarqué à quel point vous comptez sur NanoPocket : votre compte est désormais NanoPocket Pro. Nous voulons faire tout notre possible pour vous : les membres Pro reçoivent plus que les comptes ordinaires, et les avantages ci-dessous sont déjà actifs. Aucune inscription n'est nécessaire.",
     activity: "30 derniers jours : {purchases} recharges, {jobs} travaux photo.",
     batchTitle: "Mode par lot",
     batchBody: "Placez la même tête dans jusqu'à {n} photos en une fois, au lieu d'une photo à la fois.",

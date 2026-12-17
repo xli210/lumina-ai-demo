@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SPOTEDIT2_LAUNCH_ENDS_LABEL, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { blackFridayCopy } from "@/lib/black-friday-copy";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -677,6 +678,20 @@ export function CreditConsole({
                   setSelectedPack(pack);
                 }}
               />
+            )}
+            {pro && (
+              // NanoPocket Pro (lib/pro-member.ts). Billing wording, so English on every locale.
+              <div className="mb-4 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm">
+                <p className="font-medium text-foreground">Thank you for being one of our most loyal customers</p>
+                <p className="mt-0.5 text-muted-foreground">
+                  Your account is NanoPocket Pro: every pack below adds {PRO_BONUS_PERCENT}% more credits than it does for
+                  regular accounts. Small or big, it is your choice; the bigger the pack, the more credits you get per
+                  dollar.{" "}
+                  <Link href="/account#pro" className="font-medium text-primary underline-offset-4 hover:underline">
+                    See all your perks
+                  </Link>
+                </p>
+              </div>
             )}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CREDIT_PACKS.map((pack) => (

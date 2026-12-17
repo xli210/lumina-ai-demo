@@ -2,8 +2,8 @@ import { NextRequest } from "next/server";
 
 import { provisionCredits } from "@/lib/facestudio-gate";
 import { countOpenHolds, hasEverPurchased, holdCredits } from "@/lib/credits-server";
-import { formatPackPrice, suggestPack, suggestionSentence, topUpPath, totalCredits } from "@/lib/credit-packs";
-import { PRO_BONUS_PERCENT, proBonusCredits, proSuggestPack } from "@/lib/pro-member";
+import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { PRO_BONUS_PERCENT, proPackOptions, proPacksSentence } from "@/lib/pro-member";
 import { proStatusOf } from "@/lib/pro-member-server";
 import { autoTopUpNote } from "@/lib/auto-topup-note";
 import {
@@ -109,11 +109,13 @@ export async function POST(req: NextRequest) {
     });
     if (!hold.ok || !hold.hold_id) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);
-      // NanoPocket Pro members (lib/pro-member.ts) are pointed at a bigger pack, with their extra and Batch mode named.
+      // NanoPocket Pro members (lib/pro-member.ts) are told they are recognised, and shown the pack that covers this
+      // next to the bigger ones, with what each adds for them and that bigger means more credits per dollar.
       const pro = (await proStatusOf(userId)).active;
-      const pack = pro ? proSuggestPack(shortfall) : suggestPack(shortfall);
+      const options = pro ? proPackOptions(shortfall) : [];
+      const pack = pro ? options[0].pack : suggestPack(shortfall);
       const offer = pro
-        ? `As a NanoPocket Pro member you get ${PRO_BONUS_PERCENT}% more on every pack: the ${formatPackPrice(pack)} ${pack.name} pack adds ${(totalCredits(pack) + proBonusCredits(pack)).toLocaleString("en-US")} credits. Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
+        ? `You are one of our most loyal customers, so your account is NanoPocket Pro and gets ${PRO_BONUS_PERCENT}% more on every pack than regular accounts: ${proPacksSentence(options)} Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
         : suggestionSentence(shortfall);
       return privateJson(
         {

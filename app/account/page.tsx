@@ -12,8 +12,8 @@ import { referralLink } from "@/lib/referral";
 import { getSocialRewardState } from "@/lib/social-reward-server";
 import { ProMemberCard } from "./pro-member-card";
 import { proStatusOf, proUseCaseFrom } from "@/lib/pro-member-server";
-import { PRO_BONUS_PERCENT, proBonusCredits } from "@/lib/pro-member";
-import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS, bonusPercent, formatPackPrice, totalCredits } from "@/lib/credit-packs";
+import { PRO_BONUS_PERCENT, proPackOption } from "@/lib/pro-member";
+import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS } from "@/lib/credit-packs";
 import { HEADSWAP_PRO_BATCH_MAX } from "@/lib/headswap-pro";
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
@@ -41,13 +41,11 @@ export default async function AccountPage() {
     getSocialRewardState(user.id),
     proStatusOf(user.id),
   ]);
-  // NanoPocket Pro (lib/pro-member.ts): the two bigger packs as a Pro member gets them.
-  const proPacks = CREDIT_PACKS.filter((p) => p.id === "pro" || p.id === "studio").map((p) => ({
-    name: p.name,
-    price: formatPackPrice(p),
-    bonusPercent: bonusPercent(p),
-    credits: totalCredits(p) + proBonusCredits(p),
-  }));
+  // NanoPocket Pro (lib/pro-member.ts): the packs as a Pro member gets them, small to big.
+  const proPacks = CREDIT_PACKS.filter((p) => p.id !== "starter").map((p) => {
+    const o = proPackOption(p);
+    return { name: p.name, price: o.price, credits: o.credits, perDollar: o.perDollar };
+  });
 
   return (
     <main className="relative min-h-screen">

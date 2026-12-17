@@ -1,4 +1,4 @@
-import { CREDIT_PACKS, baseCredits, totalCredits, type CreditPack } from "@/lib/credit-packs";
+import { CREDIT_PACKS, baseCredits, formatPackPrice, packChargeCents, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
 
 /**
  * NanoPocket Pro: the accounts that use the site as a working tool, recognised from what they do.
@@ -47,14 +47,43 @@ export function proBonusCredits(pack: CreditPack): number {
   return Math.round((baseCredits(pack) * PRO_BONUS_PERCENT) / 100);
 }
 
+export interface ProPackOption {
+  pack: CreditPack;
+  /** Everything the pack adds for a Pro member: its credits, its own bonus and the Pro extra. */
+  credits: number;
+  /** Price as charged now, e.g. "$16". */
+  price: string;
+  /** Credits per dollar charged, rounded. */
+  perDollar: number;
+}
+
+/** A pack as a Pro member gets it. */
+export function proPackOption(pack: CreditPack, now: number = Date.now()): ProPackOption {
+  const credits = totalCredits(pack) + proBonusCredits(pack);
+  const cents = packChargeCents(pack, now);
+  return { pack, credits, price: formatPackPrice(pack, now), perDollar: cents > 0 ? Math.round((credits * 100) / cents) : 0 };
+}
+
 /**
- * The pack put forward to a Pro member who has run out: the smallest of the two bigger packs ($50, $100) that covers
- * what is missing, else the biggest. Someone who buys $20 several times a day pays more per credit than they need to.
+ * The packs put to a Pro member side by side: the one that covers what is missing (Standard at least), and the bigger packs
+ * after it, cheapest first. They choose; the message says that the bigger ones give more credits per dollar.
  */
-export function proSuggestPack(shortfall: number): CreditPack {
-  const bigger = CREDIT_PACKS.filter((p) => p.id === "pro" || p.id === "studio");
-  if (bigger.length === 0) return CREDIT_PACKS[CREDIT_PACKS.length - 1];
-  return bigger.find((p) => totalCredits(p) + proBonusCredits(p) >= shortfall) ?? bigger[bigger.length - 1];
+export function proPackOptions(shortfall: number, now: number = Date.now()): ProPackOption[] {
+  // Never smaller than Standard: these accounts buy Standard or more, and Starter is not worth showing them.
+  const standardIndex = CREDIT_PACKS.findIndex((p) => p.id === "standard");
+  const firstIndex = Math.max(CREDIT_PACKS.indexOf(suggestPack(shortfall)), standardIndex);
+  const first = CREDIT_PACKS[firstIndex];
+  const bigger = CREDIT_PACKS.filter((p, i) => i > firstIndex && (p.id === "pro" || p.id === "studio"));
+  return [first, ...bigger].map((p) => proPackOption(p, now));
+}
+
+/** One English sentence for a low-balance message: the packs and what each adds, and that bigger is better value. */
+export function proPacksSentence(options: ProPackOption[]): string {
+  const list = options.map((o) => `${o.price} ${o.pack.name} adds ${o.credits.toLocaleString("en-US")} credits`).join("; ");
+  if (options.length < 2) return `${list}.`;
+  const small = options[0];
+  const big = options[options.length - 1];
+  return `${list}. The bigger the pack, the more you get: ${big.pack.name} gives ${big.perDollar} credits per dollar, ${small.pack.name} ${small.perDollar}.`;
 }
 
 /** What someone told us they use NanoPocket for, from the Pro card in /account. Stored in their account's metadata. */

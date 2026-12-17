@@ -12,10 +12,10 @@ import { fillCopy, proMemberCopy } from "@/lib/pro-member-copy";
 export interface ProPackLine {
   name: string;
   price: string;
-  /** The pack's own bonus, as a percentage. */
-  bonusPercent: number;
   /** Everything it adds for a Pro member: credits, the pack's bonus and the Pro extra. */
   credits: number;
+  /** Credits per dollar charged. */
+  perDollar: number;
 }
 
 /**
@@ -74,7 +74,7 @@ export function ProMemberCard({
 
       <ul className="mt-5 space-y-4 text-sm">
         <li>
-          <p className="font-medium text-foreground">{bonusPercent}% more credits on every pack</p>
+          <p className="font-medium text-foreground">{bonusPercent}% more credits on every pack than regular accounts</p>
           <p className="mt-0.5 text-muted-foreground">
             Added automatically at checkout and on automatic top-ups, on top of each pack&apos;s own bonus.{" "}
             <Link href="/credits" className="font-medium text-primary underline-offset-4 hover:underline">
@@ -83,14 +83,20 @@ export function ProMemberCard({
           </p>
         </li>
         <li>
-          <p className="font-medium text-foreground">Bigger packs at a better rate</p>
+          <p className="font-medium text-foreground">Small or big packs: the bigger, the more you get</p>
           <p className="mt-0.5 text-muted-foreground">
-            When you run low in HeadSwap Pro we suggest a bigger pack instead of Standard:{" "}
-            {packs
-              .map((p) => `${p.price} ${p.name} (+${p.bonusPercent}%) adds ${p.credits.toLocaleString("en-US")} credits for you`)
-              .join("; ")}
-            .
+            Buy the size that suits you. With your Pro {bonusPercent}%, each pack adds:
           </p>
+          <ul className="mt-1.5 space-y-0.5 text-muted-foreground">
+            {packs.map((p) => (
+              <li key={p.name}>
+                <span className="text-foreground">
+                  {p.price} {p.name}
+                </span>
+                : {p.credits.toLocaleString("en-US")} credits ({p.perDollar} per dollar)
+              </li>
+            ))}
+          </ul>
         </li>
         <li>
           <p className="font-medium text-foreground">{c.batchTitle}</p>
