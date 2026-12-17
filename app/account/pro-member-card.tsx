@@ -7,11 +7,14 @@ import { Check, Loader2 } from "lucide-react";
 import { saveProUseCase } from "@/app/actions/pro-member";
 import { Button } from "@/components/ui/button";
 import { PRO_USE_CASES, type ProUseCase } from "@/lib/pro-member";
+import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 import { fillCopy, proMemberCopy } from "@/lib/pro-member-copy";
 
 export interface ProPackLine {
   name: string;
-  price: string;
+  /** "$50 Pro pack (now $37.50)" during a sale. */
+  label: string;
+  onSale: boolean;
   /** Everything it adds for a Pro member: credits, the pack's bonus and the Pro extra. */
   credits: number;
   /** Credits per dollar charged. */
@@ -90,13 +93,14 @@ export function ProMemberCard({
           <ul className="mt-1.5 space-y-0.5 text-muted-foreground">
             {packs.map((p) => (
               <li key={p.name}>
-                <span className="text-foreground">
-                  {p.price} {p.name}
-                </span>
+                <span className="text-foreground">{p.label}</span>
                 : {p.credits.toLocaleString("en-US")} credits ({p.perDollar} per dollar)
               </li>
             ))}
           </ul>
+          {packs.some((p) => p.onSale) && (
+            <p className="mt-1 text-xs text-muted-foreground">Sale prices until {BLACK_FRIDAY_ENDS_LABEL}.</p>
+          )}
         </li>
         <li>
           <p className="font-medium text-foreground">{c.batchTitle}</p>

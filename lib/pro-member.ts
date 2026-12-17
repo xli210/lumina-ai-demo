@@ -1,4 +1,5 @@
-import { CREDIT_PACKS, baseCredits, formatPackPrice, packChargeCents, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
+import { CREDIT_PACKS, baseCredits, formatPackListPrice, formatPackPrice, packChargeCents, packPercentOff, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
+import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 
 /**
  * NanoPocket Pro: the accounts that use the site as a working tool, recognised from what they do.
@@ -53,6 +54,12 @@ export interface ProPackOption {
   credits: number;
   /** Price as charged now, e.g. "$16". */
   price: string;
+  /** The pack's list price, e.g. "$20". */
+  listPrice: string;
+  /** True while a sale charges less than the list price. */
+  onSale: boolean;
+  /** "$20 Standard pack (now $16)" during a sale, "$20 Standard pack" otherwise. */
+  label: string;
   /** Credits per dollar charged, rounded. */
   perDollar: number;
 }
@@ -61,7 +68,18 @@ export interface ProPackOption {
 export function proPackOption(pack: CreditPack, now: number = Date.now()): ProPackOption {
   const credits = totalCredits(pack) + proBonusCredits(pack);
   const cents = packChargeCents(pack, now);
-  return { pack, credits, price: formatPackPrice(pack, now), perDollar: cents > 0 ? Math.round((credits * 100) / cents) : 0 };
+  const price = formatPackPrice(pack, now);
+  const listPrice = formatPackListPrice(pack);
+  const onSale = packPercentOff(pack, now) > 0;
+  return {
+    pack,
+    credits,
+    price,
+    listPrice,
+    onSale,
+    label: `${listPrice} ${pack.name} pack${onSale ? ` (now ${price})` : ""}`,
+    perDollar: cents > 0 ? Math.round((credits * 100) / cents) : 0,
+  };
 }
 
 /**
@@ -79,11 +97,12 @@ export function proPackOptions(shortfall: number, now: number = Date.now()): Pro
 
 /** One English sentence for a low-balance message: the packs and what each adds, and that bigger is better value. */
 export function proPacksSentence(options: ProPackOption[]): string {
-  const list = options.map((o) => `${o.price} ${o.pack.name} adds ${o.credits.toLocaleString("en-US")} credits`).join("; ");
-  if (options.length < 2) return `${list}.`;
+  const list = options.map((o) => `the ${o.label} adds ${o.credits.toLocaleString("en-US")} credits`).join("; ");
+  const sale = options.some((o) => o.onSale) ? ` Sale prices until ${BLACK_FRIDAY_ENDS_LABEL}.` : "";
+  if (options.length < 2) return `${list[0].toUpperCase()}${list.slice(1)}.${sale}`;
   const small = options[0];
   const big = options[options.length - 1];
-  return `${list}. The bigger the pack, the more you get: ${big.pack.name} gives ${big.perDollar} credits per dollar, ${small.pack.name} ${small.perDollar}.`;
+  return `${list[0].toUpperCase()}${list.slice(1)}.${sale} Choose any size; the bigger the pack, the more you get: ${big.pack.name} gives ${big.perDollar} credits per dollar, ${small.pack.name} ${small.perDollar}.`;
 }
 
 /** What someone told us they use NanoPocket for, from the Pro card in /account. Stored in their account's metadata. */

@@ -44,7 +44,7 @@ export default async function AccountPage() {
   // NanoPocket Pro (lib/pro-member.ts): the packs as a Pro member gets them, small to big.
   const proPacks = CREDIT_PACKS.filter((p) => p.id !== "starter").map((p) => {
     const o = proPackOption(p);
-    return { name: p.name, price: o.price, credits: o.credits, perDollar: o.perDollar };
+    return { name: p.name, label: o.label, credits: o.credits, perDollar: o.perDollar, onSale: o.onSale };
   });
 
   return (

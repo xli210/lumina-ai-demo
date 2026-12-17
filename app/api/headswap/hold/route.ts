@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       const options = pro ? proPackOptions(shortfall) : [];
       const pack = pro ? options[0].pack : suggestPack(shortfall);
       const offer = pro
-        ? `You are one of our most loyal customers, so your account is NanoPocket Pro and gets ${PRO_BONUS_PERCENT}% more on every pack than regular accounts: ${proPacksSentence(options)} Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
+        ? `You are one of our most loyal customers, so your account is NanoPocket Pro and gets ${PRO_BONUS_PERCENT}% more on every pack than regular accounts. ${proPacksSentence(options)} Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
         : suggestionSentence(shortfall);
       return privateJson(
         {
