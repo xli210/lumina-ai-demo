@@ -210,8 +210,7 @@ export default function Page() {
               {EDIT_CREDITS_4MP}, so the {SIGNUP_GRANT_CREDITS} free credits cover about {Math.floor(SIGNUP_GRANT_CREDITS / spotedit2LaunchCredits(EDIT_CREDITS_4MP))} edits.
             </p>
           )}
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mb-6 flex flex-wrap gap-3">
             <a href={BACKGROUND} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Change a background free
             </a>
@@ -219,6 +218,7 @@ export default function Page() {
               Change the light or the sky
             </a>
           </div>
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
 
           <h2 className={h2}>A new place, shown in a photo</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -237,6 +237,12 @@ export default function Page() {
             ))}
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">The words for both: &ldquo;{PLACE_PROMPT}&rdquo;</p>
+
+          <p className="mt-4">
+            <a href={BACKGROUND} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+              Move your own photo somewhere new
+            </a>
+          </p>
 
           <h2 className={h2}>Can I just describe the place in words?</h2>
           <div className="grid items-start gap-3 sm:grid-cols-2">
@@ -285,7 +291,7 @@ export default function Page() {
         </div>
       </article>
 
-      <SpotEditVideo />
+      <SpotEditVideo toolHref={BACKGROUND} />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-6xl">
@@ -297,6 +303,18 @@ export default function Page() {
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-12 rounded-2xl border p-6 text-center" style={{ background: "hsl(var(--primary) / 0.1)", borderColor: "hsl(var(--primary) / 0.5)" }}>
+            <p className="text-xl font-bold text-foreground">Put your own photo in a new place</p>
+            <p className="mt-2 text-sm text-muted-foreground">Sign in with Google or email and the {SIGNUP_GRANT_CREDITS} free credits are added once; no card needed.</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <a href={BACKGROUND} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                Change a background free
+              </a>
+              <a href={RELIGHT} className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+                Change the light or the sky
+              </a>
+            </div>
           </div>
           <div className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
             <p>

@@ -222,8 +222,7 @@ export default function Page() {
               {EDIT_CREDITS_4MP}, so the {SIGNUP_GRANT_CREDITS} free credits cover about {Math.floor(SIGNUP_GRANT_CREDITS / spotedit2LaunchCredits(EDIT_CREDITS_4MP))} edits.
             </p>
           )}
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mb-6 flex flex-wrap gap-3">
             <a href={HAIRSTYLE} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Try a hairstyle free
             </a>
@@ -231,6 +230,7 @@ export default function Page() {
               Try a hair colour
             </a>
           </div>
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
 
           <h2 className={h2}>Four haircuts, one photo</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -245,6 +245,12 @@ export default function Page() {
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Each result took about 10 seconds. Her face, her smile, the t-shirt and the street are the original pixels; only the hair, and the bits of neck and background a shorter cut shows, are new.
+          </p>
+
+          <p className="mt-4">
+            <a href={HAIRSTYLE} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+              Try a cut on your own photo
+            </a>
           </p>
 
           <h2 className={h2}>Can I change only the hair colour?</h2>
@@ -295,7 +301,7 @@ export default function Page() {
         </div>
       </article>
 
-      <SpotEditVideo />
+      <SpotEditVideo toolHref={HAIRSTYLE} />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-6xl">
@@ -307,6 +313,18 @@ export default function Page() {
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-12 rounded-2xl border p-6 text-center" style={{ background: "hsl(var(--primary) / 0.1)", borderColor: "hsl(var(--primary) / 0.5)" }}>
+            <p className="text-xl font-bold text-foreground">Try a new haircut on your own photo</p>
+            <p className="mt-2 text-sm text-muted-foreground">Sign in with Google or email and the {SIGNUP_GRANT_CREDITS} free credits are added once; no card needed.</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <a href={HAIRSTYLE} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                Try a hairstyle free
+              </a>
+              <a href={HAIRCOLOR} className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+                Try a hair colour
+              </a>
+            </div>
           </div>
           <div className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
             <p>
