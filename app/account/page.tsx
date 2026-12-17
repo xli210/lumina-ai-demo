@@ -10,6 +10,11 @@ import { SocialRewardCard } from "./social-reward-card";
 import { getOrCreateReferralCode, getReferralStats } from "@/lib/referral-server";
 import { referralLink } from "@/lib/referral";
 import { getSocialRewardState } from "@/lib/social-reward-server";
+import { ProMemberCard } from "./pro-member-card";
+import { proStatusOf, proUseCaseFrom } from "@/lib/pro-member-server";
+import { PRO_BONUS_PERCENT, proBonusCredits } from "@/lib/pro-member";
+import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS, bonusPercent, formatPackPrice, totalCredits } from "@/lib/credit-packs";
+import { HEADSWAP_PRO_BATCH_MAX } from "@/lib/headswap-pro";
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
@@ -30,11 +35,19 @@ export default async function AccountPage() {
     .eq("id", user.id)
     .single();
 
-  const [code, stats, postReward] = await Promise.all([
+  const [code, stats, postReward, pro] = await Promise.all([
     getOrCreateReferralCode(user.id),
     getReferralStats(user.id),
     getSocialRewardState(user.id),
+    proStatusOf(user.id),
   ]);
+  // NanoPocket Pro (lib/pro-member.ts): the two bigger packs as a Pro member gets them.
+  const proPacks = CREDIT_PACKS.filter((p) => p.id === "pro" || p.id === "studio").map((p) => ({
+    name: p.name,
+    price: formatPackPrice(p),
+    bonusPercent: bonusPercent(p),
+    credits: totalCredits(p) + proBonusCredits(p),
+  }));
 
   return (
     <main className="relative min-h-screen">
@@ -58,6 +71,17 @@ export default async function AccountPage() {
             <span className="text-muted-foreground"> (Nano FaceStudio Online and Nano HeadSwap Pro, kept about a day)</span>
           </p>
         </div>
+        {pro.active && (
+          <ProMemberCard
+            purchases={pro.activity.purchases}
+            photoJobs={pro.activity.photoJobs}
+            bonusPercent={PRO_BONUS_PERCENT}
+            packs={proPacks}
+            autoBonusPercent={AUTO_RECHARGE_EXTRA_BONUS_PERCENT}
+            batchMax={HEADSWAP_PRO_BATCH_MAX}
+            initialUseCase={proUseCaseFrom(user.user_metadata)}
+          />
+        )}
         {code && (
           <InviteFriends link={referralLink(code)} signups={stats.signups} rewarded={stats.rewarded} />
         )}

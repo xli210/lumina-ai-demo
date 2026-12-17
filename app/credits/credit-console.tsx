@@ -48,6 +48,7 @@ import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 import { creditsPageCopy, fill } from "@/lib/credits-page-copy";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
+import { PRO_BONUS_PERCENT, proBonusCredits } from "@/lib/pro-member";
 import { FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, memberFaceSwapPriceOn } from "@/lib/facestudio";
 import {
   formatCredits,
@@ -299,12 +300,15 @@ function PackCard({
   disabled,
   onSelect,
   recommended,
+  pro = false,
 }: {
   pack: CreditPack;
   disabled: boolean;
   onSelect: (pack: CreditPack) => void;
   /** The pack a tool's "not enough credits" message pointed to. */
   recommended: boolean;
+  /** A NanoPocket Pro member: the checkout adds PRO_BONUS_PERCENT more (lib/pro-member.ts). */
+  pro?: boolean;
 }) {
   const t = useTranslations("Ui.credits");
   const locale = useLocale();
@@ -352,6 +356,13 @@ function PackCard({
         <p className="mt-1 flex items-center gap-1 text-xs font-medium text-primary">
           <Sparkles className="h-3 w-3" />
           {t("extraFree", { bonus })}
+        </p>
+      )}
+      {pro && (
+        // Billing wording, so English on every locale.
+        <p className="mt-1 flex items-center gap-1 text-xs font-medium text-primary">
+          <Sparkles className="h-3 w-3" />
+          +{proBonusCredits(pack).toLocaleString("en-US")} NanoPocket Pro credits ({PRO_BONUS_PERCENT}% more)
         </p>
       )}
       {/* What the pack makes, from the real prices: clearer than a credit count on its own. */}
@@ -473,6 +484,7 @@ export function CreditConsole({
   source,
   autoRecharge,
   autoRechargeReady,
+  pro = false,
 }: {
   account: CreditAccountState;
   initialLedger: CreditLedgerEntry[];
@@ -485,6 +497,8 @@ export function CreditConsole({
   autoRecharge: AutoRechargeView | null;
   /** False until migration 018 exists in the database: then the feature is not offered at all. */
   autoRechargeReady: boolean;
+  /** A NanoPocket Pro member (lib/pro-member.ts). */
+  pro?: boolean;
 }) {
   const router = useRouter();
   const t = useTranslations("Ui.credits");
@@ -674,6 +688,7 @@ export function CreditConsole({
                     setClicked("card");
                     setSelectedPack(chosen);
                   }}
+                  pro={pro}
                   recommended={pack.id === recommendedPackId}
                 />
               ))}
@@ -708,7 +723,7 @@ export function CreditConsole({
           <DialogHeader>
             <DialogTitle>
               {selectedPack
-                ? `${selectedPack.name} — ${t("creditCount", { count: totalCredits(selectedPack).toLocaleString("en-US") })}`
+                ? `${selectedPack.name} — ${t("creditCount", { count: (totalCredits(selectedPack) + (pro ? proBonusCredits(selectedPack) : 0)).toLocaleString("en-US") })}`
                 : t("checkout")}
             </DialogTitle>
           </DialogHeader>

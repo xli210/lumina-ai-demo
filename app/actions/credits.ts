@@ -12,6 +12,8 @@ import { firstTouchMetadata, recordFirstTouch } from "@/lib/first-touch-server";
 import { invoiceCheckoutParams } from "@/lib/checkout-invoice";
 import { TERMS_VERSION } from "@/lib/terms-version";
 import { BLACK_FRIDAY_CAMPAIGN } from "@/lib/black-friday";
+import { proBonusCredits } from "@/lib/pro-member";
+import { proStatusOf } from "@/lib/pro-member-server";
 import {
   cleanTopUpLabel,
   findCreditPack,
@@ -75,12 +77,14 @@ async function resolveStripeCustomer(
 
 function buildLineItem(
   pack: CreditPack,
-  now: number
+  now: number,
+  proBonus = 0
 ): Stripe.Checkout.SessionCreateParams.LineItem {
   const bonusNote =
     pack.bonusCredits > 0
       ? ` (includes ${pack.bonusCredits.toLocaleString("en-US")} bonus credits)`
       : "";
+  const proNote = proBonus > 0 ? `, plus ${proBonus.toLocaleString("en-US")} NanoPocket Pro credits` : "";
   const off = packPercentOff(pack, now);
   const saleNote = off > 0 ? `, Black Friday ${off}% off ${formatPackListPrice(pack)}` : "";
 
@@ -88,8 +92,8 @@ function buildLineItem(
     price_data: {
       currency: "usd",
       product_data: {
-        name: `${totalCredits(pack).toLocaleString("en-US")} credits`,
-        description: `${pack.name} top-up — ${formatPackPrice(pack, now)}${saleNote}${bonusNote}`,
+        name: `${(totalCredits(pack) + proBonus).toLocaleString("en-US")} credits`,
+        description: `${pack.name} top-up — ${formatPackPrice(pack, now)}${saleNote}${bonusNote}${proNote}`,
       },
       unit_amount: packChargeCents(pack, now),
     },
@@ -142,6 +146,8 @@ export async function startCreditCheckoutSession(
   }
 
   const customerId = await resolveStripeCustomer(user.id, user.email);
+  // NanoPocket Pro (lib/pro-member.ts): 10% more on the pack, decided now, granted by the webhook from the metadata.
+  const proBonus = (await proStatusOf(user.id)).active ? proBonusCredits(pack) : 0;
 
   const labels: Record<string, string> = {};
   const addLabel = (key: string, raw: unknown) => {
@@ -168,7 +174,7 @@ export async function startCreditCheckoutSession(
     mode: "payment",
     customer: customerId,
     return_url: `${origin}/credits?session_id={CHECKOUT_SESSION_ID}`,
-    line_items: [buildLineItem(pack, now)],
+    line_items: [buildLineItem(pack, now, proBonus)],
     // Cards only (wallets such as Apple Pay count): a bank debit settles days later, which an
     // automatic top-up cannot wait for, and some methods cannot be charged without the person.
     ...(autoRecharge
@@ -188,6 +194,7 @@ export async function startCreditCheckoutSession(
       // what was paid is the purchase, the rest is bonus (lib/credit-packs.ts packSaleBonusCredits).
       base_credits: String(packChargeCents(pack, now)),
       bonus_credits: String(pack.bonusCredits + packSaleBonusCredits(pack, now)),
+      ...(proBonus > 0 ? { pro_bonus_credits: String(proBonus) } : {}),
       ...(packPercentOff(pack, now) > 0 ? { campaign: BLACK_FRIDAY_CAMPAIGN } : {}),
       ...labels,
       ...firstTouch,

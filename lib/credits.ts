@@ -175,6 +175,11 @@ export function stripeAutoBonusKey(paymentIntentId: string): string {
   return `${stripePaymentKey(paymentIntentId)}:auto_bonus`;
 }
 
+/** The key for the NanoPocket Pro extra on a pack (lib/pro-member.ts), on top of the pack's own bonus. */
+export function stripeProBonusKey(paymentIntentId: string): string {
+  return `${stripePaymentKey(paymentIntentId)}:pro_bonus`;
+}
+
 /** The key for reversing a Stripe payment (refund or chargeback). */
 export function stripeReversalKey(
   paymentIntentId: string,

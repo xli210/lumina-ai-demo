@@ -5,7 +5,9 @@ import type Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { grantCredits } from "@/lib/credits-server";
-import { stripeAutoBonusKey, stripeBonusKey, stripePaymentKey } from "@/lib/credits";
+import { stripeAutoBonusKey, stripeBonusKey, stripePaymentKey, stripeProBonusKey } from "@/lib/credits";
+import { proBonusCredits } from "@/lib/pro-member";
+import { proStatusOf } from "@/lib/pro-member-server";
 import {
   AUTO_RECHARGE_MAX_PER_DAY,
   AUTO_RECHARGE_MAX_PER_MONTH,
@@ -234,6 +236,7 @@ export async function creditAutoRecharge(pi: Stripe.PaymentIntent): Promise<bool
   if (base <= 0) throw new Error(`Auto top-up ${pi.id} resolved to 0 credits`);
   const bonus = whole(md.bonus_credits);
   const extra = whole(md.auto_bonus_credits);
+  const pro = whole(md.pro_bonus_credits);
 
   const reference = {
     source: "stripe_auto_recharge",
@@ -266,6 +269,16 @@ export async function creditAutoRecharge(pi: Stripe.PaymentIntent): Promise<bool
       kind: "bonus",
       idempotencyKey: stripeAutoBonusKey(pi.id),
       reference: { ...reference, bonus_for: "auto_recharge" },
+    });
+  }
+
+  if (pro > 0) {
+    await grantCredits({
+      userId,
+      amount: pro,
+      kind: "bonus",
+      idempotencyKey: stripeProBonusKey(pi.id),
+      reference: { ...reference, bonus_for: "pro" },
     });
   }
 
@@ -367,6 +380,8 @@ async function autoRecharge(userId: string, available: number, needed?: number):
       return { status: "failed" };
     }
     const email = (await admin.auth.admin.getUserById(userId)).data.user?.email;
+    // NanoPocket Pro (lib/pro-member.ts) earns its 10% on automatic top-ups too.
+    const proBonus = (await proStatusOf(userId)).active ? proBonusCredits(pack) : 0;
 
     let pi: Stripe.PaymentIntent;
     try {
@@ -389,6 +404,7 @@ async function autoRecharge(userId: string, available: number, needed?: number):
             base_credits: String(chargeCents),
             bonus_credits: String(pack.bonusCredits + packSaleBonusCredits(pack, now)),
             auto_bonus_credits: String(autoRechargeExtraBonus(pack)),
+            ...(proBonus > 0 ? { pro_bonus_credits: String(proBonus) } : {}),
           },
         },
         { idempotencyKey: `auto-recharge:${attemptId}` }

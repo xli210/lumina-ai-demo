@@ -8,7 +8,7 @@ import {
   completeStripeEvent,
   grantCredits,
 } from "@/lib/credits-server";
-import { stripeBonusKey, stripePaymentKey } from "@/lib/credits";
+import { stripeBonusKey, stripePaymentKey, stripeProBonusKey } from "@/lib/credits";
 import { findCreditPack } from "@/lib/credit-packs";
 import { rewardReferralOnPurchase } from "@/lib/referral-server";
 import {
@@ -100,6 +100,10 @@ async function handleCreditTopup(
     session.metadata?.bonus_credits,
     "bonus_credits"
   );
+  // NanoPocket Pro's extra (lib/pro-member.ts), set when the session was opened. Absent on most sessions.
+  const proBonus = session.metadata?.pro_bonus_credits
+    ? parseCreditAmount(session.metadata.pro_bonus_credits, "pro_bonus_credits")
+    : 0;
 
   // Credits are one per cent, so the amount actually collected is a hard
   // ceiling on what may be granted. If a discount made the charge smaller
@@ -142,8 +146,18 @@ async function handleCreditTopup(
     });
   }
 
+  if (proBonus > 0) {
+    await grantCredits({
+      userId,
+      amount: proBonus,
+      kind: "bonus",
+      idempotencyKey: stripeProBonusKey(paymentIntentId),
+      reference: { ...reference, bonus_for: "pro" },
+    });
+  }
+
   console.log(
-    `[Webhook] Top-up ${packId}: ${base}+${bonus} credits for ${userId}` +
+    `[Webhook] Top-up ${packId}: ${base}+${bonus}${proBonus > 0 ? `+${proBonus} pro` : ""} credits for ${userId}` +
       (purchase.applied ? "" : " (replay, no change)")
   );
 

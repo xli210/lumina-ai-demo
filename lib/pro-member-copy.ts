@@ -1,0 +1,251 @@
+import type { ProUseCase } from "@/lib/pro-member";
+
+/**
+ * The NanoPocket Pro card in /account (app/account/pro-member-card.tsx), in every site language.
+ *
+ * Only the product wording is here. The perks about credits, packs, prices, auto top-up and invoices are billing text and
+ * stay in English on every locale, in the card itself.
+ */
+export interface ProMemberCopy {
+  badge: string;
+  title: string;
+  intro: string;
+  /** {purchases}, {jobs} */
+  activity: string;
+  batchTitle: string;
+  /** {n} */
+  batchBody: string;
+  batchLink: string;
+  earlyTitle: string;
+  earlyBody: string;
+  question: string;
+  questionHint: string;
+  useCases: Record<ProUseCase, string>;
+  save: string;
+  /** {choice} */
+  saved: string;
+  change: string;
+  failed: string;
+  rule: string;
+}
+
+const EN: ProMemberCopy = {
+  badge: "NanoPocket Pro",
+  title: "Your account is a NanoPocket Pro member",
+  intro: "You have used NanoPocket a lot in the last 30 days, so these perks are on for you. There is nothing to sign up for.",
+  activity: "Last 30 days: {purchases} top-ups, {jobs} photo jobs.",
+  batchTitle: "Batch mode",
+  batchBody: "Swap one head into up to {n} photos in one go, instead of one photo at a time.",
+  batchLink: "Open Batch mode",
+  earlyTitle: "New tools first",
+  earlyBody: "New tools open to Pro members before everyone else.",
+  question: "What do you mostly use NanoPocket for?",
+  questionHint: "One click. It helps us decide what to build next.",
+  useCases: {
+    client_retouching: "Photo editing for clients",
+    events: "Wedding and event photos",
+    ecommerce: "Product, e-commerce or marketing images",
+    content: "Social media or video content",
+    personal: "Personal projects",
+    other: "Something else",
+  },
+  save: "Save",
+  saved: "Thanks. Saved: {choice}.",
+  change: "Change",
+  failed: "That did not save. Please try again.",
+  rule: "Pro comes from the last 30 days: 3 or more top-ups, $50 or more in top-ups, or 150 or more photo jobs. It stays on while you keep using NanoPocket.",
+};
+
+const COPY: Record<string, ProMemberCopy> = {
+  en: EN,
+  "zh-CN": {
+    badge: "NanoPocket Pro",
+    title: "你的账户是 NanoPocket Pro 会员",
+    intro: "你最近 30 天用 NanoPocket 很多，所以这些权益已经为你开启。不需要另外申请。",
+    activity: "最近 30 天：充值 {purchases} 次，照片任务 {jobs} 个。",
+    batchTitle: "批量模式",
+    batchBody: "一次把同一个头换进最多 {n} 张照片，不用一张一张做。",
+    batchLink: "打开批量模式",
+    earlyTitle: "新工具优先用",
+    earlyBody: "新工具会先向 Pro 会员开放。",
+    question: "你主要用 NanoPocket 做什么？",
+    questionHint: "点一下就好，这能帮我们决定接下来做什么。",
+    useCases: {
+      client_retouching: "帮客户修图",
+      events: "婚礼和活动照片",
+      ecommerce: "产品、电商或营销图片",
+      content: "社交媒体或视频内容",
+      personal: "个人用途",
+      other: "其他",
+    },
+    save: "保存",
+    saved: "谢谢，已保存：{choice}。",
+    change: "修改",
+    failed: "没有保存成功，请再试一次。",
+    rule: "Pro 按最近 30 天计算：充值 3 次及以上、充值满 $50，或照片任务达到 150 个。只要你继续使用，就一直有效。",
+  },
+  ja: {
+    badge: "NanoPocket Pro",
+    title: "あなたのアカウントは NanoPocket Pro メンバーです",
+    intro: "この 30 日間 NanoPocket をたくさんご利用いただいたので、以下の特典が有効になっています。申し込みは不要です。",
+    activity: "過去 30 日間：チャージ {purchases} 回、写真ジョブ {jobs} 件。",
+    batchTitle: "バッチモード",
+    batchBody: "1 枚ずつではなく、同じ頭を最大 {n} 枚の写真に一度に差し替えられます。",
+    batchLink: "バッチモードを開く",
+    earlyTitle: "新しいツールを先行利用",
+    earlyBody: "新しいツールは Pro メンバーに先行して公開されます。",
+    question: "NanoPocket は主に何に使っていますか？",
+    questionHint: "ワンクリックで回答できます。次に作るものを決める参考にします。",
+    useCases: {
+      client_retouching: "お客様向けの写真編集",
+      events: "結婚式やイベントの写真",
+      ecommerce: "商品・EC・マーケティング用の画像",
+      content: "SNS や動画コンテンツ",
+      personal: "個人的な用途",
+      other: "その他",
+    },
+    save: "保存",
+    saved: "ありがとうございます。保存しました：{choice}。",
+    change: "変更",
+    failed: "保存できませんでした。もう一度お試しください。",
+    rule: "Pro は過去 30 日間で判定します：チャージ 3 回以上、チャージ合計 $50 以上、または写真ジョブ 150 件以上。使い続けている間は有効です。",
+  },
+  ko: {
+    badge: "NanoPocket Pro",
+    title: "회원님의 계정은 NanoPocket Pro 회원입니다",
+    intro: "최근 30일 동안 NanoPocket을 많이 이용하셔서 아래 혜택이 적용되었습니다. 따로 신청할 필요가 없습니다.",
+    activity: "최근 30일: 충전 {purchases}회, 사진 작업 {jobs}건.",
+    batchTitle: "일괄 모드",
+    batchBody: "한 장씩 하지 않고, 같은 머리를 최대 {n}장의 사진에 한 번에 바꿉니다.",
+    batchLink: "일괄 모드 열기",
+    earlyTitle: "새 도구 먼저 사용",
+    earlyBody: "새 도구는 Pro 회원에게 먼저 공개됩니다.",
+    question: "NanoPocket을 주로 어디에 사용하시나요?",
+    questionHint: "한 번만 누르면 됩니다. 다음에 만들 기능을 정하는 데 도움이 됩니다.",
+    useCases: {
+      client_retouching: "고객 사진 편집",
+      events: "웨딩 및 행사 사진",
+      ecommerce: "제품, 이커머스 또는 마케팅 이미지",
+      content: "소셜 미디어 또는 영상 콘텐츠",
+      personal: "개인 용도",
+      other: "기타",
+    },
+    save: "저장",
+    saved: "감사합니다. 저장됨: {choice}.",
+    change: "변경",
+    failed: "저장하지 못했습니다. 다시 시도해 주세요.",
+    rule: "Pro는 최근 30일 기준입니다: 충전 3회 이상, 충전 합계 $50 이상, 또는 사진 작업 150건 이상. 계속 이용하시는 동안 유지됩니다.",
+  },
+  es: {
+    badge: "NanoPocket Pro",
+    title: "Tu cuenta es miembro de NanoPocket Pro",
+    intro: "Has usado mucho NanoPocket en los últimos 30 días, así que estas ventajas están activas para ti. No hace falta inscribirse.",
+    activity: "Últimos 30 días: {purchases} recargas, {jobs} trabajos de foto.",
+    batchTitle: "Modo por lotes",
+    batchBody: "Pon la misma cabeza en hasta {n} fotos de una vez, en lugar de una foto cada vez.",
+    batchLink: "Abrir el modo por lotes",
+    earlyTitle: "Herramientas nuevas primero",
+    earlyBody: "Las herramientas nuevas se abren antes a los miembros Pro.",
+    question: "¿Para qué usas NanoPocket principalmente?",
+    questionHint: "Un clic. Nos ayuda a decidir qué crear a continuación.",
+    useCases: {
+      client_retouching: "Edición de fotos para clientes",
+      events: "Fotos de bodas y eventos",
+      ecommerce: "Imágenes de producto, e-commerce o marketing",
+      content: "Contenido para redes sociales o vídeo",
+      personal: "Proyectos personales",
+      other: "Otra cosa",
+    },
+    save: "Guardar",
+    saved: "Gracias. Guardado: {choice}.",
+    change: "Cambiar",
+    failed: "No se pudo guardar. Inténtalo de nuevo.",
+    rule: "Pro se basa en los últimos 30 días: 3 o más recargas, $50 o más en recargas, o 150 o más trabajos de foto. Sigue activo mientras sigas usando NanoPocket.",
+  },
+  "pt-BR": {
+    badge: "NanoPocket Pro",
+    title: "Sua conta é membro do NanoPocket Pro",
+    intro: "Você usou muito o NanoPocket nos últimos 30 dias, por isso estas vantagens estão ativas para você. Não é preciso se inscrever.",
+    activity: "Últimos 30 dias: {purchases} recargas, {jobs} trabalhos de foto.",
+    batchTitle: "Modo em lote",
+    batchBody: "Coloque a mesma cabeça em até {n} fotos de uma vez, em vez de uma foto por vez.",
+    batchLink: "Abrir o modo em lote",
+    earlyTitle: "Ferramentas novas primeiro",
+    earlyBody: "Ferramentas novas abrem primeiro para membros Pro.",
+    question: "Para que você mais usa o NanoPocket?",
+    questionHint: "Um clique. Isso nos ajuda a decidir o que criar em seguida.",
+    useCases: {
+      client_retouching: "Edição de fotos para clientes",
+      events: "Fotos de casamentos e eventos",
+      ecommerce: "Imagens de produto, e-commerce ou marketing",
+      content: "Conteúdo para redes sociais ou vídeo",
+      personal: "Projetos pessoais",
+      other: "Outra coisa",
+    },
+    save: "Salvar",
+    saved: "Obrigado. Salvo: {choice}.",
+    change: "Alterar",
+    failed: "Não foi possível salvar. Tente novamente.",
+    rule: "O Pro considera os últimos 30 dias: 3 ou mais recargas, $50 ou mais em recargas, ou 150 ou mais trabalhos de foto. Continua ativo enquanto você usar o NanoPocket.",
+  },
+  de: {
+    badge: "NanoPocket Pro",
+    title: "Dein Konto ist NanoPocket-Pro-Mitglied",
+    intro: "Du hast NanoPocket in den letzten 30 Tagen viel genutzt, deshalb sind diese Vorteile für dich aktiv. Eine Anmeldung ist nicht nötig.",
+    activity: "Letzte 30 Tage: {purchases} Aufladungen, {jobs} Foto-Aufträge.",
+    batchTitle: "Stapelmodus",
+    batchBody: "Setze denselben Kopf in bis zu {n} Fotos auf einmal ein, statt ein Foto nach dem anderen.",
+    batchLink: "Stapelmodus öffnen",
+    earlyTitle: "Neue Tools zuerst",
+    earlyBody: "Neue Tools stehen Pro-Mitgliedern zuerst offen.",
+    question: "Wofür nutzt du NanoPocket hauptsächlich?",
+    questionHint: "Ein Klick. Das hilft uns zu entscheiden, was wir als Nächstes bauen.",
+    useCases: {
+      client_retouching: "Bildbearbeitung für Kunden",
+      events: "Hochzeits- und Eventfotos",
+      ecommerce: "Produkt-, E-Commerce- oder Marketingbilder",
+      content: "Social-Media- oder Videoinhalte",
+      personal: "Private Projekte",
+      other: "Etwas anderes",
+    },
+    save: "Speichern",
+    saved: "Danke. Gespeichert: {choice}.",
+    change: "Ändern",
+    failed: "Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
+    rule: "Pro richtet sich nach den letzten 30 Tagen: 3 oder mehr Aufladungen, $50 oder mehr an Aufladungen oder 150 oder mehr Foto-Aufträge. Es bleibt aktiv, solange du NanoPocket weiter nutzt.",
+  },
+  fr: {
+    badge: "NanoPocket Pro",
+    title: "Votre compte est membre NanoPocket Pro",
+    intro: "Vous avez beaucoup utilisé NanoPocket ces 30 derniers jours : ces avantages sont donc activés pour vous. Aucune inscription n'est nécessaire.",
+    activity: "30 derniers jours : {purchases} recharges, {jobs} travaux photo.",
+    batchTitle: "Mode par lot",
+    batchBody: "Placez la même tête dans jusqu'à {n} photos en une fois, au lieu d'une photo à la fois.",
+    batchLink: "Ouvrir le mode par lot",
+    earlyTitle: "Nouveaux outils en avant-première",
+    earlyBody: "Les nouveaux outils s'ouvrent d'abord aux membres Pro.",
+    question: "À quoi vous sert principalement NanoPocket ?",
+    questionHint: "Un clic. Cela nous aide à choisir ce que nous construisons ensuite.",
+    useCases: {
+      client_retouching: "Retouche photo pour des clients",
+      events: "Photos de mariages et d'événements",
+      ecommerce: "Images produit, e-commerce ou marketing",
+      content: "Contenu pour les réseaux sociaux ou la vidéo",
+      personal: "Projets personnels",
+      other: "Autre chose",
+    },
+    save: "Enregistrer",
+    saved: "Merci. Enregistré : {choice}.",
+    change: "Modifier",
+    failed: "L'enregistrement a échoué. Veuillez réessayer.",
+    rule: "Pro dépend des 30 derniers jours : 3 recharges ou plus, $50 ou plus de recharges, ou 150 travaux photo ou plus. Il reste actif tant que vous utilisez NanoPocket.",
+  },
+};
+
+export function proMemberCopy(locale: string): ProMemberCopy {
+  return COPY[locale] ?? EN;
+}
+
+export function fillCopy(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? String(values[k]) : m));
+}

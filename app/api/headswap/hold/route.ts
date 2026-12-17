@@ -2,9 +2,12 @@ import { NextRequest } from "next/server";
 
 import { provisionCredits } from "@/lib/facestudio-gate";
 import { countOpenHolds, hasEverPurchased, holdCredits } from "@/lib/credits-server";
-import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
+import { formatPackPrice, suggestPack, suggestionSentence, topUpPath, totalCredits } from "@/lib/credit-packs";
+import { PRO_BONUS_PERCENT, proBonusCredits, proSuggestPack } from "@/lib/pro-member";
+import { proStatusOf } from "@/lib/pro-member-server";
 import { autoTopUpNote } from "@/lib/auto-topup-note";
 import {
+  HEADSWAP_PRO_BATCH_MAX,
   HEADSWAP_PRO_HOLD_TTL_SECONDS,
   HEADSWAP_PRO_MAX_PEOPLE,
   headswapMaxOpen,
@@ -106,16 +109,21 @@ export async function POST(req: NextRequest) {
     });
     if (!hold.ok || !hold.hold_id) {
       const shortfall = hold.shortfall ?? Math.max(0, price - hold.available);
-      const pack = suggestPack(shortfall);
+      // NanoPocket Pro members (lib/pro-member.ts) are pointed at a bigger pack, with their extra and Batch mode named.
+      const pro = (await proStatusOf(userId)).active;
+      const pack = pro ? proSuggestPack(shortfall) : suggestPack(shortfall);
+      const offer = pro
+        ? `As a NanoPocket Pro member you get ${PRO_BONUS_PERCENT}% more on every pack: the ${formatPackPrice(pack)} ${pack.name} pack adds ${(totalCredits(pack) + proBonusCredits(pack)).toLocaleString("en-US")} credits. Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
+        : suggestionSentence(shortfall);
       return privateJson(
         {
-          detail: `You need ${price} credits for ${images === 1 ? "this image" : `these ${images} images`} and have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}${suggestionSentence(shortfall)}`,
+          detail: `You need ${price} credits for ${images === 1 ? "this image" : `these ${images} images`} and have ${hold.available}. ${autoTopUpNote(hold.autoTopUp)}${offer}`,
           reason: "insufficient_credits",
           required: price,
           available: hold.available,
           shortfall,
           suggested_pack: pack.id,
-          topup_url: topUpPath(pack, "hs_low"),
+          topup_url: topUpPath(pack, pro ? "hs_low_pro" : "hs_low"),
         },
         402
       );

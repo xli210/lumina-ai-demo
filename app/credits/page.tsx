@@ -18,6 +18,7 @@ import { CreditConsole } from "./credit-console";
 import { TrackPurchase } from "./track-purchase";
 import { FreeCreditReview } from "./free-credit-review";
 import { getReviewRequest } from "@/lib/free-credit-review";
+import { proStatusOf } from "@/lib/pro-member-server";
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
@@ -124,6 +125,8 @@ export default async function CreditsPage({
   const requestHeaders = await headers();
   const source = arrivedFrom(params.from, requestHeaders.get("referer"), requestHeaders.get("host"));
   const repeatOffer = await repeatOfferFor(user.id, autoRecharge?.enabled === true);
+  // NanoPocket Pro (lib/pro-member.ts): each pack card shows the extra the checkout will add.
+  const pro = (await proStatusOf(user.id)).active;
   const t = await getTranslations("Ui.credits");
   const strings = await pageStrings((await getLocale()) as AppLocale);
 
@@ -185,6 +188,7 @@ export default async function CreditsPage({
           source={source}
           autoRecharge={autoRecharge ? { ...autoRecharge, blockedUntil: autoRechargeBlocked } : null}
           autoRechargeReady={autoRechargeReady}
+          pro={pro}
         />
         <div className="mt-8 rounded-2xl border border-border bg-card/40 p-5">
           <p className="text-sm font-semibold text-foreground">{t("freeAppsTitle")}</p>
