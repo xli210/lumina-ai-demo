@@ -118,6 +118,8 @@ LOG_PREFIX = os.environ.get("HS_LOG_PREFIX", "headswap/logs/gateway").strip("/")
 MAX_UPLOAD = int(os.environ.get("HS_MAX_UPLOAD_BYTES", 25 << 20))
 PHOTO_TTL = int(os.environ.get("HS_PHOTO_TTL", 3 * 3600))
 SWAPS_PER_HOUR = int(os.environ.get("HS_SWAPS_PER_HOUR", 30))
+# 0 puts swaps with a ticket under SWAPS_PER_HOUR again (the switch back, without a code change).
+TICKETED_SWAPS_UNLIMITED = os.environ.get("HS_TICKETED_SWAPS_UNLIMITED", "1").strip() != "0"
 PHOTOS_PER_HOUR = int(os.environ.get("HS_PHOTOS_PER_HOUR", 60))
 CLIENT_LOGS_PER_HOUR = int(os.environ.get("HS_CLIENT_LOGS_PER_HOUR", 60))
 ENTITLEMENT_SECRET = os.environ.get("HS_ENTITLEMENT_SECRET", "")
@@ -834,7 +836,11 @@ async def swap(request: Request, photo_id: str = Form(...), face: int = Form(0),
                             "The photo is still being checked. Please wait a moment.")
     if not 0 <= face < len(st["faces"]):
         raise HTTPException(400, "Choose a person in the photo.")
-    limit(request, "swap", SWAPS_PER_HOUR)
+    # A swap with a ticket is already paid for: the site reserved its credits before signing it, and the site caps how many
+    # of one account's swaps are open at once. Holding it to an hourly count per IP only stopped paying users mid-way through
+    # their work (12/17: one did, at 01:00 PT). The hourly count stays for swaps without a ticket (HS_TICKET_REQUIRED unset).
+    if ticket is None or not TICKETED_SWAPS_UNLIMITED:
+        limit(request, "swap", SWAPS_PER_HOUR)
     n = max(1, min(4, int(variations)))
     if ticket is not None:
         if n > ticket["n"]:
@@ -1139,7 +1145,8 @@ async def group_swap(request: Request, photo_id: str = Form(...), casts: str = F
     if any(not isinstance(c["face"], int) or isinstance(c["face"], bool) or not 0 <= c["face"] < len(st["faces"]) for c in cast) \
             or len({c["face"] for c in cast}) != len(cast):
         raise HTTPException(400, "Give each chosen person exactly one new head.")
-    limit(request, "swap", SWAPS_PER_HOUR)
+    if ticket is None or not TICKETED_SWAPS_UNLIMITED:      # as /api/swap: a ticket means it is paid for
+        limit(request, "swap", SWAPS_PER_HOUR)
     n = max(1, min(MAX_VARIATIONS, int(variations)))
     images = n * len(cast)
     if ticket is not None:

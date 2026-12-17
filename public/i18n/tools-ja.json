@@ -688,5 +688,6 @@
   "Open this result in SpotEdit and change one spot, such as a stray hair or an earring; everything else stays exactly as it is": "この結果を SpotEdit で開き、はみ出た髪やイヤリングなど 1 か所だけを変更します。それ以外はそのまま残ります",
   "We could not open the result in SpotEdit. Download it and upload it there.": "この結果を SpotEdit で開けませんでした。ダウンロードしてから SpotEdit にアップロードしてください。",
   "We recognise you as one of our most loyal customers: your account is NanoPocket Pro, with perks regular accounts don't get.": "あなたは NanoPocket の最も大切なお客様のおひとりです。アカウントは NanoPocket Pro になり、一般アカウントにはない特典があります。",
-  "See your perks": "特典を見る"
+  "See your perks": "特典を見る",
+  "Your other swaps are still running. This one starts as soon as one of them is done.": "ほかのスワップがまだ処理中です。どれか 1 つが終わり次第、これが自動的に始まります。"
 }

@@ -364,6 +364,20 @@ async function api(url, opts = {}) {
   return b;
 }
 async function apiRetry(url, opts) { for (let i = 0; ; i++) { try { return await api(url, opts); } catch (e) { if (e.status !== 0 || i === 2) throw e; await sleep(1500 * (i + 1)); } } }
+// The account's own swaps fill its places (3 at a time, 1 before a first purchase). The next one waits for a place here and
+// starts by itself, instead of failing (step 0 of the HeadSwap queue, 12/17). After 15 minutes it gives up with the server's words.
+async function holdWhenFree(body, onWait, stopped) {
+  const until = Date.now() + 15 * 60 * 1000;
+  for (;;) {
+    try { return await site("/api/headswap/hold", body); }
+    catch (err) {
+      const full = err.status === 429 && err.body && err.body.reason === "too_many_open";
+      if (!full || Date.now() > until || (stopped && stopped())) throw err;
+      onWait();
+      await sleep(4000);
+    }
+  }
+}
 async function site(url, body) {
   let r; try { r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); }
   catch (e) { throw new ApiError("Can't reach the server. Check your connection and try again.", 0, null); }
@@ -559,7 +573,7 @@ $("go").onclick = async () => {
   G.job = "reserving"; G.casts = casts; update(); progress("Reserving your credits…", 0, null);
   let hold = null;
   try {
-    hold = await site("/api/headswap/hold", { variations: G.n, people: casts.length, model: G.model, kind: "group" });
+    hold = await holdWhenFree({ variations: G.n, people: casts.length, model: G.model, kind: "group" }, () => progress("Your other swaps are still running. This one starts as soon as one of them is done.", 0, null));
     G.hold = hold.hold_id; showCredits(hold.available);
     const fd = new FormData(); fd.append("photo_id", G.photo.id); fd.append("model", G.model); fd.append("variations", G.n); fd.append("casts", JSON.stringify(casts));
     const r = await apiRetry("/api/group-swap", { method: "POST", body: fd, headers: { "X-HS-Ticket": hold.ticket } });

@@ -406,6 +406,20 @@ async function apiRetry(url, opts) {
     catch (err) { if (err.status !== 0 || i === 2) throw err; await sleep(1500 * (i + 1)); }
   }
 }
+// The account's own swaps fill its places (3 at a time, 1 before a first purchase). The next one waits for a place here and
+// starts by itself, instead of failing (step 0 of the HeadSwap queue, 12/17). After 15 minutes it gives up with the server's words.
+async function holdWhenFree(body, onWait, stopped) {
+  const until = Date.now() + 15 * 60 * 1000;
+  for (;;) {
+    try { return await site("/api/headswap/hold", body); }
+    catch (err) {
+      const full = err.status === 429 && err.body && err.body.reason === "too_many_open";
+      if (!full || Date.now() > until || (stopped && stopped())) throw err;
+      onWait();
+      await sleep(4000);
+    }
+  }
+}
 async function site(url, body) {
   let r;
   try { r = await fetch(url, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); }
@@ -754,7 +768,7 @@ async function runOne(it, k, total) {
   progress(k, total, "Reserving credits…", base);
   let hold = null;
   try {
-    hold = await site("/api/headswap/hold", { variations: 1, model: "v2", kind: "batch" });
+    hold = await holdWhenFree({ variations: 1, model: "v2", kind: "batch" }, () => { setItem(it, "swapping", "Your other swaps are still running. This one starts as soon as one of them is done."); progress(k, total, "Your other swaps are still running. This one starts as soon as one of them is done.", base); }, () => S.stopAsked);
     S.hold = hold.hold_id; showCredits(hold.available);
     const fd = new FormData();
     fd.append("photo_id", it.photo.id); fd.append("face", it.face); fd.append("variations", 1); fd.append("head_key", S.headKey); fd.append("model", "v2");
@@ -767,6 +781,8 @@ async function runOne(it, k, total) {
   } catch (err) {
     if (hold) settle(hold.hold_id, err.status >= 400 && err.status < 500 && err.status !== 409);
     S.hold = null;
+    // Stop was pressed while this photo waited for a place (holdWhenFree): nothing was reserved, it simply stays queued.
+    if (!hold && S.stopAsked) { setItem(it, "queued"); return true; }
     if (err.status === 402 && err.body && err.body.reason === "insufficient_credits") {
       showCredits(err.body.available); setItem(it, "queued"); showTopUp(err.message, err.body.topup_url); return true;
     }
