@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { RivalTable, type RivalRow } from "../components/rival-table";
+import { SpotEditVideo } from "../components/spotedit-video";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { SPOTEDIT2_LAUNCH_ENDS_LABEL, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 
@@ -62,6 +64,47 @@ const COLOURS: ReadonlyArray<{ name: string; title: string; prompt: string }> = 
   { name: "lead_h_platinum", title: "Platinum blonde", prompt: `Change her hair color to platinum blonde. ${KEEP}` },
 ];
 
+const RIVALS = [
+  { name: "Adobe Firefly", url: "https://www.adobe.com/products/firefly/features/ai-art-generator/free-hairstyle-app.html" },
+  { name: "CapCut", url: "https://www.capcut.com/tools/ai-hairstyle-changer" },
+  { name: "Dreamina", url: "https://dreamina.capcut.com/create/ai-hairstyle-online-free" },
+  { name: "Fotor", url: "https://www.fotor.com/features/hairstyle-changer/" },
+];
+
+const NS = "Not stated on its page";
+const RIVAL_ROWS: RivalRow[] = [
+  {
+    label: "Everything except the hair",
+    ours: "Kept pixel for pixel from your photo; Show what changed marks the redrawn area",
+    rivals: [NS, "“Blends seamlessly”; not stated", "“Keeping your unique features intact”; the rest not stated", "“Woven into your photo”; not stated"],
+  },
+  {
+    label: "Result size",
+    ours: "Your photo's own size, up to 60 MP, never scaled down",
+    rivals: ["Upload up to 100 MB; result size not stated", "“High resolution”, no figure", "“Pick your preferred resolution”, no figure", "“HD resolution”, no figure"],
+  },
+  {
+    label: "Show a haircut in a photo",
+    ours: "Yes: add a photo of the cut you like as image 2",
+    rivals: ["Described in words", "Described in words", "Described in words", "Templates or words"],
+  },
+  {
+    label: "One person in a group photo",
+    ours: "Yes: say who, the others stay as they are",
+    rivals: [NS, NS, NS, NS],
+  },
+  {
+    label: "Same photo, more edits",
+    ours: "Colour, glasses, hats, makeup, 14 live expression sliders, clothes and background on the same photo",
+    rivals: [NS, NS, NS, NS],
+  },
+  {
+    label: "Paying after the free part",
+    ours: "Credits from a one-time pack, never expire, no subscription; failed edits are free",
+    rivals: ["Subscription for more", NS, "Unlimited plan offered", NS],
+  },
+];
+
 const FREE_ITEMS: ReadonlyArray<{ big: string; small: string }> = [
   { big: `${SIGNUP_GRANT_CREDITS} free credits`, small: "At sign-up, no card needed" },
   { big: `About ${FREE_EDITS} free hair edits`, small: "On photos up to 4 MP" },
@@ -98,12 +141,12 @@ const FAQ: { q: string; a: string }[] = [
     a: "It is a picture of how the style could look on you, not a promise of what your hair can do. Texture, thickness and how a colour takes on your hair in real life can differ. Use it to choose and to show your hairdresser; if the first result is not right, Generate again gives another version.",
   },
   {
-    q: "What resolution is the result?",
-    a: "Your photo's own size, never scaled down: up to 60 megapixels and 40 MB, returned as a high-quality JPEG. Up to 4 MP an edit costs 10 credits; up to 12, 24 and 60 MP it costs 15, 20 and 25.",
+    q: "Can I show a photo of the haircut I want?",
+    a: "Yes, in Hairstyle. Add a photo of the cut as image 2, from a salon page, a magazine or a friend, and say “give her the haircut from image 2”. If the first result is not close enough, Generate again gives another version. Use pictures you have the right to use.",
   },
   {
-    q: "Are my photos kept or used for training?",
-    a: "No. Uploads and results are never used to train models. Our GPU server keeps the files for at most 30 minutes, and your versions stay in your own browser for 24 hours.",
+    q: "Is my selfie stored anywhere?",
+    a: "Only briefly. The GPU that makes the edit keeps the file for at most 30 minutes, nothing is used to train models, and your versions stay in your own browser for a day so you can go back to them.",
   },
 ];
 
@@ -204,14 +247,14 @@ export default function Page() {
             Each result took about 10 seconds. Her face, her smile, the t-shirt and the street are the original pixels; only the hair, and the bits of neck and background a shorter cut shows, are new.
           </p>
 
-          <h2 className={h2}>Or keep the cut and change the colour</h2>
+          <h2 className={h2}>Can I change only the hair colour?</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {COLOURS.map((c) => (
               <Card key={c.name} {...c} />
             ))}
           </div>
 
-          <h2 className={h2}>One person in a group</h2>
+          <h2 className={h2}>Can I change one person&rsquo;s hair in a group photo?</h2>
           <div className="grid items-start gap-3 sm:grid-cols-2">
             <figure className="overflow-hidden rounded-xl border border-border bg-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -227,7 +270,18 @@ export default function Page() {
             </figure>
           </div>
 
-          <h2 className={h2}>Four steps, about a minute</h2>
+          <h2 className={h2}>How does it compare with other free hairstyle changers?</h2>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            The difference that matters for a haircut preview: everything that is not hair stays your real photo, at its full size, so what you show your hairdresser is your own face, not a redrawn one.
+          </p>
+          <RivalTable
+            rivals={RIVALS}
+            rows={RIVAL_ROWS}
+            readOn={DATE_LABEL}
+            note="Several of these tools give a few free generations a day, and CapCut says its downloads carry no watermark."
+          />
+
+          <h2 className={h2}>How do I try a hairstyle on my photo?</h2>
           <ol className="space-y-2">
             {STEPS.map((s) => (
               <li key={s} className="ml-5 list-decimal text-sm leading-relaxed text-muted-foreground">
@@ -240,6 +294,8 @@ export default function Page() {
           </p>
         </div>
       </article>
+
+      <SpotEditVideo />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-6xl">

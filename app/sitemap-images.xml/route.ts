@@ -33,7 +33,38 @@ import { FACE_STUDIO_OG, SHOWCASE_IMAGES } from "@/lib/face-studio-showcase";
 
 const LICENSE = `${BASE}/terms`;
 
+const SE2 = `${BASE}/spotedit2/media`;
+/** Results shown on the free feature pages (SpotEdit 2.0, stock photo + AI-made reference pictures). */
+const FREE_PAGE_IMAGES: PageImageGroup[] = [
+  {
+    page: `${BASE}/free-ai-hairstyle-changer`,
+    images: [
+      ["lead", "Original photo before a hairstyle change"],
+      ["lead_hs_bob", "AI hairstyle changer: sleek chin-length bob, face and background unchanged"],
+      ["lead_hs_curls", "AI hairstyle changer: big natural curls on the same photo"],
+      ["lead_hs_braids", "AI hairstyle changer: long box braids on the same photo"],
+      ["lead_hs_pixie", "AI hairstyle changer: short platinum pixie cut on the same photo"],
+      ["lead_h_pink", "AI hair colour changer: pastel pink hair"],
+      ["lead_h_blue", "AI hair colour changer: electric blue hair"],
+      ["lead_h_platinum", "AI hair colour changer: platinum blonde hair"],
+      ["group_hair", "Hair colour changed for one person in a group photo"],
+    ].map(([n, t]) => ({ src: `${SE2}/${n}.webp`, title: t, caption: t, license: LICENSE })),
+  },
+  {
+    page: `${BASE}/free-ai-background-changer`,
+    images: [
+      ["lead_b_paris", "AI background changer: the same woman moved to Paris from a reference photo"],
+      ["lead_b_kyoto", "AI background changer: the same woman moved to Kyoto from a reference photo"],
+      ["lead_n_base", "AI background changer: brick wall with a pink neon sign, described in words"],
+      ["man_gold", "AI relight: golden-hour light on a portrait"],
+      ["woman_snow", "AI relight: the same street turned to winter with snow"],
+      ["paris_blue", "AI sky replacement: grey sky changed to clear blue"],
+    ].map(([n, t]) => ({ src: `${SE2}/${n}.webp`, title: t, caption: t, license: LICENSE })),
+  },
+];
+
 const IMAGE_GROUPS: PageImageGroup[] = [
+  ...FREE_PAGE_IMAGES,
   {
     page: `${BASE}/image-edit`,
     images: [

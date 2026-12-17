@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { RivalTable, type RivalRow } from "../components/rival-table";
+import { SpotEditVideo } from "../components/spotedit-video";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { SPOTEDIT2_LAUNCH_ENDS_LABEL, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 
@@ -57,6 +59,43 @@ const LIGHT: ReadonlyArray<{ before: string; after: string; title: string; promp
   { before: "paris", after: "paris_blue", title: "Fix a grey sky", prompt: "Replace the gray sky with a clear blue sky." },
 ];
 
+const RIVALS = [
+  { name: "Adobe Express", url: "https://www.adobe.com/express/feature/ai/image/change-background" },
+  { name: "Magic Hour", url: "https://magichour.ai/products/ai-background-changer" },
+  { name: "Dreamina", url: "https://dreamina.capcut.com/tools/ai-background-changer" },
+  { name: "Fotor", url: "https://www.fotor.com/images/red-background/" },
+  { name: "Picsart", url: "https://picsart.com/background-changer/" },
+];
+
+const NS = "Not stated on its page";
+const RIVAL_ROWS: RivalRow[] = [
+  {
+    label: "You in the new place",
+    ours: "Same pose, same size, same spot in the picture, kept from your photo",
+    rivals: [NS, "“Preserving the foreground subject”", NS, "Subject detected and cut out", NS],
+  },
+  {
+    label: "Result size and shape",
+    ours: "Your photo's own size and shape, up to 60 MP, never scaled down",
+    rivals: ["Upload up to 40 MB; result size not stated", "Free results are square (1:1)", "“HD results”, no figure", "“HD results”, no figure", NS],
+  },
+  {
+    label: "How you choose the place",
+    ours: "Show it in your own photo or describe it in words",
+    rivals: ["Templates or your own images", "Generated for you", "A reference picture", "Your own image", "Your image or a library"],
+  },
+  {
+    label: "Light, season and sky",
+    ours: "Relight in the same editor: golden hour, snow, rain, a clear sky",
+    rivals: [NS, NS, NS, NS, NS],
+  },
+  {
+    label: "Paying after the free part",
+    ours: "Credits from a one-time pack, never expire, no subscription; failed edits are free",
+    rivals: ["Paid plans", "Upgrade for more credits", "No subscription needed", "Pro plan", "Pro $10.50/mo or Ultra $60/mo, billed yearly"],
+  },
+];
+
 const FREE_ITEMS: ReadonlyArray<{ big: string; small: string }> = [
   { big: `${SIGNUP_GRANT_CREDITS} free credits`, small: "At sign-up, no card needed" },
   { big: `About ${FREE_EDITS} free edits`, small: "On photos up to 4 MP" },
@@ -93,12 +132,12 @@ const FAQ: { q: string; a: string }[] = [
     a: "Yes, with Relight: a golden-hour glow, winter snow, a rainy evening or a clear sky instead of a grey one. The people and the buildings stay where they are.",
   },
   {
-    q: "What resolution is the result?",
-    a: "Your photo's own size, never scaled down: up to 60 megapixels and 40 MB, returned as a high-quality JPEG. Up to 4 MP an edit costs 10 credits; up to 12, 24 and 60 MP it costs 15, 20 and 25.",
+    q: "Can I keep the background and only remove something from it?",
+    a: "Yes, but that is a different edit: use Remove in the same Photo editor, for example “remove the traffic cone behind her”. Background replaces the whole place; Remove takes out one thing and fills in what was behind it.",
   },
   {
-    q: "Are my photos kept or used for training?",
-    a: "No. Uploads and results are never used to train models. Our GPU server keeps the files for at most 30 minutes, and your versions stay in your own browser for 24 hours.",
+    q: "Are the photos I upload kept?",
+    a: "Briefly. The GPU that makes the edit keeps your photo and the place photo for at most 30 minutes, nothing is used to train models, and your versions stay in your own browser for a day.",
   },
 ];
 
@@ -199,13 +238,13 @@ export default function Page() {
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">The words for both: &ldquo;{PLACE_PROMPT}&rdquo;</p>
 
-          <h2 className={h2}>Or describe the place</h2>
+          <h2 className={h2}>Can I just describe the place in words?</h2>
           <div className="grid items-start gap-3 sm:grid-cols-2">
             <Pic name="lead" label="Before" />
             <Pic name="lead_n_base" label="“Replace the background with a dark brick wall with a big glowing pink neon sign that says “OPEN” above her head.”" />
           </div>
 
-          <h2 className={h2}>Same place, new light</h2>
+          <h2 className={h2}>Can I change the light or the sky instead?</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {LIGHT.map((l) => (
               <div key={l.after} className="rounded-2xl border border-border bg-card p-3">
@@ -221,7 +260,18 @@ export default function Page() {
             ))}
           </div>
 
-          <h2 className={h2}>Four steps, about a minute</h2>
+          <h2 className={h2}>How does it compare with other free background changers?</h2>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            What matters when you move a person: that it is still them, in the same pose and at the full size of the photo, rather than a cut-out pasted onto a square picture.
+          </p>
+          <RivalTable
+            rivals={RIVALS}
+            rows={RIVAL_ROWS}
+            readOn={DATE_LABEL}
+            note="Some of these tools let you try without an account, and Magic Hour and Fotor say their free results carry no watermark."
+          />
+
+          <h2 className={h2}>How do I change the background of my photo?</h2>
           <ol className="space-y-2">
             {STEPS.map((s) => (
               <li key={s} className="ml-5 list-decimal text-sm leading-relaxed text-muted-foreground">
@@ -234,6 +284,8 @@ export default function Page() {
           </p>
         </div>
       </article>
+
+      <SpotEditVideo />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-6xl">
