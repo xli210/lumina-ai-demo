@@ -139,6 +139,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/mac-face-swap-app`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/batch-face-swap`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-virtual-try-on`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/free-ai-hairstyle-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/free-ai-background-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
