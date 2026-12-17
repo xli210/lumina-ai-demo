@@ -16,7 +16,9 @@ The card belongs to another researcher, who lets us use it while it is idle:
 Off switch: the object headswap/labq/disabled (the gateway then sends nothing here) or `docker stop hs-gpu0`.
 
 Settings (env): HS_LAB_PREFIX=headswap/labq  HS_LAB_LOAD_MIN_GB=14  HS_LAB_PAUSE_MIN_GB=8  HS_LAB_EXIT_MIN_GB=4  HS_LAB_PIN=0  HS_LAB_VIDEO_PREFIX=jobq (the video worker's
-queue, read only: its heartbeat's "busy")  HS_LAB_VIDEO_QUIET_S=60  HS_LAB_IDLE_EXIT_S=0 (above 0: give the card back after this long without a job).
+queue, read only: its heartbeat's "busy")  HS_LAB_VIDEO_QUIET_S=60  HS_LAB_IDLE_EXIT_S=0 (above 0: give the card back after this long without a job)
+HS_LAB_IGNORE_PROCS= (pieces of the command line of processes on the card that are the owner's own, such as the VRAM holder that keeps GPU 0
+ours: they never make this worker wait or leave).
 """
 import json
 import os
@@ -37,6 +39,9 @@ VIDEO_PREFIX = os.environ.get("HS_LAB_VIDEO_PREFIX", "jobq")
 VIDEO_QUIET_S = float(os.environ.get("HS_LAB_VIDEO_QUIET_S", "60"))
 VIDEO_YIELD = os.environ.get("HS_LAB_VIDEO_YIELD", "1") != "0"     # 0: run beside a video job, and leave only for the host's memory
 IDLE_EXIT_S = float(os.environ.get("HS_LAB_IDLE_EXIT_S", "0"))
+# Processes on the card that are ours and never a reason to step aside (2026-12-17, owner: GPU 0 runs the owner's own VRAM holder and
+# is always ours to use): comma-separated pieces of their command line, e.g. "vram_hold.py". Empty: every other process counts.
+IGNORE_PROCS = [x.strip() for x in os.environ.get("HS_LAB_IGNORE_PROCS", "").split(",") if x.strip()]
 PIPELINES = ["headswap"]
 
 
@@ -73,6 +78,28 @@ def _tree(root):
     return out
 
 
+def _cmdline(pid):
+    try:
+        return open(f"/proc/{pid}/cmdline", "rb").read().replace(b"\0", b" ").decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+
+
+_said_ignored = set()
+
+
+def ignored(pid) -> bool:
+    """A process of the owner's own (HS_LAB_IGNORE_PROCS matches its command line): it does not make the card busy."""
+    if not IGNORE_PROCS:
+        return False
+    cmd = _cmdline(pid)
+    hit = next((x for x in IGNORE_PROCS if x in cmd), None)
+    if hit and pid not in _said_ignored:
+        _said_ignored.add(pid)
+        log(f"pid {pid} on the card is ours ({hit!r}): not a reason to step aside")
+    return hit is not None
+
+
 def others_on_card():
     """Pids of compute processes on the card (the only one this container sees) that are not ours. None: nvidia-smi did not answer."""
     try:
@@ -82,7 +109,7 @@ def others_on_card():
     if r.returncode != 0:
         return None
     pids = {int(x) for x in r.stdout.split() if x.strip().isdigit()}
-    return sorted(pids - _tree(os.getpid()))
+    return sorted(p for p in pids - _tree(os.getpid()) if not ignored(p))
 
 
 def mem_available_gb():
