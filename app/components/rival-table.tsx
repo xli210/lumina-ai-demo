@@ -2,7 +2,8 @@
  * "How it compares" table for the free feature pages (owner 12/16: compare with the tools that rank first and lead with
  * what we do better). Rules: only rows where the difference matters for the question the page answers; every rival cell is
  * what that rival's own page says on the read date, quoted or plainly paraphrased, and "Not stated on its page" where it is
- * silent; never a claim about a rival we have not read. Our column is first and highlighted.
+ * silent; never a claim about a rival we have not read. Our column is first and highlighted. Owner 12/16: mention rivals' strengths
+ * only briefly and never advertise them, so rival names are plain text (no links); the source URLs stay in the page code.
  */
 export type RivalRow = { label: string; ours: string; rivals: string[] };
 
@@ -12,7 +13,7 @@ export function RivalTable({
   note,
   readOn,
 }: {
-  rivals: ReadonlyArray<{ name: string; url: string }>;
+  rivals: ReadonlyArray<{ name: string; url?: string }>;
   rows: ReadonlyArray<RivalRow>;
   note: string;
   readOn: string;
@@ -29,9 +30,7 @@ export function RivalTable({
               </th>
               {rivals.map((r) => (
                 <th key={r.name} className="px-4 py-3 font-medium">
-                  <a href={r.url} rel="nofollow noopener" target="_blank" className="hover:underline">
-                    {r.name}
-                  </a>
+                  {r.name}
                 </th>
               ))}
             </tr>

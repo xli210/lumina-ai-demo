@@ -278,7 +278,7 @@ export default function Page() {
             rivals={RIVALS}
             rows={RIVAL_ROWS}
             readOn={DATE_LABEL}
-            note="Several of these tools give a few free generations a day, and CapCut says its downloads carry no watermark."
+            note="Some of these tools also give a few free tries a day."
           />
 
           <h2 className={h2}>How do I try a hairstyle on my photo?</h2>

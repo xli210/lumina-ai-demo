@@ -268,7 +268,7 @@ export default function Page() {
             rivals={RIVALS}
             rows={RIVAL_ROWS}
             readOn={DATE_LABEL}
-            note="Some of these tools let you try without an account, and Magic Hour and Fotor say their free results carry no watermark."
+            note="Some of these tools also let you try a few times without an account."
           />
 
           <h2 className={h2}>How do I change the background of my photo?</h2>
