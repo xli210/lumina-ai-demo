@@ -325,7 +325,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 .neo-p td.f,.neo-p th.f{color:var(--ink);font-weight:600}
 .neo-p tr.avg th,.neo-p tr.avg td{color:var(--ink);font-weight:600}
 .neo-p .note{margin-top:12px;font-size:13px;text-align:left}
-.mf-g .lr{top:10px;bottom:auto}.mf-g video{background:#000}.mf-src{margin:14px auto 0;max-width:80ch;font-size:13px;line-height:1.45;color:var(--ink2);text-align:center}
+.mf-g .lr{top:10px;bottom:auto}.neo-g .lr.gf3{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start}.neo-g .lr.gf3 span:not(:first-child){margin-left:10px}.mf-g video{background:#000}.mf-src{margin:14px auto 0;max-width:80ch;font-size:13px;line-height:1.45;color:var(--ink2);text-align:center}
 @media (max-width:900px){.neo-row.v{grid-template-columns:repeat(2,minmax(0,1fr))}.neo-row.h,.neo-p{grid-template-columns:1fr}}
 .n25-v figure{aspect-ratio:832/704}
 .sf-g{grid-template-columns:minmax(0,880px) 300px;justify-content:center}.pmedia.sf-v{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-v figure{aspect-ratio:1/1}@media (max-width:1100px){.sf-g{grid-template-columns:minmax(0,1fr)}}
@@ -376,9 +376,9 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 <!-- 1. new model: Neo, the engine behind Best quality (launch draft 2026-11-20), first after the hero.
      The likeness figures are SFace cosine to the reference photo, averaged over 100-frame cuts of our own test clips, the same photo
      for both engines (swap_pipelines/docs/RELEASE_NEO.md in Matrix). The demo clips: Pexels stock footage and Pexels model photos. -->
-<!-- New: Glitch fix (live 2026-12-17), a paid option of Fast. Clip: Pexels video 5474326, the new face from Pexels photo 30450838; both sides are
-     the same Fast swap step, without and with the production Glitch fix settings (bench renders before the final upscale). Flicker: frame-to-frame
-     change of the face area per second, mean of seconds 4-9 69.9 -> 28.6, whole clip 1.97 -> 1.01; likeness ArcFace 0.703 -> 0.682 (16 frames). -->
+<!-- New: Glitch fix (live 2026-12-17), a paid option of Fast. Clip: the owner-approved comparison of 2026-12-17 (original | Fast as live |
+     Glitch fix with the production settings), Pexels video 5474326, the new face from Pexels photo 30450838. Flicker: frame-to-frame change of
+     the face area per second, mean of seconds 4-9 69.9 -> 28.6, whole clip 1.97 -> 1.01; likeness 0.703 -> 0.682 (face-recognition cosine, 16 frames). -->
 <section id="glitchfix" class="v2p n25">
   <div class="phero">
     <div class="phero-in">
@@ -390,7 +390,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
     </div>
   </div>
   <div class="neo-g mf-g">
-    <figure style="max-width:860px;width:100%;margin-inline:auto"><div class="vv" data-pair><video src="/facestudio-v/media/cmp/gf_glasses.mp4" poster="/facestudio-v/media/cmp/gf_glasses.jpg" muted loop playsinline preload="none"></video><div class="lr"><span>Fast</span><span>Fast + Glitch fix</span></div></div><figcaption>Glasses on, the head turns to profile and back: watch the cheek edge and the glasses arm from 4 to 10 seconds</figcaption></figure>
+    <figure style="max-width:1080px;width:100%;margin-inline:auto"><div class="vv" data-pair><video src="/facestudio-v/media/cmp/gf_glasses3.mp4" poster="/facestudio-v/media/cmp/gf_glasses3.jpg" muted loop playsinline preload="none"></video><div class="lr gf3"><span>Original</span><span>Fast</span><span>Fast + Glitch fix</span></div></div><figcaption>Glasses on, the head turns to profile and back: watch the cheek edge and the glasses arm from 4 to 10 seconds</figcaption></figure>
   </div>
   <div class="neo-p">
     <div class="box">
@@ -415,7 +415,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
       </ul>
     </div>
   </div>
-  <p class="mf-src">Demo clip: Pexels stock footage; the new face comes from a Pexels photo of another model. Both sides are the same Fast swap of the same frames, without and with Glitch fix, cropped to the face.</p>
+  <p class="mf-src">Demo clip: Pexels stock footage; the new face comes from a Pexels photo of another model. Left the original; then the same Fast swap of the same frames, without and with Glitch fix, cropped to the face.</p>
 </section>
 
 <!-- New: Mouth fix (live 2026-12-07). Scores: SyncNet confidence, the same check the product runs; clips: Mixkit stock footage of real people,

@@ -7,6 +7,7 @@
       "lead": "Quand la tête se tourne de profil, un face swap rapide peut scintiller d'une image à l'autre, laisser un bord sombre ou clair le long de la joue, dessiner un œil étrange ou couper les lignes d'une paire de lunettes. Cochez Correction des défauts : Fast corrige chacun de ces problèmes et garde l'arrière-plan autour du visage tel qu'il a été filmé.",
       "quality": "Pour Fast, sur les comptes qui ont déjà ajouté des crédits. +20 % des crédits du swap, au moins 10 ; si elle ne peut pas s'appliquer à votre vidéo, ces crédits vous sont rendus. Le visage peut ressembler un peu moins à votre photo : activez-la quand vous voyez des défauts.",
       "cta": "Essayer la Correction des défauts",
+      "orig": "Original",
       "before": "Fast",
       "after": "Fast + Correction des défauts",
       "cap": "Avec des lunettes, la tête tourne de profil puis revient : regardez le bord de la joue et la branche des lunettes entre 4 et 10 secondes",
@@ -20,7 +21,7 @@
       "how2": "Ce qu'elle corrige : le scintillement quand la tête tourne, les bords sombres ou clairs autour du visage, les yeux étranges et les lignes de lunettes coupées. L'arrière-plan autour du visage reste tel que filmé.",
       "how3": "Prix : +20 % du swap, au moins 10 crédits : 10 de plus pour un clip de 10 secondes en 1080p, 30 de plus pour une minute. Affiché sur le bouton avant de commencer.",
       "how4": "Pour qui : les comptes qui ont déjà ajouté des crédits, en Fast. Un visage qui regarde la caméra tout le temps change peu.",
-      "source": "Clip de démonstration : images Pexels ; le nouveau visage vient d'une photo Pexels d'un autre modèle. Les deux côtés sont le même swap Fast des mêmes images, sans et avec Correction des défauts, recadrés sur le visage."
+      "source": "Clip de démonstration : images Pexels ; le nouveau visage vient d'une photo Pexels d'un autre modèle. À gauche l'original, puis le même swap Fast des mêmes images, sans et avec Correction des défauts, recadrés sur le visage."
     },
     "mouthfix": {
       "navNew": "Nouveau : Correction de la bouche",

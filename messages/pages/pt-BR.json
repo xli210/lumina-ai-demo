@@ -7,6 +7,7 @@
       "lead": "Quando a cabeça vira de perfil, uma troca de rosto rápida pode piscar de um quadro para o outro, deixar uma borda escura ou clara na bochecha, desenhar um olho estranho ou cortar as linhas de um par de óculos. Marque Correção de falhas e o Fast corrige cada uma dessas coisas, mantendo o fundo em volta do rosto como foi filmado.",
       "quality": "Para o Fast, em contas que já recarregaram créditos. +20% dos créditos da troca, no mínimo 10; se não puder ser usada no seu vídeo, esses créditos voltam. O rosto pode ficar um pouco menos parecido com a sua foto, então ligue quando vir falhas.",
       "cta": "Testar a Correção de falhas",
+      "orig": "Original",
       "before": "Fast",
       "after": "Fast + Correção de falhas",
       "cap": "De óculos, a cabeça vira de perfil e volta: repare na borda da bochecha e na haste dos óculos entre 4 e 10 segundos",
@@ -20,7 +21,7 @@
       "how2": "O que corrige: cintilação quando a cabeça vira, bordas escuras ou claras em volta do rosto, olhos estranhos e linhas de óculos quebradas. O fundo em volta do rosto fica como foi filmado.",
       "how3": "Preço: +20% da troca, no mínimo 10 créditos: 10 a mais num clipe de 10 segundos em 1080p, 30 a mais num minuto. Aparece no botão antes de começar.",
       "how4": "Para quem: contas que já recarregaram créditos, no Fast. Um rosto que olha para a câmera o tempo todo muda pouco.",
-      "source": "Clipe de demonstração: vídeo de banco de imagens do Pexels; o rosto novo vem de uma foto do Pexels de outro modelo. Os dois lados são a mesma troca Fast dos mesmos quadros, sem e com Correção de falhas, recortados no rosto."
+      "source": "Clipe de demonstração: vídeo de banco de imagens do Pexels; o rosto novo vem de uma foto do Pexels de outro modelo. À esquerda o original; depois a mesma troca Fast dos mesmos quadros, sem e com Correção de falhas, recortados no rosto."
     },
     "mouthfix": {
       "navNew": "Novo: Correção da boca",

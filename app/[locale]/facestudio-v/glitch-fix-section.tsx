@@ -15,7 +15,7 @@ export const GLITCH_FIX_SCORES = [
 /**
  * "Glitch fix", the paid option of the Fast face swap (2026-12-17), first under the hero of the translated video pages (the English page
  * has its own, public/facestudio-v/index.html #glitchfix). Words from messages/pages/<locale>.json video.glitchfix. The clip is
- * Fast | Fast + Glitch fix side by side, silent, so it plays muted on a loop.
+ * Original | Fast | Fast + Glitch fix side by side (the comparison the owner approved on 2026-12-17), silent, so it plays muted on a loop.
  */
 export function GlitchFixSection({ c }: { c: Record<string, string> }) {
   const rows = [c.rowTurn, c.rowClip, c.rowLike];
@@ -34,8 +34,8 @@ export function GlitchFixSection({ c }: { c: Record<string, string> }) {
         <figure className="mx-auto mb-6 max-w-3xl overflow-hidden rounded-2xl bg-black">
           <div className="relative">
             <video
-              src={`${MEDIA}/gf_glasses.mp4`}
-              poster={`${MEDIA}/gf_glasses.jpg`}
+              src={`${MEDIA}/gf_glasses3.mp4`}
+              poster={`${MEDIA}/gf_glasses3.jpg`}
               muted
               loop
               autoPlay
@@ -43,8 +43,11 @@ export function GlitchFixSection({ c }: { c: Record<string, string> }) {
               preload="metadata"
               className="block h-auto w-full"
             />
-            <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white">{c.before}</span>
-            <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-black">{c.after}</span>
+            <div className="pointer-events-none absolute inset-x-0 top-2 grid grid-cols-3 px-2 text-xs font-semibold">
+              <span className="justify-self-start rounded-full bg-black/70 px-2 py-0.5 text-white">{c.orig}</span>
+              <span className="justify-self-start rounded-full bg-black/70 px-2 py-0.5 text-white">{c.before}</span>
+              <span className="justify-self-start rounded-full bg-white/90 px-2 py-0.5 text-black">{c.after}</span>
+            </div>
           </div>
           <figcaption className="px-3 py-2 text-xs leading-snug text-white/75">{c.cap}</figcaption>
         </figure>

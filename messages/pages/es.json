@@ -7,6 +7,7 @@
       "lead": "Cuando la cabeza gira hacia el perfil, un cambio de cara rápido puede parpadear de un fotograma a otro, dejar un borde oscuro o claro en la mejilla, dibujar un ojo extraño o cortar las líneas de unas gafas. Marca Corrección de fallos y Fast arregla cada una de estas cosas, y mantiene el fondo alrededor de la cara tal como se grabó.",
       "quality": "Para Fast, en cuentas que ya han añadido créditos. +20 % de los créditos del cambio, mínimo 10; si no se puede aplicar a tu vídeo, esos créditos se devuelven. La cara puede parecerse un poco menos a tu foto, así que actívala cuando veas fallos.",
       "cta": "Probar Corrección de fallos",
+      "orig": "Original",
       "before": "Fast",
       "after": "Fast + Corrección de fallos",
       "cap": "Con gafas, la cabeza gira hasta el perfil y vuelve: mira el borde de la mejilla y la patilla de las gafas entre los segundos 4 y 10",
@@ -20,7 +21,7 @@
       "how2": "Qué corrige: el parpadeo al girar la cabeza, los bordes oscuros o claros alrededor de la cara, ojos de aspecto extraño y líneas de gafas cortadas. El fondo alrededor de la cara queda como se grabó.",
       "how3": "Precio: +20 % del cambio, mínimo 10 créditos: 10 más en un clip de 10 segundos en 1080p, 30 más en un minuto. Se muestra en el botón antes de empezar.",
       "how4": "Para quién: cuentas que ya han añadido créditos, en Fast. Una cara que mira a la cámara todo el tiempo cambia poco.",
-      "source": "Clip de demostración: vídeo de stock de Pexels; la cara nueva viene de una foto de Pexels de otro modelo. Ambos lados son el mismo cambio Fast de los mismos fotogramas, sin y con Corrección de fallos, recortados a la cara."
+      "source": "Clip de demostración: vídeo de stock de Pexels; la cara nueva viene de una foto de Pexels de otro modelo. A la izquierda el original; luego el mismo cambio Fast de los mismos fotogramas, sin y con Corrección de fallos, recortados a la cara."
     },
     "mouthfix": {
       "navNew": "Nuevo: Corrección de boca",

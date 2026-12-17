@@ -7,6 +7,7 @@
       "lead": "Dreht sich der Kopf ins Profil, kann ein schneller Face-Swap von Bild zu Bild flimmern, einen dunklen oder hellen Rand an der Wange lassen, ein seltsames Auge zeichnen oder die Linien einer Brille durchtrennen. Setze den Haken bei Glitch-Korrektur, und Fast behebt all das und lässt den Hintergrund rund um das Gesicht so, wie er gefilmt wurde.",
       "quality": "Für Fast, für Konten, die schon Credits aufgeladen haben. +20 % der Credits des Swaps, mindestens 10; lässt sie sich bei deinem Video nicht anwenden, bekommst du diese Credits zurück. Das Gesicht kann deinem Foto etwas weniger ähneln, schalte sie also ein, wenn du Fehler siehst.",
       "cta": "Glitch-Korrektur ausprobieren",
+      "orig": "Original",
       "before": "Fast",
       "after": "Fast + Glitch-Korrektur",
       "cap": "Mit Brille, der Kopf dreht sich ins Profil und zurück: achte von Sekunde 4 bis 10 auf die Wangenkante und den Brillenbügel",
@@ -20,7 +21,7 @@
       "how2": "Was sie behebt: Flimmern bei Kopfdrehungen, dunkle oder helle Ränder ums Gesicht, seltsam wirkende Augen und unterbrochene Brillenlinien. Der Hintergrund ums Gesicht bleibt wie gefilmt.",
       "how3": "Preis: +20 % des Swaps, mindestens 10 Credits: 10 mehr für einen 10-Sekunden-Clip in 1080p, 30 mehr für eine Minute. Steht vor dem Start auf dem Button.",
       "how4": "Für wen: Konten, die schon Credits aufgeladen haben, im Modus Fast. Ein Gesicht, das die ganze Zeit in die Kamera schaut, ändert sich kaum.",
-      "source": "Demo-Clip: Stockmaterial von Pexels; das neue Gesicht stammt aus einem Pexels-Foto eines anderen Models. Beide Seiten sind derselbe Fast-Swap derselben Bilder, ohne und mit Glitch-Korrektur, auf das Gesicht zugeschnitten."
+      "source": "Demo-Clip: Stockmaterial von Pexels; das neue Gesicht stammt aus einem Pexels-Foto eines anderen Models. Links das Original, dann derselbe Fast-Swap derselben Bilder, ohne und mit Glitch-Korrektur, auf das Gesicht zugeschnitten."
     },
     "mouthfix": {
       "navNew": "Neu: Mund-Korrektur",
