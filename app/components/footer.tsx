@@ -321,6 +321,7 @@ export function Footer() {
     ...(isEnglish ? [] : [{ href: "/blog", label: t("blog") }]),
     { href: "https://discord.gg/bNfPjfUDAn", label: "Discord", external: true },
     { href: "/status", label: t("status") },
+    ...(isEnglish ? [{ href: "/whats-new", label: "What's new" }] : []),
     { href: "/trust", label: "Trust" },
     { href: "/verify", label: "Verify" },
     { href: "/security", label: t("security") },

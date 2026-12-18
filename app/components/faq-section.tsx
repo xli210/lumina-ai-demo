@@ -16,20 +16,20 @@ export function FAQSection() {
         <div className="absolute bottom-0 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-3xl">
-        <div className="mb-16 text-center">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             FAQ
           </p>
           <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Frequently Asked Questions
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             Everything you need to know about our local AI apps.
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="flex flex-col gap-3">
+        <Accordion type="single" collapsible className="flex max-w-3xl flex-col gap-3">
           {faqs.map((faq, index) => (
             <AccordionItem
               key={index}

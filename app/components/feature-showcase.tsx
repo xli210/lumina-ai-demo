@@ -306,7 +306,7 @@ export function FeatureShowcase() {
               />
             </div>
 
-            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-6 lg:flex-row lg:gap-12">
+            <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-6 lg:flex-row lg:gap-12">
               {/* Text side — compact */}
               <div
                 className={`flex flex-col items-center text-center lg:w-[28%] lg:items-start lg:text-left ${

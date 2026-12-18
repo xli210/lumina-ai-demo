@@ -73,15 +73,15 @@ export function TestimonialsSection() {
         <div className="absolute bottom-1/4 left-0 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-16 text-center">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             Testimonials
           </p>
           <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Loved by Creators
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             Hear from professionals and hobbyists who made the switch to local
             AI.
           </p>

@@ -54,17 +54,17 @@ const values = [
 
 export function DemoSection() {
   return (
-    <section id="demo" className="relative px-6 py-20">
+    <section id="demo" className="relative px-6 py-24">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-5xl">
-        <div className="mb-12 text-center">
-          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Why the desktop apps
           </h2>
-          <p className="mx-auto max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             Everything cloud AI offers — without the cloud. Full power, full
             privacy, full ownership. The online tools are the quick way to try it; the
             desktop apps are for working offline and owning it.

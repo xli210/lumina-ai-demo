@@ -104,12 +104,22 @@ const COPY: Record<AppLocale, Copy> = {
   },
 };
 
-export function SpotEditVideo({ locale = "en", toolHref = "/image-edit" }: { locale?: AppLocale; toolHref?: string }) {
+export function SpotEditVideo({
+  locale = "en",
+  toolHref = "/image-edit",
+  wide = false,
+}: {
+  locale?: AppLocale;
+  toolHref?: string;
+  /** Home pages: the 6xl container and spacing every home section uses (2026-12-18). */
+  wide?: boolean;
+}) {
+  const maxW = wide ? "max-w-6xl" : "max-w-5xl";
   const c = COPY[locale] ?? COPY.en;
   const [playing, setPlaying] = useState(false);
   return (
-    <section id="spotedit-video" className="px-4 py-10 sm:px-6 sm:py-14">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:p-8 md:flex-row">
+    <section id="spotedit-video" className={wide ? "px-6 py-16 sm:py-24" : "px-4 py-10 sm:px-6 sm:py-14"}>
+      <div className={`mx-auto flex ${maxW} flex-col items-center gap-8 rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:p-8 md:flex-row`}>
         <div className="min-w-0 flex-1">
           <p className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-primary">
             <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">VIDEO</span>
@@ -160,7 +170,7 @@ export function SpotEditVideo({ locale = "en", toolHref = "/image-edit" }: { loc
           </div>
         </div>
       </div>
-      <p className="mx-auto mt-2 max-w-5xl px-2 text-xs text-muted-foreground/70">{c.tm}</p>
+      <p className={`mx-auto mt-2 ${maxW} px-2 text-xs text-muted-foreground/70`}>{c.tm}</p>
     </section>
   );
 }

@@ -595,14 +595,14 @@ export function AnnouncementSection() {
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             Try it now
           </p>
           <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Start creating in your browser.
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             Face swap, head swap, video and photo editing on NanoPocket&apos;s GPUs.
             No install, no subscription, and free credits to get you started.
           </p>

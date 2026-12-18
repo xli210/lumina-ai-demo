@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
 import { Navbar } from "./components/navbar";
-import { WhatsNewBar } from "./components/whats-new-bar";
 import { ContinueBar } from "./components/continue-bar";
 import { HeroSection } from "./components/hero-section";
 import { AnnouncementSection } from "./components/announcement-section";
@@ -86,13 +85,12 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(AT_A_GLANCE_JSON_LD) }}
       />
       <Navbar />
-      <WhatsNewBar />
-      <ContinueBar offsetClass="px-4 pt-[6.25rem] -mb-16 sm:pt-[6.75rem] sm:-mb-20" />
+      <ContinueBar offsetClass="px-4 pt-16 -mb-16 sm:pt-[4.5rem] sm:-mb-20" />
       <HeroSection />
       <ToolRow locale="en" id="tools-phone" className="md:hidden" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
-      <SpotEditVideo />
+      <SpotEditVideo wide />
       <AnnouncementSection />
       <AtAGlanceSection />
       <DemoSection />
@@ -111,9 +109,10 @@ export default function Page() {
       <section
         id="source-disclosure"
         aria-label="Source disclosure"
-        className="relative border-t border-border/60 px-6 py-16 sm:py-20"
+        className="relative border-t border-border/60 px-6 py-16 sm:py-24"
       >
-        <div className="relative mx-auto max-w-4xl rounded-2xl border border-border/60 bg-muted/30 p-8 sm:p-10">
+        <div className="relative mx-auto max-w-6xl rounded-2xl border border-border/60 bg-muted/30 p-8 sm:p-10">
+          <div className="max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-500">
             <ShieldCheck className="h-3.5 w-3.5" />
             Source disclosure
@@ -215,6 +214,7 @@ export default function Page() {
             </Link>{" "}
             page. Last verified 2026-05-29.
           </p>
+          </div>
         </div>
       </section>
 

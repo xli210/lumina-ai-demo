@@ -173,7 +173,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
 
       {/* Hero */}
       <section className="relative px-6 pt-28 pb-12 sm:pt-32 sm:pb-16">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           {/* Neo, the new model behind Best quality: the first thing in the hero, linking to its page. */}
           {neo && (
             <Link
@@ -236,11 +236,11 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       </section>
 
       {neo && <NeoAnnouncement c={neo} pageHref={translatedOrEnglish("/neo", locale)} />}
-      <SpotEditVideo locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
+      <SpotEditVideo wide locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
 
       {/* Why us */}
-      <section className="border-y border-border/60 bg-muted/20 px-6 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl">
+      <section className="border-y border-border/60 bg-muted/20 px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl">
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t("whyUs.heading")}
           </h2>
@@ -267,7 +267,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       </section>
 
       {/* The online tools */}
-      <section className="px-6 py-16">
+      <section className="px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <OnlineToolCards locale={locale} />
           <p className="mt-6 text-sm text-muted-foreground">
@@ -284,7 +284,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       {/* Apps catalog */}
       <section
         id="apps-catalog"
-        className="border-t border-border/60 bg-muted/20 px-6 py-16 sm:py-20"
+        className="border-t border-border/60 bg-muted/20 px-6 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -316,13 +316,13 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       </section>
 
       {/* Pricing summary */}
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-8">
+      <section className="px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-8">
           <h2 className="mb-3 flex items-center gap-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             <ShieldCheck className="h-5 w-5 text-emerald-500" />
             {t("pricing.heading")}
           </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {t("pricing.summary")}{" "}
             <Link href={translatedOrEnglish("/pricing", locale)} className="text-foreground underline-offset-4 hover:underline">
               /pricing
@@ -334,12 +334,12 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       <BusinessStrip locale={locale} />
 
       {/* FAQ */}
-      <section className="border-t border-border/60 bg-muted/20 px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl">
+      <section className="border-t border-border/60 bg-muted/20 px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl">
           <h2 className="mb-6 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t("faq.heading")}
           </h2>
-          <div className="space-y-3">
+          <div className="max-w-3xl space-y-3">
             {faqs.map((f) => (
               <details
                 key={f.q}
@@ -358,8 +358,8 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       </section>
 
       {/* CTA */}
-      <section className="px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-border/60 bg-background/60 p-8 text-center sm:p-12">
+      <section className="px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-border/60 bg-background/60 p-8 text-center sm:p-12">
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t("cta.heading")}
           </h2>
@@ -392,7 +392,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
 
       {/* Footnote */}
       <section className="px-6 pb-16">
-        <div className="mx-auto max-w-3xl text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="mx-auto max-w-6xl text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1">
               <FileCheck2 className="h-3.5 w-3.5" />

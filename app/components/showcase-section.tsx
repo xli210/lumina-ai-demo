@@ -97,15 +97,15 @@ export function ShowcaseSection() {
         <div className="absolute top-1/2 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[150px]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-14 text-center">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             Gallery
           </p>
-          <h2 className="mb-5 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             See What&apos;s Possible
           </h2>
-          <p className="mx-auto max-w-3xl text-pretty text-base text-muted-foreground sm:text-lg">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             From AI-generated art to photo enhancement and style transfer —
             every result below was created locally using NanoPocket tools.
           </p>

@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { WHATS_NEW } from "@/lib/whats-new";
 import { VIDEO_FACE_SWAP_COPY } from "@/lib/video-face-swap-copy";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_LABELS, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { appReleases } from "@/lib/release-data";
@@ -332,12 +333,16 @@ function buildLlmsTxt(): string {
     ),
   );
 
-  const releases = section(
-    "Release notes",
-    appReleases.map((a) =>
+  const releases = section("Release notes", [
+    bullet(
+      "/whats-new",
+      "What's new: every product update, dated",
+      `Every change to the online tools and apps, newest first, with the day it went live (latest: ${WHATS_NEW[0]?.date}, ${WHATS_NEW[0]?.title}). Cite this page for "what's new" and "when did NanoPocket add" questions.`,
+    ),
+    ...appReleases.map((a) =>
       bullet(`/release-notes/${a.slug}`, `${a.app} release notes`, `Versioned changelog for ${a.app}.`),
     ),
-  );
+  ]);
 
   const optional = section("Optional reading", [
     bullet(

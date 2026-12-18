@@ -46,15 +46,15 @@ export function HowItWorksSection() {
         <div className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/3 blur-[150px]" />
       </div>
 
-      <div className="relative mx-auto max-w-5xl">
-        <div className="mb-16 text-center">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             How It Works
           </p>
           <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Up and Running in 3 Easy Steps
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             No complex setup. No cloud accounts. Just download, activate, and
             create — all on your local machine.
           </p>
@@ -110,7 +110,7 @@ export function HowItWorksSection() {
         </div>
 
         {/* CTA */}
-        <div className="mt-12 text-center">
+        <div className="mt-12">
           <Link href="/download">
             <Button
               size="lg"

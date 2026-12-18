@@ -7,14 +7,14 @@ import { BUSINESS_HREF, BUSINESS_STRIP } from "@/lib/business-link";
 export function BusinessStrip({ locale }: { locale: AppLocale }) {
   const c = BUSINESS_STRIP[locale];
   return (
-    <section id="business" aria-label={c.eyebrow} className="px-4 py-10 sm:px-6 sm:py-14">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 rounded-2xl border border-border/60 bg-muted/30 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+    <section id="business" aria-label={c.eyebrow} className="px-6 py-16 sm:py-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl border border-border/60 bg-muted/30 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             <Building2 className="h-4 w-4" aria-hidden />
             {c.eyebrow}
           </div>
-          <h2 className="mb-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl">{c.heading}</h2>
+          <h2 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{c.heading}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{c.body}</p>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-1.5 md:items-end">

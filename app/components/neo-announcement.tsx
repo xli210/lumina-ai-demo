@@ -12,7 +12,7 @@ const MEDIA = "/facestudio-v/media/cmp";
  */
 export function NeoAnnouncement({ c, pageHref }: { c: Record<string, string>; pageHref: string }) {
   return (
-    <section id="neo-launch" className="px-4 py-10 sm:px-6 sm:py-14">
+    <section id="neo-launch" className="px-6 py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           <p className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-primary">

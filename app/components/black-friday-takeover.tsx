@@ -119,7 +119,7 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:py-24">
         {/* Words */}
         <div className="lg:col-span-7">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-amber-200">
@@ -200,7 +200,7 @@ export function BlackFridayTakeover({ locale, hubHref }: { locale: string; hubHr
       </div>
 
       {/* Offer tiles */}
-      <div className={`mx-auto grid max-w-7xl gap-4 px-6 pb-16 sm:grid-cols-2 lg:pb-20 ${se2 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+      <div className={`mx-auto grid max-w-6xl gap-4 px-6 pb-16 sm:grid-cols-2 lg:pb-20 ${se2 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         {tiles.map((t) => (
           <Link
             key={t.href}

@@ -13,13 +13,13 @@ export function CTASection() {
         <div className="absolute bottom-0 left-1/3 h-[250px] w-[250px] rounded-full bg-blue-500/5 blur-[100px]" />
       </div>
 
-      <div className="relative mx-auto max-w-4xl">
+      <div className="relative mx-auto max-w-6xl">
         <div className="glass-strong rounded-3xl p-10 text-center md:p-16">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-400 text-white shadow-lg shadow-blue-500/20">
             <Sparkles className="h-8 w-8" />
           </div>
 
-          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Ready to Create Without Limits?
           </h2>
 

@@ -10,6 +10,7 @@ import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V
 import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
 import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { NEO_SALE_END } from "./neo-sale-badge";
+import { WhatsNewLine } from "./whats-new-line";
 import {
   ArrowRight,
   Download,
@@ -217,8 +218,10 @@ export function HeroSection() {
       ref={heroRef}
       className="relative flex flex-col items-center overflow-hidden pt-16 sm:pt-20"
     >
-      {/* Room for the What's new bar, which is fixed under the navbar while it is shown. */}
-      <div aria-hidden className="w-full shrink-0" style={{ height: "var(--whats-new-h, 0px)" }} />
+      {/* The newest update, one line (replaces the fixed What's new bar, 2026-12-18). */}
+      <div className="w-full pt-3">
+        <WhatsNewLine />
+      </div>
       {/* The free offer, first thing under the navbar (owner, 2026-11-25): the hero below fills a desktop screen. */}
       <div className="w-full pb-4">
         <FreeOfferStrip locale="en" />

@@ -14,14 +14,14 @@ export function PricingSection() {
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
+        <div className="mb-12 max-w-3xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
             Our Apps
           </p>
           <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Powerful AI Tools. Free to Start.
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
             Free apps come with a free license. Pro apps include a 7-day free
             trial — no payment required upfront.
           </p>

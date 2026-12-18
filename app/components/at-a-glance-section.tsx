@@ -82,10 +82,10 @@ export const AT_A_GLANCE_JSON_LD = {
 
 export function AtAGlanceSection() {
   return (
-    <section id="at-a-glance" aria-labelledby="at-a-glance-title" className="relative px-6 py-16 sm:py-20">
-      <div className="mx-auto max-w-5xl">
+    <section id="at-a-glance" aria-labelledby="at-a-glance-title" className="relative px-6 py-24">
+      <div className="mx-auto max-w-6xl">
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">At a glance</p>
-        <h2 id="at-a-glance-title" className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+        <h2 id="at-a-glance-title" className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
           NanoPocket in one minute
         </h2>
         <p className="mb-8 max-w-3xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
