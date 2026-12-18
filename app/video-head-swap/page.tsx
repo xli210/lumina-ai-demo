@@ -97,10 +97,6 @@ const FAQ = [
     a: "It is paid for in credits and the exact price is shown before you start. If a video fails, the credits are returned. A head swap cannot be cancelled once you press Create.",
   },
   {
-    q: "What if the head swap gives me back the original person?",
-    a: `Since December 18, 2026 it tries again on its own. A likeness check looks at every head swap; if the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept. No extra credits; it may add a few minutes. In a re-run of ${HEAD_RETRY.total} earlier failed head swaps, ${HEAD_RETRY.newFixed} passed with the new retry and ${HEAD_RETRY.oldFixed} with the old one. It doesn't save every swap, so a sharp, front-facing photo with the hair visible still helps most.`,
-  },
-  {
     q: "Does the mouth still match the words after the head swap?",
     a: "Yes, with Mouth fix. A swap can blur the mouth or move it a beat late; Mouth fix checks each speaking part against the original video and redraws the mouth from the original sound where it no longer matches (SyncNet 3.5 after a head swap, 7.3 after the fix, 7.0 for the originals, on four test clips). It costs only the frames it changes, at least 20 credits, and checking a finished video is free. Details and clips: /fix-lip-sync-after-face-swap.",
   },
@@ -111,6 +107,10 @@ const FAQ = [
   {
     q: "What if the head in my video is small or far away?",
     a: "A small face now gets more room to be drawn in every head swap, at no extra cost. For the sharpest result, tick Sharper face when you start: the face is drawn again at the full output size after the upscale. It adds 20% to the head swap's credits, at least 10, and about 2 minutes for a 4-second clip. On our own test clips small faces came out with 1.4 to 2.1 times the detail; faces that already fill the frame change little. If a finished head swap came out small, the result page offers to make it again with Sharper face.",
+  },
+  {
+    q: "What if the head swap gives me back the original person?",
+    a: `Since December 18, 2026 it tries again on its own. A likeness check looks at every head swap; if the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept. No extra credits; it may add a few minutes. In a re-run of ${HEAD_RETRY.total} earlier failed head swaps, ${HEAD_RETRY.newFixed} passed with the new retry and ${HEAD_RETRY.oldFixed} with the old one. It doesn't save every swap, so a sharp, front-facing photo with the hair visible still helps most.`,
   },
 ];
 
@@ -230,7 +230,7 @@ export default function VideoHeadSwapPage() {
             To change the whole head in a video, not just the face, use a head swap: {FACESTUDIO_V_NAME} replaces one
             person&apos;s face, hair and head shape with the head from one photo, in the browser, and keeps the body, clothes,
             background, everyone else in the shot and the original sound as filmed. It runs on two diffusion models, Headswap
-            Best and Headswap Fast, and a swap that brings back the original person now tries again on its own. Free to try: the {SIGNUP_GRANT_CREDITS} sign-up credits (email, no card) make a 3-second
+            Best and Headswap Fast. Free to try: the {SIGNUP_GRANT_CREDITS} sign-up credits (email, no card) make a 3-second
             clip, 50 credits with Headswap Fast or 80 with Headswap Best, with a moving watermark. After one top-up a clip can
             be up to 12 seconds, without the watermark; for anything longer, a face swap runs up to 60 seconds and keeps the
             original hair.
@@ -291,12 +291,12 @@ export default function VideoHeadSwapPage() {
               </p>
               <div className="mt-14 grid grid-cols-3 gap-6 border-t border-white/10 pt-10">
                 {[
-                  ["4×", "more failed swaps saved", "1"],
+                  [`${HEAD_RETRY.newFixed}/${HEAD_RETRY.total}`, `failed swaps saved (was ${HEAD_RETRY.oldFixed}/${HEAD_RETRY.total})`, "1"],
                   ["2×", "the likeness to your photo", "2"],
                   ["0", "extra credits", ""],
                 ].map(([n, label, fn]) => (
                   <div key={label}>
-                    <p className="text-5xl font-semibold leading-none text-white tabular-nums sm:text-7xl" style={{ letterSpacing: "-0.04em" }}>{n}</p>
+                    <p className="text-4xl font-semibold leading-none text-white tabular-nums sm:text-6xl" style={{ letterSpacing: "-0.04em" }}>{n}</p>
                     <p className="mt-4 text-sm leading-snug text-neutral-400 sm:text-base">
                       {label}
                       {fn && <sup className="ml-0.5 text-neutral-500">{fn}</sup>}

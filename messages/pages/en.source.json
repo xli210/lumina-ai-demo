@@ -250,7 +250,7 @@
       "badge": "New in head swap",
       "h2": "Wrong face? It tries again.",
       "sub": "If a head swap brings back the person from your video, it now redraws the head a different way and keeps the version that looks more like your photo. Automatic, at no extra cost.",
-      "s1Label": "more failed swaps saved",
+      "s1Label": "failed swaps saved (was 3/28)",
       "s2Label": "the likeness to your photo",
       "s3Label": "extra credits",
       "fn1": "Of 28 earlier head swaps our likeness check marked as failed, 12 passed after the new retry and 3 after the old one. More than half still fail.",

@@ -102,12 +102,12 @@ const FAQ = [
     a: "Not always: a new head can blur the mouth or move it a beat late. Mouth fix checks each part where the person speaks against your original video and redraws the mouth from the original sound only where it no longer matches. In our four test clips the lip-sync score went from 7.0 in the originals to 3.5 after a head swap and back to 7.3 with Mouth fix. It works with Headswap Fast and Headswap Best, for one person per video, and you pay only for the frames it changes, at least 20 credits. Details: /fix-lip-sync-after-face-swap.",
   },
   {
-    q: "What if the head swap gives me back the original person?",
-    a: "Since December 18, 2026 it tries again on its own, free swaps included. If the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept, at no extra credits. In a re-run of 28 earlier failed head swaps, 12 passed with the new retry and 3 with the old one. A sharp, front-facing photo still helps most. Details: /video-head-swap#second-try.",
-  },
-  {
     q: "What if the face in my video is small or far away?",
     a: "Head swaps give a small face more room to be drawn, for everyone at no extra cost. For the sharpest result, tick Sharper face: after the upscale the face is drawn again at full output size. It adds 20% to the head swap's credits (at least 10) and about 2 minutes for a 4-second clip, and in our tests it gave small faces 1.4 to 2.1 times the detail. A face that already fills the frame changes little.",
+  },
+  {
+    q: "What if the head swap gives me back the original person?",
+    a: "Since December 18, 2026 it tries again on its own, free swaps included. If the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept, at no extra credits. In a re-run of 28 earlier failed head swaps, 12 passed with the new retry and 3 with the old one. A sharp, front-facing photo still helps most. Details: /video-head-swap#second-try.",
   },
 ];
 

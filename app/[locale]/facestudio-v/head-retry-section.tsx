@@ -5,14 +5,14 @@ import { FACESTUDIO_V_LAUNCH } from "@/lib/facestudio-v";
 /**
  * The automatic second try for head swaps (live on every worker 2026-12-18 07:17 UTC; Matrix memory h3-preswap-retry). Figures: the full
  * production flow re-run on 28 earlier head swaps our likeness check had marked as failed, 3 pass with the old retry (a new random seed)
- * and 12 with the new one (4x); where the original person came back, likeness to the photo 0.25 -> 0.50 (2x); no extra credits. The
+ * and 12 with the new one (shown as 12/28, not as a multiplier: the sample is small); where the original person came back, likeness to the photo 0.25 -> 0.50 (2x); no extra credits. The
  * limits (more than half still fail, hair unchanged, slower when it runs) sit in the footnotes. Same figures on /video-head-swap,
  * public/facestudio-v/index.html #headretry, llms.txt and facts.json.
  *
  * Laid out like a changelog entry (date on the left, one claim, three figures, footnotes), first under the hero of the translated video
  * pages; words from messages/pages/<locale>.json video.headretry.
  */
-export const HEAD_RETRY_FIGURES = ["4×", "2×", "0"] as const;
+export const HEAD_RETRY_FIGURES = ["12/28", "2×", "0"] as const;
 
 export function HeadRetrySection({ c }: { c: Record<string, string> }) {
   const figures: Array<[string, string, string]> = [
@@ -39,7 +39,7 @@ export function HeadRetrySection({ c }: { c: Record<string, string> }) {
           <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-8">
             {figures.map(([n, label, fn]) => (
               <div key={label}>
-                <p className="text-5xl font-semibold tabular-nums text-foreground sm:text-6xl" style={{ letterSpacing: "-0.04em", lineHeight: 1 }}>
+                <p className="text-4xl font-semibold tabular-nums text-foreground sm:text-6xl" style={{ letterSpacing: "-0.04em", lineHeight: 1 }}>
                   {n}
                 </p>
                 <p className="mt-3 text-sm leading-snug text-muted-foreground">
