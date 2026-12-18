@@ -35,7 +35,7 @@ export const revalidate = 600;
 
 const PATH = "/best-ai-head-swap";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-13";
+const MODIFIED = "2026-12-17";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const PRO_FREE = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
@@ -134,6 +134,10 @@ const FAQ = [
   {
     q: "Did you test the other tools?",
     a: `Not for this page. Their rows are what their own pages say, read on ${OTHER_APPS_READ_ON}, with links. Our measured comparison (NanoPocket against FaceFusion, roop and Magic Hour's free tools) is the skin texture test.`,
+  },
+  {
+    q: "Can I run many head swaps in a row without hitting a limit?",
+    a: "On Nano HeadSwap Pro, accounts that have bought credits have no hourly limit since 17 December 2026. Every swap is accepted, waits its turn in a fair line that shows how many are ahead, and starts by itself, with priority over free accounts. A head you use often can be kept in My faces and picked again with one click.",
   },
 ];
 

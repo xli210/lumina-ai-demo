@@ -34,7 +34,7 @@ export const revalidate = 600;
 
 const PATH = "/head-swap-app";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-13";
+const MODIFIED = "2026-12-17";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const PRO_FREE = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
@@ -114,6 +114,10 @@ const FAQ = [
   {
     q: "Is it free?",
     a: `The first swaps are. A new account gets ${SIGNUP_GRANT_CREDITS} credits with no card. After that, credit packs start at $5 for 500 credits, with no subscription, and credits do not expire. The price of each job is shown before you start.`,
+  },
+  {
+    q: "Can I save a head and use it again on my phone?",
+    a: "Yes. In Nano HeadSwap Pro, a head you upload can be kept in My faces (it asks first, up to 20 faces). On any phone or computer signed in to the same account, pick it with one click instead of finding the photo again. If a small detail of the result is off, Fix a detail opens it in SpotEdit 2.0 to change only that spot.",
   },
 ];
 

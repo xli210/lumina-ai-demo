@@ -20,7 +20,7 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
  */
 
 const URL_ = "https://nanopocket.ai/video-head-swap";
-const MODIFIED = "2026-12-11";
+const MODIFIED = "2026-12-17";
 const TITLE = "AI Video Head Swap: Headswap Best vs Headswap Fast";
 /**
  * The H1 says the question people put to ChatGPT ("swap the whole head, not just the face, in a video"; 2026-12-11 probe:
@@ -94,6 +94,10 @@ const FAQ = [
   {
     q: "Can I try it for free?",
     a: `New accounts start with ${SIGNUP_GRANT_CREDITS} free credits, enough for a 3-second head swap. Videos from an account that has never topped up carry a moving NanoPocket watermark; one top-up removes it from later videos and unlocks the full 12 seconds.`,
+  },
+  {
+    q: "What if the head in my video is small or far away?",
+    a: "A small face now gets more room to be drawn in every head swap, at no extra cost. For the sharpest result, tick Sharper face when you start: the face is drawn again at the full output size after the upscale. It adds 20% to the head swap's credits, at least 10, and about 2 minutes for a 4-second clip. On our own test clips small faces came out with 1.4 to 2.1 times the detail; faces that already fill the frame change little. If a finished head swap came out small, the result page offers to make it again with Sharper face.",
   },
 ];
 

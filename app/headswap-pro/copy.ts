@@ -7,6 +7,7 @@ import {
   HEADSWAP_PRO_NAME as NAME,
 } from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME } from "@/lib/spotedit2";
 import { fillCopy } from "@/lib/i18n/page-copy";
 import de from "@/messages/pages/de.json";
 import es from "@/messages/pages/es.json";
@@ -505,6 +506,131 @@ const PRO2_FAQ: Record<HsLocale, { q: string; a: string }> = {
   },
 };
 
+/**
+ * What the tool does that the page did not say (12/17 feature-gap audit): My faces (live 11/24, public/my-faces.js,
+ * at most MY_FACES_MAX), Fix a detail (12/14, opens the result in SpotEdit 2.0, charged as one SpotEdit edit) and
+ * no hourly limit for accounts that have bought credits (12/17 scheduler, same words as public/headswap-pro/pro-notice.js).
+ * UI names (My faces, Fix a detail, My images) are the tool's own translations in public/i18n/tools-<locale>.json.
+ */
+const MY_FACES_MAX = 20;
+const SE = SPOTEDIT2_NAME;
+const SE_FROM = SPOTEDIT2_CREDITS_FROM;
+const SE_TO = SPOTEDIT2_CREDITS_MAX;
+const TOOL_FAQ: Record<HsLocale, { q: string; a: string }[]> = {
+  en: [
+    {
+      q: "Can I reuse a head I have used before?",
+      a: `Yes. After a swap, the tool offers to keep the new head in My faces, and asks before it saves anything. Next time, pick it with one click instead of uploading it again. You can keep up to ${MY_FACES_MAX} faces, the same list works in Nano FaceStudio Online, and you can delete any of them at any time.`,
+    },
+    {
+      q: "Can I fix one small thing in the result?",
+      a: `Yes. Under each result, Fix a detail opens it in ${SE} in a new tab, already loaded. Describe the one change, for example a stray hair or an earring, and only that spot is edited; the rest of the image is kept. It is charged as one ${SE} edit, ${SE_FROM} to ${SE_TO} credits by photo size.`,
+    },
+    {
+      q: "Is there a limit on how many swaps I can run?",
+      a: "Accounts that have bought credits have no hourly limit. Run as many head swaps as you need: each one takes its place in line, shows how many are ahead, and starts by itself, with priority over free accounts. You can close the page while it runs; the result is saved in My images.",
+    },
+  ],
+  "zh-CN": [
+    {
+      q: "用过的头像可以再次使用吗?",
+      a: `可以。换头完成后,工具会询问是否把新头保存到“我的人脸”,不经你同意不会保存。下次一键选用即可,不用重新上传。最多保存 ${MY_FACES_MAX} 张,Nano FaceStudio Online 里也能用同一份列表,随时可以删除。`,
+    },
+    {
+      q: "结果里有一处小问题,能单独修吗?",
+      a: `可以。每个结果下面都有“修一处细节”,点击后会在新标签页用 ${SE} 打开这张图,图片已经载入。描述要改的那一处,比如一缕乱发或一只耳环,只改这一处,其余部分保持不变。按一次 ${SE} 编辑计费,根据照片大小为 ${SE_FROM} 到 ${SE_TO} 积分。`,
+    },
+    {
+      q: "能跑的换头次数有限制吗?",
+      a: "购买过积分的账号没有每小时次数限制。需要多少就换多少:每个任务都会排队,显示前面还有几个,轮到时自动开始,并且优先于免费账号。运行期间可以关掉页面,结果会保存在“我的图片”里。",
+    },
+  ],
+  ja: [
+    {
+      q: "前に使った頭をもう一度使えますか?",
+      a: `はい。スワップの後、新しい頭をマイフェイスに保存するか確認され、同意しない限り保存されません。次回はアップロードし直さず、ワンクリックで選べます。最大 ${MY_FACES_MAX} 件まで保存でき、Nano FaceStudio Online でも同じリストが使え、いつでも削除できます。`,
+    },
+    {
+      q: "結果の小さな一か所だけを直せますか?",
+      a: `はい。各結果の下にある「細部を直す」を押すと、その画像が読み込まれた状態で ${SE} が新しいタブで開きます。はみ出た髪やイヤリングなど、直したい一か所を書けば、その部分だけが編集され、ほかはそのまま残ります。料金は ${SE} の編集1回分で、写真のサイズに応じて ${SE_FROM}〜${SE_TO} クレジットです。`,
+    },
+    {
+      q: "実行できるスワップの回数に制限はありますか?",
+      a: "クレジットを購入したことのあるアカウントには、1時間あたりの回数制限はありません。必要なだけヘッドスワップを実行できます。それぞれ順番待ちの列に入り、前に何件あるかが表示され、順番が来ると自動で始まります。無料アカウントより優先されます。実行中はページを閉じてもかまいません。結果はマイ画像に保存されます。",
+    },
+  ],
+  ko: [
+    {
+      q: "전에 사용한 머리를 다시 쓸 수 있나요?",
+      a: `네. 스왑이 끝나면 새 머리를 내 얼굴에 저장할지 묻고, 동의하지 않으면 저장하지 않습니다. 다음에는 다시 업로드하지 않고 한 번의 클릭으로 고를 수 있습니다. 최대 ${MY_FACES_MAX}개까지 저장할 수 있고, Nano FaceStudio Online에서도 같은 목록을 쓸 수 있으며, 언제든 삭제할 수 있습니다.`,
+    },
+    {
+      q: "결과에서 작은 한 곳만 고칠 수 있나요?",
+      a: `네. 각 결과 아래의 세부 수정을 누르면 그 이미지가 불러와진 상태로 ${SE}가 새 탭에서 열립니다. 삐져나온 머리카락이나 귀걸이처럼 고칠 한 곳을 적으면 그 부분만 편집되고 나머지는 그대로 유지됩니다. ${SE} 편집 1회로 청구되며, 사진 크기에 따라 ${SE_FROM}~${SE_TO} 크레딧입니다.`,
+    },
+    {
+      q: "실행할 수 있는 스왑 횟수에 제한이 있나요?",
+      a: "크레딧을 구매한 적이 있는 계정은 시간당 횟수 제한이 없습니다. 필요한 만큼 헤드 스왑을 실행하세요. 각 작업은 대기열에 들어가 앞에 몇 개가 있는지 보여 주고, 차례가 되면 자동으로 시작되며, 무료 계정보다 우선합니다. 실행 중에는 페이지를 닫아도 됩니다. 결과는 내 이미지에 저장됩니다.",
+    },
+  ],
+  es: [
+    {
+      q: "¿Puedo volver a usar una cabeza que ya usé?",
+      a: `Sí. Después de un intercambio, la herramienta ofrece guardar la nueva cabeza en Mis caras, y pregunta antes de guardar nada. La próxima vez la eliges con un clic en lugar de subirla otra vez. Puedes guardar hasta ${MY_FACES_MAX} caras, la misma lista funciona en Nano FaceStudio Online y puedes borrar cualquiera cuando quieras.`,
+    },
+    {
+      q: "¿Puedo corregir un detalle pequeño del resultado?",
+      a: `Sí. Debajo de cada resultado, Corregir un detalle lo abre en ${SE} en una pestaña nueva, ya cargado. Describe el único cambio, por ejemplo un mechón suelto o un pendiente, y solo se edita ese punto; el resto de la imagen se mantiene. Se cobra como una edición de ${SE}, de ${SE_FROM} a ${SE_TO} créditos según el tamaño de la foto.`,
+    },
+    {
+      q: "¿Hay un límite de intercambios?",
+      a: "Las cuentas que han comprado créditos no tienen límite por hora. Haz todos los intercambios de cabeza que necesites: cada uno ocupa su lugar en la fila, muestra cuántos van delante y empieza solo, con prioridad sobre las cuentas gratuitas. Puedes cerrar la página mientras se procesa; el resultado se guarda en Mis imágenes.",
+    },
+  ],
+  "pt-BR": [
+    {
+      q: "Posso reutilizar uma cabeça que já usei?",
+      a: `Sim. Depois de uma troca, a ferramenta oferece guardar a nova cabeça em Meus rostos, e pergunta antes de salvar qualquer coisa. Na próxima vez, escolha com um clique em vez de enviar de novo. Você pode guardar até ${MY_FACES_MAX} rostos, a mesma lista funciona no Nano FaceStudio Online e você pode apagar qualquer um quando quiser.`,
+    },
+    {
+      q: "Posso corrigir um detalhe pequeno no resultado?",
+      a: `Sim. Abaixo de cada resultado, Corrigir um detalhe abre a imagem no ${SE} em uma nova aba, já carregada. Descreva a única mudança, por exemplo um fio de cabelo solto ou um brinco, e só esse ponto é editado; o resto da imagem é mantido. É cobrado como uma edição do ${SE}, de ${SE_FROM} a ${SE_TO} créditos conforme o tamanho da foto.`,
+    },
+    {
+      q: "Existe limite de trocas?",
+      a: "Contas que já compraram créditos não têm limite por hora. Faça quantas trocas de cabeça precisar: cada uma entra na fila, mostra quantas estão na frente e começa sozinha, com prioridade sobre as contas gratuitas. Você pode fechar a página enquanto processa; o resultado fica salvo em Minhas imagens.",
+    },
+  ],
+  de: [
+    {
+      q: "Kann ich einen Kopf wiederverwenden, den ich schon benutzt habe?",
+      a: `Ja. Nach einem Tausch bietet das Tool an, den neuen Kopf unter Meine Gesichter zu behalten, und fragt, bevor es etwas speichert. Beim nächsten Mal wählst du ihn mit einem Klick, statt ihn erneut hochzuladen. Bis zu ${MY_FACES_MAX} Gesichter lassen sich speichern, dieselbe Liste gilt in Nano FaceStudio Online, und du kannst jedes jederzeit löschen.`,
+    },
+    {
+      q: "Kann ich eine Kleinigkeit im Ergebnis korrigieren?",
+      a: `Ja. Unter jedem Ergebnis öffnet „Ein Detail korrigieren“ das Bild bereits geladen in ${SE} in einem neuen Tab. Beschreibe die eine Änderung, etwa eine abstehende Strähne oder einen Ohrring, und nur diese Stelle wird bearbeitet; der Rest des Bildes bleibt erhalten. Abgerechnet wird eine ${SE}-Bearbeitung, je nach Fotogröße ${SE_FROM} bis ${SE_TO} Credits.`,
+    },
+    {
+      q: "Gibt es ein Limit, wie viele Tausche ich starten kann?",
+      a: "Konten, die schon Credits gekauft haben, haben kein Stundenlimit. Starte so viele Kopftausche, wie du brauchst: Jeder stellt sich in die Warteschlange, zeigt, wie viele vor ihm sind, und startet von selbst, mit Vorrang vor kostenlosen Konten. Du kannst die Seite währenddessen schließen; das Ergebnis wird unter Meine Bilder gespeichert.",
+    },
+  ],
+  fr: [
+    {
+      q: "Puis-je réutiliser une tête que j'ai déjà utilisée ?",
+      a: `Oui. Après un échange, l'outil propose de garder la nouvelle tête dans Mes visages, et demande avant d'enregistrer quoi que ce soit. La fois suivante, choisissez-la en un clic au lieu de la renvoyer. Vous pouvez garder jusqu'à ${MY_FACES_MAX} visages, la même liste fonctionne dans Nano FaceStudio Online, et vous pouvez en supprimer un à tout moment.`,
+    },
+    {
+      q: "Puis-je corriger un petit détail du résultat ?",
+      a: `Oui. Sous chaque résultat, Corriger un détail l'ouvre dans ${SE} dans un nouvel onglet, déjà chargé. Décrivez la seule modification, par exemple une mèche rebelle ou une boucle d'oreille, et seul cet endroit est modifié ; le reste de l'image est conservé. C'est facturé comme une modification ${SE}, de ${SE_FROM} à ${SE_TO} crédits selon la taille de la photo.`,
+    },
+    {
+      q: "Y a-t-il une limite au nombre d'échanges ?",
+      a: "Les comptes qui ont déjà acheté des crédits n'ont pas de limite horaire. Lancez autant d'échanges de tête que nécessaire : chacun prend sa place dans la file, indique combien sont devant lui et démarre tout seul, en priorité sur les comptes gratuits. Vous pouvez fermer la page pendant le traitement ; le résultat est enregistré dans Mes images.",
+    },
+  ],
+};
+
 /** Bing flags a <title> over 70 characters; the layout adds " | NanoPocket" (13). */
 const TITLE_MAX = 70 - 13;
 
@@ -517,7 +643,7 @@ const withPro2 = (locale: HsLocale, c: HsCopy): HsCopy => {
   return {
     ...c,
     metaTitle: title2.length <= TITLE_MAX ? title2 : c.metaTitle,
-    faq: [...c.faq.slice(0, at), PRO2_FAQ[locale], ...c.faq.slice(at)],
+    faq: [...c.faq.slice(0, at), PRO2_FAQ[locale], ...c.faq.slice(at), ...TOOL_FAQ[locale]],
   };
 };
 

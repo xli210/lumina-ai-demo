@@ -34,6 +34,7 @@ import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { demoAvailabilityEn } from "@/lib/demo-availability";
 import { FREE_TIER } from "@/lib/free-tier";
+import { PHOTO_TOOL_FAQ } from "@/lib/photo-tool-faq";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
 import { FreeTierBlock } from "../components/free-tier-block";
 
@@ -241,6 +242,7 @@ const FAQS = [
     q: "What is the difference between the demos?",
     a: "Nano FaceStudio Online (formerly Image FaceSwap Pro 2.0) is for still-image swaps, including several faces in one photo, with the strongest identity preservation. Video FaceSwap 2.5 Online (formerly Video FaceSwap Pro) swaps one person's face or whole head in a video and leaves everyone else and the sound as filmed; it is paid per video in credits, at a price shown before it starts. NanoFace Vivid is a face-detail restorer that fixes the over-smoothed look that Gemini 2.5 Flash Image (Nano Banana), Firefly, Roop, and cloud face-swap services leave on portraits — it is identity-locked and is meant to run after another face-swap step (or after any AI portrait generator).",
   },
+  PHOTO_TOOL_FAQ.en,
   {
     q: "Is there a desktop version?",
     a: "Yes — Nano FaceStudio Pro is available for Windows (NVIDIA, 8 GB) and Apple Silicon Macs (M1 or newer). It uses the same swap engine as Nano FaceStudio Online and adds six more tools, including Face Vivid (the NanoFace Vivid restoration). It is a separate, optional one-time purchase for users who want fully-local processing. The online tools are free to start either way.",

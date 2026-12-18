@@ -29,6 +29,7 @@ import {
   creditsForMode,
 } from "@/lib/facestudio";
 import { CREDITS_PER_USD, SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME } from "@/lib/spotedit2";
 
 export const FACE_STUDIO_URL = "/face-studio";
 export const FACE_STUDIO_NAME = "Nano FaceStudio Online";
@@ -344,6 +345,18 @@ export const FACE_STUDIO_FAQ: readonly FactQA[] = [
   {
     q: "How long does a Nano FaceStudio Online render take?",
     a: "A face swap takes 17–25 seconds and a head swap 30–47 seconds on a warm NVIDIA A40 for a 4000-pixel source. Face detection takes 2–6 seconds and is free. The first render after an idle period additionally waits for a GPU cold start.",
+  },
+  {
+    q: "Can Nano FaceStudio Online remember a face I use often?",
+    a: "Yes. After a swap, the studio offers to keep the face you uploaded in My faces, and asks before it saves anything. Next time you pick it with one click instead of uploading it again. Up to 20 faces can be kept, the same list works in Nano HeadSwap Pro, and any face can be deleted at any time.",
+  },
+  {
+    q: "Can I fix one detail of a Nano FaceStudio Online result without redoing the swap?",
+    a: `Yes. Under the result, Fix a detail opens the image in ${SPOTEDIT2_NAME} in a new tab, already loaded. Describe the one change, such as a stray hair or the colour of an earring, and only that spot is edited while the rest of the image is kept. It is charged as one ${SPOTEDIT2_NAME} edit: ${SPOTEDIT2_CREDITS_FROM} to ${SPOTEDIT2_CREDITS_MAX} credits by photo size.`,
+  },
+  {
+    q: "Do I have to keep the Nano FaceStudio Online page open while it renders?",
+    a: "No. Once a render has run for 10 seconds, the page says it can be closed. The swap finishes on our side and the result is waiting in My images, where it is shown for 24 hours.",
   },
   {
     q: "Is Nano FaceStudio Online the same as Nano FaceStudio Pro?",

@@ -16,6 +16,7 @@ import {
   IMAGE_EDIT_WELCOME_CREDITS,
 } from "@/lib/image-edit-facts";
 import { IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
+import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_MAX_MP, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 
 /**
  * /edit-one-part-of-a-photo: the answer page for "is there an AI photo editor that changes only the part I ask for?".
@@ -45,7 +46,7 @@ export const revalidate = 600;
 
 const PATH = "/edit-one-part-of-a-photo";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-13";
+const MODIFIED = "2026-12-17";
 const COMPETITORS_READ_ON = "13 December 2026";
 const EDITOR_URL = "/image-edit/launch";
 const FREE_EDITS = Math.floor(IMAGE_EDIT_WELCOME_CREDITS / IMAGE_EDIT_PRICE_CREDITS);
@@ -111,7 +112,6 @@ const ROWS: Row[] = [
   },
   {
     name: "Photoshop Generative Fill",
-    href: "https://www.adobe.com/products/photoshop/plans.html",
     outside: "Unchanged outside your selection",
     size: "Your document; each generation reported at 1K to 2K and stretched to fit larger selections",
     mask: "Yes, you make the selection",
@@ -119,7 +119,6 @@ const ROWS: Row[] = [
   },
   {
     name: "Ideogram Precise Edit",
-    href: "https://ideogram.ai/tools/precise-edit/",
     outside: "Ideogram says the image outside the window “is designed to come back as you sent it” and asks you to compare against the original",
     size: "Original width and height when the edit uses a context window",
     mask: "Mask recommended; without one the instruction applies to the whole image",
@@ -127,7 +126,6 @@ const ROWS: Row[] = [
   },
   {
     name: "PixGrid AI Edit",
-    href: "https://pixgrid.io/ai-edit-photo",
     outside: "PixGrid says unedited areas stay “virtually identical”",
     size: "Same resolution as the input; no maximum stated",
     mask: "No mask",
@@ -293,6 +291,26 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+
+          <h2 className={h2}>Hairstyles, clothes or a new background: which SpotEdit?</h2>
+          <p className={p}>
+            {IMAGE_EDIT_NAME} is the one with the pixel check above: it patches one spot and returns a lossless PNG. For edits
+            that change more of a person or a scene, use {SPOTEDIT2_NAME}, our newer editor (16 December 2026). It has Photo,
+            Clothes and Face editors with ready-made functions such as Remove, Try on, Hair colour and Expression, or a
+            sentence of your own. It keeps the rest of the photo from your original, returns the photo at its original size up
+            to {SPOTEDIT2_MAX_MP} MP as a high-quality JPEG, and costs {SPOTEDIT2_CREDITS_FROM} to {SPOTEDIT2_CREDITS_MAX} credits
+            per finished edit by photo size. Because its output is a JPEG, it is not the one to use for a pixel-exact check.
+          </p>
+          <ul className="mb-3 space-y-1">
+            <li className={listItem}>
+              <Link href={SPOTEDIT2_PATH} className="text-primary hover:underline">{SPOTEDIT2_NAME}</Link>: every editor, with examples and prices.
+            </li>
+            <li className={listItem}>
+              <Link href="/free-ai-hairstyle-changer" className="text-primary hover:underline">Change a hairstyle or hair colour</Link>,{" "}
+              <Link href="/free-ai-background-changer" className="text-primary hover:underline">change the background</Link> and{" "}
+              <Link href="/free-virtual-try-on" className="text-primary hover:underline">try on clothes from a product photo</Link>.
+            </li>
+          </ul>
 
           <h2 className={h2}>How do the options compare?</h2>
           <p className={p}>

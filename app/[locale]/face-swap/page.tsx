@@ -25,6 +25,7 @@ import { notFound } from "next/navigation";
 import { FREE_TIER } from "@/lib/free-tier";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
 import { FreeTierBlock } from "../../components/free-tier-block";
+import { PHOTO_TOOL_FAQ } from "@/lib/photo-tool-faq";
 
 const BASE_URL = "https://nanopocket.ai";
 /** Ad visitors searched for a face swap: after signing up, open the photo face swap tool, not the /start hub. */
@@ -89,7 +90,9 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
 
   const compareRows = t.raw("compare.rows") as CompareRow[];
   // Portuguese is where ChatGPT sent most new accounts in November, so it gets the free-tier answer first.
-  const faqs = locale === "pt-BR" ? [FREE_TIER["pt-BR"].faq, { q: BEST_FREE_COPY["pt-BR"].faq[0].q, a: `${BEST_FREE_COPY["pt-BR"].faq[0].a} A comparação completa, com as fontes: /pt-BR/best-free-face-swap.` }, ...(t.raw("faq.items") as FaqItem[])] : (t.raw("faq.items") as FaqItem[]);
+  const faqsBase = locale === "pt-BR" ? [FREE_TIER["pt-BR"].faq, { q: BEST_FREE_COPY["pt-BR"].faq[0].q, a: `${BEST_FREE_COPY["pt-BR"].faq[0].a} A comparação completa, com as fontes: /pt-BR/best-free-face-swap.` }, ...(t.raw("faq.items") as FaqItem[])] : (t.raw("faq.items") as FaqItem[]);
+  // 12/17: My faces, Fix a detail and closing the page while it renders (lib/photo-tool-faq.ts).
+  const faqs = [...faqsBase, PHOTO_TOOL_FAQ[locale]];
   const canonical = `${BASE_URL}/${locale}${PATH}`;
 
   const webPageJsonLd = {

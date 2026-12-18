@@ -28,7 +28,7 @@ import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } fro
  */
 
 const URL_ = "https://nanopocket.ai/free-video-head-swap";
-const MODIFIED = "2026-12-14";
+const MODIFIED = "2026-12-17";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const FAST_CLIPS = Math.floor(SIGNUP_GRANT_CREDITS / FREE_VIDEO_HEAD_SWAP_FAST_CREDITS);
 const FAST_CLIPS_WORD = ["no", "one", "two", "three", "four", "five"][FAST_CLIPS] ?? String(FAST_CLIPS);
@@ -96,6 +96,14 @@ const FAQ = [
   {
     q: "Do I need to install an app?",
     a: "No. It runs in the browser.",
+  },
+  {
+    q: "Does the mouth still match the words after a video head swap?",
+    a: "Not always: a new head can blur the mouth or move it a beat late. Mouth fix checks each part where the person speaks against your original video and redraws the mouth from the original sound only where it no longer matches. In our four test clips the lip-sync score went from 7.0 in the originals to 3.5 after a head swap and back to 7.3 with Mouth fix. It works with Headswap Fast and Headswap Best, for one person per video, and you pay only for the frames it changes, at least 20 credits. Details: /fix-lip-sync-after-face-swap.",
+  },
+  {
+    q: "What if the face in my video is small or far away?",
+    a: "Head swaps give a small face more room to be drawn, for everyone at no extra cost. For the sharpest result, tick Sharper face: after the upscale the face is drawn again at full output size. It adds 20% to the head swap's credits (at least 10) and about 2 minutes for a 4-second clip, and in our tests it gave small faces 1.4 to 2.1 times the detail. A face that already fills the frame changes little.",
   },
 ];
 

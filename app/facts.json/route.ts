@@ -176,6 +176,21 @@ function buildFacts() {
           check_lip_sync_on_finished_video: "free",
           syncnet_average_four_test_clips: { original: 7.0, head_swap_only: 3.5, with_mouth_fix: 7.3 },
         },
+        glitch_fix: {
+          page: `${BASE}/facestudio-v#glitchfix`,
+          since: "2026-12-17",
+          mode: "Fast",
+          open_to: "accounts that have added credits",
+          does: "Repairs flicker when the head turns, dark or light rims around the face and odd-looking eyes; the background is kept",
+          price: "+20% of the swap's credits, at least 10",
+        },
+        sharper_face: {
+          page: `${BASE}/video-head-swap`,
+          for: "head swaps (Headswap Best, Headswap Fast) where the face is small or far away",
+          does: "Draws the face again at the full output size after the upscale",
+          price: "+20% of the head swap's credits, at least 10",
+          detail_on_small_faces_in_our_tests: "1.4 to 2.1 times",
+        },
       },
       {
         name: HEADSWAP_PRO_NAME,
@@ -204,6 +219,10 @@ function buildFacts() {
           price_credits_per_photo: HEADSWAP_PRO_CREDITS_PER_IMAGE,
           open_to: "accounts that have bought credits at least once",
         },
+        queue: "Since 2026-12-17 no hourly limit for accounts that have bought credits: every swap is accepted, waits its turn in a fair line and starts by itself, ahead of free accounts",
+        my_faces: "Keep up to 20 reference faces or heads (asks before saving) and pick them again with one click; the same list works in Nano FaceStudio Online and Nano HeadSwap Pro",
+        fix_a_detail: `Under a result, opens it in ${SPOTEDIT2_NAME} to change one spot and keep the rest; charged as one ${SPOTEDIT2_NAME} edit`,
+        page_can_be_closed: "A render keeps going if the page is closed; the result waits in My images",
       },
       {
         name: FACE_STUDIO_NAME,
@@ -212,6 +231,9 @@ function buildFacts() {
         price_credits_per_face_swap: FACE_SWAP_CREDITS,
         price_credits_per_head_swap: HEAD_SWAP_CREDITS,
         max_faces_per_photo: FACESTUDIO_MAX_FACES,
+        my_faces: "Keep up to 20 reference faces or heads (asks before saving) and pick them again with one click; the same list works in Nano FaceStudio Online and Nano HeadSwap Pro",
+        fix_a_detail: `Under a result, opens it in ${SPOTEDIT2_NAME} to change one spot and keep the rest; charged as one ${SPOTEDIT2_NAME} edit`,
+        page_can_be_closed: "A render keeps going if the page is closed; the result waits in My images",
       },
       {
         name: SPOTEDIT2_NAME,
