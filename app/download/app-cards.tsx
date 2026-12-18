@@ -56,6 +56,9 @@ interface AppInfo {
   proPageHref?: string;
   /** Short call-to-action label for the Pro page link, e.g. "What's new in 3.0" */
   proPageLabel?: string;
+  /** A second link, to the paid video app, on the free app that also does video. */
+  videoPageHref?: string;
+  videoPageLabel?: string;
   /** What the latest version changed, told on the card itself; each line goes through the page's translations. */
   whatsNew?: { title: string; paragraphs: string[] };
   platforms: PlatformDownload[];
@@ -144,7 +147,7 @@ const apps: AppInfo[] = [
     shadowColor: "shadow-primary/25",
     badge: "Free",
     proPageHref: "/apps/nano-facestudio-pro",
-    proPageLabel: "Want diffusion quality and 7 tools? See Nano FaceStudio Pro",
+    proPageLabel: "Want head swap, batch and 7 tools? See Nano FaceStudio Pro",
     platforms: [
       {
         platform: "Windows",
@@ -168,7 +171,9 @@ const apps: AppInfo[] = [
     shadowColor: "shadow-primary/25",
     badge: "Free",
     proPageHref: "/apps/nano-facestudio-pro",
-    proPageLabel: "Want diffusion quality and 7 tools? See Nano FaceStudio Pro",
+    proPageLabel: "Need batch, head swap or a Mac? See Nano FaceStudio Pro",
+    videoPageHref: "/apps/nano-facestudio-v-pro",
+    videoPageLabel: "For video: Best quality, lip sync and a 50-video queue in Nano FaceStudio V Pro",
     platforms: [
       {
         platform: "Windows",
@@ -516,6 +521,15 @@ export function AppCards({ strings, locale }: { strings: Strings; locale: AppLoc
                           className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:gap-2 transition-all"
                         >
                           {t(app.proPageLabel ?? "Learn more")}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      )}
+                      {app.videoPageHref && app.videoPageLabel && (
+                        <Link
+                          href={translatedOrEnglish(app.videoPageHref, locale)}
+                          className="mt-2 flex items-center gap-1.5 text-sm font-medium text-primary hover:gap-2 transition-all"
+                        >
+                          {t(app.videoPageLabel)}
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                       )}
