@@ -357,7 +357,7 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
 
 <!-- 1. what is this, in one sentence and one picture -->
 <div class="hero">
-  <a class="n25-flag" href="#headretry"><b>New: head swap retry</b><span>The wrong face comes back far less often.</span></a> <a class="n25-flag" href="#glitchfix"><b>New: Glitch fix</b><span>Fewer glitches when the head turns, in Fast.</span></a> <a class="n25-flag" href="#mouthfix"><b>New: Mouth fix</b><span>The swapped mouth matches the words again.</span></a> <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
+  <a class="n25-flag" href="#headretry"><b>New</b><span>Wrong face in a head swap? It tries again.</span></a> <a class="n25-flag" href="#glitchfix"><b>New: Glitch fix</b><span>Fewer glitches when the head turns, in Fast.</span></a> <a class="n25-flag" href="#mouthfix"><b>New: Mouth fix</b><span>The swapped mouth matches the words again.</span></a> <a class="n25-flag" href="#neo"><b>New model: Neo</b><span>Best quality now looks like the person in your photo.</span></a> <a class="n25-flag" href="#small"><b>New</b><span>Small or distant faces now come out sharp.</span></a> <a class="n25-flag" href="#new25"><b>New in 2.5</b><span>Headswap Fast: the whole head, about 40% faster and about 35% fewer credits.</span></a><br>
   <span class="kicker">Video face swap<span class="ver">VERSION 2.5.0</span></span>
   <h1>Swap any face in a video.</h1>
   <p class="sub">Give it a video and a photo of the face you want. It replaces one person, in every frame, and leaves everything else exactly as it was filmed. New accounts get 100 free credits (email, no card): a 5-second clip in 1080p or 4K, or a 3-second whole-head swap. Free videos carry a moving watermark until your first top-up.</p>
@@ -381,39 +381,42 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
      again on it; the closer run is kept. Figures: the full production flow re-run on 28 earlier head swaps the check had marked as not taken,
      old second try (new seed) 3 pass vs new 12; "original drawn back" group likeness to the photo 0.25 -> 0.50 (SFace). No clip: the rescued
      jobs are customers' videos. Same figures in app/[locale]/facestudio-v/head-retry-section.tsx and /video-head-swap. -->
-<section id="headretry" class="v2p n25">
-  <div class="phero">
-    <div class="phero-in">
-      <p class="peyebrow">New: a second try for head swaps</p>
-      <h2>The wrong face comes back far less often.<span>Headswap Best and Headswap Fast now try again, a different way.</span></h2>
-      <p class="n25-lead">A head swap can sometimes draw the person from your video back, or a face that looks like no one in your photo. A likeness check now looks at every head swap. When it sees that, the swap first puts the new face in place with a quick face swap, then draws the whole head again on top of it, and keeps whichever version looks more like your photo.</p>
-      <p class="pquality">Nothing to tick and no extra credits: it runs by itself, only on a head swap that did not take, and can add a few minutes to that video. It does not fix every case.</p>
-      <div class="pcta"><a class="pbtn" href="/facestudio-v/launch">Try a head swap</a> <a class="pbtn ghost" href="/video-head-swap#second-try">Head swap details</a></div>
+<section id="headretry" class="v2p hr">
+  <style>
+    #headretry.hr{max-width:1080px;margin:0 auto;padding:96px 24px 72px}
+    #headretry .hr-in{border-top:1px solid var(--hair);padding-top:56px;display:grid;grid-template-columns:1fr 3fr;gap:40px}
+    #headretry .hr-date{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+    #headretry .hr-date span{display:block;color:var(--ink2);font-weight:400}
+    #headretry h2{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:600;color:var(--ink);text-wrap:balance}
+    #headretry .hr-sub{margin:22px 0 0;max-width:620px;font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--ink2)}
+    #headretry .hr-figs{margin-top:56px;padding-top:40px;border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    #headretry .hr-n{font-size:clamp(48px,7vw,80px);line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+    #headretry .hr-l{margin-top:14px;font-size:15px;line-height:1.4;color:var(--ink2)}
+    #headretry .hr-l sup{font-size:10px;margin-left:2px}
+    #headretry .hr-cta{display:inline-block;margin-top:48px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
+    #headretry .hr-cta:hover{text-decoration:underline;text-underline-offset:4px}
+    #headretry ol{margin:56px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.6;color:var(--ink2)}
+    #headretry ol li+li{margin-top:6px}
+    @media (max-width:760px){#headretry .hr-in{grid-template-columns:1fr;gap:20px}}
+  </style>
+  <div class="hr-in">
+    <p class="hr-date">December 18, 2026<span>New in head swap</span></p>
+    <div>
+      <h2>Wrong face? It tries again.</h2>
+      <p class="hr-sub">If a head swap brings back the person from your video, it now redraws the head a different way and keeps the version that looks more like your photo. Automatic, at no extra cost.</p>
+      <div class="hr-figs">
+        <div><div class="hr-n">4&times;</div><p class="hr-l">more failed swaps saved<sup>1</sup></p></div>
+        <div><div class="hr-n">2&times;</div><p class="hr-l">the likeness to your photo<sup>2</sup></p></div>
+        <div><div class="hr-n">0</div><p class="hr-l">extra credits</p></div>
+      </div>
+      <a class="hr-cta" href="/facestudio-v/launch?m=head_fast">Try a head swap &rarr;</a>
+      <ol>
+        <li>1. Of 28 earlier head swaps our likeness check marked as failed, 12 passed after the new retry and 3 after the old one. More than half still fail.</li>
+        <li>2. Where the original person came back. Likeness is a face-recognition score from 0 to 1: 0.25 before, 0.50 after.</li>
+        <li>Runs only when a swap fails, and may add a few minutes. Both head swap modes, every account. Hair is unchanged.</li>
+      </ol>
     </div>
   </div>
-  <div class="neo-p">
-    <div class="box">
-      <h3>28 earlier head swaps that came out wrong, run again</h3>
-      <table>
-        <thead><tr><th></th><th scope="col">Old second try</th><th scope="col" class="f">New second try</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Now pass the likeness check</th><td>3 / 28</td><td class="f">12 / 28</td></tr>
-          <tr><th scope="row">Likeness to the photo, where the original person had come back</th><td>0.25</td><td class="f">0.50</td></tr>
-        </tbody>
-      </table>
-      <p class="note">The old second try only drew the head again from a different random start. Likeness is scored by a face-recognition model, from 0 to 1. Re-runs of our own past jobs; a measurement, not a benchmark.</p>
-    </div>
-    <div class="box">
-      <h3>What to know</h3>
-      <ul>
-        <li><b>Who:</b> both head swap modes, on every account, free accounts included.</li>
-        <li><b>What it fixes:</b> whose face it is. The hair and head shape come out as before.</li>
-        <li><b>Limits:</b> more than half of those 28 still did not come out right, and a face that is only a little unlike the photo is not caught by the check. A clear, front-facing photo still helps most.</li>
-        <li><b>Had a head swap come out as the wrong person before?</b> It is worth running again.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="mf-src">Figures: 28 head swaps made before the change that our check had marked as not taken (the original person back, or a face unlike the photo), run again through the old and the new process.</p>
 </section>
 
 <!-- New: Glitch fix (live 2026-12-17), a paid option of Fast. Clip: the owner-approved comparison of 2026-12-17 (original | Fast as live |

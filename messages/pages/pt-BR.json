@@ -1,24 +1,17 @@
 {
   "video": {
     "headretry": {
-      "navNew": "Novo: uma segunda tentativa na troca de cabeça",
-      "h2": "O rosto errado volta muito menos.",
-      "h2sub": "Headswap Best e Headswap Fast agora tentam de novo, de outro jeito.",
-      "lead": "Às vezes uma troca de cabeça desenha de volta a pessoa do seu vídeo, ou um rosto que não parece ninguém da sua foto. Agora uma verificação de semelhança olha cada troca de cabeça. Quando percebe isso, a troca primeiro coloca o rosto novo com uma troca de rosto rápida, depois redesenha a cabeça inteira por cima e fica com a versão mais parecida com a sua foto.",
-      "quality": "Nada para marcar e sem créditos extras: ela roda sozinha, só numa troca de cabeça que não deu certo, e pode somar alguns minutos a esse vídeo. Não resolve todos os casos.",
-      "tableTitle": "28 trocas de cabeça anteriores que saíram erradas, refeitas",
-      "before": "Segunda tentativa antiga",
-      "after": "Nova segunda tentativa",
-      "rowFixed": "Agora passam na verificação de semelhança",
-      "rowLike": "Semelhança com a foto, onde a pessoa original tinha voltado",
-      "note": "A segunda tentativa antiga só redesenhava a cabeça a partir de outro ponto de partida aleatório. A semelhança é medida por um modelo de reconhecimento facial, de 0 a 1. Novas execuções dos nossos próprios trabalhos anteriores; uma medição, não um benchmark.",
-      "howTitle": "O que saber",
-      "how1": "Para quem: os dois modos de troca de cabeça, em todas as contas, inclusive as gratuitas.",
-      "how2": "O que corrige: de quem é o rosto. O cabelo e o formato da cabeça saem como antes.",
-      "how3": "Limites: mais da metade dessas 28 ainda não deu certo, e um rosto só um pouco diferente da foto não é pego pela verificação. Uma foto nítida e de frente continua sendo o que mais ajuda.",
-      "how4": "Uma troca de cabeça já saiu com a pessoa errada? Vale a pena fazer de novo.",
-      "cta": "Testar uma troca de cabeça",
-      "source": "Números: 28 trocas de cabeça feitas antes da mudança que a nossa verificação tinha marcado como falhas (a pessoa original de volta, ou um rosto diferente da foto), refeitas pelo processo antigo e pelo novo."
+      "date": "18 de dezembro de 2026",
+      "badge": "Novo na troca de cabeça",
+      "h2": "Rosto errado? Ela tenta de novo.",
+      "sub": "Se uma troca de cabeça traz de volta a pessoa do seu vídeo, agora ela redesenha a cabeça de outro jeito e fica com a versão mais parecida com a sua foto. Automático e sem custo extra.",
+      "s1Label": "mais falhas salvas",
+      "s2Label": "a semelhança com a sua foto",
+      "s3Label": "créditos extras",
+      "fn1": "De 28 trocas de cabeça anteriores que a nossa verificação de semelhança marcou como falhas, 12 passaram com a nova tentativa e 3 com a antiga. Mais da metade ainda falha.",
+      "fn2": "Casos em que a pessoa original voltou. A semelhança é uma nota de reconhecimento facial de 0 a 1: 0,25 antes, 0,50 depois.",
+      "fn3": "Só roda quando uma troca falha e pode somar alguns minutos. Os dois modos de troca de cabeça, em todas as contas. O cabelo não muda.",
+      "cta": "Testar uma troca de cabeça"
     },
     "glitchfix": {
       "navNew": "Novo: Correção de falhas",

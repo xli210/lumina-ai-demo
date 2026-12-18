@@ -97,8 +97,8 @@ const FAQ = [
     a: "It is paid for in credits and the exact price is shown before you start. If a video fails, the credits are returned. A head swap cannot be cancelled once you press Create.",
   },
   {
-    q: "What if the head swap gives me the original person back, or a face that doesn't look like my photo?",
-    a: `Every head swap now gets a likeness check (since December 18, 2026). When it finds the original person drawn back, or a face unlike the photo, the head swap tries once more on its own, a different way: a quick face swap puts the new face in place first, the whole head is drawn again on top of it, and the version closer to your photo is kept. It costs no extra credits and can add a few minutes to that video. On ${HEAD_RETRY.total} earlier head swaps that had come out wrong, the new second try made ${HEAD_RETRY.newFixed} pass the check, against ${HEAD_RETRY.oldFixed} for the old one; where the original person had come back, likeness to the photo went from ${HEAD_RETRY.likeBefore} to ${HEAD_RETRY.likeAfter} on average. It does not fix every case, and a face that is only a little unlike the photo is not caught, so a sharp, front-facing photo with the hair visible still helps most.`,
+    q: "What if the head swap gives me back the original person?",
+    a: `Since December 18, 2026 it tries again on its own. A likeness check looks at every head swap; if the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept. No extra credits; it may add a few minutes. In a re-run of ${HEAD_RETRY.total} earlier failed head swaps, ${HEAD_RETRY.newFixed} passed with the new retry and ${HEAD_RETRY.oldFixed} with the old one. It doesn't save every swap, so a sharp, front-facing photo with the hair visible still helps most.`,
   },
   {
     q: "Does the mouth still match the words after the head swap?",
@@ -230,8 +230,7 @@ export default function VideoHeadSwapPage() {
             To change the whole head in a video, not just the face, use a head swap: {FACESTUDIO_V_NAME} replaces one
             person&apos;s face, hair and head shape with the head from one photo, in the browser, and keeps the body, clothes,
             background, everyone else in the shot and the original sound as filmed. It runs on two diffusion models, Headswap
-            Best and Headswap Fast, and a head swap that brings the original person back now tries once more on its own, at no
-            extra cost. Free to try: the {SIGNUP_GRANT_CREDITS} sign-up credits (email, no card) make a 3-second
+            Best and Headswap Fast, and a swap that brings back the original person now tries again on its own. Free to try: the {SIGNUP_GRANT_CREDITS} sign-up credits (email, no card) make a 3-second
             clip, 50 credits with Headswap Fast or 80 with Headswap Best, with a moving watermark. After one top-up a clip can
             be up to 12 seconds, without the watermark; for anything longer, a face swap runs up to 60 seconds and keeps the
             original hair.
@@ -275,54 +274,50 @@ export default function VideoHeadSwapPage() {
           </figure>
         </header>
 
-        {/* New 2026-12-18: the automatic second try. No clip: the rescued jobs are customers' videos. */}
+        {/* New 2026-12-18: the automatic second try, as a changelog entry (date left; one claim, three figures, footnotes). */}
         <section id="second-try" className="mx-auto mt-28 max-w-6xl scroll-mt-28 px-6">
-          <p className="mb-4 text-sm font-medium text-neutral-400">New · December 18, 2026</p>
-          <SectionHead title="The wrong face comes back far less often." sub="A head swap that doesn't take now tries again, a different way." />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="space-y-4 text-[15px] leading-7 text-neutral-300">
-              <p>
-                A head swap can sometimes draw the person from your video back, or a face that looks like no one in your photo. A
-                likeness check now looks at every head swap. When it sees that, the swap first puts the new face in place with a
-                quick face swap, then draws the whole head again on top of it, and keeps whichever version looks more like your
-                photo.
-              </p>
-              <p className="text-neutral-400">
-                Nothing to tick and no extra credits: it runs by itself in Headswap Best and Headswap Fast, on every account, only
-                on a head swap that did not take, and can add a few minutes to that video. It is about whose face it is; the hair
-                and head shape come out as before. It does not fix every case: more than half of the head swaps in the table still did
-                not come out right, and a face that is only a little unlike the photo is not caught by the check. If a head swap
-                of yours came out as the wrong person before, it is worth running again.
-              </p>
+          <div className="border-t border-white/10 pt-12 lg:grid lg:grid-cols-4 lg:gap-10">
+            <div className="mb-6 text-sm lg:mb-0">
+              <p className="font-medium text-white">December 18, 2026</p>
+              <p className="mt-1 text-neutral-500">New in head swap</p>
             </div>
-            <div className="rounded-3xl bg-neutral-900 p-6 ring-1 ring-white/10">
-              <h3 className="text-base font-semibold text-white">{HEAD_RETRY.total} earlier head swaps that came out wrong, run again</h3>
-              <table className="mt-4 w-full text-sm tabular-nums">
-                <thead>
-                  <tr className="text-neutral-500">
-                    <th />
-                    <th scope="col" className="py-1 text-right font-normal">Old second try</th>
-                    <th scope="col" className="py-1 text-right font-semibold text-white">New second try</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-t border-white/10">
-                    <th scope="row" className="py-3 pr-2 text-left font-normal text-neutral-400">Now pass the likeness check</th>
-                    <td className="py-3 text-right text-neutral-400">{HEAD_RETRY.oldFixed} / {HEAD_RETRY.total}</td>
-                    <td className="py-3 text-right font-semibold text-white">{HEAD_RETRY.newFixed} / {HEAD_RETRY.total}</td>
-                  </tr>
-                  <tr className="border-t border-white/10">
-                    <th scope="row" className="py-3 pr-2 text-left font-normal text-neutral-400">Likeness to the photo, where the original person had come back</th>
-                    <td className="py-3 text-right text-neutral-400">{HEAD_RETRY.likeBefore}</td>
-                    <td className="py-3 text-right font-semibold text-white">{HEAD_RETRY.likeAfter}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p className="mt-4 text-xs leading-relaxed text-neutral-500">
-                The old second try only drew the head again from a different random start. Likeness is scored by a
-                face-recognition model, from 0 to 1. Head swaps made before the change that our check had marked as not taken,
-                run again through the old and the new process; a measurement, not a benchmark.
+            <div className="lg:col-span-3">
+              <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">
+                Wrong face? It tries again.
+              </h2>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400 sm:text-xl">
+                If a head swap brings back the person from your video, it now redraws the head a different way and keeps the
+                version that looks more like your photo. Automatic, at no extra cost.
               </p>
+              <div className="mt-14 grid grid-cols-3 gap-6 border-t border-white/10 pt-10">
+                {[
+                  ["4×", "more failed swaps saved", "1"],
+                  ["2×", "the likeness to your photo", "2"],
+                  ["0", "extra credits", ""],
+                ].map(([n, label, fn]) => (
+                  <div key={label}>
+                    <p className="text-5xl font-semibold leading-none text-white tabular-nums sm:text-7xl" style={{ letterSpacing: "-0.04em" }}>{n}</p>
+                    <p className="mt-4 text-sm leading-snug text-neutral-400 sm:text-base">
+                      {label}
+                      {fn && <sup className="ml-0.5 text-neutral-500">{fn}</sup>}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <Link href={LAUNCH_FAST} className="mt-12 inline-flex items-center text-base font-medium text-white underline-offset-4 hover:underline">
+                Try a head swap <ArrowRight className="ml-1.5 h-4 w-4" />
+              </Link>
+              <ol className="mt-14 space-y-1.5 text-xs leading-relaxed text-neutral-500">
+                <li>
+                  1. Of {HEAD_RETRY.total} earlier head swaps our likeness check marked as failed, {HEAD_RETRY.newFixed} passed after the new
+                  retry and {HEAD_RETRY.oldFixed} after the old one. More than half still fail.
+                </li>
+                <li>
+                  2. Where the original person came back. Likeness is a face-recognition score from 0 to 1: {HEAD_RETRY.likeBefore} before,{" "}
+                  {HEAD_RETRY.likeAfter} after.
+                </li>
+                <li>Runs only when a swap fails, and may add a few minutes. Both head swap modes, every account. Hair is unchanged.</li>
+              </ol>
             </div>
           </div>
         </section>

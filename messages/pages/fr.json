@@ -1,24 +1,17 @@
 {
   "video": {
     "headretry": {
-      "navNew": "Nouveau : un second essai pour l'échange de tête",
-      "h2": "Le mauvais visage revient beaucoup moins souvent.",
-      "h2sub": "Headswap Best et Headswap Fast réessaient désormais, autrement.",
-      "lead": "Un échange de tête peut parfois redessiner la personne de votre vidéo, ou un visage qui ne ressemble à personne sur votre photo. Un contrôle de ressemblance vérifie désormais chaque échange de tête. Quand il le détecte, l'échange place d'abord le nouveau visage avec un face swap rapide, redessine ensuite toute la tête par-dessus et garde la version la plus proche de votre photo.",
-      "quality": "Rien à cocher et aucun crédit en plus : il se lance seul, uniquement sur un échange de tête qui n'a pas pris, et peut ajouter quelques minutes à cette vidéo. Il ne corrige pas tous les cas.",
-      "tableTitle": "28 anciens échanges de tête ratés, refaits",
-      "before": "Ancien second essai",
-      "after": "Nouveau second essai",
-      "rowFixed": "Passent maintenant le contrôle de ressemblance",
-      "rowLike": "Ressemblance avec la photo, là où la personne d'origine était revenue",
-      "note": "L'ancien second essai redessinait seulement la tête à partir d'un autre départ aléatoire. La ressemblance est notée par un modèle de reconnaissance faciale, de 0 à 1. Nouveaux calculs de nos propres travaux passés ; une mesure, pas un benchmark.",
-      "howTitle": "À savoir",
-      "how1": "Pour qui : les deux modes d'échange de tête, sur tous les comptes, gratuits compris.",
-      "how2": "Ce qu'il corrige : à qui appartient le visage. Les cheveux et la forme de la tête sortent comme avant.",
-      "how3": "Limites : plus de la moitié de ces 28 ne sont toujours pas réussis, et un visage seulement un peu différent de la photo n'est pas repéré par le contrôle. Une photo nette et de face reste ce qui aide le plus.",
-      "how4": "Un échange de tête vous a déjà donné la mauvaise personne ? Il vaut la peine de le refaire.",
-      "cta": "Essayer un échange de tête",
-      "source": "Chiffres : 28 échanges de tête faits avant le changement et que notre contrôle avait marqués comme ratés (la personne d'origine revenue, ou un visage différent de la photo), refaits avec l'ancien et le nouveau procédé."
+      "date": "18 décembre 2026",
+      "badge": "Nouveau pour l'échange de tête",
+      "h2": "Mauvais visage ? Il réessaie.",
+      "sub": "Si un échange de tête ramène la personne de votre vidéo, il redessine désormais la tête autrement et garde la version la plus proche de votre photo. Automatique, sans surcoût.",
+      "s1Label": "plus d'échecs rattrapés",
+      "s2Label": "la ressemblance avec votre photo",
+      "s3Label": "crédit en plus",
+      "fn1": "Sur 28 anciens échanges de tête marqués comme ratés par notre contrôle de ressemblance, 12 ont réussi avec le nouveau second essai et 3 avec l'ancien. Plus de la moitié échouent encore.",
+      "fn2": "Cas où la personne d'origine était revenue. La ressemblance est un score de reconnaissance faciale de 0 à 1 : 0,25 avant, 0,50 après.",
+      "fn3": "Ne se lance que si un échange rate, et peut ajouter quelques minutes. Les deux modes d'échange de tête, tous les comptes. Les cheveux ne changent pas.",
+      "cta": "Essayer un échange de tête"
     },
     "glitchfix": {
       "navNew": "Nouveau : Correction des défauts",

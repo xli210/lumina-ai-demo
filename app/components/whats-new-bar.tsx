@@ -27,7 +27,7 @@ const ITEMS: WhatsNewItem[] = [
     labelClassName: "bg-emerald-100 text-emerald-700 ring-emerald-200",
     icon: Video,
     iconClassName: "text-emerald-600",
-    text: "Video head swap: when the original person comes back, it now tries again a different way, at no extra credits. On 28 earlier failed swaps, 12 now pass our likeness check (the old retry: 3)",
+    text: "Video head swap: wrong face? It now tries again on its own, at no extra cost",
     href: "/video-head-swap#second-try",
   },
   {
