@@ -147,7 +147,7 @@ const apps: AppInfo[] = [
     shadowColor: "shadow-primary/25",
     badge: "Free",
     proPageHref: "/apps/nano-facestudio-pro",
-    proPageLabel: "Want head swap, batch and 7 tools? See Nano FaceStudio Pro",
+    proPageLabel: "Want diffusion quality and 7 tools? See Nano FaceStudio Pro",
     platforms: [
       {
         platform: "Windows",
@@ -171,7 +171,7 @@ const apps: AppInfo[] = [
     shadowColor: "shadow-primary/25",
     badge: "Free",
     proPageHref: "/apps/nano-facestudio-pro",
-    proPageLabel: "Need batch, head swap or a Mac? See Nano FaceStudio Pro",
+    proPageLabel: "Want diffusion quality and 7 tools? See Nano FaceStudio Pro",
     videoPageHref: "/apps/nano-facestudio-v-pro",
     videoPageLabel: "For video: Best quality, lip sync and a 50-video queue in Nano FaceStudio V Pro",
     platforms: [
