@@ -274,52 +274,43 @@ export default function VideoHeadSwapPage() {
           </figure>
         </header>
 
-        {/* New 2026-12-18: the automatic second try, as a changelog entry (date left; one claim, three figures, footnotes). */}
+        {/* New 2026-12-18: the automatic second try. Same container, heading and text sizes as the other sections. */}
         <section id="second-try" className="mx-auto mt-28 max-w-6xl scroll-mt-28 px-6">
-          <div className="border-t border-white/10 pt-12 lg:grid lg:grid-cols-4 lg:gap-10">
-            <div className="mb-6 text-sm lg:mb-0">
-              <p className="font-medium text-white">December 18, 2026</p>
-              <p className="mt-1 text-neutral-500">New in head swap</p>
-            </div>
-            <div className="lg:col-span-3">
-              <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">
-                Wrong face? It tries again.
-              </h2>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400 sm:text-xl">
-                If a head swap brings back the person from your video, it now redraws the head a different way and keeps the
-                version that looks more like your photo. Automatic, at no extra cost.
-              </p>
-              <div className="mt-14 grid grid-cols-3 gap-6 border-t border-white/10 pt-10">
-                {[
-                  [`${HEAD_RETRY.newFixed}/${HEAD_RETRY.total}`, `failed swaps saved (was ${HEAD_RETRY.oldFixed}/${HEAD_RETRY.total})`, "1"],
-                  ["2×", "the likeness to your photo", "2"],
-                  ["0", "extra credits", ""],
-                ].map(([n, label, fn]) => (
-                  <div key={label}>
-                    <p className="text-4xl font-semibold leading-none text-white tabular-nums sm:text-6xl" style={{ letterSpacing: "-0.04em" }}>{n}</p>
-                    <p className="mt-4 text-sm leading-snug text-neutral-400 sm:text-base">
-                      {label}
-                      {fn && <sup className="ml-0.5 text-neutral-500">{fn}</sup>}
-                    </p>
-                  </div>
-                ))}
+          <p className="mb-4 text-sm font-medium text-neutral-400">December 18, 2026 · New in head swap</p>
+          <SectionHead title="Wrong face?" sub="It tries again." />
+          <p className="mt-6 max-w-2xl text-[15px] leading-7 text-neutral-400">
+            If a head swap brings back the person from your video, it now redraws the head a different way and keeps the version
+            that looks more like your photo. Automatic, at no extra cost.
+          </p>
+          <div className="mt-10 grid max-w-3xl grid-cols-3 gap-6">
+            {[
+              [`${HEAD_RETRY.newFixed}/${HEAD_RETRY.total}`, `failed swaps saved (was ${HEAD_RETRY.oldFixed}/${HEAD_RETRY.total})`, "1"],
+              ["2×", "the likeness to your photo", "2"],
+              ["0", "extra credits", ""],
+            ].map(([n, label, fn]) => (
+              <div key={label}>
+                <p className="text-4xl font-semibold leading-none tracking-[-0.03em] text-white tabular-nums sm:text-5xl">{n}</p>
+                <p className="mt-3 text-sm leading-snug text-neutral-400">
+                  {label}
+                  {fn && <sup className="ml-0.5 text-neutral-500">{fn}</sup>}
+                </p>
               </div>
-              <Link href={LAUNCH_FAST} className="mt-12 inline-flex items-center text-base font-medium text-white underline-offset-4 hover:underline">
-                Try a head swap <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Link>
-              <ol className="mt-14 space-y-1.5 text-xs leading-relaxed text-neutral-500">
-                <li>
-                  1. Of {HEAD_RETRY.total} earlier head swaps our likeness check marked as failed, {HEAD_RETRY.newFixed} passed after the new
-                  retry and {HEAD_RETRY.oldFixed} after the old one. More than half still fail.
-                </li>
-                <li>
-                  2. Where the original person came back. Likeness is a face-recognition score from 0 to 1: {HEAD_RETRY.likeBefore} before,{" "}
-                  {HEAD_RETRY.likeAfter} after.
-                </li>
-                <li>Runs only when a swap fails, and may add a few minutes. Both head swap modes, every account. Hair is unchanged.</li>
-              </ol>
-            </div>
+            ))}
           </div>
+          <Link href={LAUNCH_FAST} className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:underline">
+            Try a head swap <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <ol className="mt-8 max-w-3xl space-y-1 text-xs leading-relaxed text-neutral-500">
+            <li>
+              1. Of {HEAD_RETRY.total} earlier head swaps our likeness check marked as failed, {HEAD_RETRY.newFixed} passed after the new retry
+              and {HEAD_RETRY.oldFixed} after the old one. More than half still fail.
+            </li>
+            <li>
+              2. Where the original person came back. Likeness is a face-recognition score from 0 to 1: {HEAD_RETRY.likeBefore} before,{" "}
+              {HEAD_RETRY.likeAfter} after.
+            </li>
+            <li>Runs only when a swap fails, and may add a few minutes. Both head swap modes, every account. Hair is unchanged.</li>
+          </ol>
         </section>
 
         <section className="mx-auto mt-28 max-w-6xl px-6">
@@ -364,7 +355,7 @@ export default function VideoHeadSwapPage() {
           </p>
         </section>
 
-        <section className="mx-auto mt-28 max-w-5xl px-6">
+        <section className="mx-auto mt-28 max-w-6xl px-6">
           <SectionHead title="Head swap or face swap?" sub="One changes the face. The other, everything above the neck." />
           <p className="mt-6 max-w-2xl text-[15px] leading-7 text-neutral-400">
             A face swap changes the face and keeps the hair and head shape from the video. A head swap redraws all of it from
@@ -408,7 +399,7 @@ export default function VideoHeadSwapPage() {
           </p>
         </section>
 
-        <section className="mx-auto mt-28 max-w-5xl px-6">
+        <section className="mx-auto mt-28 max-w-6xl px-6">
           <SectionHead title="Three steps." sub="No install, no editing." />
           <ol className="mt-10 grid gap-4 sm:grid-cols-3">
             {STEPS.map((s, i) => (
@@ -495,9 +486,9 @@ export default function VideoHeadSwapPage() {
           </div>
         </section>
 
-        <section className="mx-auto mt-28 max-w-3xl px-6">
+        <section className="mx-auto mt-28 max-w-6xl px-6">
           <SectionHead title="Where it works best." sub="And where it does not." />
-          <ul className="mt-8 space-y-3 text-[15px] leading-7 text-neutral-400">
+          <ul className="mt-8 max-w-3xl space-y-3 text-[15px] leading-7 text-neutral-400">
             <li>Use a sharp, front-facing reference photo with the whole face visible.</li>
             <li>The face in the video should be large enough to see clearly, and not covered by hands, microphones or props.</li>
             <li>In heavy lens flare or strong backlight the head can be lost for a moment.</li>
@@ -505,9 +496,9 @@ export default function VideoHeadSwapPage() {
           </ul>
         </section>
 
-        <section className="mx-auto mt-28 max-w-3xl px-6">
+        <section className="mx-auto mt-28 max-w-6xl px-6">
           <SectionHead title="Questions." />
-          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+          <div className="mt-8 max-w-3xl divide-y divide-white/10 border-y border-white/10">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium text-white">
@@ -520,7 +511,7 @@ export default function VideoHeadSwapPage() {
           </div>
         </section>
 
-        <section className="mx-auto mt-28 max-w-5xl px-6">
+        <section className="mx-auto mt-28 max-w-6xl px-6">
           <div className="rounded-[2rem] bg-white/[0.04] px-6 py-14 text-center ring-1 ring-white/10 sm:px-12">
             <p className="text-balance text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">Try it on your own clip.</p>
             <p className="mx-auto mb-8 mt-3 max-w-md text-sm text-neutral-400">
@@ -529,7 +520,7 @@ export default function VideoHeadSwapPage() {
             <Ctas center />
           </div>
 
-          <div className="mx-auto mt-12 max-w-3xl text-sm leading-relaxed text-neutral-500">
+          <div className="mt-12 max-w-3xl text-sm leading-relaxed text-neutral-500">
             <p>
               Working with a photo instead? <Link href="/headswap-pro" className="text-neutral-300 underline-offset-4 hover:underline">{HEADSWAP_PRO_NAME}</Link> is
               our tool for images, and <Link href="/head-swap" className="text-neutral-300 underline-offset-4 hover:underline">AI head swap online</Link> compares every head swap we offer, photo and video. How diffusion differs from a GAN is in{" "}

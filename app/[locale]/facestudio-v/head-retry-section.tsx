@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { FACESTUDIO_V_LAUNCH } from "@/lib/facestudio-v";
 
 /**
@@ -9,8 +10,8 @@ import { FACESTUDIO_V_LAUNCH } from "@/lib/facestudio-v";
  * limits (more than half still fail, hair unchanged, slower when it runs) sit in the footnotes. Same figures on /video-head-swap,
  * public/facestudio-v/index.html #headretry, llms.txt and facts.json.
  *
- * Laid out like a changelog entry (date on the left, one claim, three figures, footnotes), first under the hero of the translated video
- * pages; words from messages/pages/<locale>.json video.headretry.
+ * One claim, three figures, footnotes, in the card the page's other new-feature sections use; first under the hero of the translated
+ * video pages; words from messages/pages/<locale>.json video.headretry.
  */
 export const HEAD_RETRY_FIGURES = ["12/28", "2×", "0"] as const;
 
@@ -20,46 +21,41 @@ export function HeadRetrySection({ c }: { c: Record<string, string> }) {
     [HEAD_RETRY_FIGURES[1], c.s2Label, "2"],
     [HEAD_RETRY_FIGURES[2], c.s3Label, ""],
   ];
+  // The same card, badge, heading and text sizes as the other new-feature sections on this page (glitch-fix-section.tsx).
   return (
-    <section id="headretry" className="px-6 py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl border-t border-border pt-10 sm:grid sm:grid-cols-4 sm:gap-10 sm:pt-14">
-        <div className="mb-6 text-sm sm:mb-0">
-          <p className="font-medium text-foreground">{c.date}</p>
-          <p className="mt-1 text-muted-foreground">{c.badge}</p>
+    <section id="headretry" className="px-6 pb-14">
+      <div className="mx-auto max-w-5xl rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:p-8">
+        <p className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-primary">
+          <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">NEW</span>
+          {c.badge} · {c.date}
+        </p>
+        <h2 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl" style={{ textWrap: "balance" }}>
+          {c.h2}
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed text-foreground/90 sm:text-base">{c.sub}</p>
+        <div className="mt-6 grid max-w-2xl grid-cols-3 gap-4">
+          {figures.map(([n, label, fn]) => (
+            <div key={label}>
+              <p className="text-3xl font-bold tabular-nums tracking-tight text-foreground sm:text-4xl">{n}</p>
+              <p className="mt-1.5 text-xs leading-snug text-muted-foreground sm:text-sm">
+                {label}
+                {fn && <sup className="ml-0.5">{fn}</sup>}
+              </p>
+            </div>
+          ))}
         </div>
-        <div className="sm:col-span-3">
-          <h2
-            className="text-4xl font-semibold text-foreground sm:text-5xl"
-            style={{ letterSpacing: "-0.03em", lineHeight: 1.05, textWrap: "balance" }}
-          >
-            {c.h2}
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{c.sub}</p>
-
-          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-8">
-            {figures.map(([n, label, fn]) => (
-              <div key={label}>
-                <p className="text-4xl font-semibold tabular-nums text-foreground sm:text-6xl" style={{ letterSpacing: "-0.04em", lineHeight: 1 }}>
-                  {n}
-                </p>
-                <p className="mt-3 text-sm leading-snug text-muted-foreground">
-                  {label}
-                  {fn && <sup className="ml-0.5">{fn}</sup>}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <Link href={FACESTUDIO_V_LAUNCH} className="mt-10 inline-flex items-center text-base font-medium text-primary hover:underline">
-            {c.cta} <ArrowRight className="ml-1.5 h-4 w-4" />
-          </Link>
-
-          <ol className="mt-12 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-            <li>1. {c.fn1}</li>
-            <li>2. {c.fn2}</li>
-            <li>{c.fn3}</li>
-          </ol>
+        <div className="mt-6">
+          <Button asChild className="rounded-full bg-foreground text-background">
+            <Link href={FACESTUDIO_V_LAUNCH}>
+              {c.cta} <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
+        <ol className="mt-5 max-w-3xl space-y-1 text-xs leading-relaxed text-muted-foreground">
+          <li>1. {c.fn1}</li>
+          <li>2. {c.fn2}</li>
+          <li>{c.fn3}</li>
+        </ol>
       </div>
     </section>
   );

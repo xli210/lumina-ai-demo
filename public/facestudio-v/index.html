@@ -381,36 +381,26 @@ footer{padding-top:30px;color:var(--faint);font-size:12.5px;line-height:1.6;max-
      again on it; the closer run is kept. Figures: the full production flow re-run on 28 earlier head swaps the check had marked as not taken,
      old second try (new seed) 3 pass vs new 12; "original drawn back" group likeness to the photo 0.25 -> 0.50 (SFace). No clip: the rescued
      jobs are customers' videos. Same figures in app/[locale]/facestudio-v/head-retry-section.tsx and /video-head-swap. -->
-<section id="headretry" class="v2p hr">
+<section id="headretry" class="v2p n25">
   <style>
-    #headretry.hr{max-width:1080px;margin:0 auto;padding:96px 24px 72px}
-    #headretry .hr-in{border-top:1px solid var(--hair);padding-top:56px;display:grid;grid-template-columns:1fr 3fr;gap:40px}
-    #headretry .hr-date{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
-    #headretry .hr-date span{display:block;color:var(--ink2);font-weight:400}
-    #headretry h2{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:600;color:var(--ink);text-wrap:balance}
-    #headretry .hr-sub{margin:22px 0 0;max-width:620px;font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--ink2)}
-    #headretry .hr-figs{margin-top:56px;padding-top:40px;border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-    #headretry .hr-n{font-size:clamp(36px,6vw,68px);line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-    #headretry .hr-l{margin-top:14px;font-size:15px;line-height:1.4;color:var(--ink2)}
+    #headretry .hr-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:620px;margin:40px auto 0}
+    #headretry .hr-n{font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+    #headretry .hr-l{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--ink2)}
     #headretry .hr-l sup{font-size:10px;margin-left:2px}
-    #headretry .hr-cta{display:inline-block;margin-top:48px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
-    #headretry .hr-cta:hover{text-decoration:underline;text-underline-offset:4px}
-    #headretry ol{margin:56px 0 0;padding:0;list-style:none;font-size:12px;line-height:1.6;color:var(--ink2)}
-    #headretry ol li+li{margin-top:6px}
-    @media (max-width:760px){#headretry .hr-in{grid-template-columns:1fr;gap:20px}}
+    #headretry .hr-fn{max-width:640px;margin:36px auto 0;padding:0;list-style:none;font-size:12px;line-height:1.6;color:var(--ink2)}
   </style>
-  <div class="hr-in">
-    <p class="hr-date">December 18, 2026<span>New in head swap</span></p>
-    <div>
-      <h2>Wrong face? It tries again.</h2>
-      <p class="hr-sub">If a head swap brings back the person from your video, it now redraws the head a different way and keeps the version that looks more like your photo. Automatic, at no extra cost.</p>
+  <div class="phero">
+    <div class="phero-in">
+      <p class="peyebrow">New: a second try for head swaps</p>
+      <h2>Wrong face?<span>It tries again.</span></h2>
+      <p class="n25-lead">If a head swap brings back the person from your video, it now redraws the head a different way and keeps the version that looks more like your photo. Automatic, at no extra cost.</p>
       <div class="hr-figs">
         <div><div class="hr-n">12/28</div><p class="hr-l">failed swaps saved (was 3/28)<sup>1</sup></p></div>
         <div><div class="hr-n">2&times;</div><p class="hr-l">the likeness to your photo<sup>2</sup></p></div>
         <div><div class="hr-n">0</div><p class="hr-l">extra credits</p></div>
       </div>
-      <a class="hr-cta" href="/facestudio-v/launch?m=head_fast">Try a head swap &rarr;</a>
-      <ol>
+      <div class="pcta"><a class="pbtn" href="/facestudio-v/launch?m=head_fast">Try a head swap</a> <a class="pbtn ghost" href="/video-head-swap#second-try">Learn more</a></div>
+      <ol class="hr-fn">
         <li>1. Of 28 earlier head swaps our likeness check marked as failed, 12 passed after the new retry and 3 after the old one. More than half still fail.</li>
         <li>2. Where the original person came back. Likeness is a face-recognition score from 0 to 1: 0.25 before, 0.50 after.</li>
         <li>Runs only when a swap fails, and may add a few minutes. Both head swap modes, every account. Hair is unchanged.</li>
