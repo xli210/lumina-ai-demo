@@ -1,5 +1,25 @@
 {
   "video": {
+    "headretry": {
+      "navNew": "Neu: ein zweiter Versuch beim Kopftausch",
+      "h2": "Das falsche Gesicht kommt viel seltener zurück.",
+      "h2sub": "Headswap Best und Headswap Fast versuchen es jetzt noch einmal, auf anderem Weg.",
+      "lead": "Ein Kopftausch kann manchmal die Person aus Ihrem Video zurückholen oder ein Gesicht zeichnen, das niemandem auf Ihrem Foto ähnelt. Jetzt prüft ein Ähnlichkeitstest jeden Kopftausch. Erkennt er das, setzt der Tausch zuerst das neue Gesicht mit einem schnellen Face Swap ein, zeichnet dann den ganzen Kopf darüber neu und behält die Version, die Ihrem Foto ähnlicher sieht.",
+      "quality": "Nichts anzukreuzen, keine zusätzlichen Credits: Er läuft von selbst, nur bei einem Kopftausch, der nicht gelungen ist, und kann dieses Video um einige Minuten verlängern. Er behebt nicht jeden Fall.",
+      "tableTitle": "28 frühere misslungene Kopftausche, neu berechnet",
+      "before": "Alter zweiter Versuch",
+      "after": "Neuer zweiter Versuch",
+      "rowFixed": "Bestehen jetzt den Ähnlichkeitstest",
+      "rowLike": "Ähnlichkeit zum Foto, wo die ursprüngliche Person zurückgekommen war",
+      "note": "Der alte zweite Versuch zeichnete den Kopf nur aus einem anderen Zufallsstart neu. Die Ähnlichkeit bewertet ein Gesichtserkennungsmodell von 0 bis 1. Neuberechnungen unserer eigenen früheren Aufträge; eine Messung, kein Benchmark.",
+      "howTitle": "Gut zu wissen",
+      "how1": "Für wen: beide Kopftausch-Modi, auf jedem Konto, auch kostenlosen.",
+      "how2": "Was er behebt: wessen Gesicht es ist. Haare und Kopfform kommen wie bisher heraus.",
+      "how3": "Grenzen: Mehr als die Hälfte der 28 ist noch immer nicht gelungen, und ein Gesicht, das dem Foto nur etwas unähnlich ist, erkennt der Test nicht. Ein klares Foto von vorn hilft weiterhin am meisten.",
+      "how4": "Kam ein Kopftausch früher als die falsche Person heraus? Es lohnt sich, ihn noch einmal zu machen.",
+      "cta": "Kopftausch ausprobieren",
+      "source": "Zahlen: 28 Kopftausche von vor der Änderung, die unser Test als nicht gelungen markiert hatte (die ursprüngliche Person zurück oder ein dem Foto unähnliches Gesicht), mit dem alten und dem neuen Ablauf neu berechnet."
+    },
     "glitchfix": {
       "navNew": "Neu: Glitch-Korrektur",
       "h2": "Der Kopf dreht sich. Das Gesicht bleibt ruhig.",

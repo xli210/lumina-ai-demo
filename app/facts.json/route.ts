@@ -191,6 +191,17 @@ function buildFacts() {
           price: "+20% of the head swap's credits, at least 10",
           detail_on_small_faces_in_our_tests: "1.4 to 2.1 times",
         },
+        head_swap_second_try: {
+          page: `${BASE}/video-head-swap#second-try`,
+          since: "2026-12-18",
+          modes: ["Headswap Best", "Headswap Fast"],
+          when: "Only when the likeness check finds the original person drawn back or a face unlike the photo",
+          does: "Puts the new face in place with a quick face swap first, draws the whole head again on top of it, and keeps the version closer to the photo",
+          price: "No extra credits",
+          earlier_failed_head_swaps_rerun: { total: 28, pass_with_old_retry: 3, pass_with_new_retry: 12 },
+          likeness_to_photo_where_original_came_back: { before: 0.25, after: 0.5 },
+          limits: "Does not fix every case; a face only a little unlike the photo is not caught by the check; hair is not changed by it",
+        },
       },
       {
         name: HEADSWAP_PRO_NAME,

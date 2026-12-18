@@ -22,6 +22,15 @@ interface WhatsNewItem {
 
 const ITEMS: WhatsNewItem[] = [
   {
+    id: "head-swap-retry",
+    label: "NEW",
+    labelClassName: "bg-emerald-100 text-emerald-700 ring-emerald-200",
+    icon: Video,
+    iconClassName: "text-emerald-600",
+    text: "Video head swap: when the original person comes back, it now tries again a different way, at no extra credits. On 28 earlier failed swaps, 12 now pass our likeness check (the old retry: 3)",
+    href: "/video-head-swap#second-try",
+  },
+  {
     id: "spotedit-2",
     label: "NEW",
     labelClassName: "bg-sky-100 text-sky-700 ring-sky-200",
@@ -64,7 +73,8 @@ const ITEMS: WhatsNewItem[] = [
 // v23: only SpotEdit 2.0 and the sale (or Nano FaceStudio Pro 1.2 after it) are left, so the new tool is not lost among
 // older news (owner 2026-12-16); a bar dismissed before shows again.
 // v24: Glitch fix for Video FaceSwap Fast (2026-12-17).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v24";
+// v25: the automatic second try for video head swaps (2026-12-18).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v25";
 
 
 /**

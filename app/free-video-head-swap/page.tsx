@@ -28,7 +28,7 @@ import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } fro
  */
 
 const URL_ = "https://nanopocket.ai/free-video-head-swap";
-const MODIFIED = "2026-12-17";
+const MODIFIED = "2026-12-18";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const FAST_CLIPS = Math.floor(SIGNUP_GRANT_CREDITS / FREE_VIDEO_HEAD_SWAP_FAST_CREDITS);
 const FAST_CLIPS_WORD = ["no", "one", "two", "three", "four", "five"][FAST_CLIPS] ?? String(FAST_CLIPS);
@@ -102,6 +102,10 @@ const FAQ = [
     a: "Not always: a new head can blur the mouth or move it a beat late. Mouth fix checks each part where the person speaks against your original video and redraws the mouth from the original sound only where it no longer matches. In our four test clips the lip-sync score went from 7.0 in the originals to 3.5 after a head swap and back to 7.3 with Mouth fix. It works with Headswap Fast and Headswap Best, for one person per video, and you pay only for the frames it changes, at least 20 credits. Details: /fix-lip-sync-after-face-swap.",
   },
   {
+    q: "What if the head swap brings back the original person, or a face that doesn't look like my photo?",
+    a: "Since December 18, 2026 every head swap, free ones included, gets a likeness check. When it finds the original person drawn back or a face unlike the photo, the head swap tries once more on its own, a different way, at no extra credits; it can add a few minutes. On 28 earlier head swaps that had come out wrong, the new second try made 12 pass the check, against 3 for the old one. It does not fix every case, so a sharp, front-facing photo with the hair visible still helps most. Details: /video-head-swap#second-try.",
+  },
+  {
     q: "What if the face in my video is small or far away?",
     a: "Head swaps give a small face more room to be drawn, for everyone at no extra cost. For the sharpest result, tick Sharper face: after the upscale the face is drawn again at full output size. It adds 20% to the head swap's credits (at least 10) and about 2 minutes for a 4-second clip, and in our tests it gave small faces 1.4 to 2.1 times the detail. A face that already fills the frame changes little.",
   },
@@ -128,7 +132,7 @@ export default function Page() {
       description: DESCRIPTION,
       url: URL_,
       inLanguage: "en",
-      datePublished: MODIFIED,
+      datePublished: "2026-12-14",
       dateModified: MODIFIED,
       image: `https://nanopocket.ai${MEDIA}/hd2_fast.jpg`,
       author: { "@id": "https://nanopocket.ai#organization" },

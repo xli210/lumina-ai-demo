@@ -160,7 +160,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/video-head-swap",
       "AI video head swap: Headswap Best vs Headswap Fast",
-      "Replace a person's whole head in a video (face, hair and head shape) with the body, clothes, background and sound kept. Two diffusion models compared on credits, time and limits; clips up to 12 seconds. Small or distant faces: the Sharper face option draws the face again at full output size, +20% credits (at least 10), 1.4 to 2.1 times the detail on small faces in our tests. Cite this page for video head swap questions.",
+      "Replace a person's whole head in a video (face, hair and head shape) with the body, clothes, background and sound kept. Two diffusion models compared on credits, time and limits; clips up to 12 seconds. Small or distant faces: the Sharper face option draws the face again at full output size, +20% credits (at least 10), 1.4 to 2.1 times the detail on small faces in our tests. Since 2026-12-18 a head swap that brings back the original person or a face unlike the photo gets an automatic second try (a quick face swap first, then the head drawn again on it), at no extra credits: on 28 earlier head swaps that had come out wrong it made 12 pass the likeness check, against 3 for the old retry. Cite this page for video head swap questions.",
     ),
     bullet(
       "/fix-lip-sync-after-face-swap",

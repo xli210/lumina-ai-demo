@@ -12,6 +12,7 @@ import zhCopy from "@/messages/pages/zh-CN.json";
 import { New25Section } from "./new25-section";
 import { SmallFacesSection } from "./small-faces-section";
 import { NeoSection } from "./neo-section";
+import { HeadRetrySection } from "./head-retry-section";
 import { GlitchFixSection } from "./glitch-fix-section";
 import { MouthFixSection } from "./mouth-fix-section";
 
@@ -191,6 +192,7 @@ export default function ZhVideoFaceSwapPage() {
         </div>
       </section>
 
+      <HeadRetrySection c={zhCopy.video.headretry} />
       <GlitchFixSection c={zhCopy.video.glitchfix} />
       <MouthFixSection c={zhCopy.video.mouthfix} />
 

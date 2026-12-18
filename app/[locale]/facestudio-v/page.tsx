@@ -15,6 +15,7 @@ import ZhVideoFaceSwapPage, { metadata as zhMetadata } from "./zh-page";
 import { New25Section } from "./new25-section";
 import { SmallFacesSection } from "./small-faces-section";
 import { NeoSection } from "./neo-section";
+import { HeadRetrySection } from "./head-retry-section";
 import { GlitchFixSection } from "./glitch-fix-section";
 import { MouthFixSection } from "./mouth-fix-section";
 
@@ -132,6 +133,7 @@ export default async function LocalizedVideoFaceSwapPage({ params }: PageProps) 
         </div>
       </section>
 
+      <HeadRetrySection c={c.headretry} />
       <GlitchFixSection c={c.glitchfix} />
       <MouthFixSection c={c.mouthfix} />
 

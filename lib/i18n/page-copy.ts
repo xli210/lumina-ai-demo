@@ -41,6 +41,8 @@ export interface ToolPageCopy {
 }
 
 export interface VideoPageCopy {
+  /** The automatic second try for head swaps (2026-12-18), first under the hero (./head-retry-section.tsx); the English page has its own, #headretry. */
+  headretry: Record<string, string>;
   /** "Glitch fix", the paid option of Fast, first under the hero (./glitch-fix-section.tsx); the English page has its own, #glitchfix. */
   glitchfix: Record<string, string>;
   /** "Mouth fix", the lip-sync repair after a swap, first under the hero (./mouth-fix-section.tsx); the English page has its own, #mouthfix. */

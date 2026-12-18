@@ -1,5 +1,25 @@
 {
   "video": {
+    "headretry": {
+      "navNew": "Nuevo: un segundo intento en el cambio de cabeza",
+      "h2": "La cara equivocada vuelve mucho menos.",
+      "h2sub": "Headswap Best y Headswap Fast ahora lo intentan de nuevo, de otra manera.",
+      "lead": "A veces un cambio de cabeza vuelve a dibujar a la persona de tu vídeo, o una cara que no se parece a nadie de tu foto. Ahora una comprobación de parecido revisa cada cambio de cabeza. Cuando lo detecta, primero coloca la cara nueva con un cambio de cara rápido, luego vuelve a dibujar la cabeza entera encima y se queda con la versión que más se parece a tu foto.",
+      "quality": "Nada que marcar y sin créditos extra: funciona solo, únicamente en un cambio de cabeza que no salió bien, y puede añadir unos minutos a ese vídeo. No arregla todos los casos.",
+      "tableTitle": "28 cambios de cabeza anteriores que salieron mal, rehechos",
+      "before": "Segundo intento anterior",
+      "after": "Nuevo segundo intento",
+      "rowFixed": "Ahora pasan la comprobación de parecido",
+      "rowLike": "Parecido con la foto, donde había vuelto la persona original",
+      "note": "El segundo intento anterior solo volvía a dibujar la cabeza desde otro punto de partida aleatorio. El parecido lo puntúa un modelo de reconocimiento facial, de 0 a 1. Repeticiones de nuestros propios trabajos anteriores; una medición, no un benchmark.",
+      "howTitle": "Lo que conviene saber",
+      "how1": "Para quién: los dos modos de cambio de cabeza, en todas las cuentas, también las gratuitas.",
+      "how2": "Qué arregla: de quién es la cara. El pelo y la forma de la cabeza salen como antes.",
+      "how3": "Límites: más de la mitad de esos 28 siguen sin salir bien, y una cara que se parece solo un poco menos a la foto no la detecta la comprobación. Una foto clara y de frente sigue siendo lo que más ayuda.",
+      "how4": "¿Te salió antes un cambio de cabeza con la persona equivocada? Vale la pena repetirlo.",
+      "cta": "Probar un cambio de cabeza",
+      "source": "Cifras: 28 cambios de cabeza hechos antes del cambio que nuestra comprobación había marcado como fallidos (la persona original de vuelta, o una cara distinta de la foto), rehechos con el proceso anterior y el nuevo."
+    },
     "glitchfix": {
       "navNew": "Nuevo: Corrección de fallos",
       "h2": "La cabeza gira. La cara se mantiene estable.",
