@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { AFTER_SIGN_IN, NEXT_COOKIE, safeNext } from "@/lib/auth-next";
+import { recordFirstTouch } from "@/lib/first-touch-server";
 
 /**
  * Map raw Supabase/PKCE errors to user-friendly messages.
@@ -41,9 +42,15 @@ export async function GET(request: Request) {
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       jar.delete(NEXT_COOKIE);
+      // A new account: note where it came from now, while this is still the browser that signed up
+      // (Google) or with the touch saved on the account at sign-up (email).
+      const user = data?.user;
+      if (user && Date.now() - Date.parse(user.created_at) < 60 * 60 * 1000) {
+        await recordFirstTouch(user.id);
+      }
       return NextResponse.redirect(`${origin}${safeDest}`);
     }
     const msg = friendlyCallbackError(error.message);

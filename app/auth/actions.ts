@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { AFTER_SIGN_IN, NEXT_COOKIE, NEXT_COOKIE_MAX_AGE_S, safeNext } from "@/lib/auth-next";
+import { firstTouchSignUpData } from "@/lib/first-touch-server";
 
 // ──────────────────────────────────────────────────────────────────
 // Site-URL detection
@@ -123,6 +124,8 @@ export async function signInWithEmailLink(formData: FormData) {
     options: {
       emailRedirectTo: `${siteUrl}/auth/callback`,
       shouldCreateUser: true,
+      // Kept only when this creates the account: where this browser first came from.
+      data: await firstTouchSignUpData(),
     },
   });
 
@@ -164,6 +167,7 @@ export async function signup(formData: FormData) {
       emailRedirectTo: `${siteUrl}/auth/callback`,
       data: {
         display_name: displayName || email.split("@")[0],
+        ...(await firstTouchSignUpData()),
       },
     },
   });

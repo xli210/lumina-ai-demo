@@ -160,7 +160,7 @@ export async function startCreditCheckoutSession(
   addLabel("clicked", attribution.clicked);
 
   await recordFirstTouch(user.id);
-  const firstTouch = await firstTouchMetadata();
+  const firstTouch = await firstTouchMetadata(user.id);
 
   const headersList = await headers();
   const origin =

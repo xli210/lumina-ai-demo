@@ -52,7 +52,7 @@ export async function startCheckoutSession(productId: string, invoice = false) {
   console.log('[Stripe] Origin for return_url:', origin)
 
   await recordFirstTouch(user.id)
-  const firstTouch = await firstTouchMetadata()
+  const firstTouch = await firstTouchMetadata(user.id)
 
   try {
     const session = await stripe.checkout.sessions.create({
