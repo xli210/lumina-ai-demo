@@ -73,6 +73,15 @@ export default function ImageEditSpecs() {
           ],
         },
         {
+          id: "when-it-goes-wrong",
+          title: "When an edit is not right",
+          rows: [
+            { label: "The edit went in the wrong place", value: "Show what changed marks the edited area; Adjust the area lets you redraw it and run the edit again." },
+            { label: "Not sure about an expression", value: "Slider previews are free and take about 0.15 seconds, so you see it before paying." },
+            { label: "The edit fails", value: "No charge." },
+          ],
+        },
+        {
           id: "inputs-output",
           title: "Supported inputs and output",
           rows: [

@@ -76,6 +76,16 @@ export default function HeadSwapProSpecs() {
           ],
         },
         {
+          id: "when-it-goes-wrong",
+          title: "When a result is not right",
+          rows: [
+            { label: "Not the best likeness", value: `Ask for up to ${HEADSWAP_PRO_MAX_VARIATIONS} results in one run and keep the best; you pay only for results delivered. ${HEADSWAP_PRO_MODELS.v1} can still be chosen if you prefer its look.` },
+            { label: "One part is off (an ear, hair, a collar)", value: <>Fix a detail opens the result in SpotEdit 2.0 to change just that part, charged as one edit. <a href="/edit-one-part-of-a-photo" className="text-primary hover:underline">How it works</a></> },
+            { label: "The job fails", value: "No charge." },
+            { label: "Same head again next time", value: `Save it in My faces (up to ${SAVED_FACES_MAX}), so a head photo that worked well is one click away.` },
+          ],
+        },
+        {
           id: "inputs-output",
           title: "Supported inputs and output",
           rows: [

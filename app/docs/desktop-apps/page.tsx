@@ -72,6 +72,7 @@ export default function DesktopAppSpecs() {
         { label: "Internet", value: "Needed to download the app and its models, and to activate a paid licence" },
         { label: "Credits", value: "Not used. The desktop apps do not cost credits per photo or video." },
         { label: "Watermark", value: "None" },
+        { label: "Trying again", value: "Run a swap or edit as many times as you like; nothing is charged per run." },
       ],
     },
     {

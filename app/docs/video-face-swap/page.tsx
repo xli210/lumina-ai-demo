@@ -16,6 +16,9 @@ import {
 } from "@/lib/free-tier";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 
+// Same figures as /video-head-swap (re-run of 28 earlier failed head swaps, 2026-12-18).
+const HEAD_RETRY = { total: 28, oldFixed: 3, newFixed: 12 };
+
 // Figures checked on CHECKED against: lib/facestudio-v.ts, lib/free-tier.ts, the studio's limits in
 // Matrix/swap_pipelines (STUDIO_MAX_UPLOAD_MB public default 200, media.MAX_SIDE 1920, media.MAX_FPS 30,
 // accepted file types in ui/public.html), the head swap table on /video-head-swap, app/facts.json
@@ -116,14 +119,19 @@ export default function VideoFaceSwapSpecs() {
           note: `${CREDIT_LINE} Head swap prices are for one person at 30 fps.`,
         },
         {
-          id: "add-ons",
-          title: "Optional fixes",
+          id: "when-it-goes-wrong",
+          title: "When a swap goes wrong",
           rows: [
-            { label: "Glitch fix", value: "Fewer glitches when the head turns. Fast mode only, for accounts that have added credits. +20% of the swap's credits, at least 10." },
-            { label: "Mouth fix", value: "Redraws the mouth so it matches the words. All four modes, one person. Charged only for the frames it changes: at least 20 credits, about 24 per 10 seconds." },
-            { label: "Sharper face", value: "For head swaps where the face is small or far from the camera: draws the face again at full output size. +20%, at least 10 credits." },
-            { label: "Head swap second try", value: "If a head swap brings back the original person, it tries again a different way. No extra charge." },
+            { label: "Head swap brings back the original person", value: `It tries again on its own. A likeness check looks at every head swap; if the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept. No extra credits. In a re-run of ${HEAD_RETRY.total} earlier failed head swaps, ${HEAD_RETRY.newFixed} passed with this retry and ${HEAD_RETRY.oldFixed} with the old one.` },
+            { label: "Glitches when the head turns, glasses flicker", value: <>Glitch fix. In our test clip with glasses, flicker during the head turn fell to 41% of plain Fast. Fast mode, accounts that have added credits; +20% of the swap&apos;s credits, at least 10, and credits back if it was not applied. <a href="/facestudio-v#glitchfix" className="text-primary hover:underline">See the side-by-side</a></> },
+            { label: "Mouth does not match the words", value: <>Mouth fix redraws the mouth to match the sound. All four modes, one person. Charged only for the frames it changes: at least 20 credits, about 24 per 10 seconds. <a href="/fix-lip-sync-after-face-swap" className="text-primary hover:underline">How it works</a></> },
+            { label: "Face small or far from the camera", value: "Sharper face (head swaps) draws the face again at full output size. +20%, at least 10 credits; credits back if it was not applied." },
+            { label: "Two people of the same size", value: "The studio asks you which one to swap instead of guessing." },
+            { label: "The render fails or you cancel it", value: "Credits returned automatically, in full." },
+            { label: "You close the page", value: "The video keeps rendering and waits in My videos." },
+            { label: "Head turned too far", value: "Those frames stay as filmed rather than showing a broken face." },
           ],
+          note: "No tool gets every video right; a sharp, front-facing photo, with the hair visible for head swaps, helps most.",
         },
         {
           id: "free-paid",

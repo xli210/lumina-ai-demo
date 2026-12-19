@@ -90,6 +90,16 @@ export default function FaceStudioSpecs() {
           note: `${CREDIT_LINE} These are list prices; a sale price, when one runs, is shown in the tool.`,
         },
         {
+          id: "when-it-goes-wrong",
+          title: "When a result is not right",
+          rows: [
+            { label: "Wrong face picked", value: "Face detection is free and shows every face it found before you pay; you choose which ones to swap." },
+            { label: "The render fails", value: "Credits returned automatically." },
+            { label: "Another part of the photo needs fixing", value: <>Open it in <a href="/image-edit" className="text-primary hover:underline">SpotEdit 2.0</a> and describe the change.</> },
+            { label: "Daily free swap", value: `Up to ${DAILY_FREE_ATTEMPTS} tries for the one free swap a day.` },
+          ],
+        },
+        {
           id: "daily-free",
           title: "Daily free face swap",
           rows: [
