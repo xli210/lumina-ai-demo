@@ -92,8 +92,10 @@ export async function getVideoDailyFreeState(userId: string, isPaid: boolean): P
   if (cap <= 0) return { ...state(false, "off"), attempts: 0 };
   const testers = videoDailyFreeTestUsers();
   if (testers && !testers.has(userId.toLowerCase())) return { ...state(false, "off"), attempts: 0 };
+  // Only for accounts that have never bought credits: a paying account sees no free video at all.
+  if (isPaid) return { ...state(false, "off"), attempts: 0 };
   // A listed tester skips the free-claim check: a test account made on the owner's own network is refused sign-up credits.
-  if (!isPaid && !testers) {
+  if (!testers) {
     const outcome = await getFreeClaimOutcome(userId);
     if (outcome !== "granted" && outcome !== "grandfathered") return { ...state(false, "not_eligible"), attempts: 0 };
   }

@@ -90,7 +90,7 @@ const FAQ = [
     ? [
         {
           q: "Is there a free video swap I can make every day?",
-          a: `For face swaps, yes: every signed-in account gets one Fast video face swap a day, up to ${DF_S} seconds, with no watermark and at the video's own size, on top of the sign-up credits; the site gives out up to ${DF_CAP} a day in all. Head swaps are not part of it: they use the sign-up credits, as above.`,
+          a: `For face swaps, yes: every account that has not bought credits gets one Fast video face swap a day, up to ${DF_S} seconds, with no watermark and at the video's own size, on top of the sign-up credits; the site gives out up to ${DF_CAP} a day in all. Head swaps are not part of it: they use the sign-up credits, as above.`,
         },
       ]
     : []),

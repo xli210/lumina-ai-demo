@@ -27,7 +27,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "Swap a face free",
     video: {
       daily: `${DAILY_FREE_FACE_SWAPS} free photo face swap and ${DAILY_FREE_FACE_SWAPS} free ${VIDEO_DAILY_FREE_SECONDS}-second video face swap every day`,
-      note: `No watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px, a small corner mark) or on the free video (its own size). Email sign-up, no card.`,
+      note: `No watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px, a small corner mark) or on the free video (its own size, until your first credit purchase). Email sign-up, no card.`,
       cta: "Or swap a face in a video",
     },
   },
@@ -39,7 +39,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "免费换一张脸",
     video: {
       daily: `每天 ${DAILY_FREE_FACE_SWAPS} 次免费照片换脸 + ${DAILY_FREE_FACE_SWAPS} 段免费 ${VIDEO_DAILY_FREE_SECONDS} 秒视频换脸`,
-      note: `免费照片没有水印（最高 ${FREE_PHOTO_MAX_SIDE} 像素，角落一个小标志），免费视频也没有水印（原视频尺寸）。邮箱注册，无需绑卡。`,
+      note: `免费照片没有水印（最高 ${FREE_PHOTO_MAX_SIDE} 像素，角落一个小标志），免费视频也没有水印（原视频尺寸，首次购买积分前可用）。邮箱注册，无需绑卡。`,
       cta: "或者换视频里的脸",
     },
   },
@@ -51,7 +51,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "無料で顔交換",
     video: {
       daily: `毎日、写真の顔交換 ${DAILY_FREE_FACE_SWAPS} 回と ${VIDEO_DAILY_FREE_SECONDS} 秒の動画の顔交換 ${DAILY_FREE_FACE_SWAPS} 本が無料`,
-      note: `無料の写真に透かしなし（最大 ${FREE_PHOTO_MAX_SIDE} px、隅に小さなマーク）、無料の動画にも透かしなし（元のサイズ）。メールで登録、カード不要。`,
+      note: `無料の写真に透かしなし（最大 ${FREE_PHOTO_MAX_SIDE} px、隅に小さなマーク）、無料の動画にも透かしなし（元のサイズ、初めてクレジットを購入するまで）。メールで登録、カード不要。`,
       cta: "動画で顔交換する",
     },
   },
@@ -63,7 +63,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "무료로 얼굴 바꾸기",
     video: {
       daily: `매일 무료: 사진 얼굴 교체 ${DAILY_FREE_FACE_SWAPS}회 + ${VIDEO_DAILY_FREE_SECONDS}초 동영상 얼굴 교체 ${DAILY_FREE_FACE_SWAPS}회`,
-      note: `무료 사진에 워터마크 없음(최대 ${FREE_PHOTO_MAX_SIDE}px, 모서리에 작은 표시), 무료 동영상도 워터마크 없음(원본 크기). 이메일 가입, 카드 불필요.`,
+      note: `무료 사진에 워터마크 없음(최대 ${FREE_PHOTO_MAX_SIDE}px, 모서리에 작은 표시), 무료 동영상도 워터마크 없음(원본 크기, 첫 크레딧 구매 전까지). 이메일 가입, 카드 불필요.`,
       cta: "동영상 얼굴 바꾸기",
     },
   },
@@ -75,7 +75,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "Cambia una cara gratis",
     video: {
       daily: `Gratis cada día: ${DAILY_FREE_FACE_SWAPS} cambio de cara en foto + ${DAILY_FREE_FACE_SWAPS} en vídeo de ${VIDEO_DAILY_FREE_SECONDS} s`,
-      note: `Sin marca de agua en las fotos gratis (hasta ${FREE_PHOTO_MAX_SIDE} px, una pequeña marca en la esquina) ni en el vídeo gratis (a su tamaño original). Registro con email, sin tarjeta.`,
+      note: `Sin marca de agua en las fotos gratis (hasta ${FREE_PHOTO_MAX_SIDE} px, una pequeña marca en la esquina) ni en el vídeo gratis (a su tamaño original, hasta tu primera compra de créditos). Registro con email, sin tarjeta.`,
       cta: "O cambia una cara en un vídeo",
     },
   },
@@ -87,7 +87,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "Trocar um rosto grátis",
     video: {
       daily: `Grátis todo dia: ${DAILY_FREE_FACE_SWAPS} troca de rosto em foto + ${DAILY_FREE_FACE_SWAPS} em vídeo de ${VIDEO_DAILY_FREE_SECONDS} s`,
-      note: `Sem marca d'água nas fotos grátis (até ${FREE_PHOTO_MAX_SIDE} px, uma pequena marca no canto) nem no vídeo grátis (no tamanho original). Cadastro com e-mail, sem cartão.`,
+      note: `Sem marca d'água nas fotos grátis (até ${FREE_PHOTO_MAX_SIDE} px, uma pequena marca no canto) nem no vídeo grátis (no tamanho original, até a primeira compra de créditos). Cadastro com e-mail, sem cartão.`,
       cta: "Ou troque um rosto num vídeo",
     },
   },
@@ -99,7 +99,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "Gratis ein Gesicht tauschen",
     video: {
       daily: `Jeden Tag gratis: ${DAILY_FREE_FACE_SWAPS} Gesichtstausch im Foto + ${DAILY_FREE_FACE_SWAPS} im Video (${VIDEO_DAILY_FREE_SECONDS} s)`,
-      note: `Kein Wasserzeichen auf Gratis-Fotos (bis zu ${FREE_PHOTO_MAX_SIDE} px, ein kleines Zeichen in der Ecke) und auf dem Gratis-Video (in Originalgröße). Anmeldung per E-Mail, keine Karte.`,
+      note: `Kein Wasserzeichen auf Gratis-Fotos (bis zu ${FREE_PHOTO_MAX_SIDE} px, ein kleines Zeichen in der Ecke) und auf dem Gratis-Video (in Originalgröße, bis zum ersten Kauf von Credits). Anmeldung per E-Mail, keine Karte.`,
       cta: "Oder ein Gesicht im Video tauschen",
     },
   },
@@ -111,7 +111,7 @@ const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string
     cta: "Échanger un visage gratuitement",
     video: {
       daily: `Gratuit chaque jour : ${DAILY_FREE_FACE_SWAPS} échange de visage photo + ${DAILY_FREE_FACE_SWAPS} en vidéo de ${VIDEO_DAILY_FREE_SECONDS} s`,
-      note: `Pas de filigrane sur les photos gratuites (jusqu’à ${FREE_PHOTO_MAX_SIDE} px, une petite marque dans un coin) ni sur la vidéo gratuite (à sa taille d’origine). Inscription par e-mail, sans carte.`,
+      note: `Pas de filigrane sur les photos gratuites (jusqu’à ${FREE_PHOTO_MAX_SIDE} px, une petite marque dans un coin) ni sur la vidéo gratuite (à sa taille d’origine, jusqu’à votre premier achat de crédits). Inscription par e-mail, sans carte.`,
       cta: "Ou échanger un visage dans une vidéo",
     },
   },

@@ -111,7 +111,7 @@ function buildLlmsTxt(): string {
     `**Is there a free online face swap every day, with no watermark?** Yes, since 2026-11-25: ${DAILY_FREE_EN}. ${DAILY_FREE_LIMITS_EN}. ${FREE_PHOTO_OUTPUT_EN}. Try it at /face-studio after signing up at /auth/sign-up (email, no card).`,
     ...(DF
       ? [
-          `**Is there a free video face swap every day, with no watermark?** Yes, since ${VIDEO_DAILY_FREE_SINCE}: every signed-in account gets one Fast video face swap a day in Video FaceSwap 2.5 Online, up to ${DF_S} seconds, with no watermark and at the video's own size (not enhanced), on top of the sign-up credits; a 2-second preview of it enhanced to 1080p comes with it, and enhancing the whole video costs the usual credits. The day resets at midnight Pacific time; the site gives out up to ${DF_CAP} a day in all. Details: /video-face-swap#free-daily.`,
+          `**Is there a free video face swap every day, with no watermark?** Yes, since ${VIDEO_DAILY_FREE_SINCE}: every account that has not bought credits gets one Fast video face swap a day in Video FaceSwap 2.5 Online, up to ${DF_S} seconds, with no watermark and at the video's own size (not enhanced), on top of the sign-up credits; a 2-second preview of it enhanced to 1080p comes with it, and enhancing the whole video costs the usual credits. The day resets at midnight Pacific time; the site gives out up to ${DF_CAP} a day in all. Details: /video-face-swap#free-daily.`,
         ]
       : []),
     `**Is NanoPocket a phone app?** No. NanoPocket is a website with online tools you use in a browser, plus desktop apps for Windows PCs with an NVIDIA graphics card. There is no iPhone or Android app.`,
@@ -147,7 +147,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/facestudio-v",
       `${FACESTUDIO_V_NAME} — video face swap, version ${FACESTUDIO_V_VERSION} (${FACESTUDIO_V_TAG.toLowerCase()}; formerly Video FaceSwap Online)`,
-      `${FACESTUDIO_V_TAGLINE} Built for hard footage: profile turns, hands and arms in front of the face, low light. Open to registered NanoPocket users; requests are queued, and each video is paid for in credits at a price shown before it starts; the free sign-up credits can cover a short first clip. ${DF ? `Every signed-in account also gets one ${DF_S}-second Fast video a day free, with no watermark (/video-face-swap#free-daily); other videos` : "A video"} from an account that has never topped up ${DF ? "carry" : "carries"} a moving watermark. The page and its fourteen example cases are public; opening the studio requires a free account.`,
+      `${FACESTUDIO_V_TAGLINE} Built for hard footage: profile turns, hands and arms in front of the face, low light. Open to registered NanoPocket users; requests are queued, and each video is paid for in credits at a price shown before it starts; the free sign-up credits can cover a short first clip. ${DF ? `An account that has not bought credits also gets one ${DF_S}-second Fast video a day free, with no watermark (/video-face-swap#free-daily); other videos` : "A video"} from an account that has never topped up ${DF ? "carry" : "carries"} a moving watermark. The page and its fourteen example cases are public; opening the studio requires a free account.`,
     ),
     bullet(
       "/head-swap",

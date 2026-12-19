@@ -123,6 +123,7 @@ function buildFacts() {
               tool: "Video FaceSwap 2.5 Online",
               url: `${BASE}/video-face-swap#free-daily`,
               per_account_per_day: 1,
+              accounts: "Only accounts that have never bought credits",
               mode: "Fast face swap",
               max_seconds: DF_S,
               credits_needed: 0,
