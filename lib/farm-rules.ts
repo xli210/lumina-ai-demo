@@ -111,3 +111,22 @@ export function plusTagged(email: string | null | undefined): boolean {
   const at = address.lastIndexOf("@");
   return at > 0 && address.slice(0, at).includes("+");
 }
+
+/**
+ * A Gmail address with two or more dots, signed up with email (not with the Google button): like a.b.c9.9.99@gmail.com.
+ *
+ * 2026-12-19: one person opened 9 accounts overnight this way, each a different Gmail mailbox on another device and network, with
+ * dots scattered through the name and digits, and spent each welcome grant on SpotEdit or HeadSwap Pro down to a few credits.
+ * Gmail ignores dots, so they cost nothing to add; the alias rule only refuses a dot variant of a mailbox that already had the credits.
+ * Of the 407 Gmail accounts that ever signed up with email, 28 had two or more dots and none ever paid (11 of the other 379 did).
+ * Google sign-ins are left alone: there real paying customers have dotted names (3 of 108).
+ */
+export function dottedGmailEmailSignup(email: string | null | undefined, authProvider: string | null | undefined): boolean {
+  if (authProvider !== "email") return false;
+  const address = email?.trim().toLowerCase() ?? "";
+  const at = address.lastIndexOf("@");
+  if (at <= 0) return false;
+  const domain = address.slice(at + 1);
+  if (domain !== "gmail.com" && domain !== "googlemail.com") return false;
+  return (address.slice(0, at).match(/\./g) ?? []).length >= 2;
+}

@@ -7,7 +7,7 @@ import { emailDomain, isDisposableEmail } from "@/lib/disposable-email";
 import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib/mail-provider";
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
 import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
-import { SMALL_DOMAIN_WINDOW_DAYS, farmVerdict, plusTagged } from "@/lib/farm-rules";
+import { SMALL_DOMAIN_WINDOW_DAYS, dottedGmailEmailSignup, farmVerdict, plusTagged } from "@/lib/farm-rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -182,6 +182,10 @@ export async function claimFreeCredits(
     }
     if (!refuseEmail && plusTagged(found?.user?.email)) {
       console.warn("[free-claim] free credits withheld: a +tag address");
+      refuseEmail = true;
+    }
+    if (!refuseEmail && dottedGmailEmailSignup(found?.user?.email, found?.user?.app_metadata?.provider as string | undefined)) {
+      console.warn("[free-claim] free credits withheld: a Gmail address with 2+ dots, signed up with email");
       refuseEmail = true;
     }
     if (!refuseEmail) {
