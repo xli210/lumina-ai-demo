@@ -29,8 +29,27 @@ import {
  * VIDEO_DAILY_FREE_ATTEMPTS tries a day; site-wide at most videoDailyFreeCap() a day (0 = off).
  */
 
+/**
+ * The coming midnight in Los Angeles, from tomorrow noon so a DST change cannot skip or repeat a
+ * day. startOfTodayPT uses the offset of the instant it is given, which is an hour off at midnight
+ * on the two DST days, so the hour is checked and corrected here.
+ */
+export function nextResetPT(now = new Date()): Date {
+  const c = startOfTodayPT(new Date(startOfTodayPT(now).getTime() + 36 * 3600 * 1000));
+  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(c));
+  if (hour === 23) return new Date(c.getTime() + 3600 * 1000);
+  if (hour === 1) return new Date(c.getTime() - 3600 * 1000);
+  return c;
+}
+
 function state(available: boolean, reason?: VideoDailyFreeState["reason"]): VideoDailyFreeState {
-  return { available, ...(reason ? { reason } : {}), seconds: VIDEO_DAILY_FREE_SECONDS, mode: VIDEO_DAILY_FREE_MODE };
+  return {
+    available,
+    ...(reason ? { reason } : {}),
+    seconds: VIDEO_DAILY_FREE_SECONDS,
+    mode: VIDEO_DAILY_FREE_MODE,
+    resets_at: nextResetPT().toISOString(),
+  };
 }
 
 const triesKey = (userId: string, day: string) => `video_daily_free:${userId}:${day}:`;

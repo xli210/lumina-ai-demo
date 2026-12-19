@@ -35,4 +35,6 @@ export interface VideoDailyFreeState {
   reason?: VideoDailyFreeReason;
   seconds: number;
   mode: string;
+  /** When the next free video is there: the coming midnight in Los Angeles, ISO. */
+  resets_at: string;
 }

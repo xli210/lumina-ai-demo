@@ -11,7 +11,7 @@ import {
 import { settleStaleHolds as settleStaleHeadswapHolds } from "@/lib/headswap-pro-server";
 import { signEntitlement } from "@/lib/facestudio-v-entitlement";
 import { claimVideoDailyFree, getVideoDailyFreeState, returnVideoDailyFree } from "@/lib/facestudio-v-daily-free";
-import { VIDEO_DAILY_FREE_MAX_CREDITS, VIDEO_DAILY_FREE_MODE } from "@/lib/facestudio-v-daily-free-rules";
+import { VIDEO_DAILY_FREE_MAX_CREDITS, VIDEO_DAILY_FREE_MODE, VIDEO_DAILY_FREE_SECONDS } from "@/lib/facestudio-v-daily-free-rules";
 import { FACESTUDIO_V_MODES, FACESTUDIO_V_SERVICE, facestudioVIsOpen } from "@/lib/facestudio-v";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
 import { autoTopUpNote } from "@/lib/auto-topup-note";
@@ -26,10 +26,10 @@ export function OPTIONS(request: Request) {
 }
 
 /**
- * POST /api/facestudio-v/hold  { credits, mode?, daily_free? }  ->  { hold_id, available, entitlement, daily_free? }
+ * POST /api/facestudio-v/hold  { credits, mode?, daily_free?, seconds? }  ->  { hold_id, available, entitlement, daily_free? }
  *
  * With daily_free: true (mode "fast", at most VIDEO_DAILY_FREE_MAX_CREDITS) the price is today's
- * free video: granted and reserved here, and the entitlement carries "f":1 so the studio makes it
+ * free video (seconds = the trimmed clip's length, at most VIDEO_DAILY_FREE_SECONDS, stored on the hold): granted and reserved here, and the entitlement carries "f":1 so the studio makes it
  * without the mark and without the enhancer. Refused with 403 + reason when there is none left.
  *
  * Reserve the studio's price before the studio page starts the job. Nothing is
@@ -50,7 +50,11 @@ export async function POST(request: Request) {
   }
 
   const wantsDailyFree = body?.daily_free === true;
-  if (wantsDailyFree && (body?.mode !== VIDEO_DAILY_FREE_MODE || credits > VIDEO_DAILY_FREE_MAX_CREDITS)) {
+  const seconds = typeof body?.seconds === "number" && Number.isFinite(body.seconds) ? body.seconds : NaN;
+  if (
+    wantsDailyFree &&
+    (body?.mode !== VIDEO_DAILY_FREE_MODE || credits > VIDEO_DAILY_FREE_MAX_CREDITS || !(seconds > 0) || seconds > VIDEO_DAILY_FREE_SECONDS + 0.05)
+  ) {
     return reply(request, { error: "Today's free video is a short Fast face swap.", reason: "daily_free_not_this_video" }, 400);
   }
 
@@ -103,7 +107,7 @@ export async function POST(request: Request) {
         estimate: {
           credits,
           ...(typeof body?.mode === "string" && Object.prototype.hasOwnProperty.call(FACESTUDIO_V_MODES, body.mode) ? { mode: body.mode } : {}),
-          ...(dailyFree ? { daily_free: true, daily_free_day: dailyFree.day } : {}),
+          ...(dailyFree ? { daily_free: true, daily_free_day: dailyFree.day, seconds: Math.round(seconds * 100) / 100 } : {}),
         },
       });
     } catch (err: unknown) {
