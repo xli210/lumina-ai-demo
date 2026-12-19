@@ -17,6 +17,7 @@ import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { DAILY_FREE_DEFAULT_CAP, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_SECONDS as DF_S } from "@/lib/facestudio-v-daily-free-rules";
 import {
   FREE_VIDEO_FACE_SWAP_SECONDS,
   FREE_VIDEO_HEAD_SWAP_SECONDS,
@@ -103,13 +104,17 @@ export const NANOPOCKET_ROW: SiteRow = {
   url: "/face-swap",
   sources: [],
   free: {
-    en: `1 photo face swap every day (one face), plus ${SIGNUP_GRANT_CREDITS} credits once on sign-up: ${PHOTO_SWAPS} more photo face swaps, or ${HEAD_SWAPS} photo head swaps, or a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap`,
-    "pt-BR": `1 troca de rosto em foto todo dia (um rosto), mais ${SIGNUP_GRANT_CREDITS} créditos uma vez no cadastro: mais ${PHOTO_SWAPS} trocas de rosto em foto, ou ${HEAD_SWAPS} trocas de cabeça em foto, ou uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos`,
+    en: `1 photo face swap every day (one face)${DF ? ` and 1 Fast video face swap of up to ${DF_S} seconds every day, with no watermark` : ""}, plus ${SIGNUP_GRANT_CREDITS} credits once on sign-up: ${PHOTO_SWAPS} more photo face swaps, or ${HEAD_SWAPS} photo head swaps, or a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap`,
+    "pt-BR": `1 troca de rosto em foto todo dia (um rosto)${DF ? ` e 1 troca de rosto em vídeo Fast de até ${DF_S} segundos todo dia, sem marca d'água` : ""}, mais ${SIGNUP_GRANT_CREDITS} créditos uma vez no cadastro: mais ${PHOTO_SWAPS} trocas de rosto em foto, ou ${HEAD_SWAPS} trocas de cabeça em foto, ou uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos`,
   },
   signUp: { en: "Needed (email, no card)", "pt-BR": "Precisa (e-mail, sem cartão)" },
   watermark: {
-    en: "None on photo face swaps (a small nanopocket.ai mark in one corner); yes on free videos and HeadSwap Pro, until the first top-up",
-    "pt-BR": "Nenhuma nas trocas de rosto em foto (uma pequena marca nanopocket.ai num canto); sim nos vídeos grátis e no HeadSwap Pro, até a primeira recarga",
+    en: DF
+      ? "None on photo face swaps (a small nanopocket.ai mark in one corner) or on the daily free video; yes on videos made with the sign-up credits and on HeadSwap Pro, until the first top-up"
+      : "None on photo face swaps (a small nanopocket.ai mark in one corner); yes on free videos and HeadSwap Pro, until the first top-up",
+    "pt-BR": DF
+      ? "Nenhuma nas trocas de rosto em foto (uma pequena marca nanopocket.ai num canto) nem no vídeo grátis do dia; sim nos vídeos feitos com os créditos do cadastro e no HeadSwap Pro, até a primeira recarga"
+      : "Nenhuma nas trocas de rosto em foto (uma pequena marca nanopocket.ai num canto); sim nos vídeos grátis e no HeadSwap Pro, até a primeira recarga",
   },
   quality: {
     en: `Free photo face swaps up to ${FREE_PHOTO_MAX_SIDE} px (full resolution up to ${PHOTO_FACE_SWAP_MAX_SIZE} after a first top-up); free videos in 1080p or 4K`,
@@ -183,7 +188,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       { term: "Unlimited and no watermark, photos and videos", text: "Nano FaceSwap, NanoPocket's free Windows app: no daily cap, no clip-length cap, no watermark, up to 4K, and your files stay on your PC. It needs an NVIDIA GPU with 6 GB or more and a free account for the licence key." },
       { term: "A few photo swaps, no account, no watermark", text: "Magic Hour (5 a day, up to 3 faces) or Remaker." },
       { term: "A free photo face swap every day, no watermark, sharper than 640 px", text: `NanoPocket ${FACE_STUDIO_NAME}: 1 free face swap a day for any signed-in account, up to ${FREE_PHOTO_MAX_SIDE} px with a small nanopocket.ai mark in one corner, on top of the sign-up credits.` },
-      { term: "Free video face swap in 1080p or 4K", text: `NanoPocket: a free account can make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap in 1080p or 4K with ${FACESTUDIO_V_NAME}, with a watermark. Magic Hour's free videos are 480p.` },
+      { term: "Free video face swap in 1080p or 4K", text: `NanoPocket: a free account can make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap in 1080p or 4K with ${FACESTUDIO_V_NAME}, with a watermark${DF ? `, and one ${DF_S}-second Fast video a day with no watermark, at the video's own size` : ""}. Magic Hour's free videos are 480p.` },
       { term: "Whole head with the hair, not just the face", text: `NanoPocket ${HEADSWAP_PRO_NAME} for photos (${HEAD_SWAPS} free) and Headswap Best or Fast for video (a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second clip free). Magic Hour also lists a free head swap for photos.` },
       { term: `Group photos with up to ${FACESTUDIO_MAX_FACES} faces`, text: `NanoPocket ${FACE_STUDIO_NAME} (${FACESTUDIO_MAX_FACES} faces in one render), PixNova (up to 5).` },
       { term: "Pay once instead of a subscription", text: "NanoPocket and PixNova sell credit packs that never expire; Magic Hour and Vidnoz are mainly subscriptions." },
@@ -191,7 +196,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
     honestHeading: "Where NanoPocket is not the best free option",
     honest: [
       "You need an account: email sign-up, no card. Magic Hour, Remaker and PixNova let you try without one.",
-      `Online, free videos and HeadSwap Pro results carry a NanoPocket watermark until the first top-up, and free photo face swaps are capped at ${FREE_PHOTO_MAX_SIDE} px with a small corner mark. Magic Hour and Remaker put no mark on free photos. The free Windows app has no watermark.`,
+      `Online, ${DF ? "videos made with the sign-up credits (not the daily free video)" : "free videos"} and HeadSwap Pro results carry a NanoPocket watermark until the first top-up, and free photo face swaps are capped at ${FREE_PHOTO_MAX_SIDE} px with a small corner mark. Magic Hour and Remaker put no mark on free photos. The free Windows app has no watermark.`,
       `Online, the free daily allowance is one photo face swap; the ${SIGNUP_GRANT_CREDITS} sign-up credits come once, and the site gives out up to ${DAILY_FREE_DEFAULT_CAP} daily swaps a day in all. Magic Hour gives 5 photo swaps a day. The free Windows app has no limit, but it needs an NVIDIA GPU, so it does not run on a phone, a Mac or most laptops without one.`,
     ],
     faqHeading: "Questions",
@@ -210,7 +215,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       },
       {
         q: "Can I swap faces in a video for free in HD?",
-        a: `Yes on NanoPocket: a free account can make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap in 1080p or 4K, or a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap, with a watermark. Magic Hour's free video swaps are 480p.`,
+        a: `Yes on NanoPocket: a free account can make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second video face swap in 1080p or 4K, or a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap, with a watermark${DF ? `; one ${DF_S}-second Fast video face swap a day comes with no watermark` : ""}. Magic Hour's free video swaps are 480p.`,
       },
       {
         q: "Which free face swap works on group photos?",
@@ -235,7 +240,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       { term: "Ilimitado e sem marca d'água, em fotos e vídeos", text: "Nano FaceSwap, o app grátis da NanoPocket para Windows: sem limite por dia, sem limite de duração, sem marca d'água, até 4K, e seus arquivos ficam no seu PC. Precisa de placa NVIDIA com 6 GB ou mais e de uma conta grátis para a chave de licença." },
       { term: "Algumas trocas de foto, sem conta, sem marca d'água", text: "Magic Hour (5 por dia, até 3 rostos) ou Remaker." },
       { term: "Uma troca de rosto em foto grátis todo dia, sem marca d'água, mais nítida que 640 px", text: `NanoPocket ${FACE_STUDIO_NAME}: 1 troca de rosto grátis por dia para qualquer conta cadastrada, até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca nanopocket.ai num canto, além dos créditos do cadastro.` },
-      { term: "Troca de rosto em vídeo grátis em 1080p ou 4K", text: `NanoPocket: uma conta gratuita faz uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K com o ${FACESTUDIO_V_NAME}, com marca d'água. Os vídeos grátis do Magic Hour são 480p.` },
+      { term: "Troca de rosto em vídeo grátis em 1080p ou 4K", text: `NanoPocket: uma conta gratuita faz uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K com o ${FACESTUDIO_V_NAME}, com marca d'água${DF ? `, e um vídeo Fast de ${DF_S} segundos por dia sem marca d'água, no tamanho original` : ""}. Os vídeos grátis do Magic Hour são 480p.` },
       { term: "A cabeça inteira com o cabelo, não só o rosto", text: `NanoPocket ${HEADSWAP_PRO_NAME} para fotos (${HEAD_SWAPS} grátis) e Headswap Best ou Fast para vídeo (um clipe de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos grátis). O Magic Hour também lista uma troca de cabeça grátis para fotos.` },
       { term: `Fotos em grupo com até ${FACESTUDIO_MAX_FACES} rostos`, text: `NanoPocket ${FACE_STUDIO_NAME} (${FACESTUDIO_MAX_FACES} rostos de uma vez), PixNova (até 5).` },
       { term: "Pagar uma vez em vez de assinatura", text: "NanoPocket e PixNova vendem pacotes de créditos que não expiram; Magic Hour e Vidnoz são principalmente por assinatura." },
@@ -243,7 +248,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
     honestHeading: "Onde a NanoPocket não é a melhor opção grátis",
     honest: [
       "Precisa de conta: cadastro com e-mail, sem cartão. Magic Hour, Remaker e PixNova deixam testar sem conta.",
-      `Online, os vídeos grátis e os resultados do HeadSwap Pro têm a marca d'água da NanoPocket até a primeira recarga, e as trocas de rosto grátis em foto vão até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca num canto. Magic Hour e Remaker não colocam marca nas fotos grátis. O app grátis para Windows não tem marca d'água.`,
+      `Online, ${DF ? "os vídeos feitos com os créditos do cadastro (não o vídeo grátis do dia)" : "os vídeos grátis"} e os resultados do HeadSwap Pro têm a marca d'água da NanoPocket até a primeira recarga, e as trocas de rosto grátis em foto vão até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca num canto. Magic Hour e Remaker não colocam marca nas fotos grátis. O app grátis para Windows não tem marca d'água.`,
       `Online, o grátis diário é uma troca de rosto em foto; os ${SIGNUP_GRANT_CREDITS} créditos do cadastro vêm uma vez, e o site dá até ${DAILY_FREE_DEFAULT_CAP} trocas diárias por dia no total. O Magic Hour dá 5 trocas de foto por dia. O app grátis para Windows não tem limite, mas precisa de placa NVIDIA, então não roda em celular, Mac ou na maioria dos notebooks sem essa placa.`,
     ],
     faqHeading: "Perguntas",
@@ -262,7 +267,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       },
       {
         q: "Dá para trocar rosto em vídeo de graça em HD?",
-        a: `Sim, na NanoPocket: uma conta gratuita faz uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, ou uma troca da cabeça inteira de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos, com marca d'água. As trocas de vídeo grátis do Magic Hour são em 480p.`,
+        a: `Sim, na NanoPocket: uma conta gratuita faz uma troca de rosto em vídeo de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, ou uma troca da cabeça inteira de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos, com marca d'água${DF ? `; uma troca de rosto em vídeo Fast de ${DF_S} segundos por dia vem sem marca d'água` : ""}. As trocas de vídeo grátis do Magic Hour são em 480p.`,
       },
       {
         q: "Qual troca de rosto grátis funciona em fotos em grupo?",

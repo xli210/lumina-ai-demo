@@ -6,6 +6,8 @@ import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACE_SWAP_CREDITS, FREE_RENDERS_PER_TOPUP, SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { FREE_TOPUP_CREDITS } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
+import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_SECONDS as DF_S } from "@/lib/facestudio-v-daily-free-rules";
+import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 import { SPOTEDIT2_CREDITS_FROM } from "@/lib/spotedit2";
 
@@ -17,7 +19,7 @@ const FREE_EDITS = Math.floor(SIGNUP_GRANT_CREDITS / SPOTEDIT2_CREDITS_FROM);
 export const HOME_FAQS: readonly { question: string; answer: string }[] = [
   {
     question: "Is NanoPocket free?",
-    answer: `Yes, it is free to start. Every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap every day in Nano FaceStudio Online (one face, no credits needed), and every new account also gets ${SIGNUP_GRANT_CREDITS} free credits, enough for ${SIGNUP_FREE_SWAPS} photo face swaps (${FACE_SWAP_CREDITS} credits each), ${FREE_HEADSWAPS} Nano HeadSwap Pro images or ${FREE_EDITS} AI photo edits, and no card is needed to sign up. After a first purchase, a balance that runs low is topped back up to ${FREE_TOPUP_CREDITS} free credits (${FREE_RENDERS_PER_TOPUP} more photo swaps). Three desktop apps are free for good: Nano FaceSwap, Nano FacialEdit and Nano ImageTryon; the paid desktop apps have a 7-day free trial. After the free credits you top up only when you need more, with no subscription. Nano HeadSwap Pro images, videos and photo edits made before your first purchase carry a NanoPocket watermark; Nano FaceStudio Online photos have no watermark, just a small nanopocket.ai mark in one corner at up to ${FREE_PHOTO_MAX_SIDE} px, and one purchase gives full resolution without it.`,
+    answer: `Yes, it is free to start. Every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap every day in Nano FaceStudio Online (one face, no credits needed)${DF ? ` and ${DAILY_FREE_FACE_SWAPS} free ${DF_S}-second video face swap every day in ${FACESTUDIO_V_NAME} (Fast, no watermark, at the video's own size)` : ""}, and every new account also gets ${SIGNUP_GRANT_CREDITS} free credits, enough for ${SIGNUP_FREE_SWAPS} photo face swaps (${FACE_SWAP_CREDITS} credits each), ${FREE_HEADSWAPS} Nano HeadSwap Pro images or ${FREE_EDITS} AI photo edits, and no card is needed to sign up. After a first purchase, a balance that runs low is topped back up to ${FREE_TOPUP_CREDITS} free credits (${FREE_RENDERS_PER_TOPUP} more photo swaps). Three desktop apps are free for good: Nano FaceSwap, Nano FacialEdit and Nano ImageTryon; the paid desktop apps have a 7-day free trial. After the free credits you top up only when you need more, with no subscription. Nano HeadSwap Pro images, ${DF ? "videos made with credits" : "videos"} and photo edits made before your first purchase carry a NanoPocket watermark; Nano FaceStudio Online photos have no watermark, just a small nanopocket.ai mark in one corner at up to ${FREE_PHOTO_MAX_SIDE} px, and one purchase gives full resolution without it.`,
   },
   {
     question: "Can I try it without downloading anything?",

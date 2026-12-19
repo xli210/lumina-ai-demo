@@ -21,7 +21,15 @@ const PUBLIC_PAGE = [
   { key: "Vercel-CDN-Cache-Control", value: "max-age=600, stale-while-revalidate=86400" },
 ];
 
+// The daily free video's public copy (lib/facestudio-v-daily-free-rules.ts VIDEO_DAILY_FREE_PUBLIC): the
+// day's ceiling when the offer is open to every account (cap set, no test list), else "". Through `env`
+// so the homepage's client components read the same value as the server.
+const fsvCap = Number.parseInt(process.env.FSV_DAILY_FREE_CAP ?? "", 10);
+const FSV_DAILY_FREE_PUBLIC =
+  Number.isFinite(fsvCap) && fsvCap > 0 && (process.env.FSV_DAILY_FREE_TEST_USERS ?? "").trim() === "" ? String(fsvCap) : "";
+
 const nextConfig = {
+  env: { FSV_DAILY_FREE_PUBLIC },
   typescript: {
     ignoreBuildErrors: true,
   },

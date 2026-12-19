@@ -3,6 +3,7 @@ import { ArrowRight, Gift, Sparkles } from "lucide-react";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
+import { VIDEO_DAILY_FREE_PUBLIC, VIDEO_DAILY_FREE_SECONDS } from "@/lib/facestudio-v-daily-free-rules";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 
 /**
@@ -10,14 +11,25 @@ import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
  * the daily free photo face swap and the sign-up credits, with their numbers. A server component with no
  * per-user state, so the CDN-cached homepage stays cacheable; the link goes to the Face Studio page,
  * which signs a visitor up or opens the tool.
+ *
+ * Once the daily free video is open to everyone (VIDEO_DAILY_FREE_PUBLIC, owner 2026-12-18), the same strip
+ * says it too, in its own words (`video`), with a second link to the video page's #free-daily: one free
+ * notice on the homepage, not two.
  */
-const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; note: string; cta: string }> = {
+type StripText = { label: string; daily: string; signup: string; note: string; cta: string };
+
+const TEXT: Record<AppLocale, StripText & { video: { daily: string; note: string; cta: string } }> = {
   en: {
     label: "Free",
     daily: `${DAILY_FREE_FACE_SWAPS} free photo face swap every day`,
     signup: `+ ${SIGNUP_GRANT_CREDITS} free credits for new accounts (${SIGNUP_FREE_SWAPS} more swaps)`,
     note: `No watermark on free photos: up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark. Email sign-up, no card.`,
     cta: "Swap a face free",
+    video: {
+      daily: `${DAILY_FREE_FACE_SWAPS} free photo face swap and ${DAILY_FREE_FACE_SWAPS} free ${VIDEO_DAILY_FREE_SECONDS}-second video face swap every day`,
+      note: `No watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px, a small corner mark) or on the free video (its own size). Email sign-up, no card.`,
+      cta: "Or swap a face in a video",
+    },
   },
   "zh-CN": {
     label: "免费",
@@ -25,6 +37,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ 新账号送 ${SIGNUP_GRANT_CREDITS} 积分（再换 ${SIGNUP_FREE_SWAPS} 次）`,
     note: `免费照片没有水印：最高 ${FREE_PHOTO_MAX_SIDE} 像素，角落一个小标志。邮箱注册，无需绑卡。`,
     cta: "免费换一张脸",
+    video: {
+      daily: `每天 ${DAILY_FREE_FACE_SWAPS} 次免费照片换脸 + ${DAILY_FREE_FACE_SWAPS} 段免费 ${VIDEO_DAILY_FREE_SECONDS} 秒视频换脸`,
+      note: `免费照片没有水印（最高 ${FREE_PHOTO_MAX_SIDE} 像素，角落一个小标志），免费视频也没有水印（原视频尺寸）。邮箱注册，无需绑卡。`,
+      cta: "或者换视频里的脸",
+    },
   },
   ja: {
     label: "無料",
@@ -32,6 +49,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ 新規アカウントに ${SIGNUP_GRANT_CREDITS} クレジット（さらに ${SIGNUP_FREE_SWAPS} 回）`,
     note: `無料の写真に透かしなし：最大 ${FREE_PHOTO_MAX_SIDE} px、隅に小さなマーク。メールで登録、カード不要。`,
     cta: "無料で顔交換",
+    video: {
+      daily: `毎日、写真の顔交換 ${DAILY_FREE_FACE_SWAPS} 回と ${VIDEO_DAILY_FREE_SECONDS} 秒の動画の顔交換 ${DAILY_FREE_FACE_SWAPS} 本が無料`,
+      note: `無料の写真に透かしなし（最大 ${FREE_PHOTO_MAX_SIDE} px、隅に小さなマーク）、無料の動画にも透かしなし（元のサイズ）。メールで登録、カード不要。`,
+      cta: "動画で顔交換する",
+    },
   },
   ko: {
     label: "무료",
@@ -39,6 +61,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ 새 계정에 ${SIGNUP_GRANT_CREDITS} 크레딧 (${SIGNUP_FREE_SWAPS}회 더)`,
     note: `무료 사진에 워터마크 없음: 최대 ${FREE_PHOTO_MAX_SIDE}px, 모서리에 작은 표시. 이메일 가입, 카드 불필요.`,
     cta: "무료로 얼굴 바꾸기",
+    video: {
+      daily: `매일 무료: 사진 얼굴 교체 ${DAILY_FREE_FACE_SWAPS}회 + ${VIDEO_DAILY_FREE_SECONDS}초 동영상 얼굴 교체 ${DAILY_FREE_FACE_SWAPS}회`,
+      note: `무료 사진에 워터마크 없음(최대 ${FREE_PHOTO_MAX_SIDE}px, 모서리에 작은 표시), 무료 동영상도 워터마크 없음(원본 크기). 이메일 가입, 카드 불필요.`,
+      cta: "동영상 얼굴 바꾸기",
+    },
   },
   es: {
     label: "Gratis",
@@ -46,6 +73,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ ${SIGNUP_GRANT_CREDITS} créditos gratis para cuentas nuevas (${SIGNUP_FREE_SWAPS} cambios más)`,
     note: `Sin marca de agua en las fotos gratis: hasta ${FREE_PHOTO_MAX_SIDE} px con una pequeña marca en la esquina. Registro con email, sin tarjeta.`,
     cta: "Cambia una cara gratis",
+    video: {
+      daily: `Gratis cada día: ${DAILY_FREE_FACE_SWAPS} cambio de cara en foto + ${DAILY_FREE_FACE_SWAPS} en vídeo de ${VIDEO_DAILY_FREE_SECONDS} s`,
+      note: `Sin marca de agua en las fotos gratis (hasta ${FREE_PHOTO_MAX_SIDE} px, una pequeña marca en la esquina) ni en el vídeo gratis (a su tamaño original). Registro con email, sin tarjeta.`,
+      cta: "O cambia una cara en un vídeo",
+    },
   },
   "pt-BR": {
     label: "Grátis",
@@ -53,6 +85,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ ${SIGNUP_GRANT_CREDITS} créditos grátis para contas novas (mais ${SIGNUP_FREE_SWAPS} trocas)`,
     note: `Sem marca d'água nas fotos grátis: até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca no canto. Cadastro com e-mail, sem cartão.`,
     cta: "Trocar um rosto grátis",
+    video: {
+      daily: `Grátis todo dia: ${DAILY_FREE_FACE_SWAPS} troca de rosto em foto + ${DAILY_FREE_FACE_SWAPS} em vídeo de ${VIDEO_DAILY_FREE_SECONDS} s`,
+      note: `Sem marca d'água nas fotos grátis (até ${FREE_PHOTO_MAX_SIDE} px, uma pequena marca no canto) nem no vídeo grátis (no tamanho original). Cadastro com e-mail, sem cartão.`,
+      cta: "Ou troque um rosto num vídeo",
+    },
   },
   de: {
     label: "Gratis",
@@ -60,6 +97,11 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ ${SIGNUP_GRANT_CREDITS} Gratis-Credits für neue Konten (${SIGNUP_FREE_SWAPS} weitere Tausche)`,
     note: `Kein Wasserzeichen auf Gratis-Fotos: bis zu ${FREE_PHOTO_MAX_SIDE} px mit einem kleinen Zeichen in der Ecke. Anmeldung per E-Mail, keine Karte.`,
     cta: "Gratis ein Gesicht tauschen",
+    video: {
+      daily: `Jeden Tag gratis: ${DAILY_FREE_FACE_SWAPS} Gesichtstausch im Foto + ${DAILY_FREE_FACE_SWAPS} im Video (${VIDEO_DAILY_FREE_SECONDS} s)`,
+      note: `Kein Wasserzeichen auf Gratis-Fotos (bis zu ${FREE_PHOTO_MAX_SIDE} px, ein kleines Zeichen in der Ecke) und auf dem Gratis-Video (in Originalgröße). Anmeldung per E-Mail, keine Karte.`,
+      cta: "Oder ein Gesicht im Video tauschen",
+    },
   },
   fr: {
     label: "Gratuit",
@@ -67,11 +109,17 @@ const TEXT: Record<AppLocale, { label: string; daily: string; signup: string; no
     signup: `+ ${SIGNUP_GRANT_CREDITS} crédits gratuits pour les nouveaux comptes (${SIGNUP_FREE_SWAPS} échanges de plus)`,
     note: `Pas de filigrane sur les photos gratuites : jusqu’à ${FREE_PHOTO_MAX_SIDE} px avec une petite marque dans un coin. Inscription par e-mail, sans carte.`,
     cta: "Échanger un visage gratuitement",
+    video: {
+      daily: `Gratuit chaque jour : ${DAILY_FREE_FACE_SWAPS} échange de visage photo + ${DAILY_FREE_FACE_SWAPS} en vidéo de ${VIDEO_DAILY_FREE_SECONDS} s`,
+      note: `Pas de filigrane sur les photos gratuites (jusqu’à ${FREE_PHOTO_MAX_SIDE} px, une petite marque dans un coin) ni sur la vidéo gratuite (à sa taille d’origine). Inscription par e-mail, sans carte.`,
+      cta: "Ou échanger un visage dans une vidéo",
+    },
   },
 };
 
 export function FreeOfferStrip({ locale }: { locale: AppLocale }) {
-  const c = TEXT[locale] ?? TEXT.en;
+  const t = TEXT[locale] ?? TEXT.en;
+  const c: StripText = VIDEO_DAILY_FREE_PUBLIC ? { ...t, daily: t.video.daily, note: t.video.note } : t;
   return (
     <section aria-label={c.label} className="relative z-10 px-4 pt-4 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
@@ -89,12 +137,22 @@ export function FreeOfferStrip({ locale }: { locale: AppLocale }) {
           </div>
           <p className="mt-1.5 text-sm text-muted-foreground">{c.note}</p>
         </div>
-        <Link
-          href={translatedOrEnglish("/face-studio", locale)}
-          className="inline-flex shrink-0 items-center justify-center self-start rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500 sm:self-center"
-        >
-          {c.cta} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-        </Link>
+        <div className="flex shrink-0 flex-col items-start gap-2 sm:items-center">
+          <Link
+            href={translatedOrEnglish("/face-studio", locale)}
+            className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500"
+          >
+            {c.cta} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+          </Link>
+          {VIDEO_DAILY_FREE_PUBLIC && (
+            <Link
+              href={`${translatedOrEnglish("/video-face-swap", locale)}#free-daily`}
+              className="text-sm font-semibold text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-300"
+            >
+              {t.video.cta}
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );

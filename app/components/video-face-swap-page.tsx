@@ -12,6 +12,7 @@ import {
   type VideoFaceSwapLang,
 } from "@/lib/video-face-swap-copy";
 import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib/i18n/locales";
+import { VIDEO_DAILY_FREE_PUBLIC } from "@/lib/facestudio-v-daily-free-rules";
 
 /**
  * /video-face-swap and /pt-BR/video-face-swap: the same page in each language. Copy is in lib/video-face-swap-copy.ts.
@@ -118,6 +119,29 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
           >
             {c.cta}
           </Link>
+          {VIDEO_DAILY_FREE_PUBLIC && (
+            <section id="free-daily" aria-labelledby="free-daily-h" className="mt-10 scroll-mt-24 border-t border-border pt-8">
+              <h2 id="free-daily-h" className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                {c.daily.heading}
+              </h2>
+              <dl className="mt-6 grid grid-cols-3 gap-6">
+                {c.daily.figures.map((f) => (
+                  <div key={f.label}>
+                    <dt className="sr-only">{f.label}</dt>
+                    <dd className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">{f.value}</dd>
+                    <dd className="mt-1 text-sm text-muted-foreground">{f.label}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">{c.daily.notes}</p>
+              <Link
+                href="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch"
+                className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+              >
+                {c.daily.cta} →
+              </Link>
+            </section>
+          )}
           <aside className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5">
             <p className="text-sm font-semibold text-foreground">{c.firstClip.heading}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.firstClip.body}</p>

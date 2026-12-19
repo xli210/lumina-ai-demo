@@ -25,9 +25,15 @@ import {
   FREE_VIDEO_HEAD_SWAP_FAST_CREDITS,
   FREE_VIDEO_HEAD_SWAP_SECONDS,
 } from "@/lib/free-tier";
+import {
+  VIDEO_DAILY_FREE_PUBLIC as DF,
+  VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP,
+  VIDEO_DAILY_FREE_SECONDS as DF_S,
+} from "@/lib/facestudio-v-daily-free-rules";
 
 export const VIDEO_FACE_SWAP_PATH = "/video-face-swap";
-export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-12";
+/** The daily free video (owner 2026-12-18) changes the page the day it opens to everyone: see DF below. */
+export const VIDEO_FACE_SWAP_MODIFIED = DF ? "2026-12-19" : "2026-12-12";
 
 /** The languages this page exists in: English at /video-face-swap, Portuguese at /pt-BR/video-face-swap (TRANSLATED_PAGES). */
 export const VIDEO_FACE_SWAP_LANGS = ["en", "pt-BR", "zh-CN"] as const;
@@ -68,6 +74,8 @@ export interface VideoFaceSwapCopy {
   answer: string;
   cta: string;
   /** Under the button: what the sign-up credits make, so a first visitor does not spend them all on one costly clip. */
+  /** The daily free video (#free-daily), shown only while it is open to everyone (DF). */
+  daily: { heading: string; figures: { value: string; label: string }[]; notes: string; cta: string };
   firstClip: { heading: string; body: string };
   /** Next to firstClip: what the smallest pack adds, as facts (no deadline, no discount). */
   topUp: { heading: string; points: string[]; link: string };
@@ -110,8 +118,18 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     ],
     description: `Swap one person's face in a video, in your browser. Free: ${SIGNUP_GRANT_CREDITS} credits on sign-up (email, no card) make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K with the sound kept. Up to ${FULL} seconds after one top-up.`,
     h1: "Free AI video face swap online, in 1080p or 4K",
-    answer: `NanoPocket's ${FACESTUDIO_V_NAME} replaces one person's face in a video with the face from a photo, in the browser, and keeps everyone else, the background and the original sound as filmed. Free: a new account gets ${SIGNUP_GRANT_CREDITS} credits on sign-up (email, no card), which make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K, in Fast or in Best quality (${FACESTUDIO_V_NEO_NAME}, our diffusion video model). Free videos carry a moving NanoPocket watermark and wait behind paid ones; one top-up removes the watermark from new videos and allows clips up to ${FULL} seconds. A 10-second 1080p clip in Fast is about ${FACESTUDIO_V_FAST_10S_CREDITS} credits, and every price is shown before the video starts.`,
+    answer: `NanoPocket's ${FACESTUDIO_V_NAME} replaces one person's face in a video with the face from a photo, in the browser, and keeps everyone else, the background and the original sound as filmed. Free: ${DF ? `every signed-in account gets one ${DF_S}-second Fast video face swap a day with no watermark, at the video's own size, and ` : ""}a new account ${DF ? "also " : ""}gets ${SIGNUP_GRANT_CREDITS} credits on sign-up (email, no card), which make a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K, in Fast or in Best quality (${FACESTUDIO_V_NEO_NAME}, our diffusion video model). ${DF ? "Videos made with those credits carry" : "Free videos carry"} a moving NanoPocket watermark and wait behind paid ones; one top-up removes the watermark from new videos and allows clips up to ${FULL} seconds. A 10-second 1080p clip in Fast is about ${FACESTUDIO_V_FAST_10S_CREDITS} credits, and every price is shown before the video starts.`,
     cta: "Try a free video face swap",
+    daily: {
+      heading: "Free every day",
+      figures: [
+        { value: "1", label: "video a day" },
+        { value: `${DF_S} s`, label: "Fast face swap" },
+        { value: "No", label: "watermark" },
+      ],
+      notes: `For every signed-in account, on top of the sign-up credits. Fast face swap only, up to ${DF_S} seconds, at the video's own size: it is not enhanced. With it you see 2 seconds of the same video enhanced to 1080p, with a watermark; enhancing the whole video costs the usual credits. The day runs midnight to midnight Pacific time, an unused one does not carry over, and the site gives out up to ${DF_CAP} a day in all. A video that fails does not use it up.`,
+      cta: "Make today's free video",
+    },
     firstClip: {
       heading: "Your free credits: start with Fast",
       body: `On a free account a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second Fast clip in 1080p costs at most ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} credits, so the ${SIGNUP_GRANT_CREDITS} sign-up credits make about ${FREE_FAST_CLIPS} Fast clips: enough to try a few videos and photos and keep the best. Best quality (${FACESTUDIO_V_NEO_NAME}) costs more, and a ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap is ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} credits with Headswap Fast or ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} with Headswap Best, most of the free credits in one clip. The price is shown before every video starts, and a video that fails costs nothing.`,
@@ -145,7 +163,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       { item: "Output size", free: "1080p or 4K (4K costs twice the credits)", paid: "1080p or 4K" },
       { item: "Sound", free: "Original sound kept", paid: "Original sound kept" },
-      { item: "Watermark", free: "A moving, semi-transparent NanoPocket mark", paid: "None on new videos" },
+      ...(DF ? [{ item: "Every day", free: `1 Fast video up to ${DF_S} seconds, no watermark, at its own size`, paid: "The same" }] : []),
+      { item: "Watermark", free: DF ? "None on the daily free video; a moving, semi-transparent NanoPocket mark on videos made with credits" : "A moving, semi-transparent NanoPocket mark", paid: "None on new videos" },
       { item: "Queue", free: "Waits behind paid accounts", paid: "First in line" },
       { item: "Finished video kept", free: "24 hours", paid: "7 days" },
     ],
@@ -195,15 +214,25 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     faq: [
       {
         q: "What is the best free AI face swap website for videos?",
-        a: `It depends on what you need from the free tier. NanoPocket's ${FACESTUDIO_V_NAME} gives a new account ${SIGNUP_GRANT_CREDITS} credits (email, no card) for a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K with the original sound, in Fast or in ${FACESTUDIO_V_NEO_NAME}, a diffusion model that draws the face again in every frame. Free results carry a moving watermark. If you need no sign-up at all, other sites offer that at lower resolution.`,
+        a: `It depends on what you need from the free tier. NanoPocket's ${FACESTUDIO_V_NAME} gives a new account ${SIGNUP_GRANT_CREDITS} credits (email, no card) for a ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clip in 1080p or 4K with the original sound, in Fast or in ${FACESTUDIO_V_NEO_NAME}, a diffusion model that draws the face again in every frame. ${DF ? `Every signed-in account also gets one ${DF_S}-second Fast video a day with no watermark; results made with the credits carry a moving watermark.` : "Free results carry a moving watermark."} If you need no sign-up at all, other sites offer that at lower resolution.`,
       },
+      ...(DF
+        ? [
+            {
+              q: "Can I make a free video face swap every day?",
+              a: `Yes. Every signed-in account gets one Fast video face swap a day, up to ${DF_S} seconds, with no watermark and at the video's own size (it is not enhanced), on top of the sign-up credits. With it you see 2 seconds of the same video enhanced to 1080p; enhancing the whole video costs the usual credits. The day resets at midnight Pacific time, and the site gives out up to ${DF_CAP} free videos a day in all.`,
+            },
+          ]
+        : []),
       {
         q: "Is it really free, and do I need a card?",
         a: `The ${SIGNUP_GRANT_CREDITS} sign-up credits are free and need only an email, no card. They make about ${FREE_FAST_CLIPS} ${FREE_VIDEO_FACE_SWAP_SECONDS}-second clips in Fast (at most ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} credits each at 1080p), fewer in Best quality, or one ${FREE_VIDEO_HEAD_SWAP_SECONDS}-second whole-head swap, and the same balance also works in the photo tools. There is no subscription: after that you buy credits, which never expire.`,
       },
       {
         q: "Does the free video have a watermark?",
-        a: "Yes: a slowly moving, semi-transparent NanoPocket mark. Topping up credits once removes it from every video you make afterwards. Sign-up credits do not count as a top-up.",
+        a: DF
+          ? `Not the daily free one: every signed-in account gets one ${DF_S}-second Fast video a day with no watermark, at the video's own size. Videos made with the sign-up credits carry a slowly moving, semi-transparent NanoPocket mark; topping up credits once removes it from every video you make afterwards. Sign-up credits do not count as a top-up.`
+          : "Yes: a slowly moving, semi-transparent NanoPocket mark. Topping up credits once removes it from every video you make afterwards. Sign-up credits do not count as a top-up.",
       },
       {
         q: "Can I swap a face in a 4K video?",
@@ -227,7 +256,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "Is there a free video face swap with no watermark and no time limit?",
-        a: `Online, no: free clips here are ${FREE_VIDEO_FACE_SWAP_SECONDS} seconds with a moving watermark, and one top-up removes the mark and allows up to ${FULL} seconds. On a Windows PC with an NVIDIA graphics card, yes: our free desktop app Nano FaceSwap swaps faces in videos of any length with no watermark, in up to 4K, on your own computer, so nothing is uploaded. It needs a free NanoPocket account for the licence key. It uses an older, GAN-type model, so the online Best quality looks more like the photo. Download and details: /apps/nano-faceswap.`,
+        a: `${DF ? `Online, one a day: every signed-in account gets one ${DF_S}-second Fast video a day with no watermark, at its own size; longer videos with no watermark, up to ${FULL} seconds, need one top-up.` : `Online, no: free clips here are ${FREE_VIDEO_FACE_SWAP_SECONDS} seconds with a moving watermark, and one top-up removes the mark and allows up to ${FULL} seconds.`} With no limit at all, on a Windows PC with an NVIDIA graphics card, yes: our free desktop app Nano FaceSwap swaps faces in videos of any length with no watermark, in up to 4K, on your own computer, so nothing is uploaded. It needs a free NanoPocket account for the licence key. It uses an older, GAN-type model, so the online Best quality looks more like the photo. Download and details: /apps/nano-faceswap.`,
       },
       {
         q: "Face swap or head swap?",
@@ -249,8 +278,18 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     ],
     description: `Troque o rosto de uma pessoa num vídeo, no navegador. Grátis: ${SIGNUP_GRANT_CREDITS} créditos no cadastro (e-mail, sem cartão) fazem um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, com o som original. Até ${FULL} segundos depois de uma recarga.`,
     h1: "Face swap em vídeo grátis com IA, em 1080p ou 4K",
-    answer: `O ${FACESTUDIO_V_NAME} da NanoPocket troca o rosto de uma pessoa num vídeo pelo rosto de uma foto, no navegador, e mantém as outras pessoas, o fundo e o som original como foram filmados. Grátis: uma conta nova recebe ${SIGNUP_GRANT_CREDITS} créditos no cadastro (e-mail, sem cartão), que fazem um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, no modo Fast ou em Melhor qualidade (${FACESTUDIO_V_NEO_NAME}, nosso modelo de difusão para vídeo). Os vídeos gratuitos têm uma marca d'água da NanoPocket em movimento e esperam atrás dos pagos; uma recarga remove a marca dos novos vídeos e libera clipes de até ${FULL} segundos. Um clipe de 10 segundos em 1080p no Fast custa cerca de ${FACESTUDIO_V_FAST_10S_CREDITS} créditos, e o preço aparece antes de o vídeo começar.`,
+    answer: `O ${FACESTUDIO_V_NAME} da NanoPocket troca o rosto de uma pessoa num vídeo pelo rosto de uma foto, no navegador, e mantém as outras pessoas, o fundo e o som original como foram filmados. Grátis: ${DF ? `toda conta conectada ganha uma troca de rosto em vídeo de ${DF_S} segundos por dia no Fast, sem marca d'água, no tamanho original do vídeo, e ` : ""}uma conta nova ${DF ? "também " : ""}recebe ${SIGNUP_GRANT_CREDITS} créditos no cadastro (e-mail, sem cartão), que fazem um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K, no modo Fast ou em Melhor qualidade (${FACESTUDIO_V_NEO_NAME}, nosso modelo de difusão para vídeo). ${DF ? "Os vídeos feitos com esses créditos têm" : "Os vídeos gratuitos têm"} uma marca d'água da NanoPocket em movimento e esperam atrás dos pagos; uma recarga remove a marca dos novos vídeos e libera clipes de até ${FULL} segundos. Um clipe de 10 segundos em 1080p no Fast custa cerca de ${FACESTUDIO_V_FAST_10S_CREDITS} créditos, e o preço aparece antes de o vídeo começar.`,
     cta: "Testar face swap em vídeo grátis",
+    daily: {
+      heading: "Grátis todo dia",
+      figures: [
+        { value: "1", label: "vídeo por dia" },
+        { value: `${DF_S} s`, label: "troca de rosto Fast" },
+        { value: "Sem", label: "marca d'água" },
+      ],
+      notes: `Para toda conta conectada, além dos créditos do cadastro. Só troca de rosto Fast, até ${DF_S} segundos, no tamanho original do vídeo: ele não é melhorado. Junto você vê 2 segundos do mesmo vídeo melhorado em 1080p, com marca d'água; melhorar o vídeo inteiro custa os créditos de sempre. O dia vai de meia-noite a meia-noite no horário do Pacífico, o vídeo não usado não se acumula, e o site dá até ${DF_CAP} por dia no total. Um vídeo que falha não gasta o do dia.`,
+      cta: "Fazer o vídeo grátis de hoje",
+    },
     firstClip: {
       heading: "Seus créditos grátis: comece pelo Fast",
       body: `Numa conta grátis, um clipe Fast de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p custa no máximo ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} créditos, então os ${SIGNUP_GRANT_CREDITS} créditos do cadastro fazem cerca de ${FREE_FAST_CLIPS} clipes no Fast: dá para testar alguns vídeos e fotos e ficar com o melhor. A Melhor qualidade (${FACESTUDIO_V_NEO_NAME}) custa mais, e uma troca da cabeça inteira de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos custa ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} créditos no Headswap Fast ou ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} no Headswap Best, a maior parte dos créditos grátis num só clipe. O preço aparece antes de cada vídeo começar, e um vídeo que falha não custa nada.`,
@@ -284,7 +323,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       { item: "Resolução", free: "1080p ou 4K (4K custa o dobro de créditos)", paid: "1080p ou 4K" },
       { item: "Som", free: "Som original mantido", paid: "Som original mantido" },
-      { item: "Marca d'água", free: "Uma marca NanoPocket semitransparente em movimento", paid: "Nenhuma nos novos vídeos" },
+      ...(DF ? [{ item: "Todo dia", free: `1 vídeo Fast de até ${DF_S} segundos, sem marca d'água, no tamanho original`, paid: "O mesmo" }] : []),
+      { item: "Marca d'água", free: DF ? "Nenhuma no vídeo grátis do dia; uma marca NanoPocket semitransparente em movimento nos vídeos feitos com créditos" : "Uma marca NanoPocket semitransparente em movimento", paid: "Nenhuma nos novos vídeos" },
       { item: "Fila", free: "Espera atrás das contas pagas", paid: "Primeiro da fila" },
       { item: "Vídeo pronto guardado por", free: "24 horas", paid: "7 dias" },
     ],
@@ -334,15 +374,25 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     faq: [
       {
         q: "Qual é o melhor site para trocar rosto em vídeo grátis online?",
-        a: `Depende do que você precisa do plano grátis. O ${FACESTUDIO_V_NAME} da NanoPocket dá a uma conta nova ${SIGNUP_GRANT_CREDITS} créditos (e-mail, sem cartão) para um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K com o som original, no Fast ou no ${FACESTUDIO_V_NEO_NAME}, um modelo de difusão que desenha o rosto de novo em cada quadro. Os resultados gratuitos têm marca d'água em movimento. Se você não quer cadastro nenhum, outros sites oferecem isso em resolução menor.`,
+        a: `Depende do que você precisa do plano grátis. O ${FACESTUDIO_V_NAME} da NanoPocket dá a uma conta nova ${SIGNUP_GRANT_CREDITS} créditos (e-mail, sem cartão) para um clipe de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos em 1080p ou 4K com o som original, no Fast ou no ${FACESTUDIO_V_NEO_NAME}, um modelo de difusão que desenha o rosto de novo em cada quadro. ${DF ? `Toda conta conectada também ganha um vídeo Fast de ${DF_S} segundos por dia sem marca d'água; os resultados feitos com os créditos têm marca d'água em movimento.` : "Os resultados gratuitos têm marca d'água em movimento."} Se você não quer cadastro nenhum, outros sites oferecem isso em resolução menor.`,
       },
+      ...(DF
+        ? [
+            {
+              q: "Dá para fazer uma troca de rosto em vídeo grátis todo dia?",
+              a: `Sim. Toda conta conectada ganha uma troca de rosto em vídeo Fast por dia, de até ${DF_S} segundos, sem marca d'água e no tamanho original do vídeo (sem melhoria), além dos créditos do cadastro. Junto você vê 2 segundos do mesmo vídeo melhorado em 1080p; melhorar o vídeo inteiro custa os créditos de sempre. O dia recomeça à meia-noite no horário do Pacífico, e o site dá até ${DF_CAP} vídeos grátis por dia no total.`,
+            },
+          ]
+        : []),
       {
         q: "É grátis mesmo? Preciso de cartão?",
         a: `Os ${SIGNUP_GRANT_CREDITS} créditos do cadastro são grátis e pedem só um e-mail, sem cartão. Eles fazem cerca de ${FREE_FAST_CLIPS} clipes de ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos no Fast (no máximo ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} créditos cada em 1080p), menos na Melhor qualidade, ou uma troca de cabeça de ${FREE_VIDEO_HEAD_SWAP_SECONDS} segundos, e o mesmo saldo vale nas ferramentas de foto. Não há assinatura: depois você compra créditos, que não expiram.`,
       },
       {
         q: "O vídeo grátis tem marca d'água?",
-        a: "Sim: uma marca NanoPocket semitransparente que se move devagar. Uma recarga remove a marca de todos os vídeos feitos depois. Os créditos do cadastro não contam como recarga.",
+        a: DF
+          ? `O vídeo grátis do dia não: toda conta conectada ganha um vídeo Fast de ${DF_S} segundos por dia sem marca d'água, no tamanho original. Os vídeos feitos com os créditos do cadastro têm uma marca NanoPocket semitransparente que se move devagar; uma recarga remove a marca de todos os vídeos feitos depois. Os créditos do cadastro não contam como recarga.`
+          : "Sim: uma marca NanoPocket semitransparente que se move devagar. Uma recarga remove a marca de todos os vídeos feitos depois. Os créditos do cadastro não contam como recarga.",
       },
       {
         q: "Dá para trocar o rosto num vídeo em 4K?",
@@ -366,7 +416,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "Existe troca de rosto em vídeo grátis, sem marca d'água e sem limite de tempo?",
-        a: `Online, não: aqui o clipe grátis tem ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos com uma marca d'água em movimento, e uma recarga tira a marca e libera até ${FULL} segundos. Num PC com Windows e placa de vídeo NVIDIA, sim: nosso app gratuito Nano FaceSwap troca rostos em vídeos de qualquer duração, sem marca d'água, em até 4K, no seu próprio computador, sem enviar nada. Ele pede uma conta NanoPocket grátis para a chave de licença. Usa um modelo mais antigo, do tipo GAN, então a qualidade Best online fica mais parecida com a foto. Download e detalhes: /pt-BR/apps/nano-faceswap.`,
+        a: `${DF ? `Online, um por dia: toda conta conectada ganha um vídeo Fast de ${DF_S} segundos por dia sem marca d'água, no tamanho original; vídeos mais longos sem marca, até ${FULL} segundos, pedem uma recarga.` : `Online, não: aqui o clipe grátis tem ${FREE_VIDEO_FACE_SWAP_SECONDS} segundos com uma marca d'água em movimento, e uma recarga tira a marca e libera até ${FULL} segundos.`} Sem limite nenhum, num PC com Windows e placa de vídeo NVIDIA, sim: nosso app gratuito Nano FaceSwap troca rostos em vídeos de qualquer duração, sem marca d'água, em até 4K, no seu próprio computador, sem enviar nada. Ele pede uma conta NanoPocket grátis para a chave de licença. Usa um modelo mais antigo, do tipo GAN, então a qualidade Best online fica mais parecida com a foto. Download e detalhes: /pt-BR/apps/nano-faceswap.`,
       },
       {
         q: "Troca de rosto ou troca de cabeça?",
@@ -381,8 +431,18 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     keywords: ["AI视频换脸", "视频换脸免费", "在线视频换脸", "免费换脸网站", "AI换脸", "4K视频换脸"],
     description: `在浏览器里给视频换脸。免费：注册（邮箱即可，无需绑卡）送 ${SIGNUP_GRANT_CREDITS} 积分，可做 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒 1080p 或 4K 视频，保留原声；购买一次积分后最长 ${FULL} 秒。`,
     h1: "免费 AI 视频换脸，1080p 或 4K，在线直接用",
-    answer: `NanoPocket 的 ${FACESTUDIO_V_NAME} 在浏览器里把视频中一个人的脸换成照片里的脸，其他人、背景和原声都保持原样。免费：新账号注册（邮箱即可，无需绑卡）送 ${SIGNUP_GRANT_CREDITS} 积分，可做 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒的 1080p 或 4K 视频，可选极速（Fast）或最佳画质（${FACESTUDIO_V_NEO_NAME}，我们自研的扩散视频模型）。免费视频带一个移动的 NanoPocket 水印，并排在付费任务之后；购买一次积分后，新视频不再有水印，最长 ${FULL} 秒。1080p 极速 10 秒约 ${FACESTUDIO_V_FAST_10S_CREDITS} 积分，开始前会先显示价格。`,
+    answer: `NanoPocket 的 ${FACESTUDIO_V_NAME} 在浏览器里把视频中一个人的脸换成照片里的脸，其他人、背景和原声都保持原样。免费：${DF ? `每个登录账号每天可免费做 1 段 ${DF_S} 秒的极速换脸视频，无水印，保持原视频尺寸；` : ""}新账号注册（邮箱即可，无需绑卡）${DF ? "另" : ""}送 ${SIGNUP_GRANT_CREDITS} 积分，可做 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒的 1080p 或 4K 视频，可选极速（Fast）或最佳画质（${FACESTUDIO_V_NEO_NAME}，我们自研的扩散视频模型）。${DF ? "用这些积分做的视频" : "免费视频"}带一个移动的 NanoPocket 水印，并排在付费任务之后；购买一次积分后，新视频不再有水印，最长 ${FULL} 秒。1080p 极速 10 秒约 ${FACESTUDIO_V_FAST_10S_CREDITS} 积分，开始前会先显示价格。`,
     cta: "免费试试视频换脸",
+    daily: {
+      heading: "每天免费",
+      figures: [
+        { value: "1", label: "每天一段" },
+        { value: `${DF_S} 秒`, label: "极速换脸" },
+        { value: "无", label: "水印" },
+      ],
+      notes: `每个登录账号都有，和注册积分分开算。仅限极速换脸，最长 ${DF_S} 秒，保持原视频尺寸，不做增强。同时可以看到同一段视频增强到 1080p 后的 2 秒效果（带水印）；增强整段视频按平常的积分收费。按太平洋时间每天 0 点重置，当天没用不累积，全站每天最多 ${DF_CAP} 段。视频失败不占用当天的次数。`,
+      cta: "做今天的免费视频",
+    },
     firstClip: {
       heading: "免费积分怎么用：先用极速（Fast）",
       body: `免费账号做一段 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒的 1080p 极速视频，最多扣 ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} 积分，所以注册送的 ${SIGNUP_GRANT_CREDITS} 积分大约能做 ${FREE_FAST_CLIPS} 段：可以多试几个视频和照片，留下效果最好的。最佳画质（${FACESTUDIO_V_NEO_NAME}）更贵；${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒的整头替换，Headswap Fast 要 ${FREE_VIDEO_HEAD_SWAP_FAST_CREDITS} 积分，Headswap Best 要 ${FREE_VIDEO_HEAD_SWAP_BEST_CREDITS} 积分，一段就用掉大半免费积分。每个视频开始前都会显示价格，失败不扣积分。`,
@@ -416,7 +476,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       { item: "输出尺寸", free: "1080p 或 4K（4K 积分翻倍）", paid: "1080p 或 4K" },
       { item: "声音", free: "保留原声", paid: "保留原声" },
-      { item: "水印", free: "一个移动的半透明 NanoPocket 标记", paid: "新视频无水印" },
+      ...(DF ? [{ item: "每天", free: `1 段最长 ${DF_S} 秒的极速视频，无水印，原尺寸`, paid: "同样有" }] : []),
+      { item: "水印", free: DF ? "每天的免费视频没有；用积分做的视频带一个移动的半透明 NanoPocket 标记" : "一个移动的半透明 NanoPocket 标记", paid: "新视频无水印" },
       { item: "排队", free: "排在付费账号之后", paid: "优先处理" },
       { item: "成片保存", free: "24 小时", paid: "7 天" },
     ],
@@ -466,15 +527,25 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
     faq: [
       {
         q: "免费的 AI 视频换脸网站哪个好？",
-        a: `要看你需要免费版给什么。NanoPocket 的 ${FACESTUDIO_V_NAME} 给新账号 ${SIGNUP_GRANT_CREDITS} 积分（邮箱注册，无需绑卡），可做 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒 1080p 或 4K 视频并保留原声，可选极速或 ${FACESTUDIO_V_NEO_NAME}（一个逐帧重画人脸的扩散模型）。免费结果带移动水印。如果你完全不想注册，有些网站可以，但分辨率更低。`,
+        a: `要看你需要免费版给什么。NanoPocket 的 ${FACESTUDIO_V_NAME} 给新账号 ${SIGNUP_GRANT_CREDITS} 积分（邮箱注册，无需绑卡），可做 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒 1080p 或 4K 视频并保留原声，可选极速或 ${FACESTUDIO_V_NEO_NAME}（一个逐帧重画人脸的扩散模型）。${DF ? `每个登录账号每天还能免费做 1 段 ${DF_S} 秒的极速视频，无水印；用积分做的结果带移动水印。` : "免费结果带移动水印。"}如果你完全不想注册，有些网站可以，但分辨率更低。`,
       },
+      ...(DF
+        ? [
+            {
+              q: "每天都能免费做一次视频换脸吗？",
+              a: `能。每个登录账号每天可免费做 1 段极速换脸视频，最长 ${DF_S} 秒，无水印，保持原视频尺寸（不做增强），和注册积分分开算。同时可以看到同一段视频增强到 1080p 后的 2 秒效果；增强整段视频按平常的积分收费。按太平洋时间每天 0 点重置，全站每天最多 ${DF_CAP} 段免费视频。`,
+            },
+          ]
+        : []),
       {
         q: "真的免费吗？要绑卡吗？",
         a: `注册送的 ${SIGNUP_GRANT_CREDITS} 积分免费，只要邮箱，不用绑卡。它们大约能做 ${FREE_FAST_CLIPS} 段 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒的极速视频（1080p 每段最多 ${FREE_VIDEO_FACE_SWAP_FAST_MAX_CREDITS} 积分），最佳画质能做的少一些，或做一段 ${FREE_VIDEO_HEAD_SWAP_SECONDS} 秒的整头替换；同一份余额也能用在照片工具里。没有订阅：之后按包购买积分，积分不过期。`,
       },
       {
         q: "免费视频有水印吗？",
-        a: "有：一个缓慢移动的半透明 NanoPocket 标记。购买一次积分后，之后做的所有视频都不再有水印。注册送的积分不算购买。",
+        a: DF
+          ? `每天的免费视频没有：每个登录账号每天可做 1 段 ${DF_S} 秒的极速视频，无水印，保持原尺寸。用注册积分做的视频带一个缓慢移动的半透明 NanoPocket 标记；购买一次积分后，之后做的所有视频都不再有水印。注册送的积分不算购买。`
+          : "有：一个缓慢移动的半透明 NanoPocket 标记。购买一次积分后，之后做的所有视频都不再有水印。注册送的积分不算购买。",
       },
       {
         q: "能给 4K 视频换脸吗？",
@@ -498,7 +569,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "有没有免费、无水印、不限时长的视频换脸？",
-        a: `在线版没有：这里免费视频是 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒、带移动水印，充值一次后去掉水印、最长 ${FULL} 秒。如果你用的是装了 NVIDIA 显卡的 Windows 电脑，有：我们的免费桌面软件 Nano FaceSwap 能给任意时长的视频换脸，无水印，最高 4K，在你自己的电脑上运行，不上传任何文件。需要一个免费 NanoPocket 账号来拿授权码。它用的是较早的 GAN 类模型，所以和照片的相似度不如在线版的 Best 画质。下载和说明：/zh-CN/apps/nano-faceswap。`,
+        a: `${DF ? `在线版每天一段：每个登录账号每天可免费做 1 段 ${DF_S} 秒的极速视频，无水印，保持原尺寸；更长的无水印视频（最长 ${FULL} 秒）需要充值一次。` : `在线版没有：这里免费视频是 ${FREE_VIDEO_FACE_SWAP_SECONDS} 秒、带移动水印，充值一次后去掉水印、最长 ${FULL} 秒。`}完全不限的话，如果你用的是装了 NVIDIA 显卡的 Windows 电脑，有：我们的免费桌面软件 Nano FaceSwap 能给任意时长的视频换脸，无水印，最高 4K，在你自己的电脑上运行，不上传任何文件。需要一个免费 NanoPocket 账号来拿授权码。它用的是较早的 GAN 类模型，所以和照片的相似度不如在线版的 Best 画质。下载和说明：/zh-CN/apps/nano-faceswap。`,
       },
       {
         q: "换脸还是换头？",

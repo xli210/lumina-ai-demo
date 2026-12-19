@@ -38,6 +38,18 @@ export function videoDailyFreeTestUsers(env: string | undefined = process.env.FS
   return ids.length ? new Set(ids) : null;
 }
 
+/**
+ * The day's ceiling once the offer is open to every account, else 0: FSV_DAILY_FREE_PUBLIC, which
+ * next.config.mjs works out at build from FSV_DAILY_FREE_CAP and FSV_DAILY_FREE_TEST_USERS (cap set,
+ * no test list) and writes into server and browser code alike. The pages, llms.txt and facts.json
+ * mention the daily free video only while it is set, so the copy goes live, and comes off, with the
+ * offer at the next deploy (an env change needs one anyway): a free claim must always be true.
+ */
+export const VIDEO_DAILY_FREE_PUBLIC_CAP = Number.parseInt(process.env.FSV_DAILY_FREE_PUBLIC || "0", 10) || 0;
+export const VIDEO_DAILY_FREE_PUBLIC = VIDEO_DAILY_FREE_PUBLIC_CAP > 0;
+/** The day it opened to every account, for facts.json and llms.txt: set it to the real day when it opens. */
+export const VIDEO_DAILY_FREE_SINCE = "2026-12-19";
+
 export type VideoDailyFreeReason = "used" | "sold_out" | "not_eligible" | "off";
 
 export interface VideoDailyFreeState {

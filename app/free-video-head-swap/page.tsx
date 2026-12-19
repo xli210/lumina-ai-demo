@@ -10,6 +10,7 @@ import {
   FREE_VIDEO_HEAD_SWAP_SECONDS,
 } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
+import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S } from "@/lib/facestudio-v-daily-free-rules";
 import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } from "@/lib/head-swap-competitors";
 
 /**
@@ -28,7 +29,7 @@ import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } fro
  */
 
 const URL_ = "https://nanopocket.ai/free-video-head-swap";
-const MODIFIED = "2026-12-18";
+const MODIFIED = DF ? "2026-12-19" : "2026-12-18";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const FAST_CLIPS = Math.floor(SIGNUP_GRANT_CREDITS / FREE_VIDEO_HEAD_SWAP_FAST_CREDITS);
 const FAST_CLIPS_WORD = ["no", "one", "two", "three", "four", "five"][FAST_CLIPS] ?? String(FAST_CLIPS);
@@ -85,6 +86,14 @@ const FAQ = [
     q: "Is the free video watermarked?",
     a: `Yes, free clips carry a moving NanoPocket watermark. One top-up removes it from later videos and raises the limit to ${VIDEO_HEAD_SWAP_MAX_SECONDS} seconds.`,
   },
+  ...(DF
+    ? [
+        {
+          q: "Is there a free video swap I can make every day?",
+          a: `For face swaps, yes: every signed-in account gets one Fast video face swap a day, up to ${DF_S} seconds, with no watermark and at the video's own size, on top of the sign-up credits; the site gives out up to ${DF_CAP} a day in all. Head swaps are not part of it: they use the sign-up credits, as above.`,
+        },
+      ]
+    : []),
   {
     q: "How long can a free video head swap be?",
     a: `${FREE_VIDEO_HEAD_SWAP_SECONDS} seconds on an account that has never topped up, and ${VIDEO_HEAD_SWAP_MAX_SECONDS} seconds after one top-up. Clips are counted at 30 frames per second at most, so a 60 fps clip counts as twice as long as it plays.`,
@@ -169,6 +178,14 @@ export default function Page() {
               Headswap Fast vs Best
             </Link>
           </div>
+          {DF && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Only the face?{" "}
+              <Link href="/video-face-swap#free-daily" className="font-medium text-primary hover:underline">
+                One {DF_S}-second video face swap a day is free, with no watermark →
+              </Link>
+            </p>
+          )}
 
           <h2 className={h2}>A free head swap, start to finish</h2>
           <div className="grid gap-4 sm:grid-cols-3">

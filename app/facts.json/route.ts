@@ -38,6 +38,13 @@ import {
   VIDEO_OUTPUT_SIZES,
 } from "@/lib/free-tier";
 import { DAILY_FREE_ATTEMPTS, DAILY_FREE_DEFAULT_CAP, DAILY_FREE_FACE_SWAPS, DAILY_FREE_SINCE, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
+import {
+  VIDEO_DAILY_FREE_ATTEMPTS,
+  VIDEO_DAILY_FREE_PUBLIC as DF,
+  VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP,
+  VIDEO_DAILY_FREE_SECONDS as DF_S,
+  VIDEO_DAILY_FREE_SINCE,
+} from "@/lib/facestudio-v-daily-free-rules";
 
 const BASE = "https://nanopocket.ai";
 
@@ -93,7 +100,7 @@ function buildFacts() {
       free_on_sign_up_equals_photo_face_swaps: SIGNUP_FREE_SWAPS,
       free_top_up_after_first_purchase_to: FREE_TOPUP_CREDITS,
       failed_job_charged: false,
-      watermark: `Nano FaceStudio Online photos from an account that has never bought credits have no watermark: up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, a small nanopocket.ai mark in one corner, and AI-generated metadata. Nano HeadSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark. One purchase gives full resolution and removes both.`,
+      watermark: `Nano FaceStudio Online photos from an account that has never bought credits have no watermark: up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, a small nanopocket.ai mark in one corner, and AI-generated metadata. Nano HeadSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark${DF ? ", except the daily free video, which has none" : ""}. One purchase gives full resolution and removes both.`,
       daily_free_photo_face_swap: {
         since: DAILY_FREE_SINCE,
         tool: "Nano FaceStudio Online",
@@ -109,6 +116,27 @@ function buildFacts() {
         tries_per_day_including_failed_renders: DAILY_FREE_ATTEMPTS,
         sign_up: "Required (email, no card); one account per person, the same rule as the sign-up credits",
       },
+      ...(DF
+        ? {
+            daily_free_video_face_swap: {
+              since: VIDEO_DAILY_FREE_SINCE,
+              tool: "Video FaceSwap 2.5 Online",
+              url: `${BASE}/video-face-swap#free-daily`,
+              per_account_per_day: 1,
+              mode: "Fast face swap",
+              max_seconds: DF_S,
+              credits_needed: 0,
+              watermark: "None",
+              output: "The video's own size, not enhanced; a 2-second preview of it enhanced to 1080p, with a watermark, comes with it",
+              enhancing_the_whole_video: "Costs the usual credits",
+              day_resets: "Midnight Pacific time (America/Los_Angeles)",
+              carries_over: false,
+              site_wide_per_day: DF_CAP,
+              tries_per_day_including_failed_renders: VIDEO_DAILY_FREE_ATTEMPTS,
+              sign_up: "Required (email, no card); one account per person, the same rule as the sign-up credits",
+            },
+          }
+        : {}),
       packs: CREDIT_PACKS.map((p) => ({
         name: p.name,
         price_usd: usd(p.priceInCents),
@@ -130,7 +158,7 @@ function buildFacts() {
       limits: FREE_TIER.en.limits,
       page: `${BASE}/face-swap#free`,
       compared_with_other_free_sites: `${BASE}/best-free-face-swap`,
-      not_included_on_free: "Online, an email sign-up is required. The sign-up credits are given once; the daily free is one Nano FaceStudio Online face swap (one face) a day. Free photos there are up to 1536 px with a small corner mark, and free video and HeadSwap Pro results carry a watermark until the first top-up. The free Windows apps below have no usage limit, and Nano FaceSwap has no watermark.",
+      not_included_on_free: `Online, an email sign-up is required. The sign-up credits are given once; the daily free is one Nano FaceStudio Online face swap (one face) a day${DF ? ` and one ${DF_S}-second Fast video face swap a day` : ""}. Free photos there are up to 1536 px with a small corner mark, and ${DF ? "videos made with the sign-up credits" : "free video"} and HeadSwap Pro results carry a watermark until the first top-up. The free Windows apps below have no usage limit, and Nano FaceSwap has no watermark.`,
       free_desktop_app: {
         name: "Nano FaceSwap",
         url: `${BASE}/apps/nano-faceswap`,
