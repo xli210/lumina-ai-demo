@@ -113,20 +113,33 @@ export function plusTagged(email: string | null | undefined): boolean {
 }
 
 /**
- * A Gmail address with two or more dots, signed up with email (not with the Google button): like a.b.c9.9.99@gmail.com.
+ * An address with two or more separators (. - _ +) in the name, signed up with email (not with a Google or other sign-in button):
+ * like a.b.c9.9.99@gmail.com or john-x_9-12@outlook.com.
  *
- * 2026-12-19: one person opened 9 accounts overnight this way, each a different Gmail mailbox on another device and network, with
- * dots scattered through the name and digits, and spent each welcome grant on SpotEdit or HeadSwap Pro down to a few credits.
- * Gmail ignores dots, so they cost nothing to add; the alias rule only refuses a dot variant of a mailbox that already had the credits.
- * Of the 407 Gmail accounts that ever signed up with email, 28 had two or more dots and none ever paid (11 of the other 379 did).
- * Google sign-ins are left alone: there real paying customers have dotted names (3 of 108).
+ * 2026-12-19: one person opened 9 Gmail accounts overnight as aaaaaaaaaaa.a.a9.9.99.9@gmail.com and the like, each a different mailbox
+ * on another device and network, and spent each welcome grant on SpotEdit or HeadSwap Pro. Gmail ignores dots, and a farm's address
+ * generator scatters separators to make each one unique. Of the 1,274 accounts that ever signed up with email, 39 had two or more
+ * separators and none ever paid (20 of the others did). Sign-ins with a provider button are left alone: there real paying customers
+ * have such names (3 of 114).
  */
-export function dottedGmailEmailSignup(email: string | null | undefined, authProvider: string | null | undefined): boolean {
+export function symbolHeavyEmailSignup(email: string | null | undefined, authProvider: string | null | undefined): boolean {
   if (authProvider !== "email") return false;
-  const address = email?.trim().toLowerCase() ?? "";
+  const address = email?.trim() ?? "";
   const at = address.lastIndexOf("@");
   if (at <= 0) return false;
-  const domain = address.slice(at + 1);
-  if (domain !== "gmail.com" && domain !== "googlemail.com") return false;
-  return (address.slice(0, at).match(/\./g) ?? []).length >= 2;
+  return (address.slice(0, at).match(/[._+-]/g) ?? []).length >= 2;
+}
+
+/**
+ * A burst of email sign-ups: once EMAIL_SIGNUP_BURST_MAX accounts that signed up with email got the welcome credits within
+ * EMAIL_SIGNUP_BURST_HOURS, the next ones do not, until the window has room again. Sign-ins with a provider button are not counted
+ * and not affected, and a refused account can still ask for a review on /credits.
+ *
+ * Over 45 days before 12/19, ordinary days never had more than 7 such grants in any 6 hours; the four farm days (11/22, 12/17,
+ * 12/18, 12/19) reached 10 to 14. This catches a farm whatever its next address pattern is, within its first few accounts.
+ */
+export const EMAIL_SIGNUP_BURST_HOURS = 6;
+export const EMAIL_SIGNUP_BURST_MAX = 7;
+export function emailSignupBurst(grantedInWindow: number): boolean {
+  return grantedInWindow >= EMAIL_SIGNUP_BURST_MAX;
 }

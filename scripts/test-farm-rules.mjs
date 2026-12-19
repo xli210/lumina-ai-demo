@@ -2,7 +2,15 @@
 //   node --experimental-strip-types --test scripts/test-farm-rules.mjs      (Node 22.6+)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { farmVerdict, MAX_GRANTED_PER_SMALL_DOMAIN, numberedNameWindowMs, sameNameOtherNumber } from "../lib/farm-rules.ts";
+import {
+  EMAIL_SIGNUP_BURST_MAX,
+  emailSignupBurst,
+  farmVerdict,
+  MAX_GRANTED_PER_SMALL_DOMAIN,
+  numberedNameWindowMs,
+  sameNameOtherNumber,
+  symbolHeavyEmailSignup,
+} from "../lib/farm-rules.ts";
 
 const TEMP = new Set(["wabblywabble.com", "ip:159.203.157.224"]);
 const MAJOR = new Set(["google.com", "outlook.com", "qq.com"]);
@@ -78,4 +86,25 @@ test("the window follows the length of the name", () => {
   assert.equal(numberedNameWindowMs("mariagonzalez88@gmail.com"), 7 * DAY);
   assert.equal(numberedNameWindowMs("x".repeat(64)), 7 * DAY, "the longest window, as lib/free-claim-name.ts asks for it");
   assert.equal(numberedNameWindowMs(null), 0);
+});
+
+test("two or more separators in the name, signed up with email: no welcome credits (12/19 Gmail dot farm)", () => {
+  const h = symbolHeavyEmailSignup;
+  assert.equal(h("abcdefghijk.a.a1.2.34.5@gmail.com", "email"), true, "the 12/19 shape");
+  assert.equal(h("abcdefghijkl.1.2345@gmail.com", "email"), true);
+  assert.equal(h("john-x_9@outlook.com", "email"), true, "hyphens and underscores count too");
+  assert.equal(h("first.last@gmail.com", "email"), false, "one dot is an ordinary name");
+  assert.equal(h("first_last99@outlook.com", "email"), false);
+  assert.equal(h("first.middle.last@gmail.com", "google"), false, "Google sign-ins are left alone");
+  assert.equal(h("a.b.c@gmail.com", null), false, "unknown sign-in method: left alone");
+  assert.equal(h("", "email"), false);
+  assert.equal(h(null, "email"), false);
+});
+
+test("an email sign-up burst stops the welcome credits for email sign-ups", () => {
+  assert.equal(EMAIL_SIGNUP_BURST_MAX, 7, "the most any ordinary 6 hours had over 45 days");
+  assert.equal(emailSignupBurst(0), false);
+  assert.equal(emailSignupBurst(6), false, "the 7th still gets them");
+  assert.equal(emailSignupBurst(7), true, "the 8th in 6 hours does not");
+  assert.equal(emailSignupBurst(14), true);
 });

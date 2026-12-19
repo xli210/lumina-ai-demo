@@ -7,7 +7,14 @@ import { emailDomain, isDisposableEmail } from "@/lib/disposable-email";
 import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib/mail-provider";
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
 import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
-import { SMALL_DOMAIN_WINDOW_DAYS, dottedGmailEmailSignup, farmVerdict, plusTagged } from "@/lib/farm-rules";
+import {
+  EMAIL_SIGNUP_BURST_HOURS,
+  SMALL_DOMAIN_WINDOW_DAYS,
+  emailSignupBurst,
+  farmVerdict,
+  plusTagged,
+  symbolHeavyEmailSignup,
+} from "@/lib/farm-rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -167,9 +174,11 @@ export async function claimFreeCredits(
 
   let domain: string | null = null;
   let provider: string | null = null;
+  let authProvider: string | null = null;
 
   if (!options.grandfather) {
     const { data: found } = await supabase.auth.admin.getUserById(userId);
+    authProvider = (found?.user?.app_metadata?.provider as string | undefined) ?? null;
     domain = emailDomain(found?.user?.email);
     provider = domain ? await mailProviderOf(domain) : null;
     let refuseEmail = isDisposableEmail(found?.user?.email);
@@ -184,9 +193,20 @@ export async function claimFreeCredits(
       console.warn("[free-claim] free credits withheld: a +tag address");
       refuseEmail = true;
     }
-    if (!refuseEmail && dottedGmailEmailSignup(found?.user?.email, found?.user?.app_metadata?.provider as string | undefined)) {
-      console.warn("[free-claim] free credits withheld: a Gmail address with 2+ dots, signed up with email");
+    if (!refuseEmail && symbolHeavyEmailSignup(found?.user?.email, authProvider)) {
+      console.warn("[free-claim] free credits withheld: 2+ separators in the name, signed up with email");
       refuseEmail = true;
+    }
+    if (!refuseEmail && authProvider === "email") {
+      try {
+        const granted = await emailSignupsGrantedRecently(supabase);
+        if (emailSignupBurst(granted)) {
+          console.warn(`[free-claim] free credits withheld: ${granted} email sign-ups got them in ${EMAIL_SIGNUP_BURST_HOURS} h (burst)`);
+          refuseEmail = true;
+        }
+      } catch (err: unknown) {
+        console.error("[free-claim] email burst check failed:", err instanceof Error ? err.message : err);
+      }
     }
     if (!refuseEmail) {
       try {
@@ -212,7 +232,7 @@ export async function claimFreeCredits(
           { onConflict: "user_id", ignoreDuplicates: true }
         );
       if (error) throw new Error(`free claim (email) failed: ${error.message}`);
-      await recordMailProvider(supabase, userId, domain, provider);
+      await recordMailProvider(supabase, userId, domain, provider, authProvider);
       return (await getFreeClaimOutcome(userId)) ?? "blocked_email";
     }
   }
@@ -238,7 +258,7 @@ export async function claimFreeCredits(
   }
 
   const outcome = (data as { outcome?: string } | null)?.outcome;
-  await recordMailProvider(supabase, userId, domain, provider);
+  await recordMailProvider(supabase, userId, domain, provider, authProvider);
   if (
     outcome === "granted" ||
     outcome === "grandfathered" ||
@@ -300,8 +320,16 @@ async function recordMailProvider(
   supabase: AdminClient,
   userId: string,
   domain: string | null,
-  provider: string | null
+  provider: string | null,
+  authProvider: string | null = null
 ): Promise<void> {
+  if (authProvider) {
+    // Its own update: before scripts/031 the column is missing, and the domain and provider below must still be stored.
+    const { error } = await supabase.from("free_credit_claims").update({ auth_provider: authProvider }).eq("user_id", userId);
+    if (error && error.code !== "42703" && error.code !== "PGRST204") {
+      console.error("[free-claim] could not record the sign-in method:", error.message);
+    }
+  }
   if (!domain && !provider) return;
   const { error } = await supabase
     .from("free_credit_claims")
@@ -336,4 +364,20 @@ export async function getFreeClaimOutcome(
     outcome === "blocked_email"
     ? outcome
     : null;
+}
+
+/** How many accounts that signed up with email got the welcome credits in the last EMAIL_SIGNUP_BURST_HOURS (0 before scripts/031). */
+export async function emailSignupsGrantedRecently(supabase: AdminClient): Promise<number> {
+  const since = new Date(Date.now() - EMAIL_SIGNUP_BURST_HOURS * 3600 * 1000).toISOString();
+  const { count, error } = await supabase
+    .from("free_credit_claims")
+    .select("user_id", { count: "exact", head: true })
+    .eq("outcome", "granted")
+    .eq("auth_provider", "email")
+    .gte("created_at", since);
+  if (error) {
+    if (error.code === "42703" || error.code === "PGRST204") return 0;
+    throw new Error(error.message);
+  }
+  return count ?? 0;
 }
