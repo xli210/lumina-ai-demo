@@ -30,7 +30,8 @@ export function videoDailyFreeCap(env: string | undefined = process.env.FSV_DAIL
 
 /**
  * While FSV_DAILY_FREE_TEST_USERS lists user ids (comma or space separated), only those accounts
- * see the offer: the live test before it opens to everyone. Unset or empty = no restriction.
+ * see the offer, and they skip the free-claim check (a test account made on the owner's network is
+ * refused sign-up credits): the live test before it opens to everyone. Unset or empty = no restriction.
  */
 export function videoDailyFreeTestUsers(env: string | undefined = process.env.FSV_DAILY_FREE_TEST_USERS): Set<string> | null {
   const ids = (env ?? "").split(/[\s,]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
