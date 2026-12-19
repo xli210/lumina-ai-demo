@@ -97,3 +97,28 @@ export function sameNameOtherNumber(email: string | null | undefined, other: str
   if (!a || !b || a.domain !== b.domain || a.name !== b.name || a.number === b.number) return false;
   return apartMs >= 0 && apartMs <= numberedNameWindowMs(email);
 }
+
+/**
+ * A long run of letters as the whole name of an Outlook or Hotmail address opened with a password.
+ *
+ * 2026-12-18: one person opened 26 outlook.com / hotmail.com accounts in a day, each a run of 16 to 27 letters (sometimes a number
+ * behind it), no dots or other marks, every one with email and password, nearly every one on another device and network, and spent each
+ * welcome grant on HeadSwap Pro or SpotEdit. Microsoft is a big mail provider, so the rules above never refuse it, and the names are all
+ * different, so the numbered-name rule does not see them. Before that day only 4 accounts of this shape had ever signed up, none paid.
+ *
+ * Sign-ins through Google or another provider are left alone, and so is any name with a dot, underscore or hyphen.
+ */
+export const LONG_MICROSOFT_NAME = 16;
+const MICROSOFT_MAIL = /^(outlook|hotmail|live|msn)\.[a-z.]+$/;
+
+export function longMicrosoftName(email: string | null | undefined, authProvider: string | null | undefined): boolean {
+  if ((authProvider ?? "email") !== "email") return false;
+  const address = email?.trim().toLowerCase();
+  if (!address) return false;
+  const at = address.lastIndexOf("@");
+  if (at <= 0) return false;
+  const local = address.slice(0, at).split("+")[0];
+  if (!MICROSOFT_MAIL.test(address.slice(at + 1))) return false;
+  const m = /^([a-z]+)\d*$/.exec(local);
+  return m !== null && m[1].length >= LONG_MICROSOFT_NAME;
+}

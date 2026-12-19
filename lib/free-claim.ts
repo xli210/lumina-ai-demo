@@ -7,7 +7,7 @@ import { emailDomain, isDisposableEmail } from "@/lib/disposable-email";
 import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib/mail-provider";
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
 import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
-import { SMALL_DOMAIN_WINDOW_DAYS, farmVerdict } from "@/lib/farm-rules";
+import { SMALL_DOMAIN_WINDOW_DAYS, farmVerdict, longMicrosoftName } from "@/lib/farm-rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -179,6 +179,10 @@ export async function claimFreeCredits(
       } catch (err: unknown) {
         console.error("[free-claim] mail provider check failed:", err instanceof Error ? err.message : err);
       }
+    }
+    if (!refuseEmail && longMicrosoftName(found?.user?.email, found?.user?.app_metadata?.provider as string | undefined)) {
+      console.warn("[free-claim] free credits withheld: a long one-word Outlook/Hotmail name opened with a password");
+      refuseEmail = true;
     }
     if (!refuseEmail) {
       try {
