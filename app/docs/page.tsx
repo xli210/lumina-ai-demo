@@ -9,7 +9,7 @@ const PAGE_URL = "https://nanopocket.ai/docs";
 export const metadata: Metadata = {
   title: "Documentation | NanoPocket",
   description:
-    "Technical references for NanoPocket products: face-swap pipeline, GEO playbook, and other primary-source documentation.",
+    "Specifications for every NanoPocket product (limits, resolution, supported files, credits, system requirements) and technical references.",
   alternates: { canonical: "/docs" },
   openGraph: {
     type: "website",
@@ -28,6 +28,36 @@ interface DocEntry {
 }
 
 const DOCS: DocEntry[] = [
+  {
+    href: "/docs/video-face-swap",
+    title: "Video FaceSwap 2.5 Online — specifications",
+    description:
+      "Video face swap and video head swap: length, 1080p or 4K, 30 fps, audio, files, upload size, credits, free vs paid, time, retention.",
+  },
+  {
+    href: "/docs/headswap-pro",
+    title: "Nano HeadSwap Pro — specifications",
+    description:
+      "Photo head swap: one person, group of up to 6, batch of up to 20, files, output size, credits, time, retention.",
+  },
+  {
+    href: "/docs/face-studio",
+    title: "Nano FaceStudio Online — specifications",
+    description:
+      "Photo face swap: up to 6 faces, files, output up to 4080×4080, credits per face, daily free swap, time, retention.",
+  },
+  {
+    href: "/docs/image-edit",
+    title: "SpotEdit 2.0 (AI photo editor) — specifications",
+    description:
+      "Photo, clothes try-on and face editors: up to 60 MP, output at original size, credits per edit, speed, retention.",
+  },
+  {
+    href: "/docs/desktop-apps",
+    title: "Desktop apps — specifications and system requirements",
+    description:
+      "Nano FaceSwap, FaceStudio Pro, FaceStudio V Pro and more: price, licence, limits, OS, GPU, RAM, disk.",
+  },
   {
     href: "/docs/face-swap-pipeline",
     title: "Face Swap Pipeline — Technical Reference",

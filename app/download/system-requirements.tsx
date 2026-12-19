@@ -3,7 +3,7 @@ import { tr, type Strings } from "@/lib/i18n/strings";
 
 // Nano FaceStudio Pro and V Pro have their own cards: their minimums (from their product pages) are far above the other
 // face tools'.
-const appRequirements = [
+export const appRequirements = [
   {
     app: "Nano FaceStudio Pro",
     icon: Palette,
