@@ -8,10 +8,9 @@ import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
 import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
 import {
-  EMAIL_SIGNUP_BURST_HOURS,
+  EMAIL_SIGNUP_WINDOW_HOURS,
   SMALL_DOMAIN_WINDOW_DAYS,
   WATCH_WINDOW_HOURS,
-  emailSignupBurst,
   familyFarmed,
   farmVerdict,
   plusTagged,
@@ -207,17 +206,6 @@ export async function claimFreeCredits(
         console.error("[free-claim] watched family check failed:", err instanceof Error ? err.message : err);
       }
     }
-    if (!refuseEmail && authProvider === "email") {
-      try {
-        const granted = await emailSignupsGrantedRecently(supabase);
-        if (emailSignupBurst(granted)) {
-          console.warn(`[free-claim] free credits withheld: ${granted} email sign-ups got them in ${EMAIL_SIGNUP_BURST_HOURS} h (burst)`);
-          refuseEmail = true;
-        }
-      } catch (err: unknown) {
-        console.error("[free-claim] email burst check failed:", err instanceof Error ? err.message : err);
-      }
-    }
     if (!refuseEmail) {
       try {
         refuseEmail = await aliasOfClaimedMailbox(supabase, userId, found?.user?.email);
@@ -380,9 +368,9 @@ export async function getFreeClaimOutcome(
     : null;
 }
 
-/** How many accounts that signed up with email got the welcome credits in the last EMAIL_SIGNUP_BURST_HOURS (0 before scripts/031). */
+/** How many accounts that signed up with email got the welcome credits in the last EMAIL_SIGNUP_WINDOW_HOURS (for /admin/credits). */
 export async function emailSignupsGrantedRecently(supabase: AdminClient): Promise<number> {
-  const since = new Date(Date.now() - EMAIL_SIGNUP_BURST_HOURS * 3600 * 1000).toISOString();
+  const since = new Date(Date.now() - EMAIL_SIGNUP_WINDOW_HOURS * 3600 * 1000).toISOString();
   const { count, error } = await supabase
     .from("free_credit_claims")
     .select("user_id", { count: "exact", head: true })

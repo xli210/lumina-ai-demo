@@ -19,7 +19,7 @@ import {
 import { findCreditPack } from "@/lib/credit-packs";
 import { emailSignupsGrantedRecently } from "@/lib/free-claim";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { EMAIL_SIGNUP_BURST_HOURS, EMAIL_SIGNUP_BURST_MAX } from "@/lib/farm-rules";
+import { EMAIL_SIGNUP_WINDOW_HOURS } from "@/lib/farm-rules";
 import {
   fmtCredits,
   fmtPercent,
@@ -721,7 +721,7 @@ export default async function AdminCreditsPage() {
     console.error("[admin/credits] today's spenders failed:", err instanceof Error ? err.message : err);
   }
 
-  // The email sign-up burst rule (lib/farm-rules.ts): how close the last hours are to pausing the welcome credits for email sign-ups.
+  // Email sign-ups that got the welcome credits lately: a farm shows up here first.
   let emailBurst: number | null = null;
   try {
     emailBurst = await emailSignupsGrantedRecently(createAdminClient());
@@ -748,10 +748,8 @@ export default async function AdminCreditsPage() {
             Who bought credits, who spent them, and what the free tier costs.
           </p>
           {emailBurst !== null && (
-            <p className={`mt-2 text-sm ${emailBurst >= EMAIL_SIGNUP_BURST_MAX ? "font-medium text-amber-600" : "text-muted-foreground"}`}>
-              {emailBurst >= EMAIL_SIGNUP_BURST_MAX
-                ? `Welcome credits for email sign-ups are paused: ${emailBurst} got them in the last ${EMAIL_SIGNUP_BURST_HOURS} h (limit ${EMAIL_SIGNUP_BURST_MAX}). Google sign-ins are not affected.`
-                : `Email sign-ups granted in the last ${EMAIL_SIGNUP_BURST_HOURS} h: ${emailBurst} of ${EMAIL_SIGNUP_BURST_MAX} before the welcome credits pause.`}
+            <p className="mt-2 text-sm text-muted-foreground">
+              Email sign-ups (not Google) that got the welcome credits in the last {EMAIL_SIGNUP_WINDOW_HOURS} h: {emailBurst}.
             </p>
           )}
         </div>

@@ -3,8 +3,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  EMAIL_SIGNUP_BURST_MAX,
-  emailSignupBurst,
   farmVerdict,
   MAX_GRANTED_PER_SMALL_DOMAIN,
   numberedNameWindowMs,
@@ -108,12 +106,4 @@ test("a family is refused only after one of it used the credits up without buyin
   assert.equal(familyFarmed([{ spent: 40, bought: false }]), false, "still using them: wait");
   assert.equal(familyFarmed([{ spent: 100, bought: true }]), false, "spent but bought: a customer");
   assert.equal(familyFarmed([{ spent: 20, bought: false }, { spent: 97, bought: false }]), true, "one used them up: the next is refused");
-});
-
-test("an email sign-up burst stops the welcome credits for email sign-ups", () => {
-  assert.equal(EMAIL_SIGNUP_BURST_MAX, 7, "the most any ordinary 6 hours had over 45 days");
-  assert.equal(emailSignupBurst(0), false);
-  assert.equal(emailSignupBurst(6), false, "the 7th still gets them");
-  assert.equal(emailSignupBurst(7), true, "the 8th in 6 hours does not");
-  assert.equal(emailSignupBurst(14), true);
 });

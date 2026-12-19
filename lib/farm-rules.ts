@@ -144,15 +144,7 @@ export function familyFarmed(accounts: ReadonlyArray<{ spent: number; bought: bo
 }
 
 /**
- * A burst of email sign-ups: once EMAIL_SIGNUP_BURST_MAX accounts that signed up with email got the welcome credits within
- * EMAIL_SIGNUP_BURST_HOURS, the next ones do not, until the window has room again. Sign-ins with a provider button are not counted
- * and not affected, and a refused account can still ask for a review on /credits.
- *
- * Over 45 days before 12/19, ordinary days never had more than 7 such grants in any 6 hours; the four farm days (11/22, 12/17,
- * 12/18, 12/19) reached 10 to 14. This catches a farm whatever its next address pattern is, within its first few accounts.
+ * The window /admin/credits counts email sign-ups over. There is no cap on them: a burst breaker (7 per 6 h) ran for a few hours on
+ * 12/19 and was taken out at the owner's word; farms are caught by the rules above, and a monitor reads the suspects.
  */
-export const EMAIL_SIGNUP_BURST_HOURS = 6;
-export const EMAIL_SIGNUP_BURST_MAX = 7;
-export function emailSignupBurst(grantedInWindow: number): boolean {
-  return grantedInWindow >= EMAIL_SIGNUP_BURST_MAX;
-}
+export const EMAIL_SIGNUP_WINDOW_HOURS = 6;
