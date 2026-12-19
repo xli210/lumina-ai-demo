@@ -74,6 +74,16 @@ export default function DesktopAppSpecs() {
         { label: "Watermark", value: "None" },
       ],
     },
+    {
+      id: "quality",
+      title: "Why the quality is different",
+      rows: [
+        { label: "Diffusion models on your GPU", value: "Nano FaceStudio Pro runs diffusion and GAN models that we tuned ourselves, on your own graphics card." },
+        { label: "Our own enhancement model", value: "V Pro finishes every video with our enhancement model at 1080p or 4K, rebuilding skin, hair and edges." },
+        { label: "No plastic skin", value: "Face Vivid in FaceStudio Pro brings back real skin texture on faces that other AI tools smoothed over." },
+        { label: "Full resolution", value: "Photos are kept at their own size, with 2×, 3× or 4× upscaling of the whole image in FaceStudio Pro." },
+      ],
+    },
     appSection(
       "nano-faceswap",
       "nano-faceswap",

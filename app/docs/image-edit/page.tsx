@@ -52,6 +52,16 @@ export default function ImageEditSpecs() {
       }
       sections={[
         {
+          id: "quality",
+          title: "Why the quality is different",
+          rows: [
+            { label: "Full resolution, never scaled down", value: `Photos up to ${SPOTEDIT2_MAX_MP} MP come back at their original size.` },
+            { label: "Only the edit changes", value: "Everything outside the edited area is kept from your original, and Show what changed marks exactly where the edit went." },
+            { label: "Diffusion editing, tuned in-house", value: "Edits are made by diffusion models we tuned for photo work, so new skin, cloth and light blend with the photo instead of sitting on top of it." },
+            { label: "Colour kept", value: "The colour profile (ICC) of your photo is kept." },
+          ],
+        },
+        {
           id: "editors",
           title: "Editors",
           rows: [

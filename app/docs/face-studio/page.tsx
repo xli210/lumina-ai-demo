@@ -50,6 +50,16 @@ export default function FaceStudioSpecs() {
       }
       sections={[
         {
+          id: "quality",
+          title: "Why the quality is different",
+          rows: [
+            { label: "Diffusion, one pass per face", value: "Each face is drawn again by a diffusion model in its own pass, at the photo's resolution, instead of pasting a small generated face and sharpening it." },
+            { label: "High resolution", value: `Results at the photo's own size, up to ${PHOTO_FACE_SWAP_MAX_SIZE} px (about 16 MP).` },
+            { label: "Natural skin", value: "Skin texture and the photo's light are kept, so the new face does not look pasted on." },
+            { label: "Group photos", value: `Up to ${FACESTUDIO_MAX_FACES} faces, each with its own new face, in one photo.` },
+          ],
+        },
+        {
           id: "modes",
           title: "Modes",
           rows: [

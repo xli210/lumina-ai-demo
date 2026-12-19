@@ -53,6 +53,17 @@ export default function HeadSwapProSpecs() {
       }
       sections={[
         {
+          id: "quality",
+          title: "Why the quality is different",
+          rows: [
+            { label: "Diffusion model, tuned in-house", value: "The new head is drawn by a diffusion model we tuned ourselves, at the photo's full resolution, instead of a small generated face that is pasted in and sharpened." },
+            { label: "Real skin, no plastic look", value: "Pores, wrinkles, freckles and age spots of the new person are carried into the photo; skin is not smoothed over." },
+            { label: "Measured skin detail", value: <>On the same inputs, {HEADSWAP_PRO_MODELS.v1} kept two to seven times more fine skin detail than FaceFusion and roop. <a href="/data/face-swap-skin-test" className="text-primary hover:underline">Method and full-size results</a></> },
+            { label: "Whole head with hair", value: "Face, hair and head shape change together, and the light on the new head matches the photo." },
+            { label: "Full resolution", value: "The result comes back at the size of your photo, not at a fixed small size." },
+          ],
+        },
+        {
           id: "models-modes",
           title: "Models and modes",
           rows: [
