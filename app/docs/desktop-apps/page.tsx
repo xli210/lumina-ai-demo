@@ -93,7 +93,6 @@ export default function DesktopAppSpecs() {
         { label: "Upscale", value: "2×, 3× or 4× of the whole image" },
         { label: "Batch", value: "One reference face across a whole shoot" },
         { label: "Platforms", value: "Windows and Mac; one licence covers both" },
-        { label: "Licence check", value: "Online every 7 days" },
       ],
       "Nano FaceStudio Pro",
     ),

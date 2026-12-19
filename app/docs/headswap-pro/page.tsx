@@ -106,9 +106,9 @@ export default function HeadSwapProSpecs() {
           id: "privacy",
           title: "Privacy and file retention",
           rows: [
-            { label: "Storage", value: "Uploads and results are kept in private storage, reachable only through signed links that expire within an hour." },
+            { label: "Storage", value: "Private storage, reachable only through signed links that expire within an hour" },
             { label: "My images", value: `Results are listed in My images for ${MY_IMAGES_HOURS} hours.` },
-            { label: "Deletion", value: "Files are deleted on request (tech@nanopocket.ai) and when the account is deleted. Saved heads in My faces stay until you delete them." },
+            { label: "Deletion", value: "See the privacy policy for how long files are kept and how to have them deleted." },
             { label: "Training", value: "Uploads are not used to train models" },
           ],
         },

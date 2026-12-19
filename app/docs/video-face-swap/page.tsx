@@ -84,7 +84,6 @@ export default function VideoFaceSwapSpecs() {
           rows: [
             { label: "Video files", value: "MP4, MOV, WebM, MKV, AVI, M4V, WMV, FLV, MPG/MPEG, 3GP, TS/MTS/M2TS" },
             { label: "Video upload size", value: "Up to 200 MB per video" },
-            { label: "Large videos", value: "A video wider than 1920 px on its long side is scaled to 1920 px for processing; the result is then made at 1080p or 4K." },
             { label: "Face photo", value: "One photo: JPG, PNG, WebP, HEIC/HEIF, AVIF, JFIF, TIFF, BMP or GIF" },
             { label: "Best face photo", value: "Front-facing, sharp, evenly lit, one person, no sunglasses or hands over the face." },
           ],
@@ -151,7 +150,6 @@ export default function VideoFaceSwapSpecs() {
           bullets: [
             "Frames where the head turns beyond the usable angle stay as filmed.",
             "When two people are equally prominent, the studio asks you to choose instead of guessing.",
-            "A head swap does not always take: the automatic second try rescues some, not all.",
           ],
         },
       ]}
