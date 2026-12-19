@@ -113,21 +113,34 @@ export function plusTagged(email: string | null | undefined): boolean {
 }
 
 /**
- * An address with two or more separators (. - _ +) in the name, signed up with email (not with a Google or other sign-in button):
- * like a.b.c9.9.99@gmail.com or john-x_9-12@outlook.com.
+ * Watch, then refuse: an address with two or more separators (. - _ +) in the name, signed up with email (not with a Google or
+ * other sign-in button), is watched, not refused. Its "family" is its domain plus whether the name has digits. A new sign-up of a
+ * family is refused only when another account of that family got the welcome credits within WATCH_WINDOW_HOURS and has already
+ * spent WATCH_SPENT or more of them without buying anything. So one person with such a name is never refused for it alone.
  *
- * 2026-12-19: one person opened 9 Gmail accounts overnight as aaaaaaaaaaa.a.a9.9.99.9@gmail.com and the like, each a different mailbox
- * on another device and network, and spent each welcome grant on SpotEdit or HeadSwap Pro. Gmail ignores dots, and a farm's address
- * generator scatters separators to make each one unique. Of the 1,274 accounts that ever signed up with email, 39 had two or more
- * separators and none ever paid (20 of the others did). Sign-ins with a provider button are left alone: there real paying customers
- * have such names (3 of 114).
+ * 2026-12-19: one person opened accounts one after another as aaaaaaaaaaa.a.a9.9.99.9@gmail.com and the like, each a different
+ * mailbox on another device and network; each spent its 100 credits on SpotEdit or HeadSwap Pro within 6 to 61 minutes, and the
+ * next was opened after that. With this rule only the first would have had the credits. Of the 1,274 accounts that ever signed up
+ * with email, 39 had two or more separators and none ever paid. Sign-ins with a provider button are left alone.
  */
-export function symbolHeavyEmailSignup(email: string | null | undefined, authProvider: string | null | undefined): boolean {
-  if (authProvider !== "email") return false;
-  const address = email?.trim() ?? "";
+export const WATCH_WINDOW_HOURS = 24;
+export const WATCH_SPENT = 80;
+
+export function watchFamily(email: string | null | undefined, authProvider: string | null | undefined): string | null {
+  if (authProvider !== "email") return null;
+  const address = email?.trim().toLowerCase() ?? "";
   const at = address.lastIndexOf("@");
-  if (at <= 0) return false;
-  return (address.slice(0, at).match(/[._+-]/g) ?? []).length >= 2;
+  if (at <= 0) return null;
+  const name = address.slice(0, at);
+  if ((name.match(/[._+-]/g) ?? []).length < 2) return null;
+  let domain = address.slice(at + 1);
+  if (domain === "googlemail.com") domain = "gmail.com";
+  return `${domain}|${/[0-9]/.test(name) ? "9" : "a"}`;
+}
+
+/** Whether any watched account of the family, given its spend and purchases, used the welcome credits up without buying. */
+export function familyFarmed(accounts: ReadonlyArray<{ spent: number; bought: boolean }>): boolean {
+  return accounts.some((a) => a.spent >= WATCH_SPENT && !a.bought);
 }
 
 /**

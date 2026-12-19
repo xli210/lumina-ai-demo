@@ -10,10 +10,12 @@ import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
 import {
   EMAIL_SIGNUP_BURST_HOURS,
   SMALL_DOMAIN_WINDOW_DAYS,
+  WATCH_WINDOW_HOURS,
   emailSignupBurst,
+  familyFarmed,
   farmVerdict,
   plusTagged,
-  symbolHeavyEmailSignup,
+  watchFamily,
 } from "@/lib/farm-rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -175,6 +177,7 @@ export async function claimFreeCredits(
   let domain: string | null = null;
   let provider: string | null = null;
   let authProvider: string | null = null;
+  let family: string | null = null;
 
   if (!options.grandfather) {
     const { data: found } = await supabase.auth.admin.getUserById(userId);
@@ -193,9 +196,16 @@ export async function claimFreeCredits(
       console.warn("[free-claim] free credits withheld: a +tag address");
       refuseEmail = true;
     }
-    if (!refuseEmail && symbolHeavyEmailSignup(found?.user?.email, authProvider)) {
-      console.warn("[free-claim] free credits withheld: 2+ separators in the name, signed up with email");
-      refuseEmail = true;
+    family = watchFamily(found?.user?.email, authProvider);
+    if (!refuseEmail && family) {
+      try {
+        if (await familyAlreadyFarmed(supabase, family)) {
+          console.warn(`[free-claim] free credits withheld: watched family ${family} already used a grant up without buying`);
+          refuseEmail = true;
+        }
+      } catch (err: unknown) {
+        console.error("[free-claim] watched family check failed:", err instanceof Error ? err.message : err);
+      }
     }
     if (!refuseEmail && authProvider === "email") {
       try {
@@ -232,7 +242,7 @@ export async function claimFreeCredits(
           { onConflict: "user_id", ignoreDuplicates: true }
         );
       if (error) throw new Error(`free claim (email) failed: ${error.message}`);
-      await recordMailProvider(supabase, userId, domain, provider, authProvider);
+      await recordMailProvider(supabase, userId, domain, provider, authProvider, family);
       return (await getFreeClaimOutcome(userId)) ?? "blocked_email";
     }
   }
@@ -258,7 +268,7 @@ export async function claimFreeCredits(
   }
 
   const outcome = (data as { outcome?: string } | null)?.outcome;
-  await recordMailProvider(supabase, userId, domain, provider, authProvider);
+  await recordMailProvider(supabase, userId, domain, provider, authProvider, family);
   if (
     outcome === "granted" ||
     outcome === "grandfathered" ||
@@ -321,11 +331,15 @@ async function recordMailProvider(
   userId: string,
   domain: string | null,
   provider: string | null,
-  authProvider: string | null = null
+  authProvider: string | null = null,
+  family: string | null = null
 ): Promise<void> {
   if (authProvider) {
-    // Its own update: before scripts/031 the column is missing, and the domain and provider below must still be stored.
-    const { error } = await supabase.from("free_credit_claims").update({ auth_provider: authProvider }).eq("user_id", userId);
+    // Its own update: before scripts/031 the columns are missing, and the domain and provider below must still be stored.
+    const { error } = await supabase
+      .from("free_credit_claims")
+      .update({ auth_provider: authProvider, watch_family: family })
+      .eq("user_id", userId);
     if (error && error.code !== "42703" && error.code !== "PGRST204") {
       console.error("[free-claim] could not record the sign-in method:", error.message);
     }
@@ -380,4 +394,34 @@ export async function emailSignupsGrantedRecently(supabase: AdminClient): Promis
     throw new Error(error.message);
   }
   return count ?? 0;
+}
+
+
+/** Whether an account of this watched family got the welcome credits lately and used them up without buying (lib/farm-rules.ts). */
+async function familyAlreadyFarmed(supabase: AdminClient, family: string): Promise<boolean> {
+  const since = new Date(Date.now() - WATCH_WINDOW_HOURS * 3600 * 1000).toISOString();
+  const claims = await supabase
+    .from("free_credit_claims")
+    .select("user_id")
+    .eq("outcome", "granted")
+    .eq("watch_family", family)
+    .gte("created_at", since)
+    .limit(50);
+  if (claims.error) {
+    if (claims.error.code === "42703" || claims.error.code === "PGRST204") return false;
+    throw new Error(claims.error.message);
+  }
+  const ids = (claims.data ?? []).map((r) => String((r as { user_id: string }).user_id));
+  if (ids.length === 0) return false;
+  const ledger = await supabase.from("credit_ledger").select("user_id, kind, amount").in("user_id", ids).in("kind", ["spend", "purchase"]);
+  if (ledger.error) throw new Error(ledger.error.message);
+  const by = new Map<string, { spent: number; bought: boolean }>();
+  for (const row of ledger.data ?? []) {
+    const r = row as { user_id: string; kind: string; amount: number };
+    const a = by.get(r.user_id) ?? { spent: 0, bought: false };
+    if (r.kind === "spend") a.spent += -Number(r.amount);
+    else a.bought = true;
+    by.set(r.user_id, a);
+  }
+  return familyFarmed([...by.values()]);
 }

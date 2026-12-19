@@ -9,7 +9,9 @@ import {
   MAX_GRANTED_PER_SMALL_DOMAIN,
   numberedNameWindowMs,
   sameNameOtherNumber,
-  symbolHeavyEmailSignup,
+  WATCH_SPENT,
+  familyFarmed,
+  watchFamily,
 } from "../lib/farm-rules.ts";
 
 const TEMP = new Set(["wabblywabble.com", "ip:159.203.157.224"]);
@@ -88,17 +90,24 @@ test("the window follows the length of the name", () => {
   assert.equal(numberedNameWindowMs(null), 0);
 });
 
-test("two or more separators in the name, signed up with email: no welcome credits (12/19 Gmail dot farm)", () => {
-  const h = symbolHeavyEmailSignup;
-  assert.equal(h("abcdefghijk.a.a1.2.34.5@gmail.com", "email"), true, "the 12/19 shape");
-  assert.equal(h("abcdefghijkl.1.2345@gmail.com", "email"), true);
-  assert.equal(h("john-x_9@outlook.com", "email"), true, "hyphens and underscores count too");
-  assert.equal(h("first.last@gmail.com", "email"), false, "one dot is an ordinary name");
-  assert.equal(h("first_last99@outlook.com", "email"), false);
-  assert.equal(h("first.middle.last@gmail.com", "google"), false, "Google sign-ins are left alone");
-  assert.equal(h("a.b.c@gmail.com", null), false, "unknown sign-in method: left alone");
-  assert.equal(h("", "email"), false);
-  assert.equal(h(null, "email"), false);
+test("two or more separators in the name, signed up with email: watched, in a family of domain + digits", () => {
+  const f = watchFamily;
+  assert.equal(f("abcdefghijk.a.a1.2.34.5@gmail.com", "email"), "gmail.com|9", "the 12/19 shape");
+  assert.equal(f("abcdefghijkl.1.2345@googlemail.com", "email"), "gmail.com|9", "googlemail is gmail");
+  assert.equal(f("John-X_Doe@Outlook.com", "email"), "outlook.com|a", "hyphens and underscores count too");
+  assert.equal(f("first.last@gmail.com", "email"), null, "one dot is an ordinary name");
+  assert.equal(f("first.middle.last@gmail.com", "google"), null, "Google sign-ins are left alone");
+  assert.equal(f("a.b.c@gmail.com", null), null, "unknown sign-in method: left alone");
+  assert.equal(f("", "email"), null);
+  assert.equal(f(null, "email"), null);
+});
+
+test("a family is refused only after one of it used the credits up without buying", () => {
+  assert.equal(WATCH_SPENT, 80);
+  assert.equal(familyFarmed([]), false, "the first of a family gets the credits");
+  assert.equal(familyFarmed([{ spent: 40, bought: false }]), false, "still using them: wait");
+  assert.equal(familyFarmed([{ spent: 100, bought: true }]), false, "spent but bought: a customer");
+  assert.equal(familyFarmed([{ spent: 20, bought: false }, { spent: 97, bought: false }]), true, "one used them up: the next is refused");
 });
 
 test("an email sign-up burst stops the welcome credits for email sign-ups", () => {
