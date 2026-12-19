@@ -28,6 +28,15 @@ export function videoDailyFreeCap(env: string | undefined = process.env.FSV_DAIL
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
+/**
+ * While FSV_DAILY_FREE_TEST_USERS lists user ids (comma or space separated), only those accounts
+ * see the offer: the live test before it opens to everyone. Unset or empty = no restriction.
+ */
+export function videoDailyFreeTestUsers(env: string | undefined = process.env.FSV_DAILY_FREE_TEST_USERS): Set<string> | null {
+  const ids = (env ?? "").split(/[\s,]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  return ids.length ? new Set(ids) : null;
+}
+
 export type VideoDailyFreeReason = "used" | "sold_out" | "not_eligible" | "off";
 
 export interface VideoDailyFreeState {

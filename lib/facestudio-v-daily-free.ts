@@ -10,6 +10,7 @@ import {
   VIDEO_DAILY_FREE_MODE,
   VIDEO_DAILY_FREE_SECONDS,
   videoDailyFreeCap,
+  videoDailyFreeTestUsers,
   type VideoDailyFreeState,
 } from "@/lib/facestudio-v-daily-free-rules";
 
@@ -89,6 +90,8 @@ async function today(userId: string): Promise<{ mine: string[]; attempts: number
 export async function getVideoDailyFreeState(userId: string, isPaid: boolean): Promise<VideoDailyFreeState & { attempts: number }> {
   const cap = videoDailyFreeCap();
   if (cap <= 0) return { ...state(false, "off"), attempts: 0 };
+  const testers = videoDailyFreeTestUsers();
+  if (testers && !testers.has(userId.toLowerCase())) return { ...state(false, "off"), attempts: 0 };
   if (!isPaid) {
     const outcome = await getFreeClaimOutcome(userId);
     if (outcome !== "granted" && outcome !== "grandfathered") return { ...state(false, "not_eligible"), attempts: 0 };
