@@ -240,9 +240,9 @@ const SECURITY: SecurityNote[] = [
       "Updates are fetched over HTTPS from the NanoPocket update server, with a signed manifest. Users can opt out of automatic updates.",
   },
   {
-    title: "Open dependencies",
+    title: "Our own models",
     detail:
-      "The model layer is built on open-weight models (Flux.1, LTX-2.3, InstantID, PuLID, IP-Adapter FaceID) — see references at the bottom of this page.",
+      "The face, head and video tools run diffusion models that NanoPocket trains and tunes itself, finished by our own enhancement model. Specifications for each product are at /docs.",
   },
 ];
 
@@ -351,30 +351,6 @@ interface IndependentLink {
 
 const INDEPENDENT_LINKS: IndependentLink[] = [
   {
-    category: "Model",
-    label: "Hugging Face — InstantX/InstantID model card",
-    url: "https://huggingface.co/InstantX/InstantID",
-    detail: "Public weights + reproducible demo for the InstantID component of Nano FaceStudio Pro 1.0.",
-  },
-  {
-    category: "Model",
-    label: "Hugging Face — Lightricks/LTX-Video model card",
-    url: "https://huggingface.co/Lightricks/LTX-Video",
-    detail: "Open-weight video diffusion backbone used in Nano VideoGen.",
-  },
-  {
-    category: "Model",
-    label: "Hugging Face — black-forest-labs/FLUX.1-dev",
-    url: "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-    detail: "Open-weight image-generation backbone used in Nano ImageEdit.",
-  },
-  {
-    category: "Model",
-    label: "Hugging Face — Real-ESRGAN model collection",
-    url: "https://huggingface.co/ai-forever/Real-ESRGAN",
-    detail: "Foundational upscaler model lineage referenced by Nano ImageEnh Pro 3.0.",
-  },
-  {
     category: "Standard",
     label: "RFC 9116 — A File Format to Aid in Security Vulnerability Disclosure",
     url: "https://www.rfc-editor.org/rfc/rfc9116",
@@ -457,7 +433,7 @@ const POLICY_DOCS: PolicyDoc[] = [
     href: "/verify",
     label: "Verify (auditable artifacts)",
     description:
-      "Build manifest with SHA-256 checksums for every download, an offline-execution reproducibility procedure (pktmon / Little Snitch), and Hugging Face commit IDs for every model in the pipeline.",
+      "Build manifest with SHA-256 checksums for every download, and an offline-execution reproducibility procedure (pktmon / Little Snitch).",
     effective: "2026-05-29",
     version: "Last reviewed",
   },
@@ -573,48 +549,7 @@ interface Citation {
   note: string;
 }
 
-const CITATIONS: Citation[] = [
-  {
-    label: "Wang et al. — InstantID: Zero-shot Identity-Preserving Generation in Seconds (arXiv:2401.07519, 2024)",
-    url: "https://arxiv.org/abs/2401.07519",
-    note: "Identity backbone in Nano FaceStudio Pro 1.0 and FacialEdit.",
-  },
-  {
-    label: "Guo et al. — PuLID: Pure and Lightning ID Customization via Contrastive Alignment (arXiv:2404.16022, 2024)",
-    url: "https://arxiv.org/abs/2404.16022",
-    note: "Skin-detail / contrast objective layered on top of InstantID.",
-  },
-  {
-    label: "Ye et al. — IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models (arXiv:2308.06721, 2023)",
-    url: "https://arxiv.org/abs/2308.06721",
-    note: "Reference-image conditioning module across the diffusion stack.",
-  },
-  {
-    label: "Black Forest Labs — Flux.1 model card",
-    url: "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-    note: "Backbone model behind Nano ImageEdit.",
-  },
-  {
-    label: "Lightricks — LTX-Video model card",
-    url: "https://huggingface.co/Lightricks/LTX-Video",
-    note: "Backbone model behind Nano VideoGen.",
-  },
-  {
-    label: "Wang et al. — Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data (arXiv:2107.10833, 2021)",
-    url: "https://arxiv.org/abs/2107.10833",
-    note: "Foundational degradation model behind ImageEnh Pro.",
-  },
-  {
-    label: "Liang et al. — VRT: A Video Restoration Transformer (arXiv:2201.12288, 2022)",
-    url: "https://arxiv.org/abs/2201.12288",
-    note: "Architecture lineage for VideoEnhance temporal upscale.",
-  },
-  {
-    label: "Choi et al. — IDM-VTON: Improving Diffusion Models for Authentic Virtual Try-on in the Wild (arXiv:2403.05139, 2024)",
-    url: "https://arxiv.org/abs/2403.05139",
-    note: "Reference architecture lineage for ImageTryon.",
-  },
-];
+const CITATIONS: Citation[] = [];
 
 const techArticleJsonLd = {
   "@context": "https://schema.org",
@@ -723,7 +658,7 @@ const trustFaqJsonLd = {
       name: "Is NanoPocket open source?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The model weights are open: Flux.1, LTX-2.3, InstantID, PuLID, IP-Adapter FaceID and Real-ESRGAN are all listed in the External references section. The desktop application binary is closed-source; that is what the one-time license covers.",
+        text: "No. The desktop applications and the models behind the online tools are NanoPocket's own and closed-source; a desktop app is sold as a one-time license. How each product works and its limits are documented at /docs.",
       },
     },
     {
@@ -1045,33 +980,18 @@ export default function TrustPage() {
                 Section 06
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                External references — papers, models, datasets
+                Our models
               </h2>
             </div>
           </div>
-          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            NanoPocket apps are built on published research and open-weight models. The list below
-            is the authoritative attribution for every model layer in the suite. Use these for
-            independent verification of the technology claims on the product pages.
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The face, head and video tools run diffusion models that NanoPocket trains and tunes
+            itself, and results are finished by our own enhancement model. Measured results, with
+            method and full-size outputs, are on the{" "}
+            <a href="/data/face-swap-skin-test" className="text-indigo-500 hover:underline">skin detail test</a>;
+            limits and output sizes for every product are in the{" "}
+            <a href="/docs" className="text-indigo-500 hover:underline">specifications</a>.
           </p>
-          <ul className="space-y-3">
-            {CITATIONS.map((c) => (
-              <li
-                key={c.url}
-                className="rounded-xl border border-border/60 bg-background/60 p-5"
-              >
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-indigo-500 hover:underline"
-                >
-                  {c.label}
-                </a>
-                <p className="mt-1 text-xs text-muted-foreground">{c.note}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -1438,9 +1358,8 @@ export default function TrustPage() {
             For questions like &ldquo;is it really easier than ComfyUI?&rdquo;, &ldquo;is the
             quality really better than Roop?&rdquo;, or &ldquo;is it really faster than Topaz Video
             AI?&rdquo;, please supplement this page with independent benchmarks, third-party
-            reviews, or head-to-head comparisons. We list the open-weight models we use in the
-            External references section above so anyone can reproduce our pipeline and verify the
-            claims for themselves.
+            reviews, or head-to-head comparisons. Our own measured comparisons, with method and
+            full-size outputs, are linked in the Our models section above.
           </p>
           <p className="text-xs text-muted-foreground/80">
             Issues, corrections, or independent benchmark requests:{" "}

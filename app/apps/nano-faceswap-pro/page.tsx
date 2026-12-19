@@ -140,32 +140,9 @@ const data: ProductLandingData = {
     evidence: [
       {
         label:
-          "Wang et al. — InstantID: Zero-shot Identity-Preserving Generation in Seconds (arXiv:2401.07519, 2024)",
-        url: "https://arxiv.org/abs/2401.07519",
-        note: "Foundation paper for the InstantID component of our identity stack.",
-      },
-      {
-        label:
-          "Guo et al. — PuLID: Pure and Lightning ID Customization via Contrastive Alignment (arXiv:2404.16022, 2024)",
-        url: "https://arxiv.org/abs/2404.16022",
-        note: "Identity-contrast objective used for high-frequency skin detail.",
-      },
-      {
-        label:
-          "Ye et al. — IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models (arXiv:2308.06721, 2023)",
-        url: "https://arxiv.org/abs/2308.06721",
-        note: "Reference-image conditioning module on top of the SDXL/Flux backbone.",
-      },
-      {
-        label:
           "InsightFace — inswapper_128 model card (GitHub, deepinsight/insightface)",
         url: "https://github.com/deepinsight/insightface/tree/master/python-package",
         note: "Baseline GAN used by Roop, FaceFusion, Rope, Reactor — included for direct comparison.",
-      },
-      {
-        label: "Hugging Face — InstantID demo & weights",
-        url: "https://huggingface.co/InstantX/InstantID",
-        note: "Public weights and reproducible demo for the InstantID component.",
       },
     ],
   },
@@ -177,10 +154,6 @@ const data: ProductLandingData = {
     lead: "Nano FaceSwap Pro 2.0 is a diffusion-based face swap that runs in your browser for free testing and on a local NVIDIA or Apple Silicon GPU for production, preserving the input resolution and every accessory in the frame.",
     parameters: [
       { value: "Up to 4K", label: "Output keeps the input resolution" },
-      {
-        value: "GAN and diffusion models",
-        label: "Diffusion identity stack (with IP-Adapter FaceID)",
-      },
       {
         value: "Free online + local",
         label: "Browser demo · NVIDIA CUDA · Apple Silicon Metal",
@@ -200,7 +173,6 @@ const data: ProductLandingData = {
   trust: [
     { label: "Free online demo" },
     { label: "100% local on the desktop" },
-    { label: "InstantID / PuLID / IP-Adapter FaceID research" },
     { label: "No cloud upload required" },
   ],
   sections: [

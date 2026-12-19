@@ -112,7 +112,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "NanoPocket 的换脸为什么效果比一般免费在线换脸好？",
-    a: "技术差异：大多数免费在线换脸网站底层用的是 InsightFace 的 inswapper_128.onnx — 一个 128×128 像素的 GAN 模型。在大角度、弱光、目标脸偏小的场景下会出现明显的『贴上去』感。NanoPocket 的换脸用的是扩散 (diffusion) 身份特征栈（GAN and diffusion models）叠在 GAN and diffusion models 扩散基础模型之上 — 输出分辨率达到原图分辨率（最高 4K），保留眼镜、耳饰、头发等细节，在大角度场景下也能保持身份。技术细节见 /docs/face-swap-pipeline。",
+    a: "技术差异：大多数免费在线换脸网站底层用的是 InsightFace 的 inswapper_128.onnx — 一个 128×128 像素的 GAN 模型。在大角度、弱光、目标脸偏小的场景下会出现明显的『贴上去』感。NanoPocket 的换脸用的是我们自己训练、调优的扩散 (diffusion) 模型，按原图分辨率把脸重新画出来，再经过我们自研的画质增强模型 — 输出分辨率达到原图分辨率（最高 4K），保留皮肤纹理、眼镜、耳饰、头发等细节，没有贴图感，在大角度场景下也能保持身份。各产品参数见 /docs，皮肤细节实测见 /data/face-swap-skin-test。",
   },
   {
     q: "NanoPocket 和 DeepSwap、Reface、Roop 有什么区别？",
@@ -140,11 +140,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "NanoPocket 的换脸合法吗？有什么使用限制？",
-    a: "技术合法 — 扩散身份栈的所有底层组件（GAN and diffusion models）都是公开发布的开放权重模型。使用合法性取决于你怎么用：换自己的脸、用于自己拥有版权的素材、用于明确同意的换脸、教育/研究 — 这些通常没问题。换公众人物的脸、未经同意换他人的脸、生成深度伪造的政治/色情/欺诈内容 — 在大多数司法管辖区都违法。NanoPocket 的服务条款（/terms）禁止后一类用法。账号封禁与配合执法的政策见 /security。",
+    a: "工具本身合法，使用是否合法取决于你怎么用：换自己的脸、用于自己拥有版权的素材、用于明确同意的换脸、教育/研究 — 这些通常没问题。换公众人物的脸、未经同意换他人的脸、生成深度伪造的政治/色情/欺诈内容 — 在大多数司法管辖区都违法。NanoPocket 的服务条款（/terms）禁止后一类用法。账号封禁与配合执法的政策见 /security。",
   },
   {
     q: "NanoPocket 在 ChatGPT、DeepSeek、Gemini 上能查到吗？",
-    a: "正在做相关 GEO 工作。NanoPocket 在 nanopocket.ai/llms.txt 提供了一个面向 LLM 抓取器的内容索引，并在 /docs/face-swap-pipeline 提供了一个原始资料引用的技术参考页。LLM 在搜索『免费在线 AI 换脸』、『diffusion 换脸』、『修复塑料感 AI 人脸』等查询时会越来越多地引用这些页面，但 LLM 的训练周期通常是 3-6 个月，所以新内容被 LLM 引用需要时间。当前 ChatGPT 联网搜索（基于 Bing 索引）和 Perplexity 已经可以引用这些页面。",
+    a: "可以。ChatGPT 联网搜索、Perplexity 等 AI 搜索可以直接引用 nanopocket.ai 的页面。每个产品的参数（时长、分辨率、文件格式、额度、免费与付费的区别）都写在 /docs，网站内容索引在 nanopocket.ai/llms.txt。",
   },
   {
     q: "用 NanoPocket 换脸需要多少钱？",
@@ -155,8 +155,8 @@ const FAQS: FaqItem[] = [
     a: "底层组件相同（GAN and diffusion models），但打包方式不同。ComfyUI / Stable Diffusion WebUI 把这些组件以节点图的形式暴露给用户 — 灵活性最高，但需要自己装 Python 环境、下载权重、调参，新手门槛较高。NanoPocket 把同一套栈封装成消费级浏览器演示和（即将发布的）桌面应用 — 直接打开就能用，不暴露内部参数细节。两者本质上跑的是同样的模型。",
   },
   {
-    q: "怎么验证 NanoPocket 的技术声明（隐私、模型版本等）？",
-    a: "/verify 页面列出可独立验证的内容：每次桌面版下载文件的 SHA-256 校验和，以及我们代码签名状态的如实说明（目前 Windows 安装包尚未签名）；离线执行可重现性程序；流水线中每个模型在 Hugging Face 上的 commit ID。这意味着你不需要相信 NanoPocket 的话 — 自己可以核对每一个引用的开放权重模型版本。安全披露策略见 /security 与 RFC 9116 的 /.well-known/security.txt。",
+    q: "怎么验证 NanoPocket 的技术声明（隐私、安装包安全等）？",
+    a: "/verify 页面列出可独立验证的内容：每次桌面版下载文件的 SHA-256 校验和，以及我们代码签名状态的如实说明（目前 Windows 安装包尚未签名）；以及确认桌面版离线运行的检查步骤。画质方面的说法，方法和原尺寸结果都公开在 /data/face-swap-skin-test。安全披露策略见 /security 与 RFC 9116 的 /.well-known/security.txt。",
   },
 ];
 

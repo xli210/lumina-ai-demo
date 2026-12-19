@@ -18,20 +18,19 @@ import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 
 const PAGE_URL = "https://nanopocket.ai/verify";
-const LAST_REVIEWED = "2026-10-09";
+const LAST_REVIEWED = "2026-12-19";
 
 export const metadata: Metadata = {
   title:
-    "Verify NanoPocket — checksums, code-signing, offline reproducibility, model provenance",
+    "Verify NanoPocket — checksums, code-signing, offline reproducibility",
   description:
-    "Independently verify NanoPocket: SHA-256 checksums for every download, an honest statement of code-signing status, VirusTotal lookup links, a step-by-step procedure to confirm offline execution with pktmon / Little Snitch, and Hugging Face commit IDs for every shipping model.",
+    "Independently verify NanoPocket: SHA-256 checksums for every download, an honest statement of code-signing status, VirusTotal lookup links, a step-by-step procedure to confirm offline execution with pktmon / Little Snitch.",
   keywords: [
     "NanoPocket SHA256",
     "NanoPocket checksum",
     "NanoPocket VirusTotal",
     "verify NanoPocket offline",
     "NanoPocket code signing",
-    "NanoPocket model provenance",
     "is NanoPocket safe",
     "NanoPocket SBOM",
     "NanoPocket reproducibility",
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "Verify NanoPocket — auditable build manifest & offline reproducibility",
     description:
-      "Checksums for every download, code-signing status, VirusTotal lookup links, an offline-execution verification procedure, and Hugging Face commit IDs for every model.",
+      "Checksums for every download, code-signing status, VirusTotal lookup links and an offline-execution verification procedure.",
   },
 };
 
@@ -141,111 +140,6 @@ const BUILD_MANIFEST: BuildEntry[] = [
   },
 ];
 
-interface ModelComponent {
-  category: string;
-  product: string;
-  upstream: string;
-  upstreamUrl: string;
-  license: string;
-  weight: string;
-  reproduce: string;
-}
-
-const MODEL_PROVENANCE: ModelComponent[] = [
-  {
-    category: "Identity (face)",
-    product: "Nano FaceStudio Online / Nano FaceStudio Pro 1.0 / Video FaceSwap 2.5 Online",
-    upstream: "InstantX / InstantID",
-    upstreamUrl: "https://huggingface.co/InstantX/InstantID",
-    license: "Apache-2.0 (model card terms)",
-    weight: "ip-adapter.bin + ControlNetModel",
-    reproduce:
-      "git lfs clone the upstream repo + run the diffusers pipeline on the same input — output identity embedding distance should match within numerical noise.",
-  },
-  {
-    category: "Identity (face)",
-    product: "Nano FaceStudio Pro 1.0",
-    upstream: "ToTheBeginning / PuLID",
-    upstreamUrl: "https://github.com/ToTheBeginning/PuLID",
-    license: "Apache-2.0",
-    weight: "pulid_v1.x.bin",
-    reproduce: "Clone PuLID and run the inference notebook on the same source / target pair.",
-  },
-  {
-    category: "Identity (face) — legacy",
-    product: "Nano FaceSwap (desktop)",
-    upstream: "InsightFace / inswapper_128",
-    upstreamUrl: "https://github.com/deepinsight/insightface",
-    license: "Non-commercial research (inswapper_128)",
-    weight: "inswapper_128.onnx",
-    reproduce: "Run the InsightFace face_swap example on the same crop and compare outputs.",
-  },
-  {
-    category: "Image generation",
-    product: "Nano ImageEdit",
-    upstream: "Black Forest Labs / FLUX.1-dev",
-    upstreamUrl: "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-    license: "FLUX.1-dev Non-Commercial License (community), FLUX.1-pro for commercial",
-    weight: "flux1-dev.safetensors",
-    reproduce: "Use diffusers FluxPipeline with the same prompt + seed and compare to our output.",
-  },
-  {
-    category: "Video generation",
-    product: "Nano VideoGen",
-    upstream: "Lightricks / LTX-Video",
-    upstreamUrl: "https://huggingface.co/Lightricks/LTX-Video",
-    license: "LTX-Video Open License (research / commercial-with-terms)",
-    weight: "ltx-video-2b.safetensors",
-    reproduce:
-      "Run the official LTX inference script with the same seed / fps / resolution and compare frame-level PSNR.",
-  },
-  {
-    category: "Image super-resolution",
-    product: "Nano ImageEnh Pro 3.0",
-    upstream: "ai-forever / Real-ESRGAN",
-    upstreamUrl: "https://huggingface.co/ai-forever/Real-ESRGAN",
-    license: "BSD-3-Clause",
-    weight: "RealESRGAN_x4plus.pth",
-    reproduce: "Run the upstream Real-ESRGAN CLI on the same low-res input and compare PSNR/SSIM.",
-  },
-  {
-    category: "Image restoration",
-    product: "Nano ImageEnh Pro 3.0",
-    upstream: "Xinntao / DiffBIR",
-    upstreamUrl: "https://github.com/XPixelGroup/DiffBIR",
-    license: "Apache-2.0",
-    weight: "diffbir_v2.x.ckpt",
-    reproduce: "Use DiffBIR's reference inference script on the same degraded input.",
-  },
-  {
-    category: "Background matting",
-    product: "Nano ImageEnh Pro 3.0",
-    upstream: "xuebinqin / U²-Net",
-    upstreamUrl: "https://github.com/xuebinqin/U-2-Net",
-    license: "Apache-2.0",
-    weight: "u2net.pth",
-    reproduce: "Run the reference U²-Net colab on the same image and compare alpha mattes.",
-  },
-  {
-    category: "Video super-resolution",
-    product: "Nano VideoEnhance",
-    upstream: "JingyunLiang / VRT + open-mmlab / BasicVSR++",
-    upstreamUrl: "https://github.com/JingyunLiang/VRT",
-    license: "Apache-2.0",
-    weight: "vrt_x4.pth, basicvsrpp_x4.pth",
-    reproduce: "Run the VRT inference script on the same input clip and compare per-frame PSNR.",
-  },
-  {
-    category: "Optical flow (video stability)",
-    product: "Nano VideoEnhance",
-    upstream: "princeton-vl / RAFT",
-    upstreamUrl: "https://github.com/princeton-vl/RAFT",
-    license: "BSD-3-Clause",
-    weight: "raft-things.pth",
-    reproduce: "Run RAFT on the same frame pair and compare flow magnitude EPE.",
-  },
-];
-
 interface NetworkAssertion {
   product: string;
   expected: string;
@@ -291,7 +185,7 @@ const verifyJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   headline:
-    "Verify NanoPocket — auditable build manifest, offline reproducibility, model provenance",
+    "Verify NanoPocket — auditable build manifest and offline reproducibility",
   url: PAGE_URL,
   inLanguage: "en",
   isAccessibleForFree: true,
@@ -302,12 +196,6 @@ const verifyJsonLd = {
     name: "NanoPocket",
   },
   about: { "@id": "https://nanopocket.ai#organization" },
-  citation: MODEL_PROVENANCE.map((m) => ({
-    "@type": "CreativeWork",
-    name: m.upstream,
-    url: m.upstreamUrl,
-    description: `Open-weight component used by ${m.product}. License: ${m.license}.`,
-  })),
 };
 
 export default function VerifyPage() {
@@ -342,8 +230,7 @@ export default function VerifyPage() {
             This page is the auditable counterpart to our marketing surfaces. Every claim listed
             here is something a third party can check without taking our word for it: SHA-256
             checksums on installers, our code-signing status, VirusTotal lookup links, a
-            step-by-step procedure to confirm offline execution at the network layer, and
-            Hugging Face commit IDs for every model in the pipeline.
+            and a step-by-step procedure to confirm offline execution at the network layer.
           </p>
           <p className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
             <FileCheck2 className="h-3.5 w-3.5" />
@@ -368,7 +255,6 @@ export default function VerifyPage() {
               ["Build manifest", "manifest"],
               ["Code-signing status & VirusTotal", "signing"],
               ["Verify offline yourself", "offline"],
-              ["Model provenance (HF / GitHub)", "provenance"],
               ["What we do NOT yet have", "gaps"],
               ["For reviewers & researchers", "press"],
             ].map(([label, anchor]) => (
@@ -742,69 +628,6 @@ sudo tcpdump -i any -n 'not net 192.168.0.0/16 and not net 10.0.0.0/8 and not ne
                 </tbody>
               </table>
             </div>
-          </div>
-        </section>
-
-        {/* Model provenance */}
-        <section id="provenance" className="mb-12">
-          <h2 className="mb-3 flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-            <Library className="h-5 w-5 text-violet-500" />
-            Model provenance — every weight, every upstream
-          </h2>
-          <p className="mb-5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Every model in the NanoPocket pipeline is open-weight. Anyone can clone the upstream
-            repository, run the official inference script on the same input, and compare the
-            output to ours. This is the strongest form of independent verification available
-            today: we cannot fake which model produced an output if you have the original
-            weights.
-          </p>
-          <div className="overflow-x-auto rounded-2xl border border-border/60">
-            <table className="w-full min-w-[860px]">
-              <thead>
-                <tr className="bg-muted/40 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  <th className="px-4 py-3">Component</th>
-                  <th className="px-4 py-3">Used by</th>
-                  <th className="px-4 py-3">Upstream</th>
-                  <th className="px-4 py-3">License</th>
-                  <th className="px-4 py-3">How to reproduce</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MODEL_PROVENANCE.map((m, i) => (
-                  <tr
-                    key={`${m.upstream}-${m.product}`}
-                    className={`border-t border-border/40 ${
-                      i % 2 === 0 ? "bg-background/40" : "bg-muted/20"
-                    }`}
-                  >
-                    <td className="px-4 py-4 align-top text-sm text-muted-foreground">
-                      <span className="font-semibold text-foreground">{m.category}</span>
-                      <br />
-                      <code className="text-[11px] text-muted-foreground/80">{m.weight}</code>
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-muted-foreground">
-                      {m.product}
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm">
-                      <a
-                        href={m.upstreamUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-violet-500 hover:underline"
-                      >
-                        {m.upstream} <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </td>
-                    <td className="px-4 py-4 align-top text-xs text-muted-foreground">
-                      {m.license}
-                    </td>
-                    <td className="px-4 py-4 align-top text-xs text-muted-foreground">
-                      {m.reproduce}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </section>
 

@@ -145,7 +145,7 @@ export default async function FaceSwapStatsPage() {
               </p>
               <p>
                 How the photo pipeline works and where it fails is in the{" "}
-                <Link href="/docs/face-swap-pipeline" className="font-medium text-primary hover:underline">face swap pipeline reference</Link>;
+                <Link href="/docs/face-studio" className="font-medium text-primary hover:underline">Nano FaceStudio Online specifications</Link>;
                 why head swap is built on diffusion is in{" "}
                 <Link href="/blog/diffusion-head-swap-vs-gan-face-swap" className="font-medium text-primary hover:underline">Diffusion Head Swap vs GAN Face Swap</Link>.
               </p>

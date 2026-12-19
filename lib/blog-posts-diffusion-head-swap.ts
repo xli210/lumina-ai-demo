@@ -102,7 +102,7 @@ The price of that is real: diffusion runs many steps per image on a large GPU, s
 - **Full size**: drop in a big image, get a big image back. Photos up to 25 MB.
 - **Price**: ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per image (per person in a group swap), the same for 2.0 and 1.0, and a swap that fails costs nothing.
 
-[Nano FaceStudio Online](/face-studio) also offers a head swap mode (${HEAD_SWAP_CREDITS} credits per face), on a diffusion identity stack whose components and failure modes are documented in our [face swap pipeline reference](/docs/face-swap-pipeline).
+[Nano FaceStudio Online](/face-studio) also offers a head swap mode (${HEAD_SWAP_CREDITS} credits per face), drawn by a diffusion model; its limits and output size are in the [Nano FaceStudio Online specifications](/docs/face-studio).
 
 ## In video: ${FACESTUDIO_V_NAME}
 

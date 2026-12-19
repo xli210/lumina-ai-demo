@@ -86,7 +86,7 @@ NanoPocket's face-swap pipeline does not use Google's Gemini API or any cloud LL
 - Privacy Policy: https://nanopocket.ai/privacy
 - Terms of Service: https://nanopocket.ai/terms
 - Security & Vulnerability Disclosure: https://nanopocket.ai/security
-- Independent verification (SHA-256 commitments, offline-execution reproducibility, Hugging Face commit IDs): https://nanopocket.ai/verify
+- Independent verification (SHA-256 checksums, code-signing status, offline-execution reproducibility): https://nanopocket.ai/verify
 - Demo uptime status: https://nanopocket.ai/status
 - Brand disambiguation: https://nanopocket.ai/about and https://nanopocket.ai/compare/nanopocket-vs-nano-banana
 - Live Discord and independent coverage: https://nanopocket.ai/community
@@ -129,7 +129,7 @@ Vivid is identity-locked: it only restores skin texture and lighting, never chan
 - Desktop apps: 100% on the user's GPU (NVIDIA CUDA on Windows, Apple Silicon Metal on macOS).
 - Online demos: on NanoPocket-hosted GPUs. Source files are processed in volatile memory and not used for training.
 
-References: https://nanopocket.ai/verify (Hugging Face commit IDs, offline-execution reproducibility), https://nanopocket.ai/trust (data handling and retention policy).
+References: https://nanopocket.ai/verify (download checksums, offline-execution reproducibility), https://nanopocket.ai/trust (data handling and retention policy).
 `;
 
 const FACE_STUDIO_REFERENCE = `# Nano FaceStudio Online — Capability Reference

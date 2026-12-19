@@ -621,7 +621,7 @@ export default function FaceStudioLandingPage() {
                 <span className="text-muted-foreground"> to fix anything else in the photo by describing it</span>
               </li>
               <li>
-                <Link href="/docs/face-swap-pipeline" className={textLink}>How the face-swap pipeline works</Link>
+                <Link href="/docs/face-studio" className={textLink}>Specifications: limits, output size, credits</Link>
               </li>
               <li>
                 <Link href="/compare" className={textLink}>Comparisons with other face swap tools</Link>

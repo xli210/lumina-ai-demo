@@ -202,9 +202,6 @@ const articleJsonLd = {
   },
   about: { "@id": `${CANONICAL}#product` },
   citation: [
-    { "@type": "CreativeWork", name: "InstantID (arXiv:2401.07519)", url: "https://arxiv.org/abs/2401.07519" },
-    { "@type": "CreativeWork", name: "PuLID (arXiv:2404.16022)", url: "https://arxiv.org/abs/2404.16022" },
-    { "@type": "CreativeWork", name: "IP-Adapter (arXiv:2308.06721)", url: "https://arxiv.org/abs/2308.06721" },
     { "@type": "CreativeWork", name: "Real-ESRGAN (arXiv:2107.10833)", url: "https://arxiv.org/abs/2107.10833" },
     { "@type": "CreativeWork", name: "DiffBIR (arXiv:2308.15070)", url: "https://arxiv.org/abs/2308.15070" },
   ],

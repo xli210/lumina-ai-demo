@@ -191,9 +191,8 @@ export default function Page() {
             >
               /verify
             </Link>{" "}
-            (SHA-256 checksums for every download, our code-signing status, an offline-execution
-            reproducibility procedure, and Hugging Face commit IDs for every model in our
-            pipeline) and{" "}
+            (SHA-256 checksums for every download, our code-signing status and an offline-execution
+            reproducibility procedure) and{" "}
             <Link
               href="/community"
               className="text-emerald-500 underline-offset-4 hover:underline"

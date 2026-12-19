@@ -63,6 +63,8 @@ const nextConfig = {
     return [
       // SpotEdit 2.0's static page is shown at /image-edit (app/image-edit/page.tsx), never at its file's own address.
       { source: "/spotedit2", destination: "/image-edit", permanent: true },
+      // 2026-12-19: the old pipeline reference named third-party models and was out of date; the specs live at /docs.
+      { source: "/docs/face-swap-pipeline", destination: "/docs", permanent: true },
       { source: "/spotedit2/index.html", destination: "/image-edit", permanent: true },
       // Addresses Google found linked from outside the site (Search Console 404s, 2026-11-11).
       { source: "/faq", destination: "/#faq", permanent: true },

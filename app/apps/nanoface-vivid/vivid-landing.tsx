@@ -75,7 +75,7 @@ const FAQS = [
   },
   {
     q: "Is the underlying model open?",
-    a: "The Vivid model is a NanoPocket-trained network derived from open-weight diffusion components. The model layer it builds on (Real-ESRGAN, DiffBIR, IP-Adapter) is documented at /verify with upstream Hugging Face / GitHub links. The trained weights themselves are NanoPocket's, shipped under the same desktop license as the rest of the Nano FaceStudio Pro stack.",
+    a: "The Vivid model is a diffusion network trained and tuned by NanoPocket. The trained weights are NanoPocket's, shipped under the same desktop license as the rest of the Nano FaceStudio Pro stack.",
   },
   {
     q: "Can I use it on Gemini Nano Banana output specifically?",

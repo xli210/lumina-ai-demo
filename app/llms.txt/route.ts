@@ -237,7 +237,7 @@ function buildLlmsTxt(): string {
     bullet(
       "/verify",
       "Independent verification",
-      `Auditable build manifest with a SHA-256 checksum for every download and an honest statement of code-signing status (${SIGNED_APPS_PHRASE} are signed; older versions and the other Windows installers are not yet), offline-execution reproducibility procedure, Hugging Face commit IDs for every model in the pipeline.`,
+      `Auditable build manifest with a SHA-256 checksum for every download and an honest statement of code-signing status (${SIGNED_APPS_PHRASE} are signed; older versions and the other Windows installers are not yet), and an offline-execution reproducibility procedure.`,
     ),
     bullet(
       "/status",
@@ -352,9 +352,9 @@ function buildLlmsTxt(): string {
 
   const optional = section("Optional reading", [
     bullet(
-      "/docs/face-swap-pipeline",
-      "Face swap pipeline — technical reference",
-      "Deep technical reference describing the diffusion identity stack used by NanoPocket and how its components compose. Cites primary sources (arXiv, Hugging Face, GitHub).",
+      "/docs",
+      "Product specifications",
+      "Help-center style specifications for every NanoPocket product: limits, resolution, supported files, upload size, credits, free vs paid, processing time, file retention and system requirements.",
     ),
     bullet(
       "/facts.json",

@@ -341,9 +341,9 @@ export default async function RootLayout({
                   "@id": "https://nanopocket.ai/verify",
                   name: "Verify NanoPocket — auditable build manifest & offline reproducibility",
                   url: "https://nanopocket.ai/verify",
-                  dateModified: "2026-10-09",
+                  dateModified: "2026-12-19",
                   description:
-                    "Build manifest with SHA-256 checksums for every download, offline-execution reproducibility procedure, and Hugging Face commit IDs for every model in the pipeline.",
+                    "Build manifest with SHA-256 checksums for every download, and an offline-execution reproducibility procedure.",
                 },
                 {
                   "@type": "WebPage",

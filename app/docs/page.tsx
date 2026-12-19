@@ -58,12 +58,6 @@ const DOCS: DocEntry[] = [
     description:
       "Nano FaceSwap, FaceStudio Pro, FaceStudio V Pro and more: price, licence, limits, OS, GPU, RAM, disk.",
   },
-  {
-    href: "/docs/face-swap-pipeline",
-    title: "Face Swap Pipeline — Technical Reference",
-    description:
-      "The diffusion identity stack used by NanoPocket: GAN and diffusion models on a diffusion base. Failure modes, composition, deployment, and primary-source citations.",
-  },
 ];
 
 export default function DocsIndexPage() {

@@ -130,12 +130,6 @@ const data: ProductLandingData = {
     evidence: [
       {
         label:
-          "Wang et al. — InstantID: Zero-shot Identity-Preserving Generation in Seconds (arXiv:2401.07519, 2024)",
-        url: "https://arxiv.org/abs/2401.07519",
-        note: "Identity-loss objective shared with the Nano FaceStudio stack.",
-      },
-      {
-        label:
           "Hyung et al. — DiffSwap: High-Fidelity and Controllable Face Swapping via 3D-Aware Masked Diffusion (arXiv:2308.13495, 2023)",
         url: "https://arxiv.org/abs/2308.13495",
         note: "Diffusion-based facial editing reference architecture.",

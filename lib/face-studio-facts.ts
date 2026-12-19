@@ -174,11 +174,11 @@ export const DIFFERENTIATORS: readonly Differentiator[] = [
     rare: true,
   },
   {
-    title: "Published pipeline, not a black box",
+    title: "Published specifications",
     claim:
-      "The identity stack , its failure modes, and its model commit IDs are documented publicly at /docs/face-swap-pipeline and /verify.",
+      "Limits, output size, credits, processing time and file handling are documented publicly at /docs/face-studio.",
     contrast:
-      "Competitors disclose neither the models nor the known failure modes.",
+      "Many tools publish only a price list.",
   },
 ];
 

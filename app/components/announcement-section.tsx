@@ -606,8 +606,8 @@ export function AnnouncementSection() {
             Face swap, head swap, video and photo editing on NanoPocket&apos;s GPUs.
             No install, no subscription, and free credits to get you started.
           </p>
-          <Link href="/docs/face-swap-pipeline" className={`mt-4 ${textLink}`}>
-            How our diffusion face-swap pipeline works
+          <Link href="/docs" className={`mt-4 ${textLink}`}>
+            Specifications for every tool
             <span aria-hidden>→</span>
           </Link>
         </div>
