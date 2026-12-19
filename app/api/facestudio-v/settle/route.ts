@@ -1,5 +1,6 @@
 import { getCreditAccount, findHoldByJobRef, releaseHold } from "@/lib/credits-server";
 import { settleHold } from "@/lib/facestudio-v-server";
+import { returnIfVideoDailyFree } from "@/lib/facestudio-v-daily-free";
 import { FACESTUDIO_V_SERVICE } from "@/lib/facestudio-v";
 import { authenticate, holdOf, preflight, readJson, reply } from "../_shared";
 
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     if (!hold) return reply(request, { error: "That reservation is not yours or does not exist." }, 404);
 
     if (!job && hold.status === "open" && !hold.job_ref) {
-      await releaseHold(hold.id, "page_released_before_job");
+      if (await releaseHold(hold.id, "page_released_before_job")) await returnIfVideoDailyFree(hold.id);
       const a = await getCreditAccount(auth.userId);
       return reply(request, { status: "refunded", available: a.available });
     }

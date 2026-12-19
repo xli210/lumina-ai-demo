@@ -7,6 +7,7 @@ import {
   type CreditHoldRecord,
 } from "@/lib/credits-server";
 import { FACESTUDIO_V_SERVICE } from "@/lib/facestudio-v";
+import { returnIfVideoDailyFree, trimVideoDailyFree } from "@/lib/facestudio-v-daily-free";
 import { bearerToken, signStudioToken, verifyStudioToken } from "@/lib/facestudio-v-token";
 import type { StaleReport } from "@/lib/settle-sweep";
 import { billingEnabledIn, decideSettlement, parseStudioAddress, priceFits, type StudioBilling, type StudioJob } from "@/lib/facestudio-v-billing";
@@ -227,7 +228,7 @@ export async function settleHold(hold: CreditHoldRecord): Promise<SettleOutcome>
     case "wait":
       return { status: "held" };
     case "release":
-      await releaseHold(hold.id, d.reason);
+      if (await releaseHold(hold.id, d.reason)) await returnIfVideoDailyFree(hold.id);
       await recordVendor(hold.id, job);
       return { status: "refunded" };
     case "capture": {
@@ -237,6 +238,7 @@ export async function settleHold(hold: CreditHoldRecord): Promise<SettleOutcome>
         reference: { service: FACESTUDIO_V_SERVICE, job: hold.job_ref },
       });
       await recordVendor(hold.id, job);
+      await trimVideoDailyFree(hold.id, r.charged ?? d.amount);
       return { status: "settled", charged: r.charged ?? d.amount };
     }
   }
@@ -269,7 +271,7 @@ export async function reconcileOpenHolds(userId: string): Promise<void> {
     if (h.job_ref) {
       await settleHold(h);
     } else if (Date.now() - Date.parse(h.created_at) > 10 * 60 * 1000) {
-      await releaseHold(h.id, "no_job_started");
+      if (await releaseHold(h.id, "no_job_started")) await returnIfVideoDailyFree(h.id);
     }
   }
 }
@@ -390,7 +392,7 @@ export async function attachStudioJob(
 
   if (!priceFits(hold.amount, job)) {
     await cancelStudioJob(jobId);
-    await releaseHold(hold.id, "price_mismatch");
+    if (await releaseHold(hold.id, "price_mismatch")) await returnIfVideoDailyFree(hold.id);
     return { ok: false, reason: "The price of this video changed; nothing was charged. Please try again.", status: 409 };
   }
   const attached = await attachJobToHold(hold.id, jobId);
