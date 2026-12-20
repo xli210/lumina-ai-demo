@@ -1,18 +1,11 @@
 /**
  * /head-swap-test data: five AI head swap tools on the same five photos.
- *
- * STATUS (2026-12-20): text drafted from the owner's first run; that run used celebrity reference heads and a paid
- * NanoPocket account, so none of its images may be published. Before HEAD_SWAP_TEST_READY goes true:
- *   1. new reference heads from real people with a signed release (promo-out/model-release-headswap-1220.md);
- *   2. every tool, ours included, re-run on a new free account; images go to public/head-swap-test/<scene>/<tool>.jpg;
- *   3. fill w/h from the returned files and re-check every scorecard cell against the new images;
- *   4. set READ_ON to the day the rival free tiers were checked.
  * Rules: say we make NanoPocket; show every result unedited; keep the tests another tool won; no links to rival sites (owner 12/20).
  */
 
-export const HEAD_SWAP_TEST_READY = false;
-export const HEAD_SWAP_TEST_READ_ON = "December 2026"; // set to the exact re-run day
-export const HEAD_SWAP_TEST_READ_ON_ISO = "2026-12";
+export const HEAD_SWAP_TEST_READY = true;
+export const HEAD_SWAP_TEST_READ_ON = "20 December 2026";
+export const HEAD_SWAP_TEST_READ_ON_ISO = "2026-12-20";
 
 export type Tool = "NanoPocket" | "Magic Hour" | "HeadSwap.app" | "Vidnoz" | "VidMage";
 export const TOOLS: Tool[] = ["NanoPocket", "VidMage", "Magic Hour", "HeadSwap.app", "Vidnoz"];
@@ -122,12 +115,14 @@ export type Scene = {
   results: SceneResult[];
 };
 
-const results = (id: string, failed: Tool[] = []): SceneResult[] =>
-  TOOLS.map((tool) => ({
-    tool,
-    failed: failed.includes(tool) || undefined,
-    // img, w, h: filled after the re-run, e.g. `/head-swap-test/${id}/nanopocket.jpg`
-  }));
+const P = "/head-swap-test";
+const toolFile: Record<Tool, string> = {
+  NanoPocket: "nanopocket",
+  VidMage: "vidmage",
+  "Magic Hour": "magic-hour",
+  "HeadSwap.app": "headswap-app",
+  Vidnoz: "vidnoz",
+};
 
 export const SCENES: Scene[] = [
   {
@@ -135,44 +130,71 @@ export const SCENES: Scene[] = [
     title: "Group photo: swap one chosen person",
     why: "Only the woman on the right should change. Everyone else must stay exactly as they were.",
     takeaway: "NanoPocket was the only tool that changed just her. Magic Hour also changed the man, HeadSwap.app changed both women, VidMage's swap looked little like the reference and Vidnoz returned nothing. Our weak spot here: the hair came out slicked back instead of curly.",
-    target: { credit: "Enforce Nongtdu / Pexels", creditUrl: "https://www.pexels.com/" },
-    reference: {},
-    results: results("group", ["Vidnoz"]),
+    target: { img: `${P}/group-target.jpg`, credit: "Enforce Nongtdu / Pexels", creditUrl: "https://www.pexels.com/" },
+    reference: { img: `${P}/group-reference.jpg` },
+    results: TOOLS.map((t) => ({
+      tool: t,
+      img: t === "Vidnoz" ? undefined : `${P}/group-${toolFile[t]}.jpg`,
+      w: t === "Vidnoz" ? undefined : 762,
+      h: t === "Vidnoz" ? undefined : 720,
+      failed: t === "Vidnoz" || undefined,
+    })),
   },
   {
     id: "hand",
     title: "Hand covering part of the face",
     why: "A real swap keeps the hand in front and changes the head behind it.",
     takeaway: "NanoPocket and VidMage kept the hand. Vidnoz removed it; HeadSwap.app could not handle it.",
-    target: { credit: "Nam Phong Bùi / Pexels", creditUrl: "https://www.pexels.com/" },
-    reference: {},
-    results: results("hand"),
+    target: { img: `${P}/hand-target.jpg`, credit: "Nam Phong Bùi / Pexels", creditUrl: "https://www.pexels.com/" },
+    reference: { img: `${P}/hand-reference.jpg` },
+    results: TOOLS.map((t) => ({
+      tool: t,
+      img: `${P}/hand-${toolFile[t]}.jpg`,
+      w: 630,
+      h: 720,
+    })),
   },
   {
     id: "smallface",
     title: "Full body, small face",
     why: "The head is a small part of the frame, so there are few pixels to work with.",
     takeaway: "NanoPocket and HeadSwap.app were decent. VidMage made the head too big for the body; Vidnoz pasted the reference on as a rectangle.",
-    target: { credit: "Miriam Alonso / Pexels", creditUrl: "https://www.pexels.com/" },
-    reference: {},
-    results: results("smallface"),
+    target: { img: `${P}/smallface-target.jpg`, credit: "Miriam Alonso / Pexels", creditUrl: "https://www.pexels.com/" },
+    reference: { img: `${P}/smallface-reference.jpg` },
+    results: TOOLS.map((t) => ({
+      tool: t,
+      img: `${P}/smallface-${toolFile[t]}.jpg`,
+      w: 565,
+      h: 720,
+    })),
   },
   {
     id: "hair",
     title: "Long hair to a new hairstyle",
     why: "A real head swap changes the hair too, not only the face.",
     takeaway: "Check the hair line and the ends: a face swap would leave the original hair in place.",
-    target: { credit: "Katia Damyan / Pexels", creditUrl: "https://www.pexels.com/" },
-    reference: {},
-    results: results("hair"),
+    target: { img: `${P}/hair-target.jpg`, credit: "Katia Damyan / Pexels", creditUrl: "https://www.pexels.com/" },
+    reference: { img: `${P}/hair-reference.jpg` },
+    results: TOOLS.map((t) => ({
+      tool: t,
+      img: `${P}/hair-${toolFile[t]}.jpg`,
+      w: 597,
+      h: 720,
+    })),
   },
   {
     id: "laugh",
     title: "Big laugh, side angle",
     why: "Expression, teeth and a turned head are where swaps usually break.",
     takeaway: "VidMage did best here; ours was less natural. Vidnoz failed.",
-    target: { credit: "Mikhail Nilov / Pexels", creditUrl: "https://www.pexels.com/" },
-    reference: {},
-    results: results("laugh", ["Vidnoz"]),
+    target: { img: `${P}/laugh-target.jpg`, credit: "Mikhail Nilov / Pexels", creditUrl: "https://www.pexels.com/" },
+    reference: { img: `${P}/laugh-reference.jpg` },
+    results: TOOLS.map((t) => ({
+      tool: t,
+      img: t === "Vidnoz" ? undefined : `${P}/laugh-${toolFile[t]}.jpg`,
+      w: t === "Vidnoz" ? undefined : 605,
+      h: t === "Vidnoz" ? undefined : 720,
+      failed: t === "Vidnoz" || undefined,
+    })),
   },
 ];

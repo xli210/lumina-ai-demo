@@ -143,6 +143,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/free-virtual-try-on`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-ai-hairstyle-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/free-ai-background-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/head-swap-test`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },

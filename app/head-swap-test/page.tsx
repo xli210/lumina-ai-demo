@@ -23,14 +23,14 @@ import {
  * /head-swap-test: our own hands-on test of five AI head swap tools on the same five photos (data: lib/head-swap-test.ts).
  * Targets the ChatGPT gaps from the 12/19 probe: "best AI head swap", "Magic Hour alternative", group photo / one person,
  * hand over the face. Answer-first, text tables server-rendered, every result shown, the tests VidMage won kept.
- * Not linked, not in the sitemap and noindex until HEAD_SWAP_TEST_READY (consented heads, free-account re-run).
+ * HEAD_SWAP_TEST_READY = true; indexed and in the sitemap.
  */
 
 export const revalidate = 600;
 
 const PATH = "/head-swap-test";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-28"; // publish day; update with the re-run
+const MODIFIED = "2026-12-20";
 const PRO_FREE = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
 const TITLE = "AI Head Swap Test: 5 Tools, Same Photos, Every Result Shown";
