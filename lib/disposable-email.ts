@@ -35,6 +35,19 @@ const DISPOSABLE_DOMAINS: ReadonlySet<string> = new Set([
   "moblha.com",
   "thinkatime.com", // 2026-11-28: four accounts, random local parts, HeadSwap Pro credits spent at once (with tipsfuel.com, one mail server)
   "tipsfuel.com",
+  // Found 2026-12-19 by the farm watch: each granted account drained 80-100 credits
+  // in 5-22 min with no purchase, or the domain was already refused by other rules.
+  // "fr.nf" covers every *.fr.nf address (popol.fr.nf, abo-free.fr.nf: one temp-mail family).
+  "fr.nf",
+  "yanemail.com",
+  "necub.com",
+  "thereare.site",
+  "solarnyx.com",
+  "datingbomb.com",
+  "diycharm.com",
+  "lugiz.com",
+  "5ivedom.com",
+  "be-confident.store",
   // Found 2026-11-05 while building the email list: random local parts only.
   "gmeenramy.com",
   "olipii.com",
