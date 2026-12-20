@@ -175,6 +175,7 @@ export default function Page() {
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             One run each on November 25, 2026, Magic Hour without an account. Full-size files, the other tools we tested and the method are on the{" "}
             <Link href="/data/face-swap-skin-test" className="text-primary hover:underline">skin texture test</Link> page.
+            We also ran a <Link href="/head-swap-test" className="text-primary hover:underline">five-tool head swap test</Link> (NanoPocket, VidMage, Magic Hour, HeadSwap.app, Vidnoz) on the same photos, every result shown.
           </p>
 
           <h2 className={h2}>Magic Hour and {HEADSWAP_PRO_NAME}, side by side</h2>

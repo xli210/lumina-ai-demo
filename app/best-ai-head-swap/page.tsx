@@ -274,7 +274,9 @@ export default function Page() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             We did not run the other tools for this page. The one measured comparison we publish is the{" "}
             <Link href="/data/face-swap-skin-test" className="text-primary hover:underline">skin texture test</Link>: NanoPocket against
-            FaceFusion, roop and Magic Hour&rsquo;s free tools on the same inputs.
+            FaceFusion, roop and Magic Hour&rsquo;s free tools on the same inputs. We also ran a{" "}
+            <Link href="/head-swap-test" className="text-primary hover:underline">hands-on head swap test</Link>: NanoPocket, VidMage, Magic Hour,
+            HeadSwap.app and Vidnoz on the same five photos, every result shown.
           </p>
         </div>
       </article>

@@ -191,6 +191,14 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">
           <SkinTestNote locale={locale} kind="headswap" dark />
+          <p className="mx-auto mt-4 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-white/70">
+            <span>
+              We also tested HeadSwap Pro against VidMage, Magic Hour, HeadSwap.app and Vidnoz on the same five photos.{" "}
+              <Link href="/head-swap-test" className="font-medium text-white underline underline-offset-4">
+                See every result →
+              </Link>
+            </span>
+          </p>
         </div>
       </section>
 
