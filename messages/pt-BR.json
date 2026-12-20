@@ -318,6 +318,7 @@
       "subtitle": "Recarregue uma vez e use em qualquer serviço de IA online. Os créditos nunca expiram.",
       "refusedEmailTitle": "Os créditos grátis de cadastro não estão disponíveis para este e-mail.",
       "refusedEmailBody": "Não os damos a provedores de e-mail temporário ou de cadastros em massa. Esta conta ainda pode comprar créditos e usar todas as ferramentas. Se este é o seu e-mail real do dia a dia, peça para verificarmos.",
+      "refusedDomainBody": "Os créditos grátis de cadastro são para endereços dos grandes provedores de e-mail (Gmail, Outlook, iCloud, Yahoo e outros) e de instituições de ensino. Esta conta ainda pode comprar créditos e usar todas as ferramentas. Se este é o seu e-mail real do dia a dia, peça para verificarmos.",
       "refusedBrowserTitle": "Os créditos grátis já foram resgatados neste navegador.",
       "refusedNetworkTitle": "Os créditos grátis já foram resgatados nesta rede.",
       "refusedBody": "Os créditos grátis são limitados a uma conta por pessoa. Se esta é sua primeira conta e você divide a conexão com outra pessoa, comprar qualquer pacote de créditos também libera os créditos grátis na sua conta.",

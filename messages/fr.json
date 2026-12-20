@@ -318,6 +318,7 @@
       "subtitle": "Rechargez une fois, dépensez sur n'importe quel service IA en ligne. Les crédits n'expirent jamais.",
       "refusedEmailTitle": "Les crédits gratuits à l'inscription ne sont pas disponibles pour cette adresse e-mail.",
       "refusedEmailBody": "Nous ne les accordons pas aux fournisseurs d'e-mails temporaires ou d'inscriptions en masse. Ce compte peut quand même acheter des crédits et utiliser tous les outils. Si c'est votre vraie adresse de tous les jours, demandez-nous de vérifier.",
+      "refusedDomainBody": "Les crédits gratuits d'inscription sont réservés aux adresses des grands fournisseurs d'e-mail (Gmail, Outlook, iCloud, Yahoo, Orange et d'autres) et des établissements d'enseignement. Ce compte peut quand même acheter des crédits et utiliser tous les outils. Si c'est votre vraie adresse de tous les jours, demandez-nous de vérifier.",
       "refusedBrowserTitle": "Les crédits gratuits ont déjà été demandés depuis ce navigateur.",
       "refusedNetworkTitle": "Les crédits gratuits ont déjà été demandés depuis ce réseau.",
       "refusedBody": "Les crédits gratuits sont limités à un compte par personne. S'il s'agit de votre premier compte et que vous partagez une connexion avec quelqu'un d'autre, l'achat de n'importe quel pack de crédits débloque aussi les crédits gratuits sur votre compte.",

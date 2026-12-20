@@ -96,7 +96,7 @@ export default async function CreditsPage({
   // Why an account has no free credits, if that is the case. Never fatal.
   const claim = await getFreeClaimOutcome(user.id).catch(() => null);
   const refused =
-    claim === "blocked_ip" || claim === "blocked_device" || claim === "blocked_email"
+    claim === "blocked_ip" || claim === "blocked_device" || claim === "blocked_email" || claim === "blocked_domain"
       ? claim
       : null;
   const review = refused ? await getReviewRequest(user.id).catch(() => null) : null;
@@ -143,13 +143,13 @@ export default async function CreditsPage({
         </div>
         {refused && account.lifetime_purchased === 0 && (
           <div className="mb-6 rounded-2xl border border-border bg-card/40 p-4 text-sm text-muted-foreground">
-            {refused === "blocked_email" ? (
+            {refused === "blocked_email" || refused === "blocked_domain" ? (
               <>
                 <p className="font-medium text-foreground">
                   {t("refusedEmailTitle")}
                 </p>
                 <p className="mt-1">
-                  {t("refusedEmailBody")}
+                  {refused === "blocked_domain" ? t("refusedDomainBody") : t("refusedEmailBody")}
                 </p>
               </>
             ) : (

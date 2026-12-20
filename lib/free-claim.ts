@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 
 import { DEVICE_COOKIE, isDeviceId } from "@/lib/device-cookie";
 import { emailDomain, isDisposableEmail } from "@/lib/disposable-email";
+import { isAllowlistedDomain } from "@/lib/email-allowlist";
 import { MAJOR_MAIL_PROVIDERS, TEMP_MAIL_PROVIDERS, mailProviderOf } from "@/lib/mail-provider";
 import { aliasOfClaimedMailbox } from "@/lib/free-claim-alias";
 import { numberedNameOfClaimedAccount } from "@/lib/free-claim-name";
@@ -69,7 +70,8 @@ export type FreeClaimOutcome =
   | "grandfathered"
   | "blocked_ip"
   | "blocked_device"
-  | "blocked_email";
+  | "blocked_email"
+  | "blocked_domain";
 
 export function isAllowedOutcome(o: FreeClaimOutcome): boolean {
   return o === "granted" || o === "grandfathered";
@@ -226,17 +228,37 @@ export async function claimFreeCredits(
         console.error("[free-claim] numbered name check failed:", err instanceof Error ? err.message : err);
       }
     }
+    // Email sign-ups (not Google) get the free credits only on the allowlist (lib/email-allowlist.ts)
+    // or on a domain where some account has paid. Checked last: the rules above say more precisely why.
+    let refusedAs: "blocked_email" | "blocked_domain" = "blocked_email";
+    if (!refuseEmail && authProvider === "email" && domain && !isAllowlistedDomain(domain)) {
+      let paid = true; // a failed lookup must not cost anyone their credits
+      try {
+        paid = await domainHasBuyer(supabase, domain);
+      } catch (err: unknown) {
+        console.error("[free-claim] buyer domain check failed:", err instanceof Error ? err.message : err);
+      }
+      if (!paid) {
+        console.warn(`[free-claim] free credits withheld: ${domain} is not on the email allowlist and has no buyer`);
+        refuseEmail = true;
+        refusedAs = "blocked_domain";
+      }
+    }
     if (refuseEmail) {
       // Recorded like any other verdict (one per account), so it is asked once.
-      const { error } = await supabase
+      const row = { user_id: userId, outcome: refusedAs, ip_hash: keys.ipHash, device_hash: keys.deviceHash };
+      let { error } = await supabase
         .from("free_credit_claims")
-        .upsert(
-          { user_id: userId, outcome: "blocked_email", ip_hash: keys.ipHash, device_hash: keys.deviceHash },
-          { onConflict: "user_id", ignoreDuplicates: true }
-        );
+        .upsert(row, { onConflict: "user_id", ignoreDuplicates: true });
+      // 23514: 'blocked_domain' is not allowed yet (migration 032 not applied); record it as blocked_email.
+      if (error?.code === "23514" && refusedAs === "blocked_domain") {
+        ({ error } = await supabase
+          .from("free_credit_claims")
+          .upsert({ ...row, outcome: "blocked_email" }, { onConflict: "user_id", ignoreDuplicates: true }));
+      }
       if (error) throw new Error(`free claim (email) failed: ${error.message}`);
       await recordMailProvider(supabase, userId, domain, provider, authProvider, family);
-      return (await getFreeClaimOutcome(userId)) ?? "blocked_email";
+      return (await getFreeClaimOutcome(userId)) ?? refusedAs;
     }
   }
 
@@ -267,7 +289,8 @@ export async function claimFreeCredits(
     outcome === "grandfathered" ||
     outcome === "blocked_ip" ||
     outcome === "blocked_device" ||
-    outcome === "blocked_email"
+    outcome === "blocked_email" ||
+    outcome === "blocked_domain"
   ) {
     return outcome;
   }
@@ -368,9 +391,36 @@ export async function getFreeClaimOutcome(
     outcome === "grandfathered" ||
     outcome === "blocked_ip" ||
     outcome === "blocked_device" ||
-    outcome === "blocked_email"
+    outcome === "blocked_email" ||
+    outcome === "blocked_domain"
     ? outcome
     : null;
+}
+
+/**
+ * Whether some account on this email domain has paid (credits or a licence): our own allowlist.
+ * Domains are on claims from 2026-11-23 on; older buyers' domains are in PAID_DOMAINS_SEED.
+ */
+async function domainHasBuyer(supabase: AdminClient, domain: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("free_credit_claims")
+    .select("user_id")
+    .eq("email_domain", domain)
+    .limit(500);
+  if (error) throw new Error(error.message);
+  const ids = (data ?? []).map((r: { user_id: string }) => r.user_id);
+  if (!ids.length) return false;
+  const bought = await supabase.from("credit_ledger").select("id").eq("kind", "purchase").in("user_id", ids).limit(1);
+  if (bought.error) throw new Error(bought.error.message);
+  if (bought.data?.length) return true;
+  const licensed = await supabase
+    .from("licenses")
+    .select("id")
+    .not("stripe_payment_intent_id", "is", null)
+    .in("user_id", ids)
+    .limit(1);
+  if (licensed.error) throw new Error(licensed.error.message);
+  return Boolean(licensed.data?.length);
 }
 
 /** How many accounts that signed up with email got the welcome credits in the last EMAIL_SIGNUP_WINDOW_HOURS (for /admin/credits). */

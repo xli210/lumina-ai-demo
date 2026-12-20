@@ -458,6 +458,7 @@
       "subtitle": "Top up once, spend on any hosted AI service. Credits never expire.",
       "refusedEmailTitle": "Free sign-up credits are not available for this email address.",
       "refusedEmailBody": "We hold them back for temporary-mail and bulk sign-up providers. This account can still buy credits and use every tool. If this is your real, everyday address, ask us to check.",
+      "refusedDomainBody": "Free sign-up credits go to addresses at the major email providers (Gmail, Outlook, iCloud, Yahoo and others) and at schools. This account can still buy credits and use every tool. If this is your real, everyday address, ask us to check.",
       "refusedBrowserTitle": "Free credits were already claimed from this browser.",
       "refusedNetworkTitle": "Free credits were already claimed from this network.",
       "refusedBody": "Free credits are limited to one account per person. If this is your first account and you share a connection with someone else, buying any credit pack unlocks your account for free credits too.",
