@@ -7,7 +7,7 @@
  *   2. every tool, ours included, re-run on a new free account; images go to public/head-swap-test/<scene>/<tool>.jpg;
  *   3. fill w/h from the returned files and re-check every scorecard cell against the new images;
  *   4. set READ_ON to the day the rival free tiers were checked.
- * Rules: say we make NanoPocket; show every result unedited; keep the tests another tool won; rival links nofollow.
+ * Rules: say we make NanoPocket; show every result unedited; keep the tests another tool won; no links to rival sites (owner 12/20).
  */
 
 export const HEAD_SWAP_TEST_READY = false;
@@ -17,13 +17,7 @@ export const HEAD_SWAP_TEST_READ_ON_ISO = "2026-12";
 export type Tool = "NanoPocket" | "Magic Hour" | "HeadSwap.app" | "Vidnoz" | "VidMage";
 export const TOOLS: Tool[] = ["NanoPocket", "VidMage", "Magic Hour", "HeadSwap.app", "Vidnoz"];
 
-export const TOOL_LINKS: Record<Tool, string> = {
-  NanoPocket: "/headswap-pro",
-  "Magic Hour": "https://magichour.ai/products/head-swap",
-  "HeadSwap.app": "https://headswap.app/",
-  Vidnoz: "https://www.vidnoz.com/ai-head-swap.html",
-  VidMage: "https://www.vidmage.ai/",
-};
+export const TOOL_LINKS: Partial<Record<Tool, string>> = { NanoPocket: "/headswap-pro" };
 
 export type Grade = "good" | "mid" | "bad" | "na";
 export const GRADE_LABEL: Record<Grade, string> = { good: "Good", mid: "Mixed", bad: "Poor", na: "Not notable" };

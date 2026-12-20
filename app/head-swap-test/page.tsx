@@ -103,11 +103,7 @@ const GRADE_MARK: Record<Grade, string> = { good: "✓", mid: "~", bad: "✗", n
 
 function ToolLink({ tool, children }: { tool: Tool; children: ReactNode }) {
   const href = TOOL_LINKS[tool];
-  return href.startsWith("http") ? (
-    <a href={href} rel="noopener nofollow" className="hover:underline">{children}</a>
-  ) : (
-    <Link href={href} className="hover:underline">{children}</Link>
-  );
+  return href ? <Link href={href} className="hover:underline">{children}</Link> : <>{children}</>;
 }
 
 function Shot({ src, w, h, label, failed }: { src?: string; w?: number; h?: number; label: string; failed?: boolean }) {
