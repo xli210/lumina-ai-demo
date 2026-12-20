@@ -11,6 +11,7 @@ import {
   FACESTUDIO_V_NEO_LIKENESS_ROWS,
   FACESTUDIO_V_NEO_TIME_10S,
 } from "@/lib/facestudio-v";
+import { PAY_FAQ } from "@/lib/trust-faq";
 
 /**
  * /realistic-video-face-swap (2026-12-19, owner: "最逼真 没有贴图 … 赶紧抢占").
@@ -37,6 +38,23 @@ const MEDIA = "/facestudio-v/media/cmp";
 const SKIN_ROWS = [
   { clip: "Clip 1: smiling man, indoors", original: "3.7", neo: "5.1", magichour: "1.3" },
   { clip: "Clip 2: smiling woman, shallow focus", original: "2.7", neo: "2.7", magichour: "1.4" },
+];
+
+// Hard-footage re-test on the live studio, 2026-12-19 (promo-out/hardcase-results/scores-1219.md): the same stock clips as our video
+// pages, one AI-generated new face per clip, judged by a face-recognition model we do not use to make swaps (SFace). Value = share of
+// frames where the face is closer to the new photo than to the person filmed. Glitch fix is left out on purpose (see the note above).
+const HARD_TESTED = "December 19, 2026";
+const HARD_ROWS: ReadonlyArray<{ clip: string; fast: number; neo: number }> = [
+  { clip: "Turning to a full profile", fast: 100, neo: 100 },
+  { clip: "Dim light, profile turning back", fast: 100, neo: 100 },
+  { clip: "An arm sweeping across the face", fast: 100, neo: 100 },
+  { clip: "Hand over the face, with glasses", fast: 37, neo: 100 },
+  { clip: "Head tipped back", fast: 100, neo: 90 },
+  { clip: "Smoke and purple light", fast: 100, neo: 96 },
+  { clip: "A whole dance", fast: 88, neo: 82 },
+  { clip: "Group dance, sleeves across faces", fast: 52, neo: 87 },
+  { clip: "Laughing, hands in the hair", fast: 99, neo: 45 },
+  { clip: "Orange light, both hands at the face", fast: 61, neo: 0 },
 ];
 
 const DESCRIPTION = `The most realistic video face swap draws the new face into every frame instead of pasting it on top. NanoPocket's Neo does that with a diffusion model trained in-house, then rebuilds skin detail at 1080p or 4K. Sound kept, in the browser.`;
@@ -115,6 +133,11 @@ const FAQ = [
     a: `Neo takes about ${FACESTUDIO_V_NEO_TIME_10S} for a 10-second 1080p clip once it starts. The price in credits depends on length and output size and is shown before you start; a failed video is refunded automatically. A new account gets ${SIGNUP_GRANT_CREDITS} credits on sign-up.`,
   },
   {
+    q: "Does it work on side profiles and with glasses?",
+    a: "Mostly, yes. In our re-test of ten hard stock clips on December 19, 2026, full profiles, a dim profile turning back and an arm across the face became the new person in every frame in both modes, and the glasses-with-a-hand clip did in every frame with Neo. Strong orange light and hands in the hair were the hardest; there, the other mode often does better.",
+  },
+  PAY_FAQ,
+  {
     q: "Do I need to install anything?",
     a: "No. It runs in the browser.",
   },
@@ -157,7 +180,7 @@ export default function Page() {
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
           <p className="mb-5 text-xs text-muted-foreground">
-            By NanoPocket · <time dateTime={PUBLISHED}>December 19, 2026</time> · Figures from our own published tests
+            By NanoPocket · <time dateTime={PUBLISHED}>December 19, 2026</time> · Figures from our own tests; we make the product tested
           </p>
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -248,6 +271,40 @@ export default function Page() {
             </table>
           </div>
 
+          <h2 className={h2} id="hard-footage">Side profiles, glasses and hands: our own re-test</h2>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            The cases people say break other face swaps: full profiles, glasses with a hand in front, arms and sleeves across the face, low
+            and coloured light. We ran ten such stock clips through the live studio on {HARD_TESTED}. Each number is the share of frames in
+            which a face-recognition model, one we do not use to make swaps, finds the face closer to the new photo than to the person
+            filmed. 100 means every frame became the new person.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Clip</th>
+                  <th className="px-4 py-3 font-medium">Fast</th>
+                  <th className="px-4 py-3 font-medium">Neo (Best quality)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HARD_ROWS.map((r) => (
+                  <tr key={r.clip} className="border-b border-border/50 last:border-0">
+                    <th scope="row" className="px-4 py-3 text-left font-medium text-foreground">{r.clip}</th>
+                    <td className={td}>{r.fast}%</td>
+                    <td className={td}>{r.neo}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Neither mode wins every clip. Neo was the one that held the glasses-and-hand and group clips; Fast held strong orange light and
+            hands in the hair better. If one mode does not look like your photo, try the other. This measures likeness, not how natural the
+            skin looks; for skin, see the table above. One run per clip, our own product only; earlier figures:{" "}
+            <Link href="/video-face-swap-test-results" className="text-primary hover:underline">video face swap test results</Link>.
+          </p>
+
           <h2 className={h2}>How to get the most realistic result</h2>
           <ol className="space-y-2">
             {TIPS.map((s) => (
@@ -257,8 +314,8 @@ export default function Page() {
 
           <h2 className={h2}>Where it can still look off</h2>
           <ul className="space-y-2">
-            <li className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">Strong coloured light from one side (stage lights, sunset on the face) can pull the face away from your photo in some frames.</li>
-            <li className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">Hands buried in the hair or covering most of the face leave less to draw from.</li>
+            <li className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">Strong coloured light on the face (stage lights, a sunset) can pull it away from your photo; in our re-test Fast held up better there than Neo.</li>
+            <li className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">Hands buried in the hair or covering most of the face leave less to draw from; try the other mode if one misses.</li>
             <li className="ml-5 list-disc text-sm leading-relaxed text-muted-foreground">If a video fails, the credits come back automatically. Specs and limits: <Link href="/docs/video-face-swap" className="text-primary hover:underline">video face swap specifications</Link>.</li>
           </ul>
         </div>
@@ -281,6 +338,10 @@ export default function Page() {
               <Link href="/video-face-swap" className="font-medium text-primary hover:underline">Free video face swap</Link>
               {" · "}
               <Link href="/neo" className="font-medium text-primary hover:underline">About Neo</Link>
+              {" · "}
+              <Link href="/4k-video-face-swap" className="font-medium text-primary hover:underline">4K video face swap</Link>
+              {" · "}
+              <Link href="/fix-lip-sync-after-face-swap" className="font-medium text-primary hover:underline">Fix lip sync</Link>
               {" · "}
               <Link href="/video-head-swap" className="font-medium text-primary hover:underline">Video head swap</Link>
               {" · "}

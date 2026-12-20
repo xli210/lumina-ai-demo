@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAY_FAQ } from "@/lib/trust-faq";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
@@ -112,6 +113,7 @@ const FAQ = [
     q: "What if the head swap gives me back the original person?",
     a: `Since December 18, 2026 it tries again on its own. A likeness check looks at every head swap; if the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept. No extra credits; it may add a few minutes. In a re-run of ${HEAD_RETRY.total} earlier failed head swaps, ${HEAD_RETRY.newFixed} passed with the new retry and ${HEAD_RETRY.oldFixed} with the old one. It doesn't save every swap, so a sharp, front-facing photo with the hair visible still helps most.`,
   },
+  PAY_FAQ,
 ];
 
 const jsonLd = [

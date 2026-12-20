@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAY_FAQ } from "@/lib/trust-faq";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
@@ -100,6 +101,7 @@ const FAQ = [
     q: "Did Magic Hour pay for or approve this page?",
     a: `No. We make NanoPocket. Magic Hour's rows come from its own pages, read on ${READ_ON}, and from our own test of its free tier on November 25, 2026, published with the method on the skin texture test page.`,
   },
+  PAY_FAQ,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

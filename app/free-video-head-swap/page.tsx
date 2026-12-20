@@ -11,6 +11,7 @@ import {
 } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S } from "@/lib/facestudio-v-daily-free-rules";
+import { HAIR_FAQ, PAY_FAQ } from "@/lib/trust-faq";
 import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } from "@/lib/head-swap-competitors";
 
 /**
@@ -118,6 +119,8 @@ const FAQ = [
     q: "What if the head swap gives me back the original person?",
     a: "Since December 18, 2026 it tries again on its own, free swaps included. If the face is the original person's or unlike your photo, the head is redrawn a different way and the closer version is kept, at no extra credits. In a re-run of 28 earlier failed head swaps, 12 passed with the new retry and 3 with the old one. A sharp, front-facing photo still helps most. Details: /video-head-swap#second-try.",
   },
+  HAIR_FAQ,
+  PAY_FAQ,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

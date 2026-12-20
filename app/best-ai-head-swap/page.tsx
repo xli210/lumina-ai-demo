@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HAIR_FAQ, PAY_FAQ } from "@/lib/trust-faq";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
@@ -139,6 +140,8 @@ const FAQ = [
     q: "Can I run many head swaps in a row without hitting a limit?",
     a: "On Nano HeadSwap Pro, accounts that have bought credits have no hourly limit since 17 December 2026. Every swap is accepted, waits its turn in a fair line that shows how many are ahead, and starts by itself, with priority over free accounts. A head you use often can be kept in My faces and picked again with one click.",
   },
+  HAIR_FAQ,
+  PAY_FAQ,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
