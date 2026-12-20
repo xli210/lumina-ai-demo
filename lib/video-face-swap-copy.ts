@@ -9,6 +9,7 @@
  * The skin figures are the two video clips of /data/face-swap-skin-test (2026-11-25); re-run that test before changing them.
  */
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { HARD_BEST_OF_TWO_87 } from "@/lib/hard-footage-1219";
 import { CREDIT_PACKS, bonusPercent, totalCredits } from "@/lib/credit-packs";
 import {
   FACESTUDIO_V_FAST_10S_CREDITS,
@@ -262,6 +263,14 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         q: "Face swap or head swap?",
         a: `A face swap changes the face and keeps the original hair and head shape; it runs up to ${FULL} seconds. A head swap (Headswap Fast or Headswap Best) changes the face, hair and head shape, up to ${HEAD_FULL} seconds.`,
       },
+      {
+        q: "Do I pay for a video that fails, and is there a subscription?",
+        a: "No, and no. If a video fails or is cancelled, its credits go back to your balance automatically. Credits come in one-off packs with no subscription, each video shows its price before it starts, credits do not expire while your account exists, and automatic top-up stays off unless you turn it on.",
+      },
+      {
+        q: "Does it work on side profiles, glasses and hands over the face?",
+        a: `Mostly. On December 19, 2026 we re-tested ten hard stock clips on the live studio: full profiles, glasses with a hand in front, arms and sleeves across faces, smoke and coloured light. With the better of Fast and Best quality, ${HARD_BEST_OF_TWO_87} of the 10 became the new person in 87% of frames or more. Strong orange light with both hands at the face was the hardest. If one mode misses, try the other; the per-clip table is on the realistic video face swap page.`,
+      },
     ],
     consent: "Use a face only if you have the right to. The studio asks you to confirm it before a video starts.",
     more: "More:",
@@ -422,6 +431,14 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         q: "Troca de rosto ou troca de cabeça?",
         a: `A troca de rosto muda o rosto e mantém o cabelo e o formato da cabeça originais; vai até ${FULL} segundos. A troca de cabeça (Headswap Fast ou Headswap Best) muda o rosto, o cabelo e o formato da cabeça, até ${HEAD_FULL} segundos.`,
       },
+      {
+        q: "Pago por um vídeo que falha? Tem assinatura?",
+        a: "Não e não. Se um vídeo falha ou é cancelado, os créditos voltam ao seu saldo automaticamente. Os créditos vêm em pacotes avulsos, sem assinatura; cada vídeo mostra o preço antes de começar, os créditos não expiram enquanto a conta existir e a recarga automática fica desligada, a menos que você a ligue.",
+      },
+      {
+        q: "Funciona com rosto de perfil, óculos e mãos na frente do rosto?",
+        a: `Na maioria dos casos, sim. Em 19/12/2026 testamos de novo dez clipes difíceis no estúdio ao vivo: perfil completo, óculos com a mão na frente, braços e mangas cruzando o rosto, fumaça e luz colorida. Com o melhor entre Fast e Best quality, ${HARD_BEST_OF_TWO_87} dos 10 viraram a nova pessoa em 87% dos quadros ou mais. Luz laranja forte com as duas mãos no rosto foi o caso mais difícil. Se um modo errar, tente o outro.`,
+      },
     ],
     consent: "Use um rosto só se você tiver o direito. O estúdio pede essa confirmação antes de o vídeo começar.",
     more: "Mais:",
@@ -574,6 +591,14 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       {
         q: "换脸还是换头？",
         a: `换脸只换脸，保留原来的头发和头型，最长 ${FULL} 秒。换头（Headswap Fast 或 Headswap Best）连脸、头发和头型一起换，最长 ${HEAD_FULL} 秒。`,
+      },
+      {
+        q: "视频生成失败要扣额度吗？需要订阅吗？",
+        a: "都不用。视频生成失败或被取消，额度会自动退回账户。额度按包一次性购买，没有订阅；每段视频开始前都会显示价格；账户存在期间额度不会过期；自动充值默认关闭，除非你自己打开。",
+      },
+      {
+        q: "侧脸、戴眼镜、手挡脸也能换吗？",
+        a: `大多数可以。2026 年 12 月 19 日我们在正式工作室重测了 10 段难拍的素材：完全侧脸、戴眼镜加手挡脸、手臂和袖子扫过脸、烟雾和彩色灯光。Fast 和 Best quality 两种模式取较好的那个，10 段里有 ${HARD_BEST_OF_TWO_87} 段在 87% 以上的画面里换成了新的人。最难的是橙色强光下双手捧脸。一种模式没换好时，换另一种试试。`,
       },
     ],
     consent: "只在你有权使用这张脸时使用。视频开始前，工作室会要求你确认。",

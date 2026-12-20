@@ -12,6 +12,7 @@ import {
   FACESTUDIO_V_NEO_TIME_10S,
 } from "@/lib/facestudio-v";
 import { PAY_FAQ } from "@/lib/trust-faq";
+import { HARD_ROWS, HARD_TESTED } from "@/lib/hard-footage-1219";
 
 /**
  * /realistic-video-face-swap (2026-12-19, owner: "最逼真 没有贴图 … 赶紧抢占").
@@ -38,23 +39,6 @@ const MEDIA = "/facestudio-v/media/cmp";
 const SKIN_ROWS = [
   { clip: "Clip 1: smiling man, indoors", original: "3.7", neo: "5.1", magichour: "1.3" },
   { clip: "Clip 2: smiling woman, shallow focus", original: "2.7", neo: "2.7", magichour: "1.4" },
-];
-
-// Hard-footage re-test on the live studio, 2026-12-19 (promo-out/hardcase-results/scores-1219.md): the same stock clips as our video
-// pages, one AI-generated new face per clip, judged by a face-recognition model we do not use to make swaps (SFace). Value = share of
-// frames where the face is closer to the new photo than to the person filmed. Glitch fix is left out on purpose (see the note above).
-const HARD_TESTED = "December 19, 2026";
-const HARD_ROWS: ReadonlyArray<{ clip: string; fast: number; neo: number }> = [
-  { clip: "Turning to a full profile", fast: 100, neo: 100 },
-  { clip: "Dim light, profile turning back", fast: 100, neo: 100 },
-  { clip: "An arm sweeping across the face", fast: 100, neo: 100 },
-  { clip: "Hand over the face, with glasses", fast: 37, neo: 100 },
-  { clip: "Head tipped back", fast: 100, neo: 90 },
-  { clip: "Smoke and purple light", fast: 100, neo: 96 },
-  { clip: "A whole dance", fast: 88, neo: 82 },
-  { clip: "Group dance, sleeves across faces", fast: 52, neo: 87 },
-  { clip: "Laughing, hands in the hair", fast: 99, neo: 45 },
-  { clip: "Orange light, both hands at the face", fast: 61, neo: 0 },
 ];
 
 const DESCRIPTION = `The most realistic video face swap draws the new face into every frame instead of pasting it on top. NanoPocket's Neo does that with a diffusion model trained in-house, then rebuilds skin detail at 1080p or 4K. Sound kept, in the browser.`;

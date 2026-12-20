@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAY_FAQ } from "@/lib/trust-faq";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
@@ -119,6 +120,7 @@ const FAQ = [
     q: "Can I save a head and use it again on my phone?",
     a: "Yes. In Nano HeadSwap Pro, a head you upload can be kept in My faces (it asks first, up to 20 faces). On any phone or computer signed in to the same account, pick it with one click instead of finding the photo again. If a small detail of the result is off, Fix a detail opens it in SpotEdit 2.0 to change only that spot.",
   },
+  PAY_FAQ,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

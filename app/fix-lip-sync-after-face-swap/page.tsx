@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAY_FAQ } from "@/lib/trust-faq";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
@@ -121,6 +122,7 @@ const FAQ: { q: string; a: string }[] = [
     q: "How is the lip sync measured?",
     a: "With SyncNet, an independent lip-sync model that scores how well the mouth follows the sound; higher is better, and the original video is the bar to reach. Mouth fix runs the same check on your video before it redraws anything. The figures on this page come from four of our own test clips: a measurement, not a benchmark.",
   },
+  PAY_FAQ,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

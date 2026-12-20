@@ -117,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
     // Video FaceSwap Online 1.1.0: the public page of the release (its studio is behind sign-in).
-    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-10-30"),
+    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-19"),
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
     // Neo, the model behind Best quality: its own launch page.
     ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20"),
@@ -127,11 +127,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The catalogue of desktop apps and the index of release notes: the parents of the per-app pages.
     { url: `${BASE}/apps`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/download`, lastModified: new Date("2026-11-09"), changeFrequency: "weekly", priority: 0.85 },
-    { url: `${BASE}/video-face-swap-test-results`, lastModified: new Date("2026-10-24"), changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE}/video-face-swap-test-results`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.75 },
     ...translatedEntries("/head-swap", "weekly", 0.9, "2026-12-12"),
-    ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-12"),
+    ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-19"),
     { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.85 },
-    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-12"),
+    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-19"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/realistic-video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
@@ -144,9 +144,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/free-ai-hairstyle-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/free-ai-background-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-07"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
     // What everything costs: read from the code that charges it, so it is always current.

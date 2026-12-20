@@ -221,6 +221,10 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
         q: "Which free face swap works on group photos?",
         a: `NanoPocket ${FACE_STUDIO_NAME} swaps up to ${FACESTUDIO_MAX_FACES} faces in one photo, PixNova up to 5 and Magic Hour up to 3 for free.`,
       },
+      {
+        q: "Do face swap sites charge for swaps that fail?",
+        a: "Some do: credits spent on a failed render are a common complaint in reviews. On NanoPocket, a failed or cancelled swap returns its credits automatically, prices are shown before each job, and credits come in one-off packs with no subscription that do not expire while the account exists.",
+      },
     ],
     sourcesHeading: "Sources",
     sourcesNote: `Read on ${RIVALS_READ}. NanoPocket is our own product; its figures come from the prices the tools charge.`,
@@ -272,6 +276,10 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       {
         q: "Qual troca de rosto grátis funciona em fotos em grupo?",
         a: `O ${FACE_STUDIO_NAME} da NanoPocket troca até ${FACESTUDIO_MAX_FACES} rostos numa foto, o PixNova até 5 e o Magic Hour até 3 de graça.`,
+      },
+      {
+        q: "Sites de troca de rosto cobram por trocas que falham?",
+        a: "Alguns cobram: créditos gastos em resultados que falharam são uma reclamação comum nas avaliações. Na NanoPocket, uma troca que falha ou é cancelada devolve os créditos automaticamente, o preço aparece antes de cada trabalho e os créditos vêm em pacotes avulsos, sem assinatura, que não expiram enquanto a conta existir.",
       },
     ],
     sourcesHeading: "Fontes",

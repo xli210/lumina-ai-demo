@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { HARD_ROWS, HARD_TESTED, HARD_BEST_OF_TWO_87 } from "@/lib/hard-footage-1219";
 import { FACESTUDIO_V_MIN_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
 
 /**
@@ -158,6 +159,40 @@ export default function TestResultsPage() {
               <li key={c}>{c}</li>
             ))}
           </ul>
+
+          <h2 id="re-test-2026-12-19" className="mb-3 text-2xl font-bold tracking-tight text-foreground">Re-test: ten hard clips, {HARD_TESTED}</h2>
+          <p className="mb-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            We ran ten stock clips of the cases people say break face swaps (full profiles, glasses with a hand in front, arms and sleeves
+            across faces, smoke, coloured and low light) through the live studio, in Fast and in Neo (Best quality), one run each, with an
+            AI-generated new face. A face-recognition model we do not use to make swaps checked every frame. The number is the share of
+            frames where the face is closer to the new photo than to the person filmed.
+          </p>
+          <div className="mb-3 overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full min-w-[520px] text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Clip</th>
+                  <th className="px-4 py-3 font-medium">Fast</th>
+                  <th className="px-4 py-3 font-medium">Neo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HARD_ROWS.map((r) => (
+                  <tr key={r.clip} className="border-b border-border/50 last:border-0">
+                    <th scope="row" className="px-4 py-3 text-left font-medium text-foreground">{r.clip}</th>
+                    <td className="px-4 py-3 text-muted-foreground">{r.fast}%</td>
+                    <td className="px-4 py-3 text-muted-foreground">{r.neo}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mb-10 text-sm leading-relaxed text-muted-foreground">
+            With the better of the two modes, {HARD_BEST_OF_TWO_87} of the 10 clips reached 87% of frames or more. Neither mode won every
+            clip, and strong orange light on both hands at the face stayed the hardest. It is one run per clip on our own product, not a
+            ranking against other tools. The same table, with Neo demos, is on{" "}
+            <Link href="/realistic-video-face-swap#hard-footage" className={link}>realistic video face swap</Link>.
+          </p>
 
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">What this test does not cover</h2>
           <ul className="mb-10 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground sm:text-base">

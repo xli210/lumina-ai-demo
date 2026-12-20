@@ -174,6 +174,10 @@ const en: HsCopy = {
       q: "Can I use anyone's photo?",
       a: "Only use photos of people who have agreed to it. You are responsible for making sure your use of the results complies with the law and with other people's rights.",
     },
+    {
+      q: "Do I pay for a swap that fails? Is there a subscription?",
+      a: "No, and no. A head swap that fails costs nothing. There is no subscription: credits come in one-off packs, the price is shown before you start, credits do not expire while your account exists, and automatic top-up stays off unless you turn it on.",
+    },
   ],
   footerMadeBy: `${NAME} is made by NanoPocket.ai.`,
   footerSee: "For the other tools, see",
@@ -292,6 +296,10 @@ const zhCN: HsCopy = {
     {
       q: "可以用任何人的照片吗?",
       a: "只能使用本人同意的照片。你需要确保对结果的使用符合法律,并且不侵犯他人的权利。",
+    },
+    {
+      q: "换头失败要扣额度吗？需要订阅吗？",
+      a: "都不用。换头失败不收额度。没有订阅：额度按包一次性购买，开始前会显示价格，账户存在期间额度不会过期，自动充值默认关闭，除非你自己打开。",
     },
   ],
   footerMadeBy: `${NAME} 由 NanoPocket.ai 出品。`,
