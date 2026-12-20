@@ -64,7 +64,7 @@ export default function VideoFaceSwapSpecs() {
           rows: [
             { label: "Diffusion models, tuned in-house", value: "Neo (Best quality) and both Headswap modes are diffusion models that we trained and tuned ourselves: they draw the face or head again from your photo in every frame, instead of pasting a small low-resolution face on top. Fast is the quick option, finished by the same enhancement model." },
             { label: "Our own enhancement model", value: "Every video is finished by our own enhancement model at 1080p or 4K: skin pores, fine hair and edges are rebuilt, not just enlarged." },
-            { label: "No pasted-on look", value: "Because the face is drawn into the frame rather than stuck on top, it takes the scene's light, grain and skin texture." },
+            { label: "No pasted-on look", value: <>Because the face is drawn into the frame rather than stuck on top, it takes the scene&apos;s light, grain and skin texture. <a href="/realistic-video-face-swap" className="text-primary hover:underline">Why face swaps look pasted on</a></> },
             { label: "Measured likeness", value: `Neo raised likeness to the photo from ${FACESTUDIO_V_NEO_LIKENESS.before} to ${FACESTUDIO_V_NEO_LIKENESS.neo} (face-recognition score, same clips, our previous engine vs Neo).` },
             { label: "Measured skin detail", value: <>In our skin test, Neo kept about as much fine skin detail as the original clip at 1080p. <a href="/data/face-swap-skin-test" className="text-primary hover:underline">Method and full-size results</a></> },
             { label: "Whole head with hair", value: "Headswap modes replace face, hair and head shape together, which face-only tools cannot." },
