@@ -9,6 +9,7 @@ import {
   sameNameOtherNumber,
   WATCH_SPENT,
   familyFarmed,
+  oddGmailName,
   watchFamily,
 } from "../lib/farm-rules.ts";
 
@@ -106,4 +107,16 @@ test("a family is refused only after one of it used the credits up without buyin
   assert.equal(familyFarmed([{ spent: 40, bought: false }]), false, "still using them: wait");
   assert.equal(familyFarmed([{ spent: 100, bought: true }]), false, "spent but bought: a customer");
   assert.equal(familyFarmed([{ spent: 20, bought: false }, { spent: 97, bought: false }]), true, "one used them up: the next is refused");
+});
+
+test("a Gmail name with 2+ dots or - _ signed up with email gets no welcome credits; first.last and button sign-ins do", () => {
+  assert.equal(oddGmailName("a.a.aa.aaaaaaaaaaa@gmail.com", "email"), true);
+  assert.equal(oddGmailName("aaaaa.a.aa99.99.9@googlemail.com", "email"), true);
+  assert.equal(oddGmailName("first_last@gmail.com", "email"), true, "Gmail names never have _");
+  assert.equal(oddGmailName("first-last@gmail.com", "email"), true);
+  assert.equal(oddGmailName("Jane.Doe1990@Gmail.com", "email"), false, "one dot: first.last");
+  assert.equal(oddGmailName("janedoe@gmail.com", "email"), false);
+  assert.equal(oddGmailName("jane.m.doe@gmail.com", "google"), false, "Google button: left alone");
+  assert.equal(oddGmailName("a.b.c@outlook.com", "email"), false, "only Gmail");
+  assert.equal(oddGmailName(null, "email"), false);
 });

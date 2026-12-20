@@ -113,6 +113,28 @@ export function plusTagged(email: string | null | undefined): boolean {
 }
 
 /**
+ * A Gmail address, signed up with email and password, whose name could not be a real person's Gmail as typed: two or more dots,
+ * or a - or _ (Gmail names never have those; + is plusTagged above). Gmail ignores dots, so one mailbox can sign up again and
+ * again as a.a.aa.aaaaaaaa@gmail.com, aa.a.a.aaaa@gmail.com and so on.
+ *
+ * 2026-12-19, owner's call after reading the payers: of the 16 Gmail accounts that signed up with email and ever paid, 15 have no
+ * dot and one has one (first.last); none has two or more, and none has - or _. Of all such sign-ups, 39 had two or more dots and
+ * 16 had - or _ in the name, and none ever paid; 25 of the 39 came on 12/17 to 12/19. A sign-in with the Google button is never
+ * refused by this (3 of its 111 accounts with two or more dots paid, and it needs the real Google account). Such an account still
+ * signs in and can buy credits; only the welcome credits are withheld.
+ */
+export function oddGmailName(email: string | null | undefined, authProvider: string | null | undefined): boolean {
+  if (authProvider !== "email") return false;
+  const address = email?.trim().toLowerCase() ?? "";
+  const at = address.lastIndexOf("@");
+  if (at <= 0) return false;
+  const domain = address.slice(at + 1);
+  if (domain !== "gmail.com" && domain !== "googlemail.com") return false;
+  const name = address.slice(0, at).split("+")[0];
+  return (name.match(/\./g) ?? []).length >= 2 || /[-_]/.test(name);
+}
+
+/**
  * Watch, then refuse: an address with two or more separators (. - _ +) in the name, signed up with email (not with a Google or
  * other sign-in button), is watched, not refused. Its "family" is its domain plus whether the name has digits. A new sign-up of a
  * family is refused only when another account of that family got the welcome credits within WATCH_WINDOW_HOURS and has already

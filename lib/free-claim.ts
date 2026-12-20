@@ -13,6 +13,7 @@ import {
   WATCH_WINDOW_HOURS,
   familyFarmed,
   farmVerdict,
+  oddGmailName,
   plusTagged,
   watchFamily,
 } from "@/lib/farm-rules";
@@ -193,6 +194,10 @@ export async function claimFreeCredits(
     }
     if (!refuseEmail && plusTagged(found?.user?.email)) {
       console.warn("[free-claim] free credits withheld: a +tag address");
+      refuseEmail = true;
+    }
+    if (!refuseEmail && oddGmailName(found?.user?.email, authProvider)) {
+      console.warn("[free-claim] free credits withheld: a Gmail name with 2+ dots or - _, signed up with email");
       refuseEmail = true;
     }
     family = watchFamily(found?.user?.email, authProvider);

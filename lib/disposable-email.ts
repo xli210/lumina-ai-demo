@@ -15,6 +15,12 @@
  */
 const DISPOSABLE_DOMAINS: ReadonlySet<string> = new Set([
   // Seen in our own sign-ups.
+  // 2026-12-19: random names arriving from Google/Brave on /fr and /; necub.com got the welcome credits.
+  "thereare.site",
+  "be-confident.store",
+  "necub.com",
+  "lugiz.com",
+  "hunnur.com",
   "ooynib.com",
   "tanpony.com",
   "yzcalo.com",
