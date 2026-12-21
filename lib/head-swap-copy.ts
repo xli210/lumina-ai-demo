@@ -12,6 +12,7 @@
  * public/facestudio-v/index.html "New in 2.5"); change them there and here together.
  */
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { HEAD_LIKENESS_FAQ, PRIVACY_FAQ } from "@/lib/trust-faq";
 import { FACE_STUDIO_NAME, HEAD_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
@@ -33,7 +34,7 @@ import {
 } from "@/lib/free-tier";
 
 export const HEAD_SWAP_PATH = "/head-swap";
-export const HEAD_SWAP_MODIFIED = "2026-12-12";
+export const HEAD_SWAP_MODIFIED = "2026-12-21";
 /** Longest video head swap on an account that has topped up. */
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12;
 
@@ -175,6 +176,8 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         q: "Is it a diffusion model or a GAN?",
         a: "Every NanoPocket head swap, for photos and for video, is a diffusion model. That is what lets it redraw the hair and head shape instead of pasting an inner face.",
       },
+      HEAD_LIKENESS_FAQ.en,
+      PRIVACY_FAQ.en,
     ],
     consent: "Use a face only if you have the right to. The video studio asks you to confirm it before a video starts.",
     more: "More detail: video head swap modes compared on /video-head-swap, and how diffusion differs from a GAN in the blog post on diffusion head swap.",
@@ -273,6 +276,8 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         q: "É um modelo de difusão ou uma GAN?",
         a: "Todas as trocas de cabeça da NanoPocket, em foto e em vídeo, usam modelos de difusão. É isso que permite redesenhar o cabelo e o formato da cabeça em vez de colar um rosto interno.",
       },
+      HEAD_LIKENESS_FAQ["pt-BR"],
+      PRIVACY_FAQ["pt-BR"],
     ],
     consent: "Use um rosto só se tiver o direito de usá-lo. O estúdio de vídeo pede que você confirme isso antes de começar um vídeo.",
     more: "Mais detalhes (em inglês): os modos de troca de cabeça em vídeo comparados em /video-head-swap, e a diferença entre difusão e GAN no artigo do blog sobre troca de cabeça por difusão.",
@@ -677,10 +682,8 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         q: "有没有可以在本地换头的软件？",
         a: "有。桌面软件 Nano FaceStudio Pro 可以在你自己的电脑上给单人照片整头替换（含发型），照片不会上传；多人合影目前只能换脸。视频换头目前只能用在线版的 Headswap Best 或 Headswap Fast。",
       },
-      {
-        q: "我上传的照片会保存多久？会用来训练模型吗？",
-        a: "不会用来训练模型。照片和结果的保存时长和删除方式，以隐私政策（/privacy）为准。",
-      },
+      HEAD_LIKENESS_FAQ["zh-CN"],
+      PRIVACY_FAQ["zh-CN"],
       {
         q: "可以用任何人的照片吗？",
         a: "只能使用你本人的照片，或者已经获得本人同意的照片，不得用于制作他人的不雅内容、冒充他人或欺诈，详见服务条款（/terms）。视频工作室会在开始前请你确认这一点。",

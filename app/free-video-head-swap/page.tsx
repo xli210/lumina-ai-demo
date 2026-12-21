@@ -11,7 +11,7 @@ import {
 } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S } from "@/lib/facestudio-v-daily-free-rules";
-import { HAIR_FAQ, PAY_FAQ } from "@/lib/trust-faq";
+import { HAIR_FAQ, PAY_FAQ, PRIVACY_FAQ } from "@/lib/trust-faq";
 import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } from "@/lib/head-swap-competitors";
 
 /**
@@ -30,7 +30,7 @@ import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } fro
  */
 
 const URL_ = "https://nanopocket.ai/free-video-head-swap";
-const MODIFIED = DF ? "2026-12-19" : "2026-12-18";
+const MODIFIED = "2026-12-21";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const FAST_CLIPS = Math.floor(SIGNUP_GRANT_CREDITS / FREE_VIDEO_HEAD_SWAP_FAST_CREDITS);
 const FAST_CLIPS_WORD = ["no", "one", "two", "three", "four", "five"][FAST_CLIPS] ?? String(FAST_CLIPS);
@@ -121,6 +121,7 @@ const FAQ = [
   },
   HAIR_FAQ,
   PAY_FAQ,
+  PRIVACY_FAQ.en,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

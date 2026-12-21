@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HAIR_FAQ, PAY_FAQ } from "@/lib/trust-faq";
+import { HAIR_FAQ, HEAD_LIKENESS_FAQ, PAY_FAQ, PRIVACY_FAQ } from "@/lib/trust-faq";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
@@ -36,7 +36,7 @@ export const revalidate = 600;
 
 const PATH = "/best-ai-head-swap";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-17";
+const MODIFIED = "2026-12-21";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const PRO_FREE = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
@@ -142,6 +142,8 @@ const FAQ = [
   },
   HAIR_FAQ,
   PAY_FAQ,
+  HEAD_LIKENESS_FAQ.en,
+  PRIVACY_FAQ.en,
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";

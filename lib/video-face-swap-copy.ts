@@ -9,6 +9,7 @@
  * The skin figures are the two video clips of /data/face-swap-skin-test (2026-11-25); re-run that test before changing them.
  */
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { PRIVACY_FAQ, VIDEO_FACE_LIKENESS_FAQ } from "@/lib/trust-faq";
 import { HARD_BEST_OF_TWO_87 } from "@/lib/hard-footage-1219";
 import { CREDIT_PACKS, bonusPercent, totalCredits } from "@/lib/credit-packs";
 import {
@@ -34,7 +35,7 @@ import {
 
 export const VIDEO_FACE_SWAP_PATH = "/video-face-swap";
 /** The daily free video (owner 2026-12-18) changes the page the day it opens to everyone: see DF below. */
-export const VIDEO_FACE_SWAP_MODIFIED = DF ? "2026-12-19" : "2026-12-12";
+export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-21";
 
 /** The languages this page exists in: English at /video-face-swap, Portuguese at /pt-BR/video-face-swap (TRANSLATED_PAGES). */
 export const VIDEO_FACE_SWAP_LANGS = ["en", "pt-BR", "zh-CN"] as const;
@@ -271,6 +272,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         q: "Does it work on side profiles, glasses and hands over the face?",
         a: `Mostly. On December 19, 2026 we re-tested ten hard stock clips on the live studio: full profiles, glasses with a hand in front, arms and sleeves across faces, smoke and coloured light. With the better of Fast and Best quality, ${HARD_BEST_OF_TWO_87} of the 10 became the new person in 87% of frames or more. Strong orange light with both hands at the face was the hardest. If one mode misses, try the other; the per-clip table is on the realistic video face swap page.`,
       },
+      VIDEO_FACE_LIKENESS_FAQ.en,
+      PRIVACY_FAQ.en,
     ],
     consent: "Use a face only if you have the right to. The studio asks you to confirm it before a video starts.",
     more: "More:",
@@ -439,6 +442,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         q: "Funciona com rosto de perfil, óculos e mãos na frente do rosto?",
         a: `Na maioria dos casos, sim. Em 19/12/2026 testamos de novo dez clipes difíceis no estúdio ao vivo: perfil completo, óculos com a mão na frente, braços e mangas cruzando o rosto, fumaça e luz colorida. Com o melhor entre Fast e Best quality, ${HARD_BEST_OF_TWO_87} dos 10 viraram a nova pessoa em 87% dos quadros ou mais. Luz laranja forte com as duas mãos no rosto foi o caso mais difícil. Se um modo errar, tente o outro.`,
       },
+      VIDEO_FACE_LIKENESS_FAQ["pt-BR"],
+      PRIVACY_FAQ["pt-BR"],
     ],
     consent: "Use um rosto só se você tiver o direito. O estúdio pede essa confirmação antes de o vídeo começar.",
     more: "Mais:",
@@ -600,6 +605,8 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         q: "侧脸、戴眼镜、手挡脸也能换吗？",
         a: `大多数可以。2026 年 12 月 19 日我们在正式工作室重测了 10 段难拍的素材：完全侧脸、戴眼镜加手挡脸、手臂和袖子扫过脸、烟雾和彩色灯光。Fast 和 Best quality 两种模式取较好的那个，10 段里有 ${HARD_BEST_OF_TWO_87} 段在 87% 以上的画面里换成了新的人。最难的是橙色强光下双手捧脸。一种模式没换好时，换另一种试试。`,
       },
+      VIDEO_FACE_LIKENESS_FAQ["zh-CN"],
+      PRIVACY_FAQ["zh-CN"],
     ],
     consent: "只在你有权使用这张脸时使用。视频开始前，工作室会要求你确认。",
     more: "更多：",
