@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { PRO_BONUS_PERCENT } from "@/lib/pro-member";
+import { proBonusPercent } from "@/lib/pro-member";
 import { proStatusOf } from "@/lib/pro-member-server";
 import { hasEverPurchased } from "@/lib/credits-server";
 
@@ -22,7 +22,7 @@ export async function GET() {
   const [status, paid] = await Promise.all([proStatusOf(user.id), hasEverPurchased(user.id).catch(() => false)]);
   return NextResponse.json(
     // paid: the account has bought credits, for the HeadSwap Pro "no hourly limit" notice (pro-notice.js)
-    { active: status.active, bonus_percent: status.active ? PRO_BONUS_PERCENT : 0, paid: paid || status.active },
+    { active: status.active, bonus_percent: status.active ? proBonusPercent() : 0, paid: paid || status.active },
     { headers: { "Cache-Control": "private, no-store" } }
   );
 }

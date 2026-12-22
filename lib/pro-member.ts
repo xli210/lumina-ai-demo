@@ -1,5 +1,5 @@
 import { CREDIT_PACKS, baseCredits, formatPackListPrice, formatPackPrice, packChargeCents, packPercentOff, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
-import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
+import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 
 /**
  * NanoPocket Pro: the accounts that use the site as a working tool, recognised from what they do.
@@ -19,8 +19,45 @@ export const PRO_MIN_PURCHASES_PAID_CENTS = 4_000;
 export const PRO_MIN_PAID_CENTS = 5_000;
 export const PRO_MIN_PHOTO_JOBS = 150;
 
-/** Pro members get this much more on every credit pack, at checkout and on automatic top-ups. */
-export const PRO_BONUS_PERCENT = 10;
+/**
+ * Pro members get this much more on every credit pack, at checkout and on automatic top-ups: 10% while the Black Friday
+ * sale prices last, 20% from the moment the sale ends (owner, 2026-12-22: "先加送20%试一下", a trial). The checkout
+ * decides the extra when it opens and the webhook grants what the checkout decided, so a pack bought at a sale price
+ * keeps its 10%.
+ */
+export const PRO_BONUS_PERCENT_DURING_SALE = 10;
+export const PRO_BONUS_PERCENT_REGULAR = 20;
+/** The day the 20% starts, as the copy states it. */
+export const PRO_BONUS_REGULAR_FROM_LABEL = "Dec 25";
+
+export function proBonusPercent(now: number = Date.now()): number {
+  return now < BLACK_FRIDAY_ENDS_AT ? PRO_BONUS_PERCENT_DURING_SALE : PRO_BONUS_PERCENT_REGULAR;
+}
+
+/** True while the members' extra is still the sale-time one and a bigger one is on its way. */
+export function proBonusRisesLater(now: number = Date.now()): boolean {
+  return proBonusPercent(now) < PRO_BONUS_PERCENT_REGULAR;
+}
+
+/** "From Dec 25, when the sale ends, it is 20%." while the sale lasts, "" after. Billing wording, English only. */
+export function proBonusRiseSentence(now: number = Date.now()): string {
+  return proBonusRisesLater(now)
+    ? `From ${PRO_BONUS_REGULAR_FROM_LABEL}, when the sale prices end, the Pro extra goes up to ${PRO_BONUS_PERCENT_REGULAR}%.`
+    : "";
+}
+
+/** What the credit perk is today, for people who are not Pro yet: "every pack gives 10% more credits (20% from Dec 25 ...)". */
+export function proPerkPhrase(now: number = Date.now()): string {
+  const pct = proBonusPercent(now);
+  return proBonusRisesLater(now)
+    ? `every credit pack gives ${pct}% more credits than it does for regular accounts (${PRO_BONUS_PERCENT_REGULAR}% from ${PRO_BONUS_REGULAR_FROM_LABEL}, when the sale prices end)`
+    : `every credit pack gives ${pct}% more credits than it does for regular accounts`;
+}
+
+/** How an account becomes Pro, in one English sentence for people who are not Pro yet. */
+export function proHowToJoinSentence(): string {
+  return `Pay $${PRO_MIN_PAID_CENTS / 100} or more for credits within ${PRO_WINDOW_DAYS} days, make ${PRO_MIN_PURCHASES} or more top-ups adding up to $${PRO_MIN_PURCHASES_PAID_CENTS / 100}, or run ${PRO_MIN_PHOTO_JOBS} or more photo jobs, and your account becomes NanoPocket Pro by itself. There is nothing to sign up for.`;
+}
 
 export interface ProActivity {
   /** Credit purchases (checkout and auto top-up) in the window. */
@@ -45,9 +82,9 @@ export function isProActivity(a: ProActivity): boolean {
   return proReasons(a).length > 0;
 }
 
-/** The Pro extra on one pack: a tenth of the credits bought, on top of the pack's own bonus. */
-export function proBonusCredits(pack: CreditPack): number {
-  return Math.round((baseCredits(pack) * PRO_BONUS_PERCENT) / 100);
+/** The Pro extra on one pack: proBonusPercent() of the credits bought, on top of the pack's own bonus. */
+export function proBonusCredits(pack: CreditPack, now: number = Date.now()): number {
+  return Math.round((baseCredits(pack) * proBonusPercent(now)) / 100);
 }
 
 export interface ProPackOption {
@@ -68,7 +105,7 @@ export interface ProPackOption {
 
 /** A pack as a Pro member gets it. */
 export function proPackOption(pack: CreditPack, now: number = Date.now()): ProPackOption {
-  const credits = totalCredits(pack) + proBonusCredits(pack);
+  const credits = totalCredits(pack) + proBonusCredits(pack, now);
   const cents = packChargeCents(pack, now);
   const price = formatPackPrice(pack, now);
   const listPrice = formatPackListPrice(pack);
@@ -101,10 +138,12 @@ export function proPackOptions(shortfall: number, now: number = Date.now()): Pro
 export function proPacksSentence(options: ProPackOption[]): string {
   const list = options.map((o) => `the ${o.label} adds ${o.credits.toLocaleString("en-US")} credits`).join("; ");
   const sale = options.some((o) => o.onSale) ? ` Sale prices until ${BLACK_FRIDAY_ENDS_LABEL}.` : "";
-  if (options.length < 2) return `${list[0].toUpperCase()}${list.slice(1)}.${sale}`;
+  const rise = proBonusRiseSentence();
+  const after = rise ? ` ${rise}` : "";
+  if (options.length < 2) return `${list[0].toUpperCase()}${list.slice(1)}.${sale}${after}`;
   const small = options[0];
   const big = options[options.length - 1];
-  return `${list[0].toUpperCase()}${list.slice(1)}.${sale} Choose any size; the bigger the pack, the more you get: ${big.pack.name} gives ${big.perDollar} credits per dollar, ${small.pack.name} ${small.perDollar}.`;
+  return `${list[0].toUpperCase()}${list.slice(1)}.${sale} Choose any size; the bigger the pack, the more you get: ${big.pack.name} gives ${big.perDollar} credits per dollar, ${small.pack.name} ${small.perDollar}.${after}`;
 }
 
 /** What someone told us they use NanoPocket for, from the Pro card in /account. Stored in their account's metadata. */

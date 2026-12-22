@@ -380,7 +380,7 @@ async function autoRecharge(userId: string, available: number, needed?: number):
       return { status: "failed" };
     }
     const email = (await admin.auth.admin.getUserById(userId)).data.user?.email;
-    // NanoPocket Pro (lib/pro-member.ts) earns its 10% on automatic top-ups too.
+    // NanoPocket Pro (lib/pro-member.ts) earns its extra (proBonusPercent() at the time of the charge) on automatic top-ups too.
     const proBonus = (await proStatusOf(userId)).active ? proBonusCredits(pack) : 0;
 
     let pi: Stripe.PaymentIntent;

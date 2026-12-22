@@ -146,7 +146,7 @@ export async function startCreditCheckoutSession(
   }
 
   const customerId = await resolveStripeCustomer(user.id, user.email);
-  // NanoPocket Pro (lib/pro-member.ts): 10% more on the pack, decided now, granted by the webhook from the metadata.
+  // NanoPocket Pro (lib/pro-member.ts): proBonusPercent() more on the pack, decided now, granted by the webhook from the metadata.
   const proBonus = (await proStatusOf(user.id)).active ? proBonusCredits(pack) : 0;
 
   const labels: Record<string, string> = {};

@@ -32,6 +32,7 @@ export function ProMemberCard({
   purchases,
   photoJobs,
   bonusPercent,
+  bonusRise,
   packs,
   autoBonusPercent,
   batchMax,
@@ -40,6 +41,8 @@ export function ProMemberCard({
   purchases: number;
   photoJobs: number;
   bonusPercent: number;
+  /** "From Dec 25, ... goes up to 20%." while the sale lasts, else "". */
+  bonusRise: string;
   packs: ProPackLine[];
   autoBonusPercent: number;
   batchMax: number;
@@ -80,6 +83,7 @@ export function ProMemberCard({
           <p className="font-medium text-foreground">{bonusPercent}% more credits on every pack than regular accounts</p>
           <p className="mt-0.5 text-muted-foreground">
             Added automatically at checkout and on automatic top-ups, on top of each pack&apos;s own bonus.{" "}
+            {bonusRise && <span className="font-medium text-foreground">{bonusRise} </span>}
             <Link href="/credits" className="font-medium text-primary underline-offset-4 hover:underline">
               Buy credits
             </Link>

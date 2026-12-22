@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { provisionCredits } from "@/lib/facestudio-gate";
 import { countOpenHolds, hasEverPurchased, holdCredits } from "@/lib/credits-server";
 import { suggestPack, suggestionSentence, topUpPath } from "@/lib/credit-packs";
-import { PRO_BONUS_PERCENT, proPackOptions, proPacksSentence } from "@/lib/pro-member";
+import { proBonusPercent, proPackOptions, proPacksSentence } from "@/lib/pro-member";
 import { proStatusOf } from "@/lib/pro-member-server";
 import { autoTopUpNote } from "@/lib/auto-topup-note";
 import {
@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       const options = pro ? proPackOptions(shortfall) : [];
       const pack = pro ? options[0].pack : suggestPack(shortfall);
       const offer = pro
-        ? `You are one of our most loyal customers, so your account is NanoPocket Pro and gets ${PRO_BONUS_PERCENT}% more on every pack than regular accounts. ${proPacksSentence(options)} Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
+        ? `You are one of our most loyal customers, so your account is NanoPocket Pro and gets ${proBonusPercent()}% more on every pack than regular accounts. ${proPacksSentence(options)} Batch mode swaps one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos in one go.`
         : suggestionSentence(shortfall);
       return privateJson(
         {

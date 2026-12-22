@@ -49,7 +49,7 @@ import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 import { creditsPageCopy, fill } from "@/lib/credits-page-copy";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
-import { PRO_BONUS_PERCENT, proBonusCredits } from "@/lib/pro-member";
+import { proBonusCredits, proBonusPercent, proBonusRiseSentence, proHowToJoinSentence, proPerkPhrase } from "@/lib/pro-member";
 import { FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, memberFaceSwapPriceOn } from "@/lib/facestudio";
 import {
   formatCredits,
@@ -308,7 +308,7 @@ function PackCard({
   onSelect: (pack: CreditPack) => void;
   /** The pack a tool's "not enough credits" message pointed to. */
   recommended: boolean;
-  /** A NanoPocket Pro member: the checkout adds PRO_BONUS_PERCENT more (lib/pro-member.ts). */
+  /** A NanoPocket Pro member: the checkout adds proBonusPercent() more (lib/pro-member.ts). */
   pro?: boolean;
 }) {
   const t = useTranslations("Ui.credits");
@@ -363,7 +363,7 @@ function PackCard({
         // Billing wording, so English on every locale.
         <p className="mt-1 flex items-center gap-1 text-xs font-medium text-primary">
           <Sparkles className="h-3 w-3" />
-          +{proBonusCredits(pack).toLocaleString("en-US")} NanoPocket Pro credits ({PRO_BONUS_PERCENT}% more)
+          +{proBonusCredits(pack).toLocaleString("en-US")} NanoPocket Pro credits ({proBonusPercent()}% more)
         </p>
       )}
       {/* What the pack makes, from the real prices: clearer than a credit count on its own. */}
@@ -684,9 +684,9 @@ export function CreditConsole({
               <div className="mb-4 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm">
                 <p className="font-medium text-foreground">Thank you for being one of our most loyal customers</p>
                 <p className="mt-0.5 text-muted-foreground">
-                  Your account is NanoPocket Pro: every pack below adds {PRO_BONUS_PERCENT}% more credits than it does for
+                  Your account is NanoPocket Pro: every pack below adds {proBonusPercent()}% more credits than it does for
                   regular accounts. Small or big, it is your choice; the bigger the pack, the more credits you get per
-                  dollar.{" "}
+                  dollar. {proBonusRiseSentence()}{proBonusRiseSentence() ? " " : ""}
                   <Link href="/account#pro" className="font-medium text-primary underline-offset-4 hover:underline">
                     See all your perks
                   </Link>
@@ -708,6 +708,16 @@ export function CreditConsole({
                 />
               ))}
             </div>
+            {!pro && (
+              // How to become NanoPocket Pro (lib/pro-member.ts), for everyone who is not yet. Billing wording, English.
+              <p className="mt-4 text-xs text-muted-foreground">
+                <span className="font-medium text-foreground">NanoPocket Pro:</span> {proHowToJoinSentence()} As a Pro
+                member, {proPerkPhrase()}, added automatically.{" "}
+                <Link href="/account#pro" className="font-medium text-primary underline-offset-4 hover:underline">
+                  Where you stand
+                </Link>
+              </p>
+            )}
           </>
         )}
         <p className="mt-4 text-xs text-muted-foreground">

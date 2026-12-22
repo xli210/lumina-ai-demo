@@ -12,7 +12,8 @@ import { referralLink } from "@/lib/referral";
 import { getSocialRewardState } from "@/lib/social-reward-server";
 import { ProMemberCard } from "./pro-member-card";
 import { proStatusOf, proUseCaseFrom } from "@/lib/pro-member-server";
-import { PRO_BONUS_PERCENT, proPackOption } from "@/lib/pro-member";
+import { proBonusPercent, proBonusRiseSentence, proPackOption } from "@/lib/pro-member";
+import { ProJoinNote } from "./pro-join-note";
 import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS } from "@/lib/credit-packs";
 import { HEADSWAP_PRO_BATCH_MAX } from "@/lib/headswap-pro";
 
@@ -73,12 +74,16 @@ export default async function AccountPage() {
           <ProMemberCard
             purchases={pro.activity.purchases}
             photoJobs={pro.activity.photoJobs}
-            bonusPercent={PRO_BONUS_PERCENT}
+            bonusPercent={proBonusPercent()}
+            bonusRise={proBonusRiseSentence()}
             packs={proPacks}
             autoBonusPercent={AUTO_RECHARGE_EXTRA_BONUS_PERCENT}
             batchMax={HEADSWAP_PRO_BATCH_MAX}
             initialUseCase={proUseCaseFrom(user.user_metadata)}
           />
+        )}
+        {!pro.active && (
+          <ProJoinNote paidCents={pro.activity.paidCents} purchases={pro.activity.purchases} photoJobs={pro.activity.photoJobs} />
         )}
         {code && (
           <InviteFriends link={referralLink(code)} signups={stats.signups} rewarded={stats.rewarded} />
