@@ -178,7 +178,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         href: "/facestudio-v",
         changes: "The face; hair and head shape stay",
         credits: `About ${FACESTUDIO_V_FAST_10S_CREDITS} for 10 seconds, about ${FAST_PER_MIN} a minute`,
-        note: `The quickest, up to ${FULL} seconds; can change one chosen person in a clip with several people`,
+        note: `The quickest, about 3 times faster since 22 December 2026; up to ${FULL} seconds; can change one chosen person in a clip with several people`,
       },
       {
         name: `Best quality (${FACESTUDIO_V_NEO_NAME})`,
@@ -348,7 +348,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         href: "/facestudio-v",
         changes: "O rosto; o cabelo e o formato da cabeça ficam",
         credits: `Cerca de ${FACESTUDIO_V_FAST_10S_CREDITS} por 10 segundos, cerca de ${FAST_PER_MIN} por minuto`,
-        note: `O mais rápido, até ${FULL} segundos; troca uma pessoa escolhida num clipe com várias`,
+        note: `O mais rápido, cerca de 3 vezes mais rápido desde 22/12/2026; até ${FULL} segundos; troca uma pessoa escolhida num clipe com várias`,
       },
       {
         name: `Melhor qualidade (${FACESTUDIO_V_NEO_NAME})`,
@@ -511,7 +511,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
         href: "/facestudio-v",
         changes: "只换脸，头发和头型不变",
         credits: `10 秒约 ${FACESTUDIO_V_FAST_10S_CREDITS}，每分钟约 ${FAST_PER_MIN}`,
-        note: `最快，最长 ${FULL} 秒；多人视频里可以只换选中的一个人`,
+        note: `最快，2026 年 12 月 22 日起提速约 3 倍；最长 ${FULL} 秒；多人视频里可以只换选中的一个人`,
       },
       {
         name: `最佳画质（${FACESTUDIO_V_NEO_NAME}）`,

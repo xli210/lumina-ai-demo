@@ -29,6 +29,13 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     short: "New: FaceSwap Pro 1.0 for photos",
   },
   {
+    id: "video-fast-3x",
+    date: "2026-12-22",
+    title: "Video face swap Fast, about 3x faster",
+    text: "The Fast video face swap now finishes in about a third of the time it took before, at the same credits. Your clip may still wait for its turn in the queue first.",
+    href: "/video-face-swap",
+  },
+  {
     id: "head-swap-retry",
     date: "2026-12-18",
     title: "Video head swap tries again",

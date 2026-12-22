@@ -84,7 +84,7 @@ const CAUSES = [
 ];
 
 const TIPS = [
-  "Choose Best quality (Neo) for realism; Fast is quicker and cheaper and finishes with the same enhancement, but it is not the diffusion model.",
+  "Choose Best quality (Neo) for realism; Fast is quicker (about 3 times faster since 22 December 2026) and cheaper and finishes with the same enhancement, but it is not the diffusion model.",
   "Use one sharp, front-facing photo in soft, even light. The face you get is the face in that photo.",
   "Pick a clip where the face is reasonably large in the frame. Very small, distant faces leave little to draw.",
   "Choose 4K output if the video will be watched on a large screen; it costs twice the 1080p price.",

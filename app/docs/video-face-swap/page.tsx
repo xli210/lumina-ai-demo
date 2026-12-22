@@ -74,7 +74,7 @@ export default function VideoFaceSwapSpecs() {
           id: "modes",
           title: "Modes",
           rows: [
-            { label: "Fast", value: "Face swap. The quickest and lowest-cost mode." },
+            { label: "Fast", value: "Face swap. The quickest and lowest-cost mode; about 3 times faster since 22 December 2026, at the same credits." },
             { label: "Neo (Best quality)", value: "Face swap with the closest likeness to the photo. Slower and costs more than Fast." },
             { label: "Headswap Fast", value: "Replaces the whole head: face, hair and head shape." },
             { label: "Headswap Best", value: "Whole-head swap with more detail than Headswap Fast. Slower." },
