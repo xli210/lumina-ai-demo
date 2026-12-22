@@ -6,6 +6,7 @@ import { Footer } from "../../components/footer";
 import { Button } from "@/components/ui/button";
 import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { ProNote } from "@/app/components/pro-note";
 import { FACESTUDIO_V_ENGINE_VERSION, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { VIDEO_EXAMPLES_PATH, isoDuration, videoExample, videoExamplePath } from "@/lib/video-examples";
 import zhCopy from "@/messages/pages/zh-CN.json";
@@ -189,6 +190,8 @@ export default function ZhVideoFaceSwapPage() {
           <p className="mt-3 text-xs text-muted-foreground">
             需要一个免费的 NanoPocket 账号;工作室界面为中文。最近核实:{LAST_VERIFIED}
           </p>
+          {/* NanoPocket Pro: video counts toward it (owner, 12/22). English billing wording. */}
+          <ProNote className="mx-auto mt-6 max-w-2xl text-left" />
         </div>
       </section>
 

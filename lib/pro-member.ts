@@ -59,6 +59,25 @@ export function proPerkPhrase(now: number = Date.now()): string {
     : `every credit pack gives ${pct}% more credits than it does for regular accounts`;
 }
 
+/**
+ * NanoPocket Pro on the video pages (owner, 12/22: video users must see that video counts). One English sentence (billing
+ * wording) for a member, for an account that is not Pro yet (with its own last 30 days), or for someone signed out (null).
+ */
+export function proVideoNote(status: { active: boolean; activity: ProActivity } | null, now: number = Date.now()): string {
+  const pct = proBonusPercent(now);
+  const later = proBonusRisesLater(now)
+    ? ` (${PRO_BONUS_PERCENT_REGULAR}% from ${PRO_BONUS_REGULAR_FROM_LABEL}, when the sale prices end)`
+    : "";
+  if (status?.active) {
+    return `Your account is NanoPocket Pro: every credit pack gives you ${pct}% more credits than regular accounts${later}, for video and every other tool.`;
+  }
+  const rule = `Video counts toward NanoPocket Pro: use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} credits on any tool, video included, or pay $${PRO_MIN_PAID_CENTS / 100} for credits, within ${PRO_WINDOW_DAYS} days, and your account becomes Pro by itself, with ${pct}% more credits on every pack${later}. Nothing to sign up for.`;
+  if (!status) return rule;
+  const a = status.activity;
+  const paid = `$${(a.paidCents / 100).toFixed(a.paidCents % 100 === 0 ? 0 : 2)}`;
+  return `${rule} You, last ${PRO_WINDOW_DAYS} days: ${a.creditsUsed.toLocaleString("en-US")} credits used, ${paid} paid.`;
+}
+
 /** How an account becomes Pro, in one English sentence for people who are not Pro yet. */
 export function proHowToJoinSentence(): string {
   return `Pay $${PRO_MIN_PAID_CENTS / 100} or more for credits within ${PRO_WINDOW_DAYS} days, make ${PRO_MIN_PURCHASES} or more top-ups adding up to $${PRO_MIN_PURCHASES_PAID_CENTS / 100}, or use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} or more credits on any tool, photo or video, and your account becomes NanoPocket Pro by itself. There is nothing to sign up for.`;

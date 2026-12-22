@@ -12,6 +12,7 @@ import {
   type VideoFaceSwapLang,
 } from "@/lib/video-face-swap-copy";
 import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib/i18n/locales";
+import { ProNote } from "@/app/components/pro-note";
 import { VIDEO_DAILY_FREE_PUBLIC } from "@/lib/facestudio-v-daily-free-rules";
 
 /**
@@ -157,6 +158,8 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
               {c.topUp.link}
             </Link>
           </aside>
+          {/* NanoPocket Pro: video counts toward it (owner, 12/22). English billing wording on every locale. */}
+          <ProNote className="mt-4" />
 
           <h2 className={h2}>{c.demoHeading}</h2>
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">

@@ -10,6 +10,7 @@ import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { downloadUrl, timeLeft } from "@/lib/facestudio-v-download";
 import { studioConfig, videosOf, type MyVideo } from "@/lib/facestudio-v-server";
 import { Footer } from "../../components/footer";
+import { ProNote } from "@/app/components/pro-note";
 import { Navbar } from "../../components/navbar";
 
 /**
@@ -105,6 +106,9 @@ export default async function MyVideosPage() {
             </>
           )}
         </div>
+
+        {/* NanoPocket Pro: video counts toward it (owner, 12/22). */}
+        <ProNote className="mb-8" />
 
         {failed ? (
           <p className="text-sm text-muted-foreground">{t("failed")}</p>

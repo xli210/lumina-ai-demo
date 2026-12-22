@@ -7,6 +7,7 @@ import { Footer } from "../components/footer";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { ProNote } from "@/app/components/pro-note";
 
 /**
  * Video head swap, on its own page, so a question about it has one page that answers it.
@@ -243,6 +244,8 @@ export default function VideoHeadSwapPage() {
               The exact price is shown before a video starts. Runs in{" "}
               <Link href={FACESTUDIO_V_PAGE} className="underline-offset-4 hover:text-neutral-300 hover:underline">{FACESTUDIO_V_NAME}</Link>, in your browser.
             </p>
+            {/* NanoPocket Pro: video counts toward it (owner, 12/22). */}
+            <ProNote className="mx-auto mt-6 max-w-2xl" />
           </div>
 
           {/* Your video + one photo -> the result. */}
