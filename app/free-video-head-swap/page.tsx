@@ -301,6 +301,8 @@ export default function Page() {
               <Link href="/best-ai-head-swap" className="font-medium text-primary hover:underline">Best AI head swap tools</Link>
               {" · "}
               <Link href="/head-swap" className="font-medium text-primary hover:underline">Photo head swap</Link>
+              {" · "}
+              <Link href="/faceswap-pro" className="font-medium text-primary hover:underline">Photo face swap (FaceSwap Pro)</Link>
             </p>
             <p className="mt-3">Use a face only if you have the right to, and ask the people in a video before you change them.</p>
           </div>

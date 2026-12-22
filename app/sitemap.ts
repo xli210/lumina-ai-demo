@@ -172,7 +172,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return [
         {
           url: `${BASE}/face-swap`,
-          lastModified: new Date("2026-10-30"),
+          lastModified: new Date("2026-12-22"),
           changeFrequency: "weekly" as const,
           priority: 0.95,
           alternates: { languages: faceSwapLanguages },

@@ -411,7 +411,10 @@
       "credits": "{count} créditos.",
       "download": "Baixar",
       "downloadUnavailable": "Download indisponível no momento",
-      "billing": "Um vídeo que foi feito é cobrado, e não é reembolsado depois de apagado. Vídeos que não puderam ser feitos, ou que você cancelou, nunca são cobrados."
+      "billing": "Um vídeo que foi feito é cobrado, e não é reembolsado depois de apagado. Vídeos que não puderam ser feitos, ou que você cancelou, nunca são cobrados.",
+      "photosLead": "Fotos também, com os mesmos créditos:",
+      "photoFace": "Troque um rosto em uma foto com o FaceSwap Pro ({credits} créditos por rosto)",
+      "photoEdit": "Mude só uma coisa em uma foto com o SpotEdit"
     },
     "start": {
       "title": "Suas ferramentas",

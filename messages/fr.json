@@ -411,7 +411,10 @@
       "credits": "{count} crédits.",
       "download": "Télécharger",
       "downloadUnavailable": "Téléchargement indisponible pour le moment",
-      "billing": "Une vidéo réalisée est facturée, et elle n'est plus remboursée une fois supprimée. Les vidéos qui n'ont pas pu être réalisées, ou que vous avez annulées, ne sont jamais facturées."
+      "billing": "Une vidéo réalisée est facturée, et elle n'est plus remboursée une fois supprimée. Les vidéos qui n'ont pas pu être réalisées, ou que vous avez annulées, ne sont jamais facturées.",
+      "photosLead": "Des photos aussi, avec les mêmes crédits :",
+      "photoFace": "Changer un visage sur une photo avec FaceSwap Pro ({credits} crédits par visage)",
+      "photoEdit": "Modifier un seul détail d’une photo avec SpotEdit"
     },
     "start": {
       "title": "Vos outils",

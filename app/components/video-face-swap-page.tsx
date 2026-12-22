@@ -54,6 +54,7 @@ const MORE_LINKS = [
   { href: "/video-face-swap-examples", label: "Video face swap examples" },
   { href: "/data/face-swap-skin-test", label: "Skin texture test" },
   { href: "/head-swap", label: "Head swap" },
+  { href: "/faceswap-pro", label: "Photo face swap (FaceSwap Pro)" },
   { href: "/best-free-face-swap", label: "Best free face swap" },
   { href: "/apps/nano-faceswap", label: "Nano FaceSwap for Windows (free, no watermark)" },
 ];

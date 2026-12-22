@@ -411,7 +411,10 @@
       "credits": "{count} Credits.",
       "download": "Herunterladen",
       "downloadUnavailable": "Download gerade nicht verfügbar",
-      "billing": "Ein Video, das erstellt wurde, wird berechnet, und nach dem Löschen wird es nicht erstattet. Videos, die nicht erstellt werden konnten oder die du abgebrochen hast, werden nie berechnet."
+      "billing": "Ein Video, das erstellt wurde, wird berechnet, und nach dem Löschen wird es nicht erstattet. Videos, die nicht erstellt werden konnten oder die du abgebrochen hast, werden nie berechnet.",
+      "photosLead": "Auch Fotos, mit denselben Credits:",
+      "photoFace": "Ein Gesicht in einem Foto tauschen mit FaceSwap Pro ({credits} Credits pro Gesicht)",
+      "photoEdit": "Nur eine Sache in einem Foto ändern mit SpotEdit"
     },
     "start": {
       "title": "Deine Tools",

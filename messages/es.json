@@ -411,7 +411,10 @@
       "credits": "{count} créditos.",
       "download": "Descargar",
       "downloadUnavailable": "Descarga no disponible en este momento",
-      "billing": "Se cobra un vídeo que se ha hecho, y no se reembolsa una vez eliminado. Los vídeos que no se pudieron hacer, o que cancelaste, nunca se cobran."
+      "billing": "Se cobra un vídeo que se ha hecho, y no se reembolsa una vez eliminado. Los vídeos que no se pudieron hacer, o que cancelaste, nunca se cobran.",
+      "photosLead": "También fotos, con los mismos créditos:",
+      "photoFace": "Cambia una cara en una foto con FaceSwap Pro ({credits} créditos por cara)",
+      "photoEdit": "Cambia una sola cosa de una foto con SpotEdit"
     },
     "start": {
       "title": "Tus herramientas",

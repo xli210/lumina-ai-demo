@@ -17,6 +17,14 @@ import {
   Wrench,
 } from "lucide-react";
 import { FaceSwapProPill } from "../components/faceswap-pro-pill";
+import {
+  FACESWAP_PRO_CREDITS_PER_FACE,
+  FACESWAP_PRO_LATEST_NAME,
+  FACESWAP_PRO_MAX_PEOPLE,
+  FACESWAP_PRO_MAX_REFS,
+  FACESWAP_PRO_MAX_SIDE,
+  FACESWAP_PRO_TOOL_URL,
+} from "@/lib/faceswap-pro";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
@@ -41,6 +49,9 @@ import { FreeTierBlock } from "../components/free-tier-block";
 
 const PAGE_URL = "https://nanopocket.ai/face-swap";
 const LAST_VERIFIED = "2026-11-25";
+/** Last content change (the FaceSwap Pro section, 2026-12-22); LAST_VERIFIED stays the date the hero facts were checked. */
+const MODIFIED = "2026-12-22";
+const FSP_FREE = Math.floor(SIGNUP_GRANT_CREDITS / FACESWAP_PRO_CREDITS_PER_FACE);
 
 export const metadata: Metadata = {
   title:
@@ -281,7 +292,7 @@ const webPageJsonLd = {
     `Free online AI face swap, runs in any browser, no install, no subscription. Diffusion-grade face swap powered by GAN and diffusion models. ${demoAvailabilityEn()}`,
   inLanguage: "en",
   isAccessibleForFree: true,
-  dateModified: LAST_VERIFIED,
+  dateModified: MODIFIED,
   isPartOf: { "@id": "https://nanopocket.ai#website" },
   about: {
     "@type": "SoftwareApplication",
@@ -438,6 +449,73 @@ export default function FaceSwapPage() {
       </section>
 
       <FreeTierBlock lang="en" signUpHref={SIGN_UP_TO_FACE_STUDIO} />
+
+      {/* FaceSwap Pro, 2026-12-22. Below the hero on purpose: the title, H1 and first paragraph rank and stay as they
+          are (GEO rule 11). The first paragraph here answers on its own, so it can be quoted without the rest. */}
+      <section id="faceswap-pro" className="px-6 pb-14">
+        <div className="mx-auto max-w-5xl border-t border-border/60 pt-12">
+          <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            New: {FACESWAP_PRO_LATEST_NAME}
+          </h2>
+          <p className="mb-8 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            {FACESWAP_PRO_LATEST_NAME} is NanoPocket&rsquo;s newest photo face swap, released on 22 December 2026. It
+            puts the new face into the photo instead of over it, so the hair, the pose and the light stay as you shot
+            them. It changes one person or up to {FACESWAP_PRO_MAX_PEOPLE} people in one photo, learns the new face
+            from 1 to {FACESWAP_PRO_MAX_REFS} photos of it, and returns the result at the photo&rsquo;s own size, up
+            to {FACESWAP_PRO_MAX_SIDE.toLocaleString("en-US")} px on the long side.
+          </p>
+          <dl className="mb-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+            {[
+              { n: String(FACESWAP_PRO_MAX_PEOPLE), l: "people in one photo" },
+              { n: `1–${FACESWAP_PRO_MAX_REFS}`, l: "photos of the new face" },
+              { n: FACESWAP_PRO_MAX_SIDE.toLocaleString("en-US"), l: "px on the long side" },
+              { n: "10–15 s", l: "for each face" },
+            ].map((f) => (
+              <div key={f.l} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm text-muted-foreground">{f.l}</dt>
+                <dd className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{f.n}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              { src: "beige4_in", alt: "Four people in beige clothes, the original photo", cap: "Before: the photo as shot." },
+              { src: "beige4_out", alt: "The same photo with new faces made by FaceSwap Pro", cap: `After: new faces from ${FACESWAP_PRO_LATEST_NAME}, the rest unchanged.` },
+            ].map((im) => (
+              <figure key={im.src}>
+                <img
+                  src={`/faceswap-pro/media/${im.src}.webp`}
+                  alt={im.alt}
+                  width={1600}
+                  height={1067}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl border border-border/60"
+                />
+                <figcaption className="mt-2 text-xs text-muted-foreground">{im.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button asChild size="lg" className="rounded-full bg-foreground text-background">
+              <a href={`${FACESWAP_PRO_TOOL_URL}?from=face_swap_page`}>
+                Swap a face with FaceSwap Pro <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Link href="/realistic-face-swap" className="text-sm font-medium text-primary hover:underline">
+              Why it does not look pasted on
+            </Link>
+            <Link href="/group-face-swap" className="text-sm font-medium text-primary hover:underline">
+              Face swap in a group photo
+            </Link>
+          </div>
+          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            {FACESWAP_PRO_CREDITS_PER_FACE} credits per face in each result; a face that cannot be swapped costs
+            nothing. New accounts get {SIGNUP_GRANT_CREDITS} free credits, enough for {FSP_FREE} face swaps, and free
+            results carry a light NanoPocket.ai watermark. The free face swap every day stays in Nano FaceStudio
+            Online, below.
+          </p>
+        </div>
+      </section>
 
       {/* Online demos */}
       <section id="demos" className="px-6 pb-12">

@@ -7,6 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { hasEverPurchased } from "@/lib/credits-server";
 import { createClient } from "@/lib/supabase/server";
 import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
+import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_TOOL_URL } from "@/lib/faceswap-pro";
+import { SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { downloadUrl, timeLeft } from "@/lib/facestudio-v-download";
 import { studioConfig, videosOf, type MyVideo } from "@/lib/facestudio-v-server";
 import { Footer } from "../../components/footer";
@@ -154,6 +156,17 @@ export default async function MyVideosPage() {
         <p className="mt-8 text-sm text-muted-foreground">
           <Link href={FACESTUDIO_V_LAUNCH} className="font-medium text-primary underline-offset-4 hover:underline">
             {t("newVideo")}
+          </Link>
+        </p>
+        {/* Most new accounts start on video and never see the photo tools (12/22 read: 59% start on video, 5% on photo
+            face swap). The same credits work there; from=video_mine tells these clicks apart in GA4. */}
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <span>{t("photosLead")}</span>
+          <a href={`${FACESWAP_PRO_TOOL_URL}?from=video_mine`} className="font-medium text-primary underline-offset-4 hover:underline">
+            {t("photoFace", { credits: FACESWAP_PRO_CREDITS_PER_FACE })}
+          </a>
+          <Link href={`${SPOTEDIT2_PATH}?from=video_mine`} className="font-medium text-primary underline-offset-4 hover:underline">
+            {t("photoEdit")}
           </Link>
         </p>
       </div>

@@ -411,7 +411,10 @@
       "credits": "{count} 크레딧.",
       "download": "다운로드",
       "downloadUnavailable": "지금은 다운로드할 수 없습니다",
-      "billing": "만들어진 동영상은 결제되며, 삭제된 뒤에는 환불되지 않습니다. 만들지 못했거나 취소한 동영상은 결제되지 않습니다."
+      "billing": "만들어진 동영상은 결제되며, 삭제된 뒤에는 환불되지 않습니다. 만들지 못했거나 취소한 동영상은 결제되지 않습니다.",
+      "photosLead": "같은 크레딧으로 사진도:",
+      "photoFace": "FaceSwap Pro로 사진 속 얼굴 바꾸기 (얼굴당 {credits} 크레딧)",
+      "photoEdit": "SpotEdit로 사진의 한 부분만 바꾸기"
     },
     "start": {
       "title": "내 도구",

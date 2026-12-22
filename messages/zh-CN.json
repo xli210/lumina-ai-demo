@@ -563,7 +563,10 @@
       "credits": "{count} 积分。",
       "download": "下载",
       "downloadUnavailable": "暂时无法下载",
-      "billing": "已生成的视频会收费,视频被删除后不予退款。未能生成或被你取消的视频,绝不收费。"
+      "billing": "已生成的视频会收费,视频被删除后不予退款。未能生成或被你取消的视频,绝不收费。",
+      "photosLead": "同样的积分也能做照片：",
+      "photoFace": "用 FaceSwap Pro 给照片换脸（每张脸 {credits} 积分）",
+      "photoEdit": "用 SpotEdit 只改照片里的一处"
     },
     "start": {
       "title": "你的工具",
