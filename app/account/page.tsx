@@ -40,7 +40,8 @@ export default async function AccountPage() {
     getOrCreateReferralCode(user.id),
     getReferralStats(user.id),
     getSocialRewardState(user.id),
-    proStatusOf(user.id),
+    // full: the page shows the credits used, so they are read in full.
+    proStatusOf(user.id, { full: true }),
   ]);
   // NanoPocket Pro (lib/pro-member.ts): the packs as a Pro member gets them, small to big.
   const proPacks = CREDIT_PACKS.filter((p) => p.id !== "starter").map((p) => {
@@ -73,7 +74,7 @@ export default async function AccountPage() {
         {pro.active && (
           <ProMemberCard
             purchases={pro.activity.purchases}
-            photoJobs={pro.activity.photoJobs}
+            creditsUsed={pro.activity.creditsUsed}
             bonusPercent={proBonusPercent()}
             bonusRise={proBonusRiseSentence()}
             packs={proPacks}
@@ -83,7 +84,7 @@ export default async function AccountPage() {
           />
         )}
         {!pro.active && (
-          <ProJoinNote paidCents={pro.activity.paidCents} purchases={pro.activity.purchases} photoJobs={pro.activity.photoJobs} />
+          <ProJoinNote paidCents={pro.activity.paidCents} purchases={pro.activity.purchases} creditsUsed={pro.activity.creditsUsed} />
         )}
         {code && (
           <InviteFriends link={referralLink(code)} signups={stats.signups} rewarded={stats.rewarded} />

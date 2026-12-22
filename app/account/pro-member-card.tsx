@@ -30,7 +30,7 @@ export interface ProPackLine {
  */
 export function ProMemberCard({
   purchases,
-  photoJobs,
+  creditsUsed,
   bonusPercent,
   bonusRise,
   packs,
@@ -39,7 +39,7 @@ export function ProMemberCard({
   initialUseCase,
 }: {
   purchases: number;
-  photoJobs: number;
+  creditsUsed: number;
   bonusPercent: number;
   /** "From Dec 25, ... goes up to 20%." while the sale lasts, else "". */
   bonusRise: string;
@@ -76,7 +76,7 @@ export function ProMemberCard({
       </span>
       <h2 className="mt-3 text-xl font-semibold text-foreground">{c.title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{c.intro}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{fillCopy(c.activity, { purchases, jobs: photoJobs })}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{fillCopy(c.activity, { purchases, credits: creditsUsed.toLocaleString("en-US") })}</p>
 
       <ul className="mt-5 space-y-4 text-sm">
         <li>

@@ -17,7 +17,12 @@ export const PRO_MIN_PURCHASES = 3;
 /** The three top-ups must add up to at least this: three $5 Starter packs alone are not enough (owner, 12/17). */
 export const PRO_MIN_PURCHASES_PAID_CENTS = 4_000;
 export const PRO_MIN_PAID_CENTS = 5_000;
-export const PRO_MIN_PHOTO_JOBS = 150;
+/**
+ * Credits used in the window on any tool, photo or video. Was "150 photo jobs" (12/17), which left out heavy video users
+ * who pay a little at a time (owner, 12/22). 3,000 is 150 HeadSwap Pro images; every member who qualified by photo jobs
+ * on 12/22 had used 3,980 or more.
+ */
+export const PRO_MIN_CREDITS_USED = 3_000;
 
 /**
  * Pro members get this much more on every credit pack, at checkout and on automatic top-ups: 10% while the Black Friday
@@ -56,7 +61,7 @@ export function proPerkPhrase(now: number = Date.now()): string {
 
 /** How an account becomes Pro, in one English sentence for people who are not Pro yet. */
 export function proHowToJoinSentence(): string {
-  return `Pay $${PRO_MIN_PAID_CENTS / 100} or more for credits within ${PRO_WINDOW_DAYS} days, make ${PRO_MIN_PURCHASES} or more top-ups adding up to $${PRO_MIN_PURCHASES_PAID_CENTS / 100}, or run ${PRO_MIN_PHOTO_JOBS} or more photo jobs, and your account becomes NanoPocket Pro by itself. There is nothing to sign up for.`;
+  return `Pay $${PRO_MIN_PAID_CENTS / 100} or more for credits within ${PRO_WINDOW_DAYS} days, make ${PRO_MIN_PURCHASES} or more top-ups adding up to $${PRO_MIN_PURCHASES_PAID_CENTS / 100}, or use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} or more credits on any tool, photo or video, and your account becomes NanoPocket Pro by itself. There is nothing to sign up for.`;
 }
 
 export interface ProActivity {
@@ -64,17 +69,17 @@ export interface ProActivity {
   purchases: number;
   /** What those purchases collected, in cents. */
   paidCents: number;
-  /** Photo jobs that were made and charged: Face Studio, HeadSwap Pro, SpotEdit. */
-  photoJobs: number;
+  /** Credits charged for finished jobs on every tool, photo and video. */
+  creditsUsed: number;
 }
 
-export type ProReason = "purchases" | "paid" | "photo_jobs";
+export type ProReason = "purchases" | "paid" | "usage";
 
 export function proReasons(a: ProActivity): ProReason[] {
   const reasons: ProReason[] = [];
   if (a.purchases >= PRO_MIN_PURCHASES && a.paidCents >= PRO_MIN_PURCHASES_PAID_CENTS) reasons.push("purchases");
   if (a.paidCents >= PRO_MIN_PAID_CENTS) reasons.push("paid");
-  if (a.photoJobs >= PRO_MIN_PHOTO_JOBS) reasons.push("photo_jobs");
+  if (a.creditsUsed >= PRO_MIN_CREDITS_USED) reasons.push("usage");
   return reasons;
 }
 
