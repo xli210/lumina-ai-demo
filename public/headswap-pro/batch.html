@@ -350,6 +350,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 60px; }
 <script src="/out-of-credits.js"></script>
 <script src="/my-faces.js"></script>
 <script src="config.js"></script>
+<script src="heic.js"></script>
 <script>
 /* Nano HeadSwap Pro, batch (beta): one head into many photos, through exactly the calls of the one-photo page
    (index.html): upload -> /api/photo (find people) -> per photo: /api/headswap/hold (1 image) -> /api/swap with the
@@ -458,35 +459,13 @@ addEventListener("pagehide", () => {
 addEventListener("beforeunload", (e) => { if (S.running) { e.preventDefault(); e.returnValue = ""; } });
 
 // ---------- files (as index.html)
-const HEIC_LIB = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
-let heicLib = null;
-function isHeic(file) { return /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name || ""); }
+// iPhones save photos as HEIC: such a photo becomes a JPEG here, before it is uploaded (heic.js).
+function isHeic(file) { return HS_HEIC.is(file); }
 function isImage(file) { return file.type.startsWith("image/") || isHeic(file); }
-function loadHeicLib() {
-  return heicLib || (heicLib = new Promise((ok, no) => {
-    const s = document.createElement("script"); s.src = HEIC_LIB; s.async = true;
-    s.onload = () => (window.heic2any ? ok() : no(new Error("heic2any did not load")));
-    s.onerror = () => { heicLib = null; no(new Error("heic2any could not be fetched")); };
-    document.head.appendChild(s);
-  }));
-}
 async function uploadable(file) {
   if (!isHeic(file)) return file;
-  const name = (file.name || "photo").replace(/\.[^.]*$/, "") + ".jpg";
-  try {
-    const bmp = await createImageBitmap(file);
-    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
-    c.getContext("2d").drawImage(bmp, 0, 0);
-    if (bmp.close) bmp.close();
-    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
-    if (blob) return new File([blob], name, { type: "image/jpeg" });
-  } catch (e) {}
-  try {
-    await loadHeicLib();
-    let out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
-    if (Array.isArray(out)) out = out[0];
-    return new File([out], name, { type: "image/jpeg" });
-  } catch (e) {
+  try { return await HS_HEIC.toJpeg(file); }
+  catch (e) {
     report("heic convert", e, { bytes: file.size });
     throw new ApiError("We could not read this HEIC photo. Please save it as a JPEG.", 400, null);
   }
@@ -795,6 +774,8 @@ async function runOne(it, k, total) {
       showCredits(err.body.available); setItem(it, "queued"); showTopUp(err.message, err.body.topup_url); return true;
     }
     if (err.status === 401) { $("authNotice").hidden = false; setItem(it, "queued"); showError("Please sign in to swap heads."); return true; }
+    // the server decides who may use Batch, whatever this page was told before
+    if (err.status === 403 && err.body && err.body.reason === "batch_paid_only") { S.paid = false; $("wmNotice").hidden = false; setItem(it, "queued"); showError(err.message); return true; }
     if (err.status === 409) { setItem(it, "queued"); showError(err.message + " The batch stopped: press Swap all again to go on."); return true; }
     // the gateway's hourly limit per connection: stop instead of failing every photo left
     if (err.status === 429) { setItem(it, "queued"); showError("You have reached the hourly limit of swaps. The batch stopped: wait a while, then press Swap all again to go on."); return true; }

@@ -458,6 +458,7 @@ body::before { content: ""; position: fixed; inset: -20vh -10vw auto; height: 70
 <script src="/my-faces.js"></script>
 <script src="/np-handoff.js"></script>
 <script src="config.js"></script>
+<script src="heic.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 // API server: same origin by default; a frontend hosted elsewhere sets window.HS_API_BASE or opens ?api=https://host:port
@@ -630,37 +631,13 @@ addEventListener("pagehide", () => {
   if (!S.hold) return;
   try { navigator.sendBeacon("/api/headswap/settle", new Blob([JSON.stringify({ hold_id: S.hold })], { type: "application/json" })); } catch (e) {}
 });
-// iPhones save photos as HEIC, which only Safari can draw and the GPU side does not read: such a photo becomes a JPEG here, before
-// it is uploaded. Safari decodes it itself; other browsers load heic2any (about 2.7 MB) the first time one is picked.
-const HEIC_LIB = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
-let heicLib = null;
-function isHeic(file) { return /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name || ""); }
+// iPhones save photos as HEIC: such a photo becomes a JPEG here, before it is uploaded (heic.js).
+function isHeic(file) { return HS_HEIC.is(file); }
 function isImage(file) { return file.type.startsWith("image/") || isHeic(file); }
-function loadHeicLib() {
-  return heicLib || (heicLib = new Promise((ok, no) => {
-    const s = document.createElement("script"); s.src = HEIC_LIB; s.async = true;
-    s.onload = () => (window.heic2any ? ok() : no(new Error("heic2any did not load")));
-    s.onerror = () => { heicLib = null; no(new Error("heic2any could not be fetched")); };
-    document.head.appendChild(s);
-  }));
-}
 async function uploadable(file) {
   if (!isHeic(file)) return file;
-  const name = (file.name || "photo").replace(/\.[^.]*$/, "") + ".jpg";
-  try {
-    const bmp = await createImageBitmap(file);
-    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
-    c.getContext("2d").drawImage(bmp, 0, 0);
-    if (bmp.close) bmp.close();
-    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
-    if (blob) return new File([blob], name, { type: "image/jpeg" });
-  } catch (e) {}                          // (not Safari: this browser cannot decode HEIC)
-  try {
-    await loadHeicLib();
-    let out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
-    if (Array.isArray(out)) out = out[0];   // (a burst or live photo: its first picture)
-    return new File([out], name, { type: "image/jpeg" });
-  } catch (e) {
+  try { return await HS_HEIC.toJpeg(file); }
+  catch (e) {
     report("heic convert", e, { bytes: file.size });
     throw new ApiError("We could not read this HEIC photo. Please save it as a JPEG and try again.", 400, null);
   }

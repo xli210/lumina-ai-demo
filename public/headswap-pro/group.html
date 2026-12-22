@@ -325,6 +325,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
 </footer>
 
 <script src="config.js"></script>
+<script src="heic.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const API = (window.HS_API_BASE || new URLSearchParams(location.search).get("api") || "").replace(/\/$/, "");
@@ -392,13 +393,16 @@ async function settle(hold, abandon) {
   for (let i = 0; i < 5; i++) { try { const r = await site("/api/headswap/settle", abandon ? { hold_id: hold, abandon: true } : { hold_id: hold }); if (r.status !== "held") { showCredits(r.available); return; } } catch (e) {} await sleep(1500); }
 }
 addEventListener("pagehide", () => { if (G.hold) try { navigator.sendBeacon("/api/headswap/settle", new Blob([JSON.stringify({ hold_id: G.hold })], { type: "application/json" })); } catch (e) {} });
-function isHeic(f) { return /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name || ""); }
-function isImage(f) { return f.type.startsWith("image/") || isHeic(f); }
-async function uploadable(file) {          // HEIC -> JPEG where the browser can decode it (the one-person page also loads heic2any)
+// iPhones save photos as HEIC: such a photo becomes a JPEG here, before it is uploaded (heic.js).
+function isHeic(file) { return HS_HEIC.is(file); }
+function isImage(file) { return file.type.startsWith("image/") || isHeic(file); }
+async function uploadable(file) {
   if (!isHeic(file)) return file;
-  try { const b = await createImageBitmap(file), c = document.createElement("canvas"); c.width = b.width; c.height = b.height; c.getContext("2d").drawImage(b, 0, 0);
-    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", .92)); if (blob) return new File([blob], "photo.jpg", { type: "image/jpeg" }); } catch (e) {}
-  throw new ApiError("We could not read this HEIC photo. Please save it as a JPEG and try again.", 400, null);
+  try { return await HS_HEIC.toJpeg(file); }
+  catch (e) {
+    report("heic convert", e, { bytes: file.size });
+    throw new ApiError("We could not read this HEIC photo. Please save it as a JPEG and try again.", 400, null);
+  }
 }
 async function uploadFile(file, kind) {
   const ct = ["image/jpeg", "image/png", "image/webp"].includes(file.type) ? file.type : null;
@@ -501,6 +505,7 @@ async function setHead(i, file) {
   G.cast.set(i, entry); drawFaces(); renderCast(); update();
   try {
     const f = await uploadable(file); entry.file = f;
+    if (f !== file) { URL.revokeObjectURL(entry.url); entry.url = URL.createObjectURL(f); if (G.cast.get(i) === entry) renderCast(); }   // a HEIC photo has no preview until now
     const key = await uploadFile(f, "head");
     if (G.cast.get(i) === entry) { entry.key = key; renderCast(); update(); }
   } catch (err) { if (G.cast.get(i) === entry) { entry.err = err.message; renderCast(); update(); } }

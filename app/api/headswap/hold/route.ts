@@ -58,8 +58,8 @@ export async function POST(req: NextRequest) {
   if (people === null) return privateJson({ detail: `Choose 1 to ${HEADSWAP_PRO_MAX_PEOPLE} people.` }, 400);
   const images = variations * people;
   const price = creditsFor(images);
-  // For the admin pages only (reliability, result feedback): which model and which page the swap came from. Not used for
-  // the price, and left out of the reservation when the page did not say.
+  // Which model and which page the swap came from, for the admin pages (reliability, result feedback) and the Batch rule
+  // below. Not used for the price, and left out of the reservation when the page did not say.
   const model = parseHeadswapModel(body.model);
   const kind = parseHeadswapKind(body.kind) ?? (people > 1 ? "group" : null);
 
@@ -77,6 +77,12 @@ export async function POST(req: NextRequest) {
     if (paidLookup.status === "fulfilled") paid = paidLookup.value;
     else console.error("[headswap] purchase lookup failed:", paidLookup.reason instanceof Error ? paidLookup.reason.message : paidLookup.reason);
     if (proLookup.status === "fulfilled") pro = proLookup.value.active;
+
+    // Batch is for accounts that have bought credits; the page says so too, but it is decided here. When the purchase
+    // lookup itself failed the swap goes on (and is marked), so a paying account is never turned away by a fault of ours.
+    if (kind === "batch" && paidLookup.status === "fulfilled" && !paid) {
+      return privateJson({ detail: "Batch is for accounts that have bought credits.", reason: "batch_paid_only", topup_url: "/credits?pack=starter" }, 403);
+    }
 
     const open = await countOpenHolds(HEADSWAP_PRO_SERVICE, userId);
     if (open >= headswapMaxOpen(paid)) {
