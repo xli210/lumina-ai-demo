@@ -72,7 +72,7 @@ PREFIX = os.environ.get("FS_PREFIX", "faceswap/site").strip("/")
 OUTPUT = os.environ.get("FS_OUTPUT_PREFIX", "faceswap/output").strip("/")      # where the worker puts its results
 KEEP_H = float(os.environ.get("FS_KEEP_H", 24))
 MAX_UPLOAD = int(os.environ.get("FS_MAX_UPLOAD_BYTES", 25 << 20))
-HEAVY_PX = 40e6                   # see too_heavy
+HEAVY_PX = 17e6                   # see too_heavy
 MAX_FACES = 20                    # people in one photo who can be given a new face
 PARALLEL = int(os.environ.get("FS_PARALLEL", 4))        # swaps running at once, all accounts together
 PER_USER = int(os.environ.get("FS_PER_USER", 2))        # of one account, while others wait
@@ -375,8 +375,8 @@ def find_faces(pid):
 
 
 def too_heavy(key):
-    """A progressive JPEG is unpacked whole before it can be read: 108 MP takes about 400 MB, this whole service has 512. Any other
-    kind streams. The page sends nothing over 4096 px, so this is only for what comes another way."""
+    """A progressive JPEG is unpacked whole before it can be read: 108 MP takes about 400 MB, 17 MP about 80, and
+    this service shares its 512 MB with HeadSwap and SpotEdit. Any other kind streams. The page sends nothing over 4096 px, so this is only for what comes another way."""
     from PIL import Image
     try:
         im = Image.open(io.BytesIO(s3.get_object(Bucket=BUCKET, Key=key, Range="bytes=0-524287")["Body"].read()))
