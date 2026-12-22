@@ -16,6 +16,7 @@ import {
   Wand2,
   Wrench,
 } from "lucide-react";
+import { FaceSwapProPill } from "../components/faceswap-pro-pill";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
@@ -240,7 +241,7 @@ const FAQS = [
   },
   {
     q: "What is the difference between the demos?",
-    a: "Nano FaceStudio Online (formerly Image FaceSwap Pro 2.0) is for still-image swaps, including several faces in one photo, with the strongest identity preservation. Video FaceSwap 2.5 Online (formerly Video FaceSwap Pro) swaps one person's face or whole head in a video and leaves everyone else and the sound as filmed; it is paid per video in credits, at a price shown before it starts. NanoFace Vivid is a face-detail restorer that fixes the over-smoothed look that Gemini 2.5 Flash Image (Nano Banana), Firefly, Roop, and cloud face-swap services leave on portraits — it is identity-locked and is meant to run after another face-swap step (or after any AI portrait generator).",
+    a: "Nano FaceSwap Pro 1.0 (/faceswap-pro) is the newest photo face swap: a new model, for one person or everyone in a photo, with up to 4 photos of the new face. Nano FaceStudio Online, the earlier one, swaps up to 6 faces in a photo and includes a free swap every day. Video FaceSwap 2.5 Online swaps one person's face or whole head in a video and leaves everyone else and the sound as filmed; it is paid per video in credits, at a price shown before it starts. NanoFace Vivid is a face-detail restorer that fixes the over-smoothed look that Gemini 2.5 Flash Image (Nano Banana), Firefly, Roop, and cloud face-swap services leave on portraits — it is identity-locked and is meant to run after another face-swap step (or after any AI portrait generator).",
   },
   PHOTO_TOOL_FAQ.en,
   {
@@ -404,10 +405,11 @@ export default function FaceSwapPage() {
             with a free NanoPocket account, upload a photo and a reference
             face, and get a swap in seconds. No GPU required on your machine
             and no subscription: {DAILY_FREE_FACE_SWAPS} free photo face swap
-            every day, and {SIGNUP_GRANT_CREDITS} free credits on sign-up cover
-            {SIGNUP_FREE_SWAPS} more, with no watermark (up to {FREE_PHOTO_MAX_SIDE} px
+            every day, and {SIGNUP_GRANT_CREDITS} free credits on sign-up cover{" "}
+            {SIGNUP_FREE_SWAPS} more in Nano FaceStudio Online, with no watermark (up to {FREE_PHOTO_MAX_SIDE} px
             with a small corner mark until your first purchase).
           </p>
+          <FaceSwapProPill />
 
           <div className="mb-6 flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
             <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1">

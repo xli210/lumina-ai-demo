@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, ScanFace } from "lucide-react";
 
+import { FaceSwapProPill } from "../components/faceswap-pro-pill";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { BeforeAfterSlider } from "../components/before-after-slider";
@@ -297,6 +298,9 @@ export default function FaceStudioLandingPage() {
               </Link>
               , our next-generation head swap.
             </p>
+            <div className="mt-6 -mb-6">
+              <FaceSwapProPill dark />
+            </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={CONSOLE_URL}

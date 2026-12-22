@@ -95,14 +95,17 @@ window.FS = (function () {
   function unread() { throw new Error("One file could not be read as a photo. " + F.TYPES); }
   var turn = Promise.resolve();                                 // one conversion at a time: each needs a few hundred MB for a moment
   function convert(job) { var r = turn.then(job); turn = r.catch(function () {}); return r; }
-  /** The file as it can be sent: HEIC and other kinds, and files over 25 MB, become a JPEG of at most 4096 px (the model's own limit). */
+  /** The file as it can be sent: HEIC and other kinds, files over 25 MB and photos over 4096 px become a JPEG of at most 4096 px (the model's own limit). */
   F.usable = function (f) {
     return isHeic(f).then(function (heic) {
       if (heic) return convert(function () {
         return createImageBitmap(f).catch(function () { return load().then(function () { return HeicTo({ blob: f, type: "bitmap" }).catch(function () { throw new Error("This HEIC photo could not be read. Save it as a JPEG and try again."); }); }); })
           .then(function (p) { return draw(p, 4096); });
       }).then(function (b) { return named(b, f); });
-      if (SENDS.indexOf(f.type) >= 0 && f.size <= MB25) return f;
+      // over 4096 px is only longer to send: the model never uses more, and a huge progressive JPEG is too much for the server
+      if (SENDS.indexOf(f.type) >= 0 && f.size <= MB25) return f.size < 15e5 ? f : convert(function () {
+        return createImageBitmap(f).then(function (p) { if (Math.max(p.width, p.height) > 4096) return draw(p, 4096).then(function (b) { return named(b, f); }); p.close(); return f; }).catch(function () { return f; });
+      });
       return convert(function () { return createImageBitmap(f).then(function (p) { return draw(p, 4096); }).catch(unread); }).then(function (b) { return named(b, f); });
     });
   };

@@ -44,7 +44,7 @@ class Bucket:
     def put_object(self, Bucket, Key, Body, ContentType=None):
         self.d[Key] = (Body, ContentType, time.time())
 
-    def get_object(self, Bucket, Key):
+    def get_object(self, Bucket, Key, Range=None):
         if Key not in self.d:
             raise self.exceptions.NoSuchKey()
         b, t, _ = self.d[Key]
@@ -55,7 +55,12 @@ class Bucket:
         return {"Body": R(b), "ContentType": t, "ContentLength": len(b)}
 
     def head_object(self, Bucket, Key):
-        return {"ContentLength": len(self.d[Key][0])}
+        if Key not in self.d:
+            raise self.exceptions.NoSuchKey()
+        return {"ContentLength": len(self.d[Key][0]), "LastModified": datetime.datetime.fromtimestamp(self.d[Key][2], datetime.timezone.utc)}
+
+    def delete_object(self, Bucket, Key):
+        self.d.pop(Key, None)
 
     def copy_object(self, Bucket, Key, CopySource):
         self.d[Key] = self.d[CopySource["Key"]]
@@ -66,8 +71,8 @@ class Bucket:
     def upload_file(self, path, b, k, ExtraArgs):
         self.d[k] = (open(path, "rb").read(), ExtraArgs["ContentType"], time.time())
 
-    def list_objects_v2(self, Bucket, Prefix, MaxKeys):
-        return {"Contents": [{"Key": k} for k in sorted(self.d) if k.startswith(Prefix)][:MaxKeys]}
+    def list_objects_v2(self, Bucket, Prefix, MaxKeys=1000):
+        return {"Contents": [{"Key": k, "LastModified": datetime.datetime.fromtimestamp(self.d[k][2], datetime.timezone.utc)} for k in sorted(self.d) if k.startswith(Prefix)][:MaxKeys]}
 
     def get_paginator(self, _):
         me = self
@@ -118,7 +123,7 @@ def fake_model(inp, uid, note=None, stop=None):
     return {"ok": True, "results": [{"url": f"https://r2.invalid/b/{k}?sig=2"}]}
 
 
-fs.model = fake_model
+real_model, fs.model = fs.model, fake_model
 rng = np.random.default_rng(1)
 photo = (rng.integers(0, 12, (H, W, 3)) + 90).astype("uint8")
 
@@ -330,7 +335,96 @@ t = [fs.JOBS[x]["t0"] for _, x in jobs]
 check("everyone gets a turn; another paid account goes before the third of one, and before a free one", max(t[1], t[2], t[3]) >= t[4] and all(fs.JOBS[x]["status"] == "done" for _, x in jobs))
 check("nothing is left in the line", not fs.LINE and not fs.RUNNING)
 
+# ---- a photo this small server could not open
+big = io.BytesIO()
+Image.new("RGB", (8000, 6000), (90, 90, 90)).save(big, "JPEG", progressive=True)
+_, heavy = add("a", big.getvalue())
+check("a huge progressive JPEG is refused before any work", heavy["status"] == "error" and "4096" in heavy["error"])
+
+# ---- the lab card first, RunPod otherwise: the real calls, with a queue in the same bucket and a RunPod made of a list
+import remote_queue  # noqa: E402
+import threading  # noqa: E402
+
+
+class Cloud:
+    """what api.runpod.ai would answer"""
+    jobs, queued = [], False
+
+    def post(self, url, json=None, timeout=0):
+        self.jobs.append(json["input"] if url.endswith("/run") else "cancelled")
+        return self.answer({"id": f"rp-{len(self.jobs)}"})
+
+    def get(self, url, timeout=0):
+        return self.answer({"status": "IN_QUEUE"} if self.queued else {"status": "COMPLETED", "output": {"ok": True, "by": "runpod"}})
+
+    class answer:
+        status_code = 200
+
+        def __init__(self, d):
+            self.json, self.raise_for_status = lambda: d, lambda: None
+
+
+cloud = fs.session = Cloud()
+Q = fs.LAB.queue
+Q.s3 = B
+fs.LAB.claim_s, fs.LAB.back_s = 1, 1
+seen = []
+
+
+def work(job):
+    seen.append(job["input"])
+    time.sleep(.3)
+    if LAB_DOES[0] == "crash":
+        raise RuntimeError("card")
+    if LAB_DOES[0] == "fault":
+        return {"error": "worker fault"}
+    return {"ok": True, "by": "lab"}
+
+
+LAB_DOES = ["ok"]
+
+
+def ask():
+    cloud.jobs.clear(), seen.clear()
+    r = real_model({"action": "detect", "photo": "x"}, "a")
+    return r["by"], len(seen), len(cloud.jobs)
+
+
+check("no lab worker: RunPod at once, sent only what it knows", ask() == ("runpod", 0, 1) and set(cloud.jobs[0]) == {"action", "photo", "model", "user"})
+lab = remote_queue.Worker(Q, work, pipelines=["faceswap"], beat_s=.2, poll_s=.05, log=lambda *a: None)
+threading.Thread(target=lab.run_forever, daemon=True).start()
+time.sleep(.5)
+check("the lab is free: the lab does it, RunPod is not asked", ask() == ("lab", 1, 0))
+check("the worker is sent the same input as at RunPod", {k: seen[0].get(k) for k in ("action", "photo", "model", "user")} == {"action": "detect", "photo": "x", "model": "faceswap-v1", "user": "a"})
+got = []
+T = [threading.Thread(target=lambda: got.append(real_model({"action": "detect", "photo": "x"}, "a")["by"])) for _ in range(3)]
+[x.start() for x in T], [x.join() for x in T]
+check("three at once: one at the lab, nobody waits behind it", sorted(got) == ["lab", "runpod", "runpod"])
+LAB_DOES[0] = "crash"
+check("it fails at the lab: RunPod does it", ask() == ("runpod", 1, 1))
+LAB_DOES[0] = "fault"
+check("a fault of the lab's worker: RunPod does it", ask() == ("runpod", 1, 1))
+LAB_DOES[0] = "ok"
+B.d["faceswap/labq/disabled"] = (b"", None, time.time())
+check("switched off with the object 'disabled': RunPod", ask() == ("runpod", 0, 1))
+del B.d["faceswap/labq/disabled"]
+cloud.queued = True
+Q.beat({"busy": True, "pipelines": ["faceswap"]})
+real_beat, lab.beat = lab.beat, lambda: Q.beat({"busy": True, "pipelines": ["faceswap"]})
+threading.Timer(1.5, lambda: setattr(lab, "beat", real_beat)).start()
+check("RunPod is still starting a machine and the lab is free again: the lab does it", ask()[0] == "lab" and cloud.jobs[-1] == "cancelled")
+cloud.queued = False
+lab.stop()
+time.sleep(.3)
+Q.beat({"busy": False, "pipelines": ["faceswap"]})
+check("not taken at the lab in time: RunPod does it", ask() == ("runpod", 0, 1))
+Q.beat({"busy": False, "pipelines": ["headswap"]})
+check("a worker that cannot do face swaps is not asked", ask() == ("runpod", 0, 1) and not Q._list("pending"))
+check("finished calls are not kept in memory", not fs.LAB.jobs and not fs.LAB.back)
+check("health says how the lab is, only when asked", client.get("/fs1/api/health?lab=1").json()["lab"]["up"] is True and "lab" not in client.get("/fs1/api/health").json())
+
 # ---- a day later
+[B.d.pop(k) for k in list(B.d) if k.startswith("faceswap/labq/")]
 n0 = len(B.d)
 B.d["headswap/output/x"] = B.d["faceswap/other"] = (b"1", "x", 0)
 gone = fs.clean_up(time.time() + 26 * 3600)

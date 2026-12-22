@@ -694,5 +694,7 @@
   "Got it": "OK",
   "Priority line · NanoPocket Pro · {n} ahead of you · about {s} s": "優先キュー · NanoPocket Pro · 前に {n} 件 · 約 {s} 秒",
   "Priority line · {n} ahead of you · about {s} s": "優先キュー · 前に {n} 件 · 約 {s} 秒",
-  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "通常キュー · 前に {n} 件 · 約 {s} 秒 · クレジットのあるアカウントが優先されます"
+  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "通常キュー · 前に {n} 件 · 約 {s} 秒 · クレジットのあるアカウントが優先されます",
+  "FaceSwap Pro 1.0, our newest photo face swap": "FaceSwap Pro 1.0、写真の顔入れ替えの最新版",
+  "Open it": "開く"
 }

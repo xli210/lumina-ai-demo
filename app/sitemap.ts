@@ -214,6 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/docs`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/docs/video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/headswap-pro`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/docs/faceswap-pro`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/face-studio`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/image-edit`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/desktop-apps`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },

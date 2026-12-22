@@ -30,12 +30,19 @@ Watermark: an account that has never bought credits gets the marked picture only
 not be swapped over, and "Swap another person" starts from the clean one); the finished one is marked here. The clean file's
 name is never told, and if the marking fails there is no result and no charge.
 
+Lab card first: our own GPU runs the same worker and fetches its jobs from a queue in the bucket (../remote_queue.py, folder
+FS_LAB_PREFIX, the same protocol as HeadSwap Pro's). A call goes there only when that worker's heartbeat is fresh, says it can do
+"faceswap" and is not busy or paused, one at a time; otherwise it goes to RunPod at once, so nobody waits behind the card. Not
+taken within FS_LAB_CLAIM_S, gone quiet or failed there: the same call goes to RunPod. A call that waits at RunPod for a machine
+to start comes back when the card is free. Off without a deploy: put the object <FS_LAB_PREFIX>/disabled in the bucket.
+
 Jobs run in this server's threads. A finished one is written to R2 (FS_PREFIX/jobs/), so a restart loses only the swaps that
 were running: their id is then unknown (404) and the site gives the credits back. Files are deleted after FS_KEEP_H hours.
 """
 import base64
 import hashlib
 import hmac
+import io
 import json
 import os
 import random
@@ -55,6 +62,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
+import remote_queue
+
 ENDPOINT = os.environ.get("FS_ENDPOINT_ID", "b8tltgo41iopc4").strip()
 RP = f"https://api.runpod.ai/v2/{ENDPOINT}"
 SECRET = os.environ.get("HS_ENTITLEMENT_SECRET", "")
@@ -63,6 +72,7 @@ PREFIX = os.environ.get("FS_PREFIX", "faceswap/site").strip("/")
 OUTPUT = os.environ.get("FS_OUTPUT_PREFIX", "faceswap/output").strip("/")      # where the worker puts its results
 KEEP_H = float(os.environ.get("FS_KEEP_H", 24))
 MAX_UPLOAD = int(os.environ.get("FS_MAX_UPLOAD_BYTES", 25 << 20))
+HEAVY_PX = 40e6                   # see too_heavy
 MAX_FACES = 20                    # people in one photo who can be given a new face
 PARALLEL = int(os.environ.get("FS_PARALLEL", 4))        # swaps running at once, all accounts together
 PER_USER = int(os.environ.get("FS_PER_USER", 2))        # of one account, while others wait
@@ -71,6 +81,8 @@ WAKE_S = 4                        # still in RunPod's line after this long: a ma
 LINK_S = 6 * 3600
 TYPES = {"image/jpeg", "image/png", "image/webp"}
 MODEL = "faceswap-v1"
+LAB_PREFIX = os.environ.get("FS_LAB_PREFIX", "faceswap/labq").strip("/")       # empty: RunPod only
+LAB_JOB = "faceswap"              # what the lab worker's heartbeat lists under "pipelines"
 OOPS = "Something went wrong on our side. Please try again."
 
 s3 = boto3.client("s3", endpoint_url=os.environ.get("R2_ENDPOINT"), region_name="auto",
@@ -226,12 +238,12 @@ def get_json(key):
 
 
 # ------------------------------------------------------------------ the model
-def model(inp, uid, note=lambda waiting: None, stop=lambda: False):
-    """one job on RunPod, waited for; a fault of the machine is tried once more. -> the worker's answer"""
+def model(inp, uid, note=lambda waiting: None):
+    """one call of the model, waited for; a fault of the machine is tried once more. -> the worker's answer"""
     err = None
     for go in range(2):
         try:
-            return _model(inp, uid, note, stop)
+            return _model(inp, uid, note, lab=go == 0)      # the second try always runs at RunPod
         except (requests.RequestException, RuntimeError, ValueError) as e:
             err = e
             log("model_fault", "warning", action=inp["action"], user=uid, attempt=go + 1, error=repr(e)[:300])
@@ -239,22 +251,55 @@ def model(inp, uid, note=lambda waiting: None, stop=lambda: False):
     raise Refused(OOPS) from err
 
 
-def _model(inp, uid, note, stop):
-    r = session.post(f"{RP}/run", json={"input": {**inp, "model": MODEL, "user": uid}}, timeout=30)
-    if r.status_code != 200:
-        raise RuntimeError(f"run: HTTP {r.status_code}")
-    jid, t, waiting, lost = r.json()["id"], time.time(), False, 0
+class _RunPod:
+    """RunPod as remote_queue.Hybrid wants it"""
+    def submit(self, payload):
+        r = session.post(f"{RP}/run", json={"input": {k: v for k, v in payload.items() if k != "pipeline"}}, timeout=30)
+        if r.status_code != 200:
+            raise RuntimeError(f"run: HTTP {r.status_code}")
+        return r.json()["id"]
+
+    def status(self, jid):
+        r = session.get(f"{RP}/status/{jid}", timeout=20)
+        r.raise_for_status()
+        return r.json()
+
+    def cancel(self, jid):
+        try:
+            session.post(f"{RP}/cancel/{jid}", timeout=15)
+        except requests.RequestException:
+            pass
+
+
+CLOUD = _RunPod()
+LAB = remote_queue.Hybrid(CLOUD, remote_queue.Queue(s3, BUCKET, LAB_PREFIX), pipelines=(LAB_JOB,), alive_s=float(os.environ.get("FS_LAB_ALIVE_S", 30)),
+                          claim_s=float(os.environ.get("FS_LAB_CLAIM_S", 12)), back_s=float(os.environ.get("FS_LAB_BACK_S", 20)),
+                          stall_s=1e9) if LAB_PREFIX and BUCKET else None
+LAB_TURN = threading.Lock()       # one call at a time asks for the card
+
+
+def _send(payload, lab):
+    """-> (who follows this call, its id). The card is asked by one call at a time: two at once would both see it free."""
+    if lab and LAB and LAB_TURN.acquire(timeout=3):
+        try:
+            return LAB, LAB.submit({**payload, "pipeline": LAB_JOB})
+        finally:
+            LAB_TURN.release()
+    return CLOUD, CLOUD.submit(payload)
+
+
+def _model(inp, uid, note, lab=True):
+    t, waiting, lost = time.time(), False, 0
+    at, jid = _send({**inp, "model": MODEL, "user": uid}, lab)
     try:
         while True:
             if time.time() - t > STEP_S:
-                session.post(f"{RP}/cancel/{jid}", timeout=15)
+                at.cancel(jid)
                 raise Refused("The service is very busy right now. Please try again in a few minutes.")
             time.sleep(.5)
             try:
-                r = session.get(f"{RP}/status/{jid}", timeout=20)
-                r.raise_for_status()
-                s, lost = r.json(), 0
-            except (requests.RequestException, ValueError):
+                s, lost = at.status(jid), 0
+            except Exception:  # noqa: BLE001  a hiccup of the network, of RunPod or of the bucket
                 lost += 1
                 if lost > 20:
                     raise
@@ -262,6 +307,9 @@ def _model(inp, uid, note, stop):
                 continue
             st, out = s.get("status"), s.get("output")
             if st == "COMPLETED" and isinstance(out, dict):
+                if out.get("error") and "ok" not in out:        # the lab hands a fault of the worker over like this; at RunPod the job is FAILED
+                    raise RuntimeError(f"worker: {str(out['error'])[:200]}")
+                log("model", action=inp["action"], user=uid, at=_where(jid), seconds=round(time.time() - t, 1))
                 return out
             if st in ("COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT"):
                 raise RuntimeError(f"job {st}: {str(s.get('error'))[:200]}")
@@ -273,6 +321,18 @@ def _model(inp, uid, note, stop):
     finally:
         if waiting:
             note(False)
+        if LAB:                         # the inputs of a finished call are not kept
+            back = LAB.back.pop(jid, None)
+            for j in (jid, back and back["local"]):
+                LAB.jobs.pop(j, None)
+
+
+def _where(jid):
+    """for the logs: lab | runpod | lab>runpod | runpod>lab"""
+    if not LAB:
+        return "runpod"
+    who, moved = LAB.vendor_of(jid)
+    return {"own_to_cloud": "lab>runpod", "cloud_to_own": "runpod>lab"}.get(moved, "lab" if who == "own" else "runpod")
 
 
 def pct(box, w, h):
@@ -298,6 +358,8 @@ def find_faces(pid):
     try:
         if p.get("make"):
             p.pop("make")()
+        else:
+            too_heavy(p["key"])
         r = model({"action": "detect", "photo": link(p["key"])}, p["uid"], lambda w: p.update(waking=w))
         if not r.get("ok"):
             raise Refused(r.get("error_message") or "This photo could not be read.")
@@ -310,6 +372,19 @@ def find_faces(pid):
     except Exception as e:  # noqa: BLE001
         log("photo_failed", "error", user=p["uid"], error=repr(e)[:300], traceback=traceback.format_exc()[-1500:])
         p.update(status="error", error=OOPS)
+
+
+def too_heavy(key):
+    """A progressive JPEG is unpacked whole before it can be read: 108 MP takes about 400 MB, this whole service has 512. Any other
+    kind streams. The page sends nothing over 4096 px, so this is only for what comes another way."""
+    from PIL import Image
+    try:
+        im = Image.open(io.BytesIO(s3.get_object(Bucket=BUCKET, Key=key, Range="bytes=0-524287")["Body"].read()))
+        heavy = im.width * im.height > HEAVY_PX and bool(im.info.get("progressive") or im.info.get("progression"))
+    except Exception:  # noqa: BLE001  not readable from its first part: the model says what is wrong with it
+        return
+    if heavy:
+        raise Refused("This photo is too large. Please save it at 4096 px or less on the longer side and add it again.")
 
 
 def new_photo(uid, **f):
@@ -331,8 +406,15 @@ def photo_of(pid, uid):
 
 
 @app.get("/api/health")
-def health():
-    return {"ok": True, "configured": bool(ENDPOINT), "running": len(RUNNING), "waiting": len(LINE)}
+def health(lab: int = 0):
+    """?lab=1 also says how the lab card is (it asks the bucket, so the page does not)"""
+    out = {"ok": True, "configured": bool(ENDPOINT), "running": len(RUNNING), "waiting": len(LINE)}
+    if lab and LAB:
+        try:
+            out["lab"] = LAB.own_status()
+        except Exception:  # noqa: BLE001
+            out["lab"] = {"error": "the bucket could not be read"}
+    return out
 
 
 @app.post("/api/upload-url")
@@ -488,7 +570,7 @@ def run(jid, people, batch):
         try:
             put_json(f"{PREFIX}/jobs/{jid}.json", J)
             if J["files"]:
-                s3.put_object(Bucket=BUCKET, Key=f"{PREFIX}/users/{tag('user', J['uid'])}/{10 ** 11 - int(J['t']):011d}_{jid}", Body=b"")
+                s3.put_object(Bucket=BUCKET, Key=f"{PREFIX}/users/{tag('user', J['uid'])}/{10 ** 14 - int(J['t'] * 1000):014d}_{jid}", Body=b"")
             break
         except Exception as e:  # noqa: BLE001
             log("job_not_stored", "warning", job=jid, error=repr(e)[:200])

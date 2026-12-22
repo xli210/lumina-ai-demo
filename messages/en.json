@@ -126,7 +126,7 @@
       "items": [
         {
           "q": "Is the online face swap really free?",
-          "a": "Yes, to start. Nano FaceStudio Online (formerly Image FaceSwap Pro 2.0) gives every signed-in NanoPocket account free full-resolution renders each day, then charges per face in prepaid credits that never expire. Video FaceSwap Pro and NanoFace Vivid are free for signed-in accounts whenever they are online; /status shows which demos are live right now. There is no subscription anywhere. Nano FaceStudio Pro, the local desktop version, is a separate, optional, one-time-purchase product."
+          "a": "Yes, to start. Nano FaceStudio Online gives every signed-in NanoPocket account free full-resolution renders each day, then charges per face in prepaid credits that never expire. Video FaceSwap Pro and NanoFace Vivid are free for signed-in accounts whenever they are online; /status shows which demos are live right now. There is no subscription anywhere. Nano FaceStudio Pro, the local desktop version, is a separate, optional, one-time-purchase product."
         },
         {
           "q": "Do I need an account?",
@@ -146,7 +146,7 @@
         },
         {
           "q": "What is the difference between the demos?",
-          "a": "Nano FaceStudio Online (formerly Image FaceSwap Pro 2.0) is for still-image swaps, including several faces in one photo, with the strongest identity preservation. Video FaceSwap Pro is the same identity stack extended to short video clips with temporal smoothing. NanoFace Vivid is a face-detail restorer that fixes the over-smoothed look that Gemini 2.5 Flash Image (Nano Banana), Firefly, Roop, and cloud face-swap services leave on portraits — it is identity-locked and is meant to run after another face-swap step (or after any AI portrait generator)."
+          "a": "Nano FaceStudio Online is for still-image swaps, including several faces in one photo, with the strongest identity preservation. Video FaceSwap Pro is the same identity stack extended to short video clips with temporal smoothing. NanoFace Vivid is a face-detail restorer that fixes the over-smoothed look that Gemini 2.5 Flash Image (Nano Banana), Firefly, Roop, and cloud face-swap services leave on portraits — it is identity-locked and is meant to run after another face-swap step (or after any AI portrait generator)."
         },
         {
           "q": "Is there a desktop version?",

@@ -136,7 +136,7 @@ const FACE_STUDIO_REFERENCE = `# Nano FaceStudio Online — Capability Reference
 
 URL: ${BASE}/face-studio
 
-Nano FaceStudio Online is NanoPocket's hosted face swap, and is what the old Image FaceSwap Pro 2.0 link now serves. Nano FaceStudio Online is the browser edition; Nano FaceStudio Pro is the local desktop edition. It runs on NanoPocket GPUs and is prepaid per render in credits. It is a separate product from the NanoPocket desktop applications, which are one-time purchases that run locally with no metering.
+Nano FaceStudio Online is NanoPocket's earlier hosted face swap (the newest is Nano FaceSwap Pro 1.0 at https://nanopocket.ai/faceswap-pro). It is what links to the retired demo "Image FaceSwap Pro 2.0" now open; that demo is not Nano FaceSwap Pro 1.0. Nano FaceStudio Online is the browser edition; Nano FaceStudio Pro is the local desktop edition. It runs on NanoPocket GPUs and is prepaid per render in credits. It is a separate product from the NanoPocket desktop applications, which are one-time purchases that run locally with no metering.
 
 ## What distinguishes it
 

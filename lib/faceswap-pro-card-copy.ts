@@ -49,3 +49,15 @@ export const FACESWAP_PRO_CARD: Record<AppLocale, FaceSwapProCard> = {
     englishOnly: "Les pages de FaceSwap Pro sont en anglais pour l'instant.",
   },
 };
+
+/** On the earlier face swap's pages, the way to the new one (app/components/faceswap-pro-pill.tsx). */
+export const FACESWAP_PRO_PILL: Record<AppLocale, { badge: string; line: string; go: string }> = {
+  en: { badge: "New", line: "Our newest photo face swap, a new model.", go: "See it" },
+  "zh-CN": { badge: "新", line: "我们最新的照片换脸，全新模型。", go: "去看看" },
+  ja: { badge: "新", line: "写真の顔入れ替えの最新版、新しいモデルです。", go: "見てみる" },
+  ko: { badge: "신규", line: "새 모델을 쓰는 최신 사진 얼굴 바꾸기.", go: "보러 가기" },
+  es: { badge: "Nuevo", line: "Nuestro cambio de cara en fotos más nuevo, con un modelo nuevo.", go: "Ver" },
+  "pt-BR": { badge: "Novo", line: "Nossa troca de rosto em fotos mais recente, com um modelo novo.", go: "Ver" },
+  de: { badge: "Neu", line: "Unser neuester Gesichtstausch für Fotos, mit neuem Modell.", go: "Ansehen" },
+  fr: { badge: "Nouveau", line: "Notre échange de visage photo le plus récent, avec un nouveau modèle.", go: "Découvrir" },
+};

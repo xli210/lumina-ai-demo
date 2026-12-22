@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 
 /**
@@ -60,15 +61,15 @@ export function generateMetadata(): Metadata {
   };
 }
 
-const ROWS = (): ReadonlyArray<{ label: string; pro: string; hs: string }> => [
-  { label: "What changes", pro: "The face; hair, body and background stay", hs: "The whole head, hair included; body and background stay" },
-  { label: "Photos per run", pro: "A whole set, no fixed number", hs: `Up to ${HEADSWAP_PRO_BATCH_MAX}` },
-  { label: "Faces per photo", pro: "Up to 16 found; in group photos you choose who changes", hs: "One person per photo" },
-  { label: "Where it runs", pro: "On your computer: Windows with NVIDIA (8 GB+) or Apple Silicon Mac", hs: "In the browser, on our servers" },
-  { label: "Cost", pro: `${facestudioProPriceText()}; no per-photo charge`, hs: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits a photo` },
-  { label: "Who can use it", pro: "Anyone with a licence; one licence covers Windows and Mac", hs: "Accounts that have bought credits" },
-  { label: "Watermark", pro: "None", hs: "None" },
-  { label: "Your photos", pro: "Stay on your disk", hs: "Uploaded to run the swap" },
+const ROWS = (): ReadonlyArray<{ label: string; pro: string; fs: string; hs: string }> => [
+  { label: "What changes", pro: "The face; hair, body and background stay", fs: "The face; hair, body and background stay", hs: "The whole head, hair included; body and background stay" },
+  { label: "Photos per run", pro: "A whole set, no fixed number", fs: `Up to ${FACESWAP_PRO_BATCH_MAX}`, hs: `Up to ${HEADSWAP_PRO_BATCH_MAX}` },
+  { label: "Faces per photo", pro: "Up to 16 found; in group photos you choose who changes", fs: "One person per photo; in group photos you choose who changes", hs: "One person per photo" },
+  { label: "Where it runs", pro: "On your computer: Windows with NVIDIA (8 GB+) or Apple Silicon Mac", fs: "In the browser, on our servers", hs: "In the browser, on our servers" },
+  { label: "Cost", pro: `${facestudioProPriceText()}; no per-photo charge`, fs: `${FACESWAP_PRO_CREDITS_PER_FACE} credits a photo`, hs: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits a photo` },
+  { label: "Who can use it", pro: "Anyone with a licence; one licence covers Windows and Mac", fs: "Accounts that have bought credits", hs: "Accounts that have bought credits" },
+  { label: "Watermark", pro: "None", fs: "None", hs: "None" },
+  { label: "Your photos", pro: "Stay on your disk", fs: "Uploaded to run the swap", hs: "Uploaded to run the swap" },
 ];
 
 const OTHERS = [
@@ -103,7 +104,7 @@ const FAQ = (): { q: string; a: string }[] => [
   },
   {
     q: "Is there a limit on how many photos one batch can take?",
-    a: `Nano FaceStudio Pro has no fixed number per run: the limit is your disk and your time. ${HEADSWAP_PRO_NAME} Batch, in the browser, takes up to ${HEADSWAP_PRO_BATCH_MAX} photos per run.`,
+    a: `Nano FaceStudio Pro has no fixed number per run: the limit is your disk and your time. In the browser, ${FACESWAP_PRO_NAME} Batch and ${HEADSWAP_PRO_NAME} Batch each take up to ${HEADSWAP_PRO_BATCH_MAX} photos per run.`,
   },
   {
     q: "How long does a batch take?",
@@ -119,7 +120,7 @@ const FAQ = (): { q: string; a: string }[] => [
   },
   {
     q: "Are my photos uploaded?",
-    a: `Not with Nano FaceStudio Pro: the swap runs on your own GPU or Mac and the photos stay on your disk. The app goes online only to install, to download its models once and to check the licence every 7 days. ${HEADSWAP_PRO_NAME} Batch runs in the browser, so those photos are uploaded.`,
+    a: `Not with Nano FaceStudio Pro: the swap runs on your own GPU or Mac and the photos stay on your disk. The app goes online only to install, to download its models once and to check the licence every 7 days. ${FACESWAP_PRO_NAME} Batch and ${HEADSWAP_PRO_NAME} Batch run in the browser, so those photos are uploaded.`,
   },
   {
     q: "Did the other apps review this page?",
@@ -180,7 +181,7 @@ export default function Page() {
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
           <p className="mb-5 text-xs text-muted-foreground">
-            By NanoPocket, the maker of Nano FaceStudio Pro and {HEADSWAP_PRO_NAME} · speeds measured by us on Apple Silicon Macs · other apps&rsquo; facts from their own pages, read on{" "}
+            By NanoPocket, the maker of Nano FaceStudio Pro, {FACESWAP_PRO_NAME} and {HEADSWAP_PRO_NAME} · speeds measured by us on Apple Silicon Macs · other apps&rsquo; facts from their own pages, read on{" "}
             <time dateTime={MODIFIED}>{READ_ON}</time>
           </p>
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER()}</p>
@@ -188,6 +189,9 @@ export default function Page() {
             <Link href="/apps/nano-facestudio-pro" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               See Nano FaceStudio Pro
             </Link>
+            <a href={FACESWAP_PRO_BATCH_URL} className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+              {FACESWAP_PRO_NAME} Batch (online)
+            </a>
             <a href="/headswap-pro/batch.html" className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
               {HEADSWAP_PRO_NAME} Batch (online)
             </a>
@@ -199,14 +203,17 @@ export default function Page() {
             <Shot src={`${IMG}/face-swap-auto.png`} caption="A swap, before and after, made on your own computer" />
           </div>
 
-          <h2 className={h2}>Two ways to batch swap with NanoPocket</h2>
+          <h2 className={h2}>Three ways to batch swap with NanoPocket</h2>
           <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full min-w-[680px] text-sm">
+            <table className="w-full min-w-[860px] text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-muted-foreground">
                   <th className="px-4 py-3 font-medium"></th>
                   <th className="px-4 py-3 font-medium">
                     <Link href="/apps/nano-facestudio-pro" className="hover:underline">Nano FaceStudio Pro (desktop)</Link>
+                  </th>
+                  <th className="px-4 py-3 font-medium">
+                    <a href={FACESWAP_PRO_BATCH_URL} className="hover:underline">{FACESWAP_PRO_NAME} Batch (online)</a>
                   </th>
                   <th className="px-4 py-3 font-medium">
                     <a href="/headswap-pro/batch.html" className="hover:underline">{HEADSWAP_PRO_NAME} Batch (online)</a>
@@ -218,6 +225,7 @@ export default function Page() {
                   <tr key={r.label} className="border-b border-border/50 align-top last:border-0">
                     <th scope="row" className="w-40 px-4 py-3 text-left font-medium text-foreground">{r.label}</th>
                     <td className={td}>{r.pro}</td>
+                    <td className={td}>{r.fs}</td>
                     <td className={td}>{r.hs}</td>
                   </tr>
                 ))}
@@ -262,6 +270,8 @@ export default function Page() {
             <p>
               More:{" "}
               <Link href="/apps/nano-facestudio-pro" className="font-medium text-primary hover:underline">Nano FaceStudio Pro</Link>
+              {" · "}
+              <Link href={FACESWAP_PRO_PATH} className="font-medium text-primary hover:underline">{FACESWAP_PRO_NAME}</Link>
               {" · "}
               <Link href="/headswap-pro" className="font-medium text-primary hover:underline">{HEADSWAP_PRO_NAME}</Link>
               {" · "}

@@ -25,7 +25,7 @@ export interface CreditsPageCopy {
 }
 
 const en: CreditsPageCopy = {
-  packUses: "About {videos} ten-second Fast videos, or {photos} head swap photos",
+  packUses: "About {videos} ten-second Fast videos, or {photos} face or head swap photos",
   firstTopUp: {
     title: "Your first top-up, with any pack, also unlocks:",
     items: [
@@ -39,7 +39,7 @@ const en: CreditsPageCopy = {
 };
 
 const zhCN: CreditsPageCopy = {
-  packUses: "约可做 {videos} 个 10 秒 Fast 视频，或 {photos} 张换头照片",
+  packUses: "约可做 {videos} 个 10 秒 Fast 视频，或 {photos} 张换脸或换头照片",
   firstTopUp: {
     title: "首次充值（任意套餐）还会解锁：",
     items: [
@@ -53,7 +53,7 @@ const zhCN: CreditsPageCopy = {
 };
 
 const ja: CreditsPageCopy = {
-  packUses: "10 秒の Fast 動画なら約 {videos} 本、ヘッドスワップ写真なら {photos} 枚",
+  packUses: "10 秒の Fast 動画なら約 {videos} 本、顔または頭の入れ替え写真なら {photos} 枚",
   firstTopUp: {
     title: "初めてのチャージで（どのパックでも）次のことも可能になります：",
     items: [
@@ -67,7 +67,7 @@ const ja: CreditsPageCopy = {
 };
 
 const ko: CreditsPageCopy = {
-  packUses: "10초 Fast 동영상 약 {videos}개, 또는 헤드 스왑 사진 {photos}장",
+  packUses: "10초 Fast 동영상 약 {videos}개, 또는 얼굴 또는 머리 바꾸기 사진 {photos}장",
   firstTopUp: {
     title: "첫 충전(어떤 팩이든)으로 함께 열리는 것:",
     items: [
@@ -81,7 +81,7 @@ const ko: CreditsPageCopy = {
 };
 
 const es: CreditsPageCopy = {
-  packUses: "Unos {videos} vídeos Fast de 10 segundos, o {photos} fotos con cambio de cabeza",
+  packUses: "Unos {videos} vídeos Fast de 10 segundos, o {photos} fotos con cambio de cara o de cabeza",
   firstTopUp: {
     title: "Tu primera recarga, con cualquier paquete, también desbloquea:",
     items: [
@@ -95,7 +95,7 @@ const es: CreditsPageCopy = {
 };
 
 const ptBR: CreditsPageCopy = {
-  packUses: "Cerca de {videos} vídeos Fast de 10 segundos, ou {photos} fotos com troca de cabeça",
+  packUses: "Cerca de {videos} vídeos Fast de 10 segundos, ou {photos} fotos com troca de rosto ou de cabeça",
   firstTopUp: {
     title: "Sua primeira recarga, com qualquer pacote, também libera:",
     items: [
@@ -109,7 +109,7 @@ const ptBR: CreditsPageCopy = {
 };
 
 const de: CreditsPageCopy = {
-  packUses: "Etwa {videos} zehnsekündige Fast-Videos oder {photos} Head-Swap-Fotos",
+  packUses: "Etwa {videos} zehnsekündige Fast-Videos oder {photos} Fotos mit Gesichts- oder Kopftausch",
   firstTopUp: {
     title: "Deine erste Aufladung, mit jedem Paket, schaltet außerdem frei:",
     items: [
@@ -123,7 +123,7 @@ const de: CreditsPageCopy = {
 };
 
 const fr: CreditsPageCopy = {
-  packUses: "Environ {videos} vidéos Fast de 10 secondes, ou {photos} photos avec échange de tête",
+  packUses: "Environ {videos} vidéos Fast de 10 secondes, ou {photos} photos avec échange de visage ou de tête",
   firstTopUp: {
     title: "Votre première recharge, avec n'importe quel pack, débloque aussi :",
     items: [

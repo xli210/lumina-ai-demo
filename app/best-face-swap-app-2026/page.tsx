@@ -72,7 +72,7 @@ interface Tool {
 const TOOLS: Tool[] = [
   {
     rank: 1,
-    name: "NanoPocket (Nano FaceStudio Online, Nano HeadSwap Pro 2.0, Video FaceSwap 2.5 Online)",
+    name: "NanoPocket (Nano FaceSwap Pro 1.0, Nano FaceStudio Online, Nano HeadSwap Pro 2.0, Video FaceSwap 2.5 Online)",
     url: "https://nanopocket.ai/face-studio",
     tagline:
       "Best for in-browser face, head and video swaps, with diffusion models for head swap and video — and the only option here that also offers fully-local desktop editions.",
@@ -81,13 +81,13 @@ const TOOLS: Tool[] = [
     platform: "Browser-first (Nano FaceStudio Online, no install) + optional desktop editions (Nano FaceStudio Pro 1.2: Windows and Apple Silicon Macs; Nano FaceStudio V Pro: Windows with an NVIDIA RTX GPU)",
     pricing: `${DAILY_FREE_FACE_SWAPS} free photo face swap a day for every signed-in account (Nano FaceStudio Online, one face, no watermark) and free credits for new accounts, then prepaid credits that never expire; free desktop apps with no usage limit (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon); one-time license for the Pro desktop apps; no subscription`,
     identityModel:
-      "GAN and diffusion models: Nano HeadSwap Pro and every video model except Fast are diffusion models (stronger identity preservation than GAN-only swappers like inswapper_128)",
+      "GAN and diffusion models: Nano FaceSwap Pro, Nano HeadSwap Pro and every video model except Fast are diffusion models (stronger identity preservation than GAN-only swappers like inswapper_128)",
     videoSupport: "Video FaceSwap 2.5 Online (formerly Video FaceSwap Online; official release since October 2026) swaps a face or whole head in an uploaded clip and keeps the original sound; the free local Nano FaceSwap app also swaps video, with no usage limit and no watermark, up to 4K. Nano FaceStudio V Pro swaps faces in video locally on Windows; Nano FaceStudio Pro is a photo studio",
     privacyPosture: "Cloud (free online demo) / Local (optional desktop)",
     strengths: [
       `In-browser tools — no install, no GPU on the user's device, no subscription; new accounts start with free credits, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day`,
       "GAN and diffusion models — better fidelity than GAN baselines used by most cloud face-swap services",
-      "Four single-purpose online tools: photo face swap (up to six faces), photo head swap (Nano HeadSwap Pro 2.0, face and hair, up to six people in a group photo), video face and head swap, and text-based photo editing",
+      "Five single-purpose online tools: photo face swap (Nano FaceSwap Pro 1.0, with up to four photos of the new face, and Nano FaceStudio Online, up to six faces), photo head swap (Nano HeadSwap Pro 2.0, face and hair, up to six people in a group photo), video face and head swap, and text-based photo editing",
       "Free Windows app Nano FaceSwap: unlimited photo and video face swaps, no watermark, up to 4K, on the user's own NVIDIA GPU",
       "Optional desktop editions for users who want zero-cloud processing on their own GPU",
       "Auditable trust posture: /verify, /privacy, /security, /.well-known/security.txt",
