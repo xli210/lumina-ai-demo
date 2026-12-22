@@ -49,7 +49,18 @@ import { BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
 import { creditsPageCopy, fill } from "@/lib/credits-page-copy";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
-import { proBonusCredits, proBonusPercent, proBonusRiseSentence, proHowToJoinSentence, proPerkPhrase } from "@/lib/pro-member";
+import {
+  PRO_BONUS_PERCENT_REGULAR,
+  PRO_BONUS_REGULAR_FROM_LABEL,
+  PRO_MIN_CREDITS_USED,
+  PRO_MIN_PAID_CENTS,
+  PRO_WINDOW_DAYS,
+  proBonusCredits,
+  proBonusPercent,
+  proBonusRiseSentence,
+  proBonusRisesLater,
+  proHowToJoinSentence,
+} from "@/lib/pro-member";
 import { FACESTUDIO_MEMBER_FACE_SWAP_CREDITS, FACESTUDIO_PRICE_PER_FACE, memberFaceSwapPriceOn } from "@/lib/facestudio";
 import {
   formatCredits,
@@ -486,6 +497,7 @@ export function CreditConsole({
   autoRecharge,
   autoRechargeReady,
   pro = false,
+  proProgress = null,
 }: {
   account: CreditAccountState;
   initialLedger: CreditLedgerEntry[];
@@ -500,6 +512,8 @@ export function CreditConsole({
   autoRechargeReady: boolean;
   /** A NanoPocket Pro member (lib/pro-member.ts). */
   pro?: boolean;
+  /** Not Pro yet: what the account did in the last 30 days, to show how close it is. */
+  proProgress?: { paidCents: number; creditsUsed: number } | null;
 }) {
   const router = useRouter();
   const t = useTranslations("Ui.credits");
@@ -693,6 +707,29 @@ export function CreditConsole({
                 </p>
               </div>
             )}
+            {!pro && (
+              // How to become NanoPocket Pro (lib/pro-member.ts), for everyone who is not yet. Billing wording, English.
+              <div className="mb-4 rounded-xl border border-border bg-card/40 p-4 text-sm">
+                <p className="font-medium text-foreground">
+                  NanoPocket Pro: {proBonusPercent()}% more credits on every pack
+                  {proBonusRisesLater() ? ` (${PRO_BONUS_PERCENT_REGULAR}% from ${PRO_BONUS_REGULAR_FROM_LABEL}, when the sale prices end)` : ""}
+                </p>
+                <p className="mt-0.5 text-muted-foreground">
+                  {proHowToJoinSentence()}
+                  {proProgress && (
+                    <>
+                      {" "}
+                      You, last {PRO_WINDOW_DAYS} days: $
+                      {(proProgress.paidCents / 100).toFixed(proProgress.paidCents % 100 === 0 ? 0 : 2)} paid,{" "}
+                      {proProgress.creditsUsed.toLocaleString("en-US")} credits used.
+                    </>
+                  )}{" "}
+                  <Link href="/account#pro" className="font-medium text-primary underline-offset-4 hover:underline">
+                    How it works
+                  </Link>
+                </p>
+              </div>
+            )}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CREDIT_PACKS.map((pack) => (
                 <PackCard
@@ -708,16 +745,6 @@ export function CreditConsole({
                 />
               ))}
             </div>
-            {!pro && (
-              // How to become NanoPocket Pro (lib/pro-member.ts), for everyone who is not yet. Billing wording, English.
-              <p className="mt-4 text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">NanoPocket Pro:</span> {proHowToJoinSentence()} As a Pro
-                member, {proPerkPhrase()}, added automatically.{" "}
-                <Link href="/account#pro" className="font-medium text-primary underline-offset-4 hover:underline">
-                  Where you stand
-                </Link>
-              </p>
-            )}
           </>
         )}
         <p className="mt-4 text-xs text-muted-foreground">
@@ -752,6 +779,15 @@ export function CreditConsole({
                 : t("checkout")}
             </DialogTitle>
           </DialogHeader>
+
+          {selectedPack !== null && checkoutError === null && (
+            // NanoPocket Pro on the pack being bought. Billing wording, English.
+            <p className="-mt-2 text-xs text-muted-foreground">
+              {pro
+                ? `Includes ${proBonusCredits(selectedPack).toLocaleString("en-US")} NanoPocket Pro credits (${proBonusPercent()}% more than regular accounts).`
+                : `NanoPocket Pro members get ${proBonusCredits(selectedPack).toLocaleString("en-US")} more credits on this pack (${proBonusPercent()}% more). Pay $${PRO_MIN_PAID_CENTS / 100} within ${PRO_WINDOW_DAYS} days or use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} credits and you are Pro.`}
+            </p>
+          )}
 
           {checkoutError !== null && (
             <div className="flex flex-col items-center gap-3 p-8 text-center">
