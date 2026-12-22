@@ -172,6 +172,9 @@ SCHED_ON = os.environ.get("HS_SCHEDULER", "1").strip() != "0"
 SCHED_RUNPOD_SLOTS = int(os.environ.get("HS_SCHED_RUNPOD_SLOTS", 3))       # RunPod workersMax of the endpoint
 SCHED_PER_USER = int(os.environ.get("HS_SCHED_PER_USER", 2))               # one account's swaps running at once while others wait
 SCHED_AGING_S = float(os.environ.get("HS_SCHED_AGING_S", 180))             # a swap that waited this long goes before the rest
+# the lab card is FaceSwap Pro's too (faceswap1/, in this line as product "fs"): a paid swap that finds it busy waits for
+# it, one job at most, up to CARD_PAID_WAIT_S (0: paid swaps never wait, RunPod at once as before)
+CARD_PAID_WAIT_S = max(0.0, float(os.environ.get("CARD_PAID_WAIT_S", 30)))
 
 PHOTOS = {}        # photo id -> {"key", "job", "t", "faces", "width", "height", "default_face", "error", "rid", "uid"}
 UPLOADS = {}       # object key -> {"uid", "kind", "t", "size"}: what this server has issued an upload link for
@@ -649,6 +652,24 @@ def _sched_lab_free(payload: dict) -> bool:
         and HYBRID.local_ok({**{k: v for k, v in payload.items() if not k.startswith("_")}, "pipeline": LAB_PIPELINE})
 
 
+_CARD_HB = {"t": 0.0, "busy": False}
+
+
+def _card_busy() -> bool:
+    """The lab card is up and only busy with a job, ours or FaceSwap Pro's (our worker's heartbeat says either): it frees
+    within one job. Not when it is down, starting, or paused for memory or a video job. Read at most once a second."""
+    now = time.time()
+    if now - _CARD_HB["t"] > 1.0:
+        try:
+            hb = {} if HYBRID.queue.disabled() else HYBRID.queue.heartbeat()
+            busy = hb.get("alive_s") is not None and hb["alive_s"] <= HYBRID.alive_s \
+                and (bool(hb.get("busy")) or "running a job on the card" in str(hb.get("why") or ""))
+        except Exception:  # noqa: BLE001  (the bucket cannot be read: RunPod, as before)
+            busy = False
+        _CARD_HB.update(t=now, busy=busy)
+    return _CARD_HB["busy"]
+
+
 def _sched_finished(real: str) -> bool:
     return rp_status(real).get("status") in ENDED
 
@@ -658,7 +679,10 @@ if SCHED_ON:
     SCHED = scheduler.Scheduler(
         _sched_submit, _sched_finished, lab_free=(_sched_lab_free if HYBRID is not None else None),
         runpod_slots=SCHED_RUNPOD_SLOTS, per_user=SCHED_PER_USER, aging_s=SCHED_AGING_S, free_runpod_after_s=FREE_WAIT_S,
-        log=lambda event, level="info", **f: jlog(event, level=level, **f))
+        log=lambda event, level="info", **f: jlog(event, level=level, **f),
+        card_busy=(_card_busy if HYBRID is not None else None), paid_wait_s=CARD_PAID_WAIT_S)
+    if HYBRID is not None:              # a job waiting at RunPod comes back to the card only when no swap in line wants it
+        HYBRID.may_take = lambda payload: not SCHED.lab_wanted()
 
 
 def _sched_keeper():
@@ -1400,7 +1424,10 @@ except Exception as _e:  # noqa: BLE001
     print(json.dumps({"event": "spotedit2_not_loaded", "error": f"{type(_e).__name__}: {_e}"[:300]}), flush=True)
 # FaceSwap Pro 1.0 (faceswap1/app.py) the same way, under /fs1/.
 try:
-    from faceswap1.app import app as _faceswap1_app
+    from faceswap1 import app as _faceswap1
+    _faceswap1_app = _faceswap1.app
+    if SCHED is not None:               # its swaps wait in our line: one line for the shared lab card
+        _faceswap1.attach(SCHED)
 except Exception as _e:  # noqa: BLE001
     _faceswap1_app = None
     print(json.dumps({"event": "faceswap1_not_loaded", "error": f"{type(_e).__name__}: {_e}"[:300]}), flush=True)

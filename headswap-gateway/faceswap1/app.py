@@ -238,12 +238,13 @@ def get_json(key):
 
 
 # ------------------------------------------------------------------ the model
-def model(inp, uid, note=lambda waiting: None):
-    """one call of the model, waited for; a fault of the machine is tried once more. -> the worker's answer"""
+def model(inp, uid, note=lambda waiting: None, paid=None):
+    """one call of the model, waited for; a fault of the machine is tried once more. -> the worker's answer
+    paid (True/False) for the swap steps: they wait for their turn in the gateway's one line (attach)"""
     err = None
     for go in range(2):
         try:
-            return _model(inp, uid, note, lab=go == 0)      # the second try always runs at RunPod
+            return _model(inp, uid, note, lab=go == 0, paid=paid)      # the second try always runs at RunPod
         except (requests.RequestException, RuntimeError, ValueError) as e:
             err = e
             log("model_fault", "warning", action=inp["action"], user=uid, attempt=go + 1, error=repr(e)[:300])
@@ -288,11 +289,82 @@ def _send(payload, lab):
     return CLOUD, CLOUD.submit(payload)
 
 
-def _model(inp, uid, note, lab=True):
-    t, waiting, lost = time.time(), False, 0
-    at, jid = _send({**inp, "model": MODEL, "user": uid}, lab)
+# ------------------------------------------------------------------ one line with HeadSwap Pro
+# The lab card is HeadSwap Pro's too (one GPU; the two workers take turns on the box). Inside its gateway (app.py calls
+# attach), every swap step waits in HeadSwap Pro's scheduler (../scheduler.py, product "fs"): the line, fair share per
+# account, paid before free, the card's turns and the RunPod slots are managed in one place for both products. Detection
+# is never held (as there). Run on its own (no attach): the card when it is free, RunPod otherwise, as before.
+SCHED = None
+PRODUCT = "fs"
+RUNPOD_SLOTS = int(os.environ.get("FS_SCHED_RUNPOD_SLOTS", 2))      # workersMax of FaceSwap Pro's RunPod endpoint (b8tltgo41iopc4: 2 on 2026-12-22)
+STEP_EST_S = float(os.environ.get("FS_STEP_EST_S", 15))           # one swap step on a GPU, for the line's estimates
+
+
+def _plain(payload):
+    return {k: v for k, v in payload.items() if not k.startswith("_")}
+
+
+def _sched_submit(payload):
+    """send a step the line picked: to the card (the hybrid queue, which falls back to RunPod) or to RunPod"""
+    inp = _plain(payload)
+    if payload.get("_sched_to") == "lab" and LAB:
+        return LAB.submit({**inp, "pipeline": LAB_JOB})
+    jid = CLOUD.submit(inp)
+    if LAB:                             # it comes back to the card if that frees while RunPod starts a machine
+        LAB.back[jid] = {"payload": {**inp, "pipeline": LAB_JOB}, "t0": LAB.now(), "local": None}
+    return jid
+
+
+def _sched_finished(real):
+    try:
+        return (LAB or CLOUD).status(real).get("status") in ("COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT")
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def attach(sched):
+    """join the gateway's scheduler (app.py does this when it serves us under /fs1)"""
+    global SCHED
+    sched.add_product(PRODUCT, _sched_submit, _sched_finished, runpod_slots=RUNPOD_SLOTS,
+                      lab_free=(lambda p: LAB.local_ok({**_plain(p), "pipeline": LAB_JOB})) if LAB else None)
+    if LAB:                             # a step waiting at RunPod comes back to the card only when no swap in line wants it
+        LAB.may_take = lambda payload: not sched.lab_wanted()
+    SCHED = sched
+
+
+def _turn(sid, t, note):
+    """wait for the line to send this step -> (who follows it, its id)"""
+    waited = False
     try:
         while True:
+            real = SCHED.real(sid)
+            if real is not None:
+                return (LAB or CLOUD), real
+            if time.time() - t > STEP_S:
+                SCHED.drop(sid)
+                raise Refused("The service is very busy right now. Please try again in a few minutes.")
+            if not waited and time.time() - t > 1:
+                waited = True
+                note(True)
+            SCHED.touch(sid)
+            time.sleep(.5)
+    finally:
+        if waited:
+            note(False)
+
+
+def _model(inp, uid, note, lab=True, paid=None):
+    t, waiting, lost, sid = time.time(), False, 0, None
+    payload = {**inp, "model": MODEL, "user": uid}
+    if lab and SCHED is not None and paid is not None and inp.get("action") == "swap":
+        sid = SCHED.add(payload, uid, tier="paid" if paid else "free", est_s=STEP_EST_S, product=PRODUCT)
+        at, jid = _turn(sid, t, note)
+    else:
+        at, jid = _send(payload, lab)
+    try:
+        while True:
+            if sid:
+                SCHED.touch(sid)
             if time.time() - t > STEP_S:
                 at.cancel(jid)
                 raise Refused("The service is very busy right now. Please try again in a few minutes.")
@@ -321,6 +393,8 @@ def _model(inp, uid, note, lab=True):
     finally:
         if waiting:
             note(False)
+        if sid:                         # its GPU is free for the next one in line
+            SCHED.ended(sid)
         if LAB:                         # the inputs of a finished call are not kept
             back = LAB.back.pop(jid, None)
             for j in (jid, back and back["local"]):
@@ -602,7 +676,7 @@ def steps(J, people, batch):
             r = {"error_code": "face_not_swapped"}
             for _ in range((2 if batch else 1) if idx is not None else 0):      # a batch has one result a photo: one more try with another seed, at no cost
                 r = model({"action": "swap", "photo": link(now or P["key"]), "refs": [link(x) for x in p["refs"]], "face": idx, "seed": random.randrange(1 << 30),
-                           "variations": 1, "watermark": False}, uid, note)
+                           "variations": 1, "watermark": False}, uid, note, paid=J["paid"])
                 if r.get("ok") or r.get("error_code") != "face_not_swapped":
                     break
             if r.get("ok"):

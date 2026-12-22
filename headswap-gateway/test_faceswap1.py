@@ -102,7 +102,7 @@ def png(a, fmt="PNG", **k):
     return b.getvalue()
 
 
-def fake_model(inp, uid, note=None, stop=None):
+def fake_model(inp, uid, note=None, stop=None, paid=None):
     """swapping person i adds 20 + 40 i to their face; after a swap the faces are listed the other way round"""
     CALLS.append(inp)
     time.sleep(DELAY[0])

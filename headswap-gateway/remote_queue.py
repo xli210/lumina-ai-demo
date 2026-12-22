@@ -178,6 +178,7 @@ class Hybrid:
         self.alive_s, self.claim_s, self.max_depth, self.back_s, self.stall_s, self.now = alive_s, claim_s, max_depth, back_s, stall_s, now
         self.jobs: Dict[str, dict] = {}                              # id at the worker -> {"payload", "t0", "moved": RunPod's id once it was sent there, "why"}
         self.back: Dict[str, dict] = {}                              # id at RunPod of a job the worker could do -> {"payload", "t0", "local": its id at the worker once it came back}
+        self.may_take: Optional[Callable[[dict], bool]] = None     # a card shared with another product: may a job waiting at RunPod come back to it now?
 
     def local_ok(self, payload: dict) -> bool:
         name = payload.get("pipeline")
@@ -226,7 +227,7 @@ class Hybrid:
         if back and back["local"]:
             return self.status(back["local"])
         st = self.runpod.status(job)
-        if back and st.get("status") == "IN_QUEUE" and self.now() - back["t0"] > self.back_s and self.local_ok(back["payload"]):
+        if back and st.get("status") == "IN_QUEUE" and self.now() - back["t0"] > self.back_s and self.local_ok(back["payload"]) and self._may_take(back["payload"]):
             self.runpod.cancel(job)
             back["local"] = self.queue.submit(back["payload"])
             self.jobs[back["local"]] = {"payload": back["payload"], "t0": self.now(), "moved": None}
@@ -237,7 +238,7 @@ class Hybrid:
             grown = len(json.dumps(st.get("output"), default=str)) if st.get("output") is not None else 0
             if back.get("grown") != grown:
                 back["grown"], back["grown_t"] = grown, self.now()
-            elif self.now() - back["grown_t"] > self.stall_s and self.local_ok(back["payload"]):
+            elif self.now() - back["grown_t"] > self.stall_s and self.local_ok(back["payload"]) and self._may_take(back["payload"]):
                 self.runpod.cancel(job)
                 back["local"] = self.queue.submit(back["payload"])
                 self.jobs[back["local"]] = {"payload": back["payload"], "t0": self.now(), "moved": None}
@@ -245,6 +246,14 @@ class Hybrid:
                     job, self.now() - back["grown_t"], back["local"]), flush=True)
                 return {"status": "IN_QUEUE"}
         return st
+
+    def _may_take(self, payload: dict) -> bool:
+        if self.may_take is None:
+            return True
+        try:
+            return bool(self.may_take(payload))
+        except Exception:  # noqa: BLE001
+            return True
 
     def status(self, job: str) -> dict:
         if not job.startswith(ID_MARK):
