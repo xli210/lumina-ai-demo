@@ -40,7 +40,7 @@ export const FACE_SWAP_ANSWER_POSTS: BlogPost[] = [
     description:
       "Which face swap tools run on your own computer instead of a website? The open-source options, the free NanoPocket desktop app, what each needs, and when the browser is the better choice.",
     date: DATE,
-    updated: "2026-12-16",
+    updated: "2026-12-22",
     keywords: [
       "face swap software for pc",
       "offline face swap",
@@ -65,6 +65,16 @@ export const FACE_SWAP_ANSWER_POSTS: BlogPost[] = [
     content: `## The short answer
 
 Yes, several face swap tools run on your own PC with no upload. They fall into two groups: **open-source projects** you set up yourself, and **installable apps** that behave like any other Windows program. All of them need a graphics card that is strong enough, and for the best-known ones that means an NVIDIA card.
+
+## Which one to install
+
+- **Free, photos and video:** [Nano FaceSwap](/apps/nano-faceswap). No watermark, no length limit, output up to 4K. Windows with an NVIDIA card.
+- **Video that has to look its best:** [Nano FaceStudio V Pro](/apps/nano-facestudio-v-pro), {{vPro}}. Best quality also restores and upscales the whole picture, and it adds Fix a spot, an enhance-only mode, a queue of up to 50 videos and optional lip sync. Windows with an NVIDIA RTX 20 series card or newer.
+- **Photos, whole-head swaps or a Mac:** [Nano FaceStudio Pro](/apps/nano-facestudio-pro), {{fsPro}}. Head swap with the hair, up to 16 faces per photo and batches across a folder, on Windows or an Apple Silicon Mac.
+- **No suitable graphics card:** [the online tools](/face-studio), in any browser.
+- **You would rather set it up yourself:** FaceFusion and the other open-source projects in the table below.
+
+Both paid apps are one-time licences with no subscription.
 
 ## What "runs locally" means
 
