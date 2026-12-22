@@ -80,8 +80,21 @@ const CSS = `
 @media(max-width:520px){#npn .npn-ghost{display:none}#npn .npn-credits{padding:6px 10px}}
 `;
 
+/**
+ * The two things app/layout.tsx does on every Next page and a static tool page never got (found 12/22): Google Analytics,
+ * so the tools' gtag events (faceswap_pro_result, video_nudge_click, result_rating, ...) arrive at all, and the np_ft
+ * first-touch cookie, so a visitor whose first page is a tool page is recorded with that page and its referrer instead
+ * of /auth/sign-up (same format as app/components/first-touch.tsx and lib/first-touch.ts).
+ */
+const GA_ID = "G-Z02H06RX2X";
+const TRACK = `if(!window.gtag){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${GA_ID}");const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}";document.head.appendChild(g)}
+try{if(!document.cookie.split("; ").some(c=>c.startsWith("np_ft="))){let r="";try{const h=document.referrer?new URL(document.referrer).hostname:"";if(h&&h!==location.hostname)r=h}catch(e){}
+const q=new URLSearchParams(location.search),v=encodeURIComponent(JSON.stringify({r:r,p:location.pathname,s:q.get("utm_source")||"",m:q.get("utm_medium")||"",c:q.get("utm_campaign")||"",k:["gclid","fbclid","msclkid"].find(k=>q.has(k))||"",t:Math.floor(Date.now()/1000)}));
+document.cookie="np_ft="+v+"; Path=/; Max-Age=7776000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}}catch(e){}`;
+
 export function GET() {
-  const js = `(()=>{if(document.getElementById("npn"))return;
+  const js = `(()=>{${TRACK}
+if(document.getElementById("npn"))return;
 const s=document.createElement("style");s.textContent=${JSON.stringify(CSS)};document.head.appendChild(s);
 const here=document.currentScript;const html=${JSON.stringify(bar())};
 if(here&&here.parentNode)here.insertAdjacentHTML("beforebegin",html);else document.body.insertAdjacentHTML("afterbegin",html);

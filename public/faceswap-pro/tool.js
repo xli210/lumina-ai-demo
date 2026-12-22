@@ -174,10 +174,10 @@
       var b = el("button", i === k ? "on" : ""), E = j.edits[i], m = E && E.ops ? E.ops.length : 0; b.type = "button"; b.setAttribute("aria-label", "Result " + (i + 1)); b.appendChild(crop(el("div"), P, all, t.src, F.length > 1 ? 85 : 55));
       b.appendChild(el("span", null, i + 1 + (m && E.ops[m - 1] !== "clear" ? " edited" : ""))); b.addEventListener("click", function () { open(j, i); }); $("takes").appendChild(b);
     });
-    var n = j.results.length, others = P.faces.length > j.map.length; $("resNote").textContent = (n > 1 ? n + " takes of the same swap. Keep the one you like." : others ? "Everyone else is unchanged." : "") + (j.seconds ? " Took " + Math.round(j.seconds) + " s." : "") + (j.watermarked ? " Free results carry a NanoPocket.ai watermark." : "") + (j.error ? " It stopped early: " + j.error : "");
+    var n = j.results.length, others = P.faces.length > j.map.length; $("resNote").textContent = (n > 1 ? n + " takes of the same swap. Keep the one you like." : others ? "Everyone else is unchanged." : "") + (j.seconds ? " Took " + Math.round(j.seconds) + " s." : "") + (j.error ? " It stopped early: " + j.error : "");
     var old = document.querySelector(".pairs"), box = el("div", "pairs"); if (old) old.remove();
     j.map.forEach(function (m) { var here = (j.swapped[k] || []).indexOf(m.face) >= 0, p = el("div", "pair" + (here ? "" : " no")); p.appendChild(crop(el("span", "crop"), P, P.faces[m.face], P.src, 80)); p.appendChild(el("span", null, "→")); p.appendChild(img(m.ref, "New face")); p.appendChild(el("span", null, (P.faces.length > 1 ? "Person " + (m.face + 1) : "New face") + (here ? "" : " did not change here, not charged"))); box.appendChild(p); });
-    $("takes").parentNode.insertBefore(box, $("takes").nextSibling); $("rating").hidden = !S.rated || S.rated !== j.id; $("fix").hidden = !window.npHandoff;
+    $("takes").parentNode.insertBefore(box, $("takes").nextSibling); $("rating").hidden = !S.rated || S.rated !== j.id; $("fix").hidden = !window.npHandoff; after();
   }
   function clock(t) { var d = new Date(t * 1000); return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
   function rail() {
@@ -185,7 +185,18 @@
     history.forEach(function (j) { var b = el("button", "rail-item"); b.type = "button"; b.appendChild(img(j.results[0].src, "")); b.appendChild(el("span", null, clock(j.at) + ", " + count(j.results.length, "result"))); b.addEventListener("click", function () { if (!S.busy) open(j, 0); }); $("rail").appendChild(b); });
   }
   function rate(j) { S.rated = j.id; $("rating").hidden = false; if (window.npResultFeedback) window.npResultFeedback($("rating"), { service: "faceswap-pro", job: j.id, kind: "photo", watermark: !!j.watermarked, detail: { people: j.people, variations: j.n } }); }
-  function usedUp() { if (FS.credits != null && FS.credits < PRICE) FS.topUp($("used"), "/credits?pack=starter&from=fsp_done", "You have " + count(FS.credits, "credit") + " left. Another face swap costs " + PRICE + "."); else $("used").hidden = true; }
+  function usedUp() {
+    if (FS.credits != null && FS.credits < PRICE) FS.topUp($("used"), "/credits?pack=starter&from=fsp_done", "You have " + count(FS.credits, "credit") + " left. Another face swap costs " + PRICE + "."); else $("used").hidden = true;
+    after();
+  }
+  // Under a result (as on HeadSwap Pro): what a free result is missing and where to go next. A video clip in Fast starts at 25 credits.
+  var VIDEO_MIN = 25;
+  function after() {
+    var j = now && now.job, video = !!j && FS.credits != null && FS.credits >= VIDEO_MIN;
+    $("wmRes").hidden = !(j && j.watermarked); $("hairNudge").hidden = !j;
+    $("videoNudge").hidden = !video; if (video) $("videoNudgeCredits").textContent = "You have " + FS.credits.toLocaleString("en-US") + " credits, enough for a short clip in Fast mode. ";
+    if (j && window.npNextTools) window.npNextTools($("nextTools"), "face", ["video", "head"]);
+  }
 
   $("go").addEventListener("click", start); $("retry").addEventListener("click", function () { if (S.photo && chosen().length && $("rights").checked && !S.busy) start(); }); $("other").addEventListener("click", function () { clear(); pick.click(); });
   $("download").addEventListener("click", function () {
@@ -207,6 +218,12 @@
   // ---- examples below the tool; /faceswap-pro has more
   FSDemo.row("demoA", [["five", "ref_japan", 1300, 1200, "Five people, five new faces", "Everyone in the photo gets their own new face.", 8], ["leaf", "ref_womC", 2, 3, "A leaf across the lips", "It stays in front of the new face.", 26], ["t_close3", "ref_eastas", 2, 3, "A face that fills the photo", "No edge at the hairline or the jaw.", 13, ["_a", "_c"]]]);
   FSDemo.row("demoB", [["side03", "ref_b", 2, 3, "Seen from the side", "Made from one photo of the new face.", 20], ["straw", "ref_b", 2, 3, "Loose hair and sunlight", "The strand and the light are from the photo.", 26], ["k", "k_r1", 1300, 1222, "Made from 4 photos of one person", "Two of them from the side, which helps when the head is turned.", 12, ["_in", "_4"]]]);
+
+  // ---- a purchase opens in another tab: on coming back, read the account again so the watermark notes and the credits are current
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !FS.signed || S.busy) return;
+    FS.token(true).then(function () { return FS.balance(); }).then(function () { paint(); if (now) after(); }, function () { /* stays as it was */ });
+  });
 
   // ---- opening the page
   paint();

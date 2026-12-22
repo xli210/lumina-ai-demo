@@ -1,4 +1,4 @@
-import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
+import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_PATH, FACESWAP_PRO_TOOL_URL } from "@/lib/faceswap-pro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
@@ -26,19 +26,27 @@ import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDITS_MAX, SPOTEDIT2_NAME } from "@
  * (app/api/facestudio/generate/route.ts), HeadSwap Pro's click-to-choose, and the video studio's
  * "click the person" (public/facestudio-v/index.html, section #choose, whose clip is reused here).
  * English only for now.
+ *
+ * 2026-12-22: led by Nano FaceSwap Pro (up to 20 people, each from 1 to 4 photos) and titled with "multiple face swap", the words
+ * people type (28 autocomplete suggestions) and the name rival pages use. In Google's AI Mode the answer to "face swap multiple faces
+ * in one photo online" is a table ranked by how many faces each tool takes (Facy 20, PhotoHero 10, SwapFaces 8); ChatGPT named
+ * Magic Hour (3 free), SwapFace.ai (8) and ClothesChange. The old title said "Up to Six" (Face Studio's limit). URL and H1 kept.
  */
 
 const PATH = "/group-face-swap";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-17";
-const TITLE = "Group Photo Face Swap: Change One Person or Up to Six";
+const MODIFIED = "2026-12-22";
+const TITLE = "Multiple Face Swap: Up to 20 People in One Photo";
+const FSP_FREE = Math.floor(SIGNUP_GRANT_CREDITS / FACESWAP_PRO_CREDITS_PER_FACE);
 const H1 = "Face swap in a group photo: change only the people you pick";
-const DESCRIPTION = `Swap one face in a group photo and leave everyone else untouched, or up to ${FACESTUDIO_MAX_FACES} faces in one render, each from its own photo. ${FACE_SWAP_CREDITS} credits per face replaced; one face a day free. Whole-head and video too.`;
+const DESCRIPTION = `Swap several faces in one group photo, each with its own new face, or change one person and leave the rest. ${FACESWAP_PRO_LATEST_NAME} takes up to ${FACESWAP_PRO_MAX_PEOPLE} people, from 1 to ${FACESWAP_PRO_MAX_REFS} photos of each new face. ${FSP_FREE} free swaps at sign-up.`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
+    "multiple face swap",
+    "face swap multiple faces in one photo",
     "group photo face swap",
     "swap one face in a group photo",
     "face swap multiple faces",
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
   other: { "article:modified_time": MODIFIED },
 };
 
-const ANSWER = `In a group photo, ${FACE_STUDIO_NAME} finds every face (up to ${FACESTUDIO_MAX_FACES}) for free and you choose who changes: give one person a reference photo and only that face is replaced, while everyone else, the bodies and the background stay as they were. Give several people their own reference photos and they are all swapped in one render. You pay ${FACE_SWAP_CREDITS} credits per face replaced, not per photo, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} one-face swap free each day, which is exactly one person in a group photo. To change whole heads with the hair, ${HEADSWAP_PRO_LATEST_NAME} lets you click one person, or give each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head in one go (${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person). In a video with several people, ${FACESTUDIO_V_NAME} does the same: you click the person and only they change.`;
+const ANSWER = `To swap several faces in one photo, each with a different new face, use ${FACESWAP_PRO_LATEST_NAME}: it finds everyone in the photo, up to ${FACESWAP_PRO_MAX_PEOPLE} people, and you give each person you want to change their own new face, from 1 to ${FACESWAP_PRO_MAX_REFS} photos of that person. Everyone you leave out stays exactly as they are, and so do the hair, the light and whatever is in front of a face. It costs ${FACESWAP_PRO_CREDITS_PER_FACE} credits per face per result, a face that could not be swapped costs nothing, and a new account\u2019s ${SIGNUP_GRANT_CREDITS} free credits cover ${FSP_FREE} faces (free results carry a light watermark). For one person a day for free, ${FACE_STUDIO_NAME} finds every face (up to ${FACESTUDIO_MAX_FACES}) for free and you choose who changes: give one person a reference photo and only that face is replaced, while everyone else, the bodies and the background stay as they were. Give several people their own reference photos and they are all swapped in one render. You pay ${FACE_SWAP_CREDITS} credits per face replaced, not per photo, and every signed-in account gets ${DAILY_FREE_FACE_SWAPS} one-face swap free each day, which is exactly one person in a group photo. To change whole heads with the hair, ${HEADSWAP_PRO_LATEST_NAME} lets you click one person, or give each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people a new head in one go (${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits per person). In a video with several people, ${FACESTUDIO_V_NAME} does the same: you click the person and only they change.`;
 
 interface Tool {
   name: string;
@@ -134,7 +142,7 @@ const FAQ = [
   },
   {
     q: "Can I swap several faces in one photo, each with a different face?",
-    a: `Yes. ${FACE_STUDIO_NAME} swaps up to ${FACESTUDIO_MAX_FACES} faces in one render, each from its own reference photo and with its own settings for what to keep (hair, hands, glasses). It is one upload and one wait.`,
+    a: `Yes. ${FACESWAP_PRO_LATEST_NAME} takes up to ${FACESWAP_PRO_MAX_PEOPLE} people in one photo: give each one their own new face, from 1 to ${FACESWAP_PRO_MAX_REFS} photos of that person, and swap them all in one go. ${FACESWAP_PRO_CREDITS_PER_FACE} credits per face per result; anyone you leave out stays as they are. ${FACE_STUDIO_NAME} also swaps up to ${FACESTUDIO_MAX_FACES} faces in one render, each with its own settings for what to keep (hair, hands, glasses).`,
   },
   {
     q: "How much does a group photo face swap cost?",
@@ -203,12 +211,34 @@ export default function Page() {
         <div className="mx-auto max-w-5xl">
           <h1 className="mb-5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
           <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
-          <Link
-            href="/auth/sign-up?next=%2Fface-studio%2Flaunch"
-            className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            Try it free on a group photo
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={FACESWAP_PRO_TOOL_URL}
+              className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Swap faces in a group photo
+            </a>
+            <Link href="/auth/sign-up?next=%2Fface-studio%2Flaunch" className="inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+              One face a day free in {FACE_STUDIO_NAME}
+            </Link>
+          </div>
+
+          <h2 className={h2}>Five people, five new faces</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { src: "five_in", cap: "Before: the original photo." },
+              { src: "five_out", cap: `After: each of the five got their own new face in one run of ${FACESWAP_PRO_LATEST_NAME}. Hair, clothes and light are from the photo.` },
+            ].map((f) => (
+              <figure key={f.src} className="overflow-hidden rounded-2xl border border-border bg-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/faceswap-pro/media/${f.src}.webp`} alt={f.cap} width={1300} height={1200} loading="lazy" className="block h-auto w-full" />
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground">{f.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            One run, no retouching. <Link href={FACESWAP_PRO_PATH} className="text-primary hover:underline">More {FACESWAP_PRO_LATEST_NAME} examples</Link>
+          </p>
 
           <h2 className={h2}>One clip, three people, one changed</h2>
           <div className="grid gap-4 sm:grid-cols-2">

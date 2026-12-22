@@ -143,7 +143,7 @@ export default function FaceSwapProPage() {
 
         <section className="wide more" id="tool">
           <div className="sec-head"><h2>What else the tool does</h2></div>
-          <dl><div><dt>Keeps your photo&rsquo;s size</dt><dd>A large photo comes back just as large. Only the area around the face is worked on.</dd></div>
+          <dl><div><dt>Keeps your photo&rsquo;s size</dt><dd>Your photo comes back at its own size, up to 4096 px on the long side. Only the area around the face is worked on.</dd></div>
             <div><dt>Up to 4 results to choose from</dt><dd>Each one is a fresh take. Keep the one you like.</dd></div>
             <div><dt>Refine face edges</dt><dd>Brush the original back in softly, for example a strand of hair or an earring.</dd></div>
             <div><dt>One face into {FACESWAP_PRO_BATCH_MAX} photos</dt><dd><a href={FACESWAP_PRO_BATCH_URL}>Batch</a> puts the same new face into a whole set. It opens once you have bought credits.</dd></div></dl>

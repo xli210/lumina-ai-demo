@@ -168,6 +168,9 @@
 @media (max-width: 760px) { .fsp .demos .a figure:not(:first-child) em, .fsp .demos .b figure:not(:last-child) em { top: 8px; font-size: .68rem; padding: 3px 7px; } .fsp .demos .a figure:not(:first-child) em.l, .fsp .demos .b figure:not(:last-child) em.l { left: 7px; } .fsp .demos .a figure:not(:first-child) em.r, .fsp .demos .b figure:not(:last-child) em.r { right: 7px; } .fsp .demos .cmp .ln::after { width: 34px; height: 34px; font-size: .8rem; } }
 .fsp #rail .rail-item { width: 100%; text-align: left; } .fsp #low, .fsp #used { text-align: left; } .fsp #rating:not(:empty) { margin-top: 18px; } .fsp #zip:disabled, .fsp #download:disabled, .fsp #fix:disabled { opacity: .6; cursor: default; } .fsp .foot a, .fsp .note a { color: var(--soft); }
 
+/* the row of other tools under a result (public/next-tools.js) */
+.fsp .next-tools { font-size: .86rem; color: var(--soft); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; } .fsp .next-tools:empty { display: none; } .fsp .next-tools a { color: var(--acc); }
+
 /* Introduction page; the shared look is in faceswap.css */
 .fsp.intro .solid.big { min-height: 56px; }
 .fsp .hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); gap: 30px 60px; align-items: center; max-width: 1500px; margin: 0 auto; padding: 54px var(--gut) 40px; }

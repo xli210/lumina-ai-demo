@@ -330,6 +330,8 @@ export default function Page() {
               <Link href="/video-head-swap" className="font-medium text-primary hover:underline">Video head swap</Link>
               {" · "}
               <Link href="/data/face-swap-skin-test" className="font-medium text-primary hover:underline">Skin detail test</Link>
+              {" · "}
+              <Link href="/realistic-face-swap" className="font-medium text-primary hover:underline">Realistic photo face swap</Link>
             </p>
             <p className="mt-3">Use a face only if you have the right to, and ask the people in a video before you change them.</p>
           </div>

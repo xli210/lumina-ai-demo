@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/faceswap-pro/faceswap.css?v=538982d3f1">
+<link rel="stylesheet" href="/faceswap-pro/faceswap.css?v=d8bd6fa7f3">
 </head>
 <body>
 <script src="/site-nav.js"></script>
@@ -76,8 +76,12 @@
       <div id="resCompare"></div>
       <div class="takes" id="takes"></div>
       <div class="res-foot"><span id="resNote"></span><span class="res-more"><button class="link" id="fix" type="button">Fix a detail in SpotEdit</button><button class="link" type="button" data-invite>Invite a friend</button></span></div>
+      <p class="wm" id="wmRes" hidden>This free result carries a watermark. <a href="/credits?pack=starter&amp;from=fsp_wm_result" target="_blank" rel="noopener">Top up once, from $5</a>, and every result after that comes without it.</p>
+      <p class="wm" id="videoNudge" hidden>Now try it on a video. <span id="videoNudgeCredits"></span>Video FaceSwap Online swaps a face or the whole head in a clip and shows the price before it starts. <a href="/facestudio-v/launch" target="_blank" rel="noopener" onclick="window.gtag&amp;&amp;gtag('event','video_nudge_click',{from:'faceswap-pro'})">Try a video</a></p>
+      <p class="wm" id="hairNudge" hidden>Want the hair to change too? <a href="/headswap-pro/index.html" target="_blank" rel="noopener" onclick="window.gtag&amp;&amp;gtag('event','next_tool_click',{from:'face',to:'head'})">HeadSwap Pro</a> swaps the whole head, hair included.</p>
       <div id="rating"></div>
       <div id="used" hidden></div>
+      <p class="next-tools" id="nextTools"></p>
     </div>
 
     <div id="refused" hidden>
@@ -103,10 +107,11 @@
 <script src="/np-handoff.js"></script>
 <script src="/out-of-credits.js"></script>
 <script src="/result-feedback.js"></script>
-<script src="/faceswap-pro/demo.js?v=538982d3f1"></script>
-<script src="/faceswap-pro/restore.js?v=538982d3f1"></script>
-<script src="/faceswap-pro/common.js?v=538982d3f1"></script>
-<script src="/faceswap-pro/tool.js?v=538982d3f1"></script>
+<script src="/next-tools.js"></script>
+<script src="/faceswap-pro/demo.js?v=d8bd6fa7f3"></script>
+<script src="/faceswap-pro/restore.js?v=d8bd6fa7f3"></script>
+<script src="/faceswap-pro/common.js?v=d8bd6fa7f3"></script>
+<script src="/faceswap-pro/tool.js?v=d8bd6fa7f3"></script>
 <script src="/invite-button.js" defer></script>
 </body>
 </html>

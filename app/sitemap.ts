@@ -136,6 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-19"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/realistic-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/realistic-video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/4k-video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/magic-hour-head-swap-alternative`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
@@ -150,7 +151,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
     // What everything costs: read from the code that charges it, so it is always current.
     ...translatedEntries("/pricing", "weekly", 0.9, "2026-11-25"),
