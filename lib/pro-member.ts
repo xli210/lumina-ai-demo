@@ -1,5 +1,6 @@
 import { CREDIT_PACKS, baseCredits, formatPackListPrice, formatPackPrice, packChargeCents, packPercentOff, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
 
 /**
  * NanoPocket Pro: the accounts that use the site as a working tool, recognised from what they do.
@@ -72,6 +73,26 @@ export function proVideoNote(status: { active: boolean; activity: ProActivity } 
     return `Your account is NanoPocket Pro: every credit pack gives you ${pct}% more credits than regular accounts${later}, for video and every other tool.`;
   }
   const rule = `Video counts toward NanoPocket Pro: use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} credits on any tool, video included, or pay $${PRO_MIN_PAID_CENTS / 100} for credits, within ${PRO_WINDOW_DAYS} days, and your account becomes Pro by itself, with ${pct}% more credits on every pack${later}. Nothing to sign up for.`;
+  if (!status) return rule;
+  const a = status.activity;
+  const paid = `$${(a.paidCents / 100).toFixed(a.paidCents % 100 === 0 ? 0 : 2)}`;
+  return `${rule} You, last ${PRO_WINDOW_DAYS} days: ${a.creditsUsed.toLocaleString("en-US")} credits used, ${paid} paid.`;
+}
+
+/**
+ * The same for the HeadSwap Pro pages (owner, 12/22): the launch page and the studio (index, group, batch). 3,000 credits
+ * is put as HeadSwap Pro images, the unit these users count in.
+ */
+export function proHeadSwapNote(status: { active: boolean; activity: ProActivity } | null, now: number = Date.now()): string {
+  const pct = proBonusPercent(now);
+  const later = proBonusRisesLater(now)
+    ? ` (${PRO_BONUS_PERCENT_REGULAR}% from ${PRO_BONUS_REGULAR_FROM_LABEL}, when the sale prices end)`
+    : "";
+  if (status?.active) {
+    return `Your account is NanoPocket Pro: every credit pack gives you ${pct}% more credits than regular accounts${later}, and your head swaps get the highest priority in line.`;
+  }
+  const images = Math.round(PRO_MIN_CREDITS_USED / HEADSWAP_PRO_CREDITS_PER_IMAGE);
+  const rule = `Every head swap counts toward NanoPocket Pro: use ${PRO_MIN_CREDITS_USED.toLocaleString("en-US")} credits on any tool (${images} HeadSwap Pro images), or pay $${PRO_MIN_PAID_CENTS / 100} for credits, within ${PRO_WINDOW_DAYS} days, and your account becomes Pro by itself, with ${pct}% more credits on every pack${later} and the highest priority in line. Nothing to sign up for.`;
   if (!status) return rule;
   const a = status.activity;
   const paid = `$${(a.paidCents / 100).toFixed(a.paidCents % 100 === 0 ? 0 : 2)}`;

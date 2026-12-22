@@ -12,6 +12,7 @@ import { CUT_COPY } from "./cut-copy";
 import { SkinTestNote } from "../components/skin-test-note";
 import { HS_COPY, HS_LOCALES, HS_TRANSLATED, type HsLocale } from "./copy";
 import { HS_TOPUP } from "./topup-copy";
+import { ProNote } from "../components/pro-note";
 
 /**
  * The launch page for Nano HeadSwap Pro, laid out like a product keynote: a full-screen opening, a few big
@@ -137,6 +138,7 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
               <Link href="/credits" className="mt-2 inline-block text-sm font-medium text-white underline-offset-4 hover:underline">{t.link}</Link>
             </div>
           )}
+          {open && <ProNote kind="headswap" tone="dark" className="mx-auto mt-3 max-w-2xl" />}
           {c.toolNote && <p className="mt-2 text-xs tracking-wide text-white/40">{c.toolNote}</p>}
         </div>
       </section>
