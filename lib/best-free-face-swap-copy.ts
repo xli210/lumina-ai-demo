@@ -110,11 +110,11 @@ export const NANOPOCKET_ROW: SiteRow = {
   signUp: { en: "Needed (email, no card)", "pt-BR": "Precisa (e-mail, sem cartão)" },
   watermark: {
     en: DF
-      ? "None on photo face swaps (a small nanopocket.ai mark in one corner) or on the daily free video; yes on videos made with the sign-up credits and on HeadSwap Pro, until the first top-up"
-      : "None on photo face swaps (a small nanopocket.ai mark in one corner); yes on free videos and HeadSwap Pro, until the first top-up",
+      ? "None on FaceStudio photo face swaps (a small nanopocket.ai mark in one corner) or on the daily free video; yes on videos made with the sign-up credits, on FaceSwap Pro and on HeadSwap Pro, until the first top-up"
+      : "None on FaceStudio photo face swaps (a small nanopocket.ai mark in one corner); yes on free videos, FaceSwap Pro and HeadSwap Pro, until the first top-up",
     "pt-BR": DF
-      ? "Nenhuma nas trocas de rosto em foto (uma pequena marca nanopocket.ai num canto) nem no vídeo grátis do dia; sim nos vídeos feitos com os créditos do cadastro e no HeadSwap Pro, até a primeira recarga"
-      : "Nenhuma nas trocas de rosto em foto (uma pequena marca nanopocket.ai num canto); sim nos vídeos grátis e no HeadSwap Pro, até a primeira recarga",
+      ? "Nenhuma nas trocas de rosto em foto do FaceStudio (uma pequena marca nanopocket.ai num canto) nem no vídeo grátis do dia; sim nos vídeos feitos com os créditos do cadastro, no FaceSwap Pro e no HeadSwap Pro, até a primeira recarga"
+      : "Nenhuma nas trocas de rosto em foto do FaceStudio (uma pequena marca nanopocket.ai num canto); sim nos vídeos grátis, no FaceSwap Pro e no HeadSwap Pro, até a primeira recarga",
   },
   quality: {
     en: `Free photo face swaps up to ${FREE_PHOTO_MAX_SIDE} px (full resolution up to ${PHOTO_FACE_SWAP_MAX_SIZE} after a first top-up); free videos in 1080p or 4K`,
@@ -196,7 +196,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
     honestHeading: "Where NanoPocket is not the best free option",
     honest: [
       "You need an account: email sign-up, no card. Magic Hour, Remaker and PixNova let you try without one.",
-      `Online, ${DF ? "videos made with the sign-up credits (not the daily free video)" : "free videos"} and HeadSwap Pro results carry a NanoPocket watermark until the first top-up, and free photo face swaps are capped at ${FREE_PHOTO_MAX_SIDE} px with a small corner mark. Magic Hour and Remaker put no mark on free photos. The free Windows app has no watermark.`,
+      `Online, ${DF ? "videos made with the sign-up credits (not the daily free video)" : "free videos"}, FaceSwap Pro and HeadSwap Pro results carry a NanoPocket watermark until the first top-up, and free photo face swaps are capped at ${FREE_PHOTO_MAX_SIDE} px with a small corner mark. Magic Hour and Remaker put no mark on free photos. The free Windows app has no watermark.`,
       `Online, the free daily allowance is one photo face swap; the ${SIGNUP_GRANT_CREDITS} sign-up credits come once, and the site gives out up to ${DAILY_FREE_DEFAULT_CAP} daily swaps a day in all. Magic Hour gives 5 photo swaps a day. The free Windows app has no limit, but it needs an NVIDIA GPU, so it does not run on a phone, a Mac or most laptops without one.`,
     ],
     faqHeading: "Questions",
@@ -207,7 +207,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       },
       {
         q: "Which free face swap has no watermark?",
-        a: "NanoPocket's free Windows app Nano FaceSwap puts no watermark on photos or videos and has no usage limit; it needs an NVIDIA GPU. Online, Magic Hour and Remaker say free photo swaps have no watermark, and PixNova's page says the same; Magic Hour's free videos are watermarked. NanoPocket's online photo face swaps have no watermark on free accounts either (since 2026-11-25: up to 1536 px with a small nanopocket.ai mark in one corner, 1 free a day); its free videos and HeadSwap Pro results carry a watermark until the first top-up.",
+        a: "NanoPocket's free Windows app Nano FaceSwap puts no watermark on photos or videos and has no usage limit; it needs an NVIDIA GPU. Online, Magic Hour and Remaker say free photo swaps have no watermark, and PixNova's page says the same; Magic Hour's free videos are watermarked. NanoPocket's FaceStudio Online photo face swaps have no watermark on free accounts either (since 2026-11-25: up to 1536 px with a small nanopocket.ai mark in one corner, 1 free a day); its free videos, FaceSwap Pro and HeadSwap Pro results carry a watermark until the first top-up.",
       },
       {
         q: "Is there a free face swap with no limits?",
@@ -252,7 +252,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
     honestHeading: "Onde a NanoPocket não é a melhor opção grátis",
     honest: [
       "Precisa de conta: cadastro com e-mail, sem cartão. Magic Hour, Remaker e PixNova deixam testar sem conta.",
-      `Online, ${DF ? "os vídeos feitos com os créditos do cadastro (não o vídeo grátis do dia)" : "os vídeos grátis"} e os resultados do HeadSwap Pro têm a marca d'água da NanoPocket até a primeira recarga, e as trocas de rosto grátis em foto vão até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca num canto. Magic Hour e Remaker não colocam marca nas fotos grátis. O app grátis para Windows não tem marca d'água.`,
+      `Online, ${DF ? "os vídeos feitos com os créditos do cadastro (não o vídeo grátis do dia)" : "os vídeos grátis"} e os resultados do FaceSwap Pro e do HeadSwap Pro têm a marca d'água da NanoPocket até a primeira recarga, e as trocas de rosto grátis em foto vão até ${FREE_PHOTO_MAX_SIDE} px com uma pequena marca num canto. Magic Hour e Remaker não colocam marca nas fotos grátis. O app grátis para Windows não tem marca d'água.`,
       `Online, o grátis diário é uma troca de rosto em foto; os ${SIGNUP_GRANT_CREDITS} créditos do cadastro vêm uma vez, e o site dá até ${DAILY_FREE_DEFAULT_CAP} trocas diárias por dia no total. O Magic Hour dá 5 trocas de foto por dia. O app grátis para Windows não tem limite, mas precisa de placa NVIDIA, então não roda em celular, Mac ou na maioria dos notebooks sem essa placa.`,
     ],
     faqHeading: "Perguntas",
@@ -263,7 +263,7 @@ export const BEST_FREE_COPY: Record<Lang, BestFreeCopy> = {
       },
       {
         q: "Qual troca de rosto grátis não tem marca d'água?",
-        a: "O app grátis para Windows da NanoPocket, o Nano FaceSwap, não coloca marca d'água em fotos nem vídeos e não tem limite de uso; precisa de placa NVIDIA. Online, Magic Hour e Remaker dizem que as trocas de foto grátis não têm marca d'água, e a página do PixNova diz o mesmo; os vídeos grátis do Magic Hour têm marca d'água. As trocas de rosto em foto online da NanoPocket também não têm marca d'água nas contas grátis (desde 25/11/2026: até 1536 px com uma pequena marca nanopocket.ai num canto, 1 grátis por dia); os vídeos grátis e o HeadSwap Pro têm marca d'água até a primeira recarga.",
+        a: "O app grátis para Windows da NanoPocket, o Nano FaceSwap, não coloca marca d'água em fotos nem vídeos e não tem limite de uso; precisa de placa NVIDIA. Online, Magic Hour e Remaker dizem que as trocas de foto grátis não têm marca d'água, e a página do PixNova diz o mesmo; os vídeos grátis do Magic Hour têm marca d'água. As trocas de rosto em foto do FaceStudio Online da NanoPocket também não têm marca d'água nas contas grátis (desde 25/11/2026: até 1536 px com uma pequena marca nanopocket.ai num canto, 1 grátis por dia); os vídeos grátis, o FaceSwap Pro e o HeadSwap Pro têm marca d'água até a primeira recarga.",
       },
       {
         q: "Existe troca de rosto grátis sem limite?",

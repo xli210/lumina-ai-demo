@@ -66,7 +66,7 @@ export default async function AccountPage() {
             <Link href="/my-images" className="font-medium text-primary underline-offset-4 hover:underline">
               My images
             </Link>
-            <span className="text-muted-foreground"> (Nano FaceStudio Online and Nano HeadSwap Pro, kept about a day)</span>
+            <span className="text-muted-foreground"> (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit, kept about a day)</span>
           </p>
         </div>
         {pro.active && (

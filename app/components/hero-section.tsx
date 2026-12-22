@@ -477,7 +477,7 @@ export function HeroSection() {
               everything offline on your own GPU.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <Link href="/face-swap">
+              <Link href="/faceswap-pro">
                 <Button
                   size="lg"
                   className="group gap-2 rounded-full bg-white px-8 text-black shadow-lg hover:bg-neutral-100 hover:shadow-xl transition-all"

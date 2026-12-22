@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FaceSwapProPill } from "../../components/faceswap-pro-pill";
 import { Navbar } from "../../components/navbar";
 import { Footer } from "../../components/footer";
 import { Button } from "@/components/ui/button";
@@ -115,7 +116,8 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
       operatingSystem: "Browser (any modern OS)",
       browserRequirements: "Modern browser; WebGL not required",
       featureList: [
-        "Photo face swap, up to six faces in one photo",
+        "Photo face swap for one person or a whole group (Nano FaceSwap Pro 1.0)",
+        "Photo face swap, up to six faces in one photo (Nano FaceStudio Online)",
         "Photo head swap (Nano HeadSwap Pro)",
         "Video face and head swap (Video FaceSwap 2.5 Online)",
         "Photo editing by text (SpotEdit)",
@@ -164,6 +166,7 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
           <p className="mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t("hero.subhead")}
           </p>
+          <FaceSwapProPill locale={locale} />
 
           <div className="mb-6 flex flex-wrap gap-3">
             <Button

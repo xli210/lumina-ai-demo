@@ -12,7 +12,7 @@ import { Navbar } from "../components/navbar";
 import { ResultView } from "./result-view";
 
 /**
- * /my-images: the signed-in person's pictures of the last day from Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit.
+ * /my-images: the signed-in person's pictures of the last day from Nano FaceStudio Online, Nano HeadSwap Pro, Nano FaceSwap Pro and SpotEdit.
  *
  * Like /facestudio-v/videos: a person who closed the page while a GPU was starting finds the picture here. Each row opens the product with the
  * job in the link, and the product shows the picture when it is ready (lib/my-images-server.ts).
@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const PRODUCT: Record<MyImage["product"], string> = {
   facestudio: "Nano FaceStudio Online",
   "headswap-pro": "Nano HeadSwap Pro",
+  "faceswap-pro": "Nano FaceSwap Pro",
   spotedit: "SpotEdit",
 };
 
@@ -92,7 +93,7 @@ export default async function MyImagesPage() {
         ) : images.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {t("empty", { hours: MY_IMAGES_HOURS })}{" "}
-            <Link href="/face-studio/launch" className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link href="/faceswap-pro/index.html" className="font-medium text-primary underline-offset-4 hover:underline">
               {t("openStudio")}
             </Link>
           </p>

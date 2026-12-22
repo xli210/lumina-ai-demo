@@ -41,6 +41,12 @@ const DOCS: DocEntry[] = [
       "Photo head swap: one person, group of up to 6, batch of up to 20, files, output size, credits, time, retention.",
   },
   {
+    href: "/docs/faceswap-pro",
+    title: "Nano FaceSwap Pro 1.0 — specifications",
+    description:
+      "Photo face swap: one person or everyone in a photo, batch of up to 20, files, output size, credits, time, retention.",
+  },
+  {
     href: "/docs/face-studio",
     title: "Nano FaceStudio Online — specifications",
     description:

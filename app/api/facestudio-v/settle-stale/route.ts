@@ -4,6 +4,7 @@ import { settleStaleHolds } from "@/lib/facestudio-v-server";
 import { settleStaleHolds as settleStaleHeadswapHolds } from "@/lib/headswap-pro-server";
 import { settleStaleEdits } from "@/lib/imageedit-server";
 import { settleStaleSpotEdit2Holds } from "@/lib/spotedit2-server";
+import { settleStaleFaceswapHolds } from "@/lib/faceswap-pro-server";
 import { settleStalePhotoHolds } from "@/lib/facestudio-settle";
 import { partnerAllowed, runSweep, settledOrThrow } from "@/lib/settle-sweep";
 
@@ -20,7 +21,7 @@ const NO_STORE = { "cache-control": "private, no-store" };
  * POST /api/facestudio-v/settle-stale   (header X-Studio-Partner: the partner secret)
  *
  * Charge or return the reservations whose page was closed before the end, for Video FaceSwap,
- * HeadSwap Pro, SpotEdit (1.0 and 2.0) and Nano FaceStudio Online (photo face swap), then return those past their time. The same steps that run when
+ * HeadSwap Pro, SpotEdit (1.0 and 2.0), FaceSwap Pro and Nano FaceStudio Online (photo face swap), then return those past their time. The same steps that run when
  * somebody starts a paid video (/api/facestudio-v/hold), on a clock: the studio calls this every
  * few minutes, so a video made for someone who closed the tab is charged within minutes instead of
  * whenever the next paid video happens (lib/settle-sweep.ts). Answers counts only.
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
         return settledOrThrow((report) => settleStaleSpotEdit2Holds(10, report));
       },
       settlePhotos: () => settledOrThrow((report) => settleStalePhotoHolds(20, report)),
+      settleFaceswap: () => settledOrThrow((report) => settleStaleFaceswapHolds(10, report)),
       releaseExpired: () => releaseExpiredHolds(20),
     },
     BUDGET_MS

@@ -366,7 +366,7 @@
   "Sign in to NanoPocket.ai to swap heads.": "Inicia sesión en NanoPocket.ai para cambiar cabezas.",
   "Face or head swap in a video · from {n} credits": "Cambiar cara o cabeza en un vídeo · desde {n} créditos",
   "Whole head swap in a photo · {n} credits": "Cambiar la cabeza entera en una foto · {n} créditos",
-  "Face swap in a photo · from {n} credits": "Cambiar la cara en una foto · desde {n} créditos",
+  "Face swap in a photo · {n} credits": "Cambiar la cara en una foto · {n} créditos",
   "Edit a photo by describing it · {n} credits": "Editar una foto describiéndolo · {n} créditos",
   "Also with your {n} credits:": "También con tus {n} créditos:",
   "See all tools": "Ver todas las herramientas",
@@ -693,5 +693,7 @@
   "Got it": "Entendido",
   "Priority line · NanoPocket Pro · {n} ahead of you · about {s} s": "Cola prioritaria · NanoPocket Pro · {n} por delante · unos {s} s",
   "Priority line · {n} ahead of you · about {s} s": "Cola prioritaria · {n} por delante · unos {s} s",
-  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "En cola · {n} por delante · unos {s} s · las cuentas con créditos tienen prioridad"
+  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "En cola · {n} por delante · unos {s} s · las cuentas con créditos tienen prioridad",
+  "FaceSwap Pro 1.0, our newest photo face swap": "FaceSwap Pro 1.0, nuestro cambio de cara en fotos más nuevo",
+  "Open it": "Abrir"
 }

@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -186,7 +187,8 @@ export default function AppsIndex() {
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link href="/headswap-pro" className={textLink}>{HEADSWAP_PRO_NAME}</Link> (new model 2.0): swap the whole head in a portrait, give up to six people in a group photo new heads, up to four variations at a time, or put one head into up to 20 photos in a batch.</li>
-            <li><Link href="/face-studio" className={textLink}>Nano FaceStudio Online</Link>: photo face swap and head swap, up to six faces.</li>
+            <li><Link href={FACESWAP_PRO_PATH} className={textLink}>{FACESWAP_PRO_LATEST_NAME}</Link> (new): swap one face or everyone in a photo, each from up to {FACESWAP_PRO_MAX_REFS} photos of the new face, or put one face into up to {FACESWAP_PRO_BATCH_MAX} photos in a batch.</li>
+            <li><Link href="/face-studio" className={textLink}>Nano FaceStudio Online</Link>: the earlier photo face swap and head swap, up to six faces, with one free swap a day.</li>
             <li><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link>: video face swap that changes only the person you choose.</li>
             <li><Link href={SPOTEDIT2_PATH} className={textLink}>{SPOTEDIT2_NAME}</Link> (new): edit photos, clothes and faces by describing the change or showing a reference picture, most edits in about 10 seconds. <Link href={SPOTEDIT1_PATH} className={textLink}>{IMAGE_EDIT_NAME}</Link> is still there, with every pixel outside the edit kept identical.</li>
           </ul>

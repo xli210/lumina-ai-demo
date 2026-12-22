@@ -1,11 +1,11 @@
-import { NAV_GROUP_LABEL, SPOTEDIT_MENU_TITLE, TOOL_ROW, toolHref, type ToolId } from "@/lib/home-tools";
+import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ROW, VERSION_MENU_TITLE, toolHref, type ToolId } from "@/lib/home-tools";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { WORDMARK_SVG } from "@/lib/wordmark-svg";
 
 export const dynamic = "force-static";
 
 /**
- * /site-nav.js: the site's navigation bar for the tool pages that are static HTML (public/headswap-pro/*.html,
+ * /site-nav.js: the site's navigation bar for the tool pages that are static HTML (public/headswap-pro/*.html, public/faceswap-pro/*.html,
  * public/face-studio/index.html), which cannot render app/components/navbar.tsx. The same groups, tools, order and
  * words as the site's navbar (lib/home-tools.ts), so a visitor can move between the tools from any of them.
  *
@@ -15,25 +15,20 @@ export const dynamic = "force-static";
  */
 
 const L = "en" as const;
-const NEW = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);
-const GROUPS: { key: "photo" | "video"; items: ToolId[] }[] = [
-  { key: "photo", items: ["photoHead", "photoFace", "retouch", "retouchV1"] },
-  { key: "video", items: ["videoFace", "videoHead"] },
-];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function item(id: ToolId): string {
   const c = TOOL_ROW[L].cards[id];
-  const head = id === "retouch" ? `<p class="npn-sub">${esc(TOOL_ROW[L].cards.retouch.title)}</p>` : "";
+  const head = MENU_HEADING.has(id) ? `<p class="npn-sub">${esc(c.title)}</p>` : "";
   return (
     head +
-    `<a class="npn-item" href="${esc(toolHref(id, L))}"><b>${esc(SPOTEDIT_MENU_TITLE[id] ?? c.title)}${NEW.has(id) ? ' <i class="npn-new">New</i>' : ""}</b><small>${esc(c.line)}</small></a>`
+    `<a class="npn-item" href="${esc(toolHref(id, L))}"><b>${esc(VERSION_MENU_TITLE[id] ?? c.title)}${NEW_IN_MENU.has(id) ? ' <i class="npn-new">New</i>' : ""}</b><small>${esc(c.line)}</small></a>`
   );
 }
 
 function bar(): string {
-  const menus = GROUPS.map(
+  const menus = MENU_GROUPS.map(
     (g) =>
       `<div class="npn-menu"><button type="button" class="npn-top" aria-haspopup="true">${esc(NAV_GROUP_LABEL[L][g.key])}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="npn-drop"><div class="npn-card">${g.items.map(item).join("")}</div></div></div>`
   ).join("");

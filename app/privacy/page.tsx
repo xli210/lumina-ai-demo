@@ -42,7 +42,7 @@ const REVIEW_DAYS = 30;
 
 /** How long online-tool uploads and results are kept: used in the table and in section 4. */
 const ONLINE_RETENTION =
-  "Video FaceSwap 2.5 Online: uploads are deleted within 24 hours, and a finished video is deleted 24 hours after it is made, or 7 days after if the account has added credits. Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit: uploads and results are kept in private storage (Cloudflare R2 object storage or the GPU servers' disks), reachable only through signed links that expire within an hour, so the result can be downloaded. They are not yet deleted automatically after a fixed period; they are deleted on request (tech@nanopocket.ai) and with the account. A photo a person chooses to save in My faces (Nano FaceStudio Online, Nano HeadSwap Pro), after being told it will be kept, stays in that private storage until they delete it, which they can do in the tool at any time, or until the account is deleted. For jobs made from " + REVIEW_START + ", a review copy of the uploads and results of every online tool is also kept in a separate private store for up to " + REVIEW_DAYS + " days and then deleted automatically (section 4). Never used to train models.";
+  "Video FaceSwap 2.5 Online: uploads are deleted within 24 hours, and a finished video is deleted 24 hours after it is made, or 7 days after if the account has added credits. Nano FaceSwap Pro: uploads and results are deleted about a day after they are made. Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit: uploads and results are kept in private storage (Cloudflare R2 object storage or the GPU servers' disks), reachable only through signed links that expire within an hour, so the result can be downloaded. They are not yet deleted automatically after a fixed period; they are deleted on request (tech@nanopocket.ai) and with the account. A photo a person chooses to save in My faces (Nano FaceStudio Online, Nano HeadSwap Pro), after being told it will be kept, stays in that private storage until they delete it, which they can do in the tool at any time, or until the account is deleted. For jobs made from " + REVIEW_START + ", a review copy of the uploads and results of every online tool is also kept in a separate private store for up to " + REVIEW_DAYS + " days and then deleted automatically (section 4). Never used to train models.";
 
 interface DataCategory {
   category: string;
@@ -83,7 +83,7 @@ const DATA_CATEGORIES: DataCategory[] = [
   {
     category: "Online tool uploads and results",
     items:
-      "Photos and videos uploaded to the online tools (Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online, formerly Video FaceSwap Online, and SpotEdit, formerly Nano ImageEdit 2.0 Online), the results made from them, and the face data derived from them while a job runs (see section 4).",
+      "Photos and videos uploaded to the online tools (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online, formerly Video FaceSwap Online, and SpotEdit, formerly Nano ImageEdit 2.0 Online), the results made from them, and the face data derived from them while a job runs (see section 4).",
     purpose:
       "Carry out the swap or edit the user asked for and let the user download the result. For jobs from " + REVIEW_START + ": safety review against misuse and internal quality evaluation of our models (never training, never commercial use; section 4).",
     basis:
@@ -444,7 +444,7 @@ export default function PrivacyPage() {
             4. Online tools: what happens to uploaded photos, videos and faces
           </h2>
           <p className="mb-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            The online tools (Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and
+            The online tools (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and
             SpotEdit) are the only NanoPocket surfaces that receive user-uploaded
             photos and videos. The desktop apps process everything on the user&apos;s own machine.
             We treat online-tool content as follows:

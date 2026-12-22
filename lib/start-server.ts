@@ -1,8 +1,8 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ensureSignupGrant, type CreditHoldRecord } from "@/lib/credits-server";
-import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import { FACESTUDIO_SERVICE } from "@/lib/facestudio";
+import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_SERVICE } from "@/lib/faceswap-pro";
 import { FACESTUDIO_V_MIN_CREDITS, FACESTUDIO_V_SERVICE } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_SERVICE } from "@/lib/headswap-pro";
 import { IMAGEEDIT_CREDITS_PER_EDIT, IMAGEEDIT_SERVICE } from "@/lib/imageedit";
@@ -17,17 +17,18 @@ import { START_TOOLS, type StartToolId } from "@/lib/start-tools";
  * one tool: what was missing was somewhere to see what else those credits could do.
  */
 
-const SERVICE: Record<StartToolId, string> = {
-  video: FACESTUDIO_V_SERVICE,
-  head: HEADSWAP_PRO_SERVICE,
-  face: FACESTUDIO_SERVICE,
-  edit: IMAGEEDIT_SERVICE,
+/** A photo face swap is one made with FaceSwap Pro or with FaceStudio, the earlier tool. */
+const SERVICES: Record<StartToolId, string[]> = {
+  video: [FACESTUDIO_V_SERVICE],
+  head: [HEADSWAP_PRO_SERVICE],
+  face: [FACESWAP_PRO_SERVICE, FACESTUDIO_SERVICE],
+  edit: [IMAGEEDIT_SERVICE],
 };
 
 const PRICE: Record<StartToolId, number> = {
   video: FACESTUDIO_V_MIN_CREDITS,
   head: HEADSWAP_PRO_CREDITS_PER_IMAGE,
-  face: FACE_SWAP_CREDITS,
+  face: FACESWAP_PRO_CREDITS_PER_FACE,
   edit: IMAGEEDIT_CREDITS_PER_EDIT,
 };
 
@@ -58,7 +59,7 @@ export async function startSummary(userId: string): Promise<StartSummary> {
   if (error) throw new Error(`Failed to read past jobs: ${error.message}`);
   const rows = (data ?? []) as Pick<CreditHoldRecord, "id" | "service" | "job_ref" | "created_at">[];
 
-  const toolOf = (service: string) => START_TOOLS.find((t) => SERVICE[t.id] === service)?.id;
+  const toolOf = (service: string) => START_TOOLS.find((t) => SERVICES[t.id].includes(service))?.id;
   const since = Date.now() - MY_IMAGES_HOURS * 3600 * 1000;
   const recent: StartRecent[] = [];
   for (const r of rows) {
@@ -66,7 +67,7 @@ export async function startSummary(userId: string): Promise<StartSummary> {
     const tool = toolOf(r.service);
     if (tool === "video") recent.push({ tool, createdAt: r.created_at, href: "/facestudio-v/videos" });
     if (tool === "head" || tool === "face" || tool === "edit") {
-      const product = tool === "head" ? "headswap-pro" : tool === "edit" ? "spotedit" : "facestudio";
+      const product = tool === "head" ? "headswap-pro" : tool === "edit" ? "spotedit" : r.service === FACESWAP_PRO_SERVICE ? "faceswap-pro" : "facestudio";
       recent.push({
         tool,
         createdAt: r.created_at,
@@ -78,7 +79,7 @@ export async function startSummary(userId: string): Promise<StartSummary> {
   return {
     available: account.available,
     tools: START_TOOLS.map((t) => ({ id: t.id, href: t.href, price: PRICE[t.id], from: t.from })),
-    tried: START_TOOLS.filter((t) => rows.some((r) => r.service === SERVICE[t.id])).map((t) => t.id),
+    tried: START_TOOLS.filter((t) => rows.some((r) => SERVICES[t.id].includes(r.service))).map((t) => t.id),
     recent,
   };
 }

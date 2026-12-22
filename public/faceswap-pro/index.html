@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano FaceSwap Pro 1.0</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nanopocket.ai/faceswap-pro">
+<link rel="icon" href="/headswap-pro/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/faceswap-pro/faceswap.css?v=538982d3f1">
+</head>
+<body>
+<script src="/site-nav.js"></script>
+
+<header class="top" id="top">
+  <h1>Nano FaceSwap Pro <span class="ver">1.0</span></h1>
+  <p>A new face in the same photo. Hair, pose, clothes and light stay as you shot them.</p>
+  <nav class="modes" aria-label="Mode"><a class="on" href="/faceswap-pro/index.html" aria-current="page">One photo</a><a href="/faceswap-pro/batch.html">Batch</a></nav>
+  <div class="top-links"><span class="free" id="offer">5 free face swaps when you sign up</span><a href="#demos">Examples</a><a href="/faceswap-pro">See what it can do</a><a href="/faceswap-pro#tips">Get a better result</a><a href="/faceswap-pro#faq">Questions</a></div>
+</header>
+
+<main class="studio" id="studio">
+  <section class="panel" aria-label="Make a face swap">
+    <p class="gate" id="closed" hidden><b>FaceSwap Pro is not open yet.</b>Please check back soon. Until then, <a href="/face-studio">FaceStudio</a> swaps faces in photos.</p>
+    <p class="gate" id="signin" hidden><b>Sign in to swap faces.</b>New accounts get 5 free face swaps. Photos you add here are still here afterwards. <a href="/auth/sign-up?next=/faceswap-pro/index.html" data-auth="up">Create an account</a> or <a href="/auth/login?next=/faceswap-pro/index.html" data-auth="in">sign in</a></p>
+    <div class="step">
+      <h2><i>1</i>Your photo</h2>
+      <div class="drop" id="photoDrop" tabindex="0" role="button" aria-label="Add your photo">
+        <div class="drop-empty"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6"/><circle cx="18" cy="20" r="4"/><path d="m8 36 11-10 8 7 6-6 8 7"/></svg>
+          <b>Add a portrait or group photo</b><span>Drop, paste or click</span></div>
+        <div class="photo" id="photo" hidden><img alt="Your photo"><div id="boxes"></div></div>
+      </div>
+      <div class="under"><p id="photoNote" aria-live="polite">Every face is found for you. Then choose who becomes who.</p><button class="link" id="sample" type="button">Try a sample</button><button class="link" id="clear" type="button" hidden>Remove</button></div>
+    </div>
+    <div class="step">
+      <h2><i>2</i>The new face</h2>
+      <div class="refs" id="refs"></div>
+      <p class="note">One clear photo is enough. Up to 4 photos of the same person bring the result closer to them.</p>
+    </div>
+    <div class="step">
+      <h2><i>3</i>Results to choose from</h2>
+      <div class="seg" id="seg" role="radiogroup" aria-label="Number of results"><button type="button" role="radio">1</button><button type="button" role="radio">2</button><button type="button" role="radio">3</button><button type="button" role="radio">4</button></div>
+      <p class="note">Each result is a fresh take. We suggest 2, so you can keep the better one.</p>
+    </div>
+    <div class="go-wrap">
+      <label class="rights"><input type="checkbox" id="rights"><span>I have the right to use these faces: they are mine, or the people in the photos agreed. <a href="/terms" target="_blank" rel="noopener">Terms</a></span></label>
+      <button class="go" id="go" type="button" disabled>Swap face</button>
+      <p class="cost" id="cost"></p>
+      <div id="low" hidden></div>
+      <p class="wm" id="wm" hidden>Free results carry a NanoPocket.ai watermark. <a href="/credits?pack=starter&amp;from=fsp_wm" target="_blank" rel="noopener">Buy credits once</a> to get them without one, and to use Batch.</p>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div id="live">
+      <div class="live-pic" id="livePic">
+        <img src="/faceswap-pro/media/beige4_in.webp" alt="Four people in beige clothes" width="1600" height="1067">
+        <div id="hot"></div>
+      </div>
+      <div class="live-cap"><div><h2>Click a face. Only that face changes.</h2><p id="liveNote">Three new faces. The fourth person was not chosen, so nothing about them changes.</p></div><button class="ghost" id="liveAll" type="button">Swap all three</button></div>
+      <div class="strip" id="strip" role="group" aria-label="Choose a photo to try"></div>
+    </div>
+
+    <div id="work" hidden>
+      <div class="work-pic"><img alt="Your photo"><div class="scan" id="scan"></div></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="work-cap" aria-live="polite"><b id="workText"></b><span id="workTime"></span></div>
+      <p class="note">You can close this page once the swap has started. The result will be in <a href="/my-images" target="_blank" rel="noopener">My images</a>.</p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="res-head"><h2>Your result</h2><div class="res-acts"><button class="ghost" id="again" type="button">Swap another person</button><button class="solid" id="download" type="button">Download</button></div></div>
+      <div id="resCompare"></div>
+      <div class="takes" id="takes"></div>
+      <div class="res-foot"><span id="resNote"></span><span class="res-more"><button class="link" id="fix" type="button">Fix a detail in SpotEdit</button><button class="link" type="button" data-invite>Invite a friend</button></span></div>
+      <div id="rating"></div>
+      <div id="used" hidden></div>
+    </div>
+
+    <div id="refused" hidden>
+      <div class="ref-pic"><img id="refPic" alt="The face you chose"></div>
+      <div class="ref-text"><h2>This face could not be swapped</h2><p></p>
+        <ul><li>Swap again. A fresh take often works.</li><li>Add a side photo of the new face if the head is turned.</li><li>Choose a photo where at least half of the face is visible.</li></ul>
+        <div class="res-acts"><button class="solid" id="retry" type="button">Swap again</button><button class="ghost" id="other" type="button">Choose another photo</button></div></div>
+    </div>
+  </section>
+
+  <aside class="rail" aria-label="Recent swaps"><div class="rail-head"><b>Recent</b><a href="/my-images">My images</a></div><p id="railNote">Sign in to see the swaps you make here.</p><div id="rail"></div></aside>
+</main>
+
+<section class="demos" id="demos">
+  <div class="sec-head"><div><h2>Made with FaceSwap Pro</h2><p>Drag the divider to compare each result with the original.</p></div><a class="ghost" href="/faceswap-pro#examples">See all examples</a></div>
+  <div class="front-row a" id="demoA"></div>
+  <div class="front-row b" id="demoB"></div>
+</section>
+
+<footer class="foot"><p>FaceSwap Pro by <a href="/">NanoPocket.ai</a></p><p>Only use photos of people who have agreed to it. Follow the law and respect the rights of others.</p><p>Looking for the earlier face swap? <a href="/face-swap">FaceStudio is still here.</a></p></footer>
+
+<script src="/faceswap-pro/config.js"></script>
+<script src="/np-handoff.js"></script>
+<script src="/out-of-credits.js"></script>
+<script src="/result-feedback.js"></script>
+<script src="/faceswap-pro/demo.js?v=538982d3f1"></script>
+<script src="/faceswap-pro/restore.js?v=538982d3f1"></script>
+<script src="/faceswap-pro/common.js?v=538982d3f1"></script>
+<script src="/faceswap-pro/tool.js?v=538982d3f1"></script>
+<script src="/invite-button.js" defer></script>
+</body>
+</html>

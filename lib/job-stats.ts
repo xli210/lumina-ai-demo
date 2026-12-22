@@ -3,6 +3,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FACE_STUDIO_NAME } from "@/lib/face-studio-facts";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
+import { FACESWAP_PRO_LATEST_NAME } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { IMAGEEDIT_NAME } from "@/lib/imageedit";
 
@@ -28,6 +29,7 @@ const SERVICES: ReadonlyArray<{ service: string; name: string; href: string; kin
   { service: "headswap-pro", name: HEADSWAP_PRO_NAME, href: "/headswap-pro", kind: "Photo head swap" },
   // Shown once it has JOB_STATS_MIN_JOBS jobs in the window: swaps that recorded the model, from 2026-12-04 on.
   { service: "headswap-pro", name: HEADSWAP_PRO_LATEST_NAME, href: "/headswap-pro#pro2", kind: "of which: model 2.0 (counted from 4 Dec 2026, 19:29 PT)", models: ["v2"] },
+  { service: "faceswap-pro", name: FACESWAP_PRO_LATEST_NAME, href: "/faceswap-pro", kind: "Photo face swap" },
   { service: "facestudio", name: FACE_STUDIO_NAME, href: "/face-studio", kind: "Photo face swap" },
   { service: "spotedit2", name: "SpotEdit 2.0", href: "/image-edit", kind: "Photo editing" },
   { service: "imageedit", name: IMAGEEDIT_NAME, href: "/spotedit-1", kind: "Photo editing" },

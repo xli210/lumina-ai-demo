@@ -103,6 +103,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages: homeLanguages },
     })),
+    // FaceSwap Pro 1.0 (since 2026-12-22; English only, so no language alternates).
+    { url: `${BASE}/faceswap-pro`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly" as const, priority: 0.95 },
     // Nano FaceStudio Online. High priority because it is the only indexable description
     // of the hosted product, and because /api/demos/open?id=image — every
     // "Try online" button on the site — now lands on it.
@@ -212,6 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/docs`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/docs/video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/headswap-pro`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/docs/faceswap-pro`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/face-studio`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/image-edit`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/docs/desktop-apps`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },

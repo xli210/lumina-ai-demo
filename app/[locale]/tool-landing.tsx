@@ -31,6 +31,7 @@ export function ToolLanding({
   wideExamples = false,
   nav,
   heroExtra,
+  heroTop,
 }: {
   locale: AppLocale;
   name: string;
@@ -45,6 +46,8 @@ export function ToolLanding({
   nav?: React.ReactNode;
   /** Shown under the hero note, e.g. a price line kept in English. */
   heroExtra?: React.ReactNode;
+  /** Shown above the button, e.g. the way to a newer tool. */
+  heroTop?: React.ReactNode;
 }) {
   const items: TitleBody[] = copy.features ?? copy.tools ?? [];
   const itemsHeading = copy.featuresHeading ?? copy.toolsHeading ?? "";
@@ -63,6 +66,7 @@ export function ToolLanding({
           </p>
           <h1 className="mb-5 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{copy.h1}</h1>
           <p className="mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.lead}</p>
+          {heroTop && <div>{heroTop}</div>}
           <Button asChild size="lg" className="rounded-full bg-foreground text-background">
             <Link href={launchHref}>
               {copy.cta} <ArrowRight className="ml-2 h-4 w-4" />

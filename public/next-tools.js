@@ -11,7 +11,7 @@
   var LABEL = {
     video: function (n) { return `Face or head swap in a video · from ${n} credits`; },
     head: function (n) { return `Whole head swap in a photo · ${n} credits`; },
-    face: function (n) { return `Face swap in a photo · from ${n} credits`; },
+    face: function (n) { return `Face swap in a photo · ${n} credits`; },
     edit: function (n) { return `Edit a photo by describing it · ${n} credits`; },
   };
 

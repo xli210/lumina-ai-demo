@@ -367,7 +367,7 @@
   "Sign in to NanoPocket.ai to swap heads.": "请登录 NanoPocket.ai 后换头。",
   "Face or head swap in a video · from {n} credits": "视频换脸或换头 · {n} 积分起",
   "Whole head swap in a photo · {n} credits": "照片换整个头 · {n} 积分",
-  "Face swap in a photo · from {n} credits": "照片换脸 · {n} 积分起",
+  "Face swap in a photo · {n} credits": "照片换脸 · {n} 积分",
   "Edit a photo by describing it · {n} credits": "用文字描述来修图 · {n} 积分",
   "Also with your {n} credits:": "你的 {n} 积分还可以用来：",
   "See all tools": "查看全部工具",
@@ -694,5 +694,7 @@
   "Got it": "知道了",
   "Priority line · NanoPocket Pro · {n} ahead of you · about {s} s": "优先队列 · NanoPocket Pro · 前面还有 {n} 个 · 约 {s} 秒",
   "Priority line · {n} ahead of you · about {s} s": "优先队列 · 前面还有 {n} 个 · 约 {s} 秒",
-  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "普通队列 · 前面还有 {n} 个 · 约 {s} 秒 · 有积分的账户优先处理"
+  "In line · {n} ahead of you · about {s} s · accounts with credits have priority": "普通队列 · 前面还有 {n} 个 · 约 {s} 秒 · 有积分的账户优先处理",
+  "FaceSwap Pro 1.0, our newest photo face swap": "FaceSwap Pro 1.0，我们最新的照片换脸",
+  "Open it": "打开"
 }

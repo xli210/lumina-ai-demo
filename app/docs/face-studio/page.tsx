@@ -133,6 +133,7 @@ export default function FaceStudioSpecs() {
       related={[
         { href: FACE_STUDIO_URL, label: `${FACE_STUDIO_NAME}: overview and examples` },
         { href: "/group-face-swap", label: "Group photo face swap" },
+        { href: "/docs/faceswap-pro", label: "Nano FaceSwap Pro specifications (the newest photo face swap)" },
         { href: "/docs/headswap-pro", label: "Nano HeadSwap Pro specifications (photo head swap)" },
         { href: "/credits", label: "Credit packs" },
         { href: "/privacy", label: "Privacy policy" },

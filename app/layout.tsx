@@ -239,6 +239,11 @@ export default async function RootLayout({
                   },
                   {
                     "@type": "Offer",
+                    name: "Nano FaceSwap Pro",
+                    url: "https://nanopocket.ai/faceswap-pro",
+                  },
+                  {
+                    "@type": "Offer",
                     name: "Nano FaceStudio Online",
                     url: "https://nanopocket.ai/face-studio",
                   },

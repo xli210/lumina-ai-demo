@@ -122,7 +122,7 @@
         },
         {
           "q": "Was ist der Unterschied zwischen den Tools?",
-          "a": "Nano FaceStudio Online tauscht Gesichter in Fotos, bis zu 6 pro Foto. Nano HeadSwap Pro tauscht den ganzen Kopf (Gesicht, Haare und Kopfform) und kann in einem Gruppenfoto nur eine Person ändern. Video FaceSwap Online arbeitet mit Videos: Es tauscht das Gesicht oder den ganzen Kopf und behält den Originalton. SpotEdit bearbeitet Fotos nach einer Textbeschreibung."
+          "a": "Nano FaceSwap Pro 1.0 ist das neueste Tool für Gesichter in Fotos: ein neues Gesicht für eine Person oder für alle im Bild. Nano FaceStudio Online, das frühere Tool, tauscht bis zu 6 Gesichter pro Foto. Nano HeadSwap Pro tauscht den ganzen Kopf (Gesicht, Haare und Kopfform) und kann in einem Gruppenfoto nur eine Person ändern. Video FaceSwap Online arbeitet mit Videos: Es tauscht das Gesicht oder den ganzen Kopf und behält den Originalton. SpotEdit bearbeitet Fotos nach einer Textbeschreibung."
         },
         {
           "q": "Gibt es eine Desktop-Version?",
@@ -139,7 +139,7 @@
     }
   },
   "OnlineTools": {
-    "heading": "Vier Online-Tools, direkt im Browser",
+    "heading": "Fünf Online-Tools, direkt im Browser",
     "intro": "Du brauchst nur ein kostenloses NanoPocket-Konto; neue Konten erhalten {grant} Credits (einmal pro Person). Jedes Tool zeigt seine Kosten in Credits vor dem Start, und fehlgeschlagene Aufträge werden automatisch erstattet. Keine Installation, keine eigene GPU.",
     "openCta": "Ansehen und starten",
     "faceStudio": {
@@ -368,7 +368,7 @@
     },
     "myImages": {
       "title": "Meine Bilder",
-      "subtitle": "Deine Bilder der letzten {hours} Stunden aus Nano FaceStudio Online, Nano HeadSwap Pro und SpotEdit.",
+      "subtitle": "Deine Bilder der letzten {hours} Stunden aus Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro und SpotEdit.",
       "notice": "Bilder werden nach der Erstellung 24 Stunden lang hier angezeigt, danach erscheinen sie hier nicht mehr: Lade die herunter, die du behalten möchtest. Ein erstelltes Bild wird berechnet, eines, das nicht erstellt werden konnte, nicht. Du kannst die Seite während der Erstellung verlassen: Das Bild ist hier, wenn du zurückkommst.",
       "addCredits": "<credits>Kaufe einmal Credits</credits>, um bis zu 3 Bilder gleichzeitig statt nur 1 zu erstellen.",
       "failed": "Deine Bilder konnten gerade nicht geladen werden. Bitte versuche es in einer Minute erneut.",

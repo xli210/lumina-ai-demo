@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { FaceSwapProPill } from "../../components/faceswap-pro-pill";
 import { ToolLanding } from "../tool-landing";
 import { hreflangAlternates, isAppLocale, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { fillCopy, pageCopy } from "@/lib/i18n/page-copy";
@@ -66,6 +67,7 @@ export default async function LocalizedFaceStudioPage({ params }: PageProps) {
         width: SHOWCASE[key].after.width,
         height: SHOWCASE[key].after.height,
       }))}
+      heroTop={<FaceSwapProPill locale={locale} />}
       jsonLd={[
         {
           "@context": "https://schema.org",

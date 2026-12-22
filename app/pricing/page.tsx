@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -170,6 +171,14 @@ export default function PricingPage() {
                 </tr>
               </thead>
               <tbody>
+                <tr className="border-b border-border">
+                  <td className={td}>
+                    <Link href={FACESWAP_PRO_PATH} className={textLink}>{FACESWAP_PRO_LATEST_NAME}</Link>{" "}
+                    <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
+                  </td>
+                  <td className={td}>{FACESWAP_PRO_CREDITS_PER_FACE} credits for each face in each result.</td>
+                  <td className={td}>One person or several in one photo, each with their own new face, from 1 to {FACESWAP_PRO_MAX_REFS} photos. Up to {FACESWAP_PRO_MAX_RESULTS} results a run; a face that could not be swapped costs nothing. <a href={FACESWAP_PRO_BATCH_URL} className={textLink}>Batch</a>: one new face into up to {FACESWAP_PRO_BATCH_MAX} photos, for accounts that have bought credits. Watermarked until the account has bought credits once.</td>
+                </tr>
                 <tr className="border-b border-border">
                   <td className={td}><Link href="/face-studio" className={textLink}>Nano FaceStudio Online</Link></td>
                   <td className={td}>

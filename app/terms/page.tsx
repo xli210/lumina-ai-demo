@@ -164,7 +164,7 @@ export default function TermsPage() {
         </Section>
 
         <Section id="demos" title="3. Online tools">
-          The online tools (Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and
+          The online tools (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro, Video FaceSwap 2.5 Online and
           SpotEdit, formerly Nano ImageEdit 2.0 Online) are available to every signed-in NanoPocket account. New
           accounts receive free credits, and every signed-in account gets one free Nano FaceStudio
           Online face swap (one face) a day while the day&apos;s site-wide allowance lasts; beyond
