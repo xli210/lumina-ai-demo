@@ -42,7 +42,7 @@ function indexNowResponse(pathname: string): NextResponse | null {
 // one render, not a thousand. Anything not listed stays uncached. A new
 // deployment purges the CDN, so stale copies never outlive a release.
 const CACHEABLE_EXACT = new Set([
-  '/', '/about', '/pricing', '/blog', '/face-swap', '/image-edit', '/spotedit-1', '/compare', '/trust',
+  '/', '/about', '/pricing', '/blog', '/face-swap', '/faceswap-pro', '/image-edit', '/spotedit-1', '/compare', '/trust',
   '/security', '/privacy', '/terms', '/best-face-swap-app-2026', '/docs',
   '/release-notes', '/apps', '/status', '/es', '/pt-BR', '/de', '/fr', '/video-head-swap',
   '/group-face-swap', '/video-face-swap', '/offline-face-swap', '/fix-lip-sync-after-face-swap',
@@ -55,8 +55,8 @@ const CACHEABLE_PREFIXES = [
 // sign up or spend credits; handing one to every anonymous page view (crawlers
 // never keep it) would also stop the CDN from caching those pages.
 const DEVICE_COOKIE_PREFIXES = [
-  '/auth', '/face-studio/', '/image-edit/', '/facestudio-v/launch', '/credits', '/account', '/start', '/checkout',
-  '/download', '/api/facestudio', '/api/imageedit', '/api/credits',
+  '/auth', '/face-studio/', '/faceswap-pro/', '/image-edit/', '/facestudio-v/launch', '/credits', '/account', '/start', '/checkout',
+  '/download', '/api/facestudio', '/api/faceswap', '/api/imageedit', '/api/credits',
 ]
 
 function isCacheablePublicPage(request: NextRequest): boolean {

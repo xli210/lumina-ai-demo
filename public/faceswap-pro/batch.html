@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano FaceSwap Pro 1.0, Batch</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nanopocket.ai/faceswap-pro">
+<link rel="icon" href="/headswap-pro/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/faceswap-pro/faceswap.css?v=caec5712bd">
+</head>
+<body>
+<script src="/site-nav.js"></script>
+
+<header class="top" id="top">
+  <h1>Nano FaceSwap Pro <span class="ver">1.0</span></h1>
+  <p>One new face, up to 20 photos. Every photo keeps its own hair, pose, clothes and light.</p>
+  <nav class="modes" aria-label="Mode"><a href="/faceswap-pro/index.html">One photo</a><a class="on" href="/faceswap-pro/batch.html" aria-current="page">Batch</a></nav>
+</header>
+
+<main class="studio" id="studio">
+  <section class="panel" aria-label="Make a batch">
+    <p class="gate" id="closed" hidden><b>FaceSwap Pro is not open yet.</b>Please check back soon. Until then, <a href="/face-studio">FaceStudio</a> swaps faces in photos.</p>
+    <p class="gate" id="signin" hidden><b>Sign in to use Batch.</b>It is for accounts that have bought credits. <a href="/auth/login?next=/faceswap-pro/batch.html" data-auth="in">Sign in</a></p>
+    <p class="gate" id="gate" hidden><b>Batch is for accounts that have bought credits.</b>Buy credits once, then swap up to 20 photos at a time, without a watermark. <a href="/credits?pack=starter&amp;from=fsp_batch" target="_blank" rel="noopener">Buy credits</a></p>
+    <div class="step"><h2><i>1</i>The new face</h2><div class="refs" id="refs"></div><p class="note" id="refNote">This person goes into every photo. Up to 4 photos of them bring the results closer.</p></div>
+    <div class="step"><h2><i>2</i>The photos</h2>
+      <button class="drop b-drop" id="photosDrop" type="button" style="width:100%"><span class="drop-empty"><b>Add photos</b><span id="room">Up to 20. Drop several at once, or click.</span></span></button>
+      <p class="note">Faces are found for you. In a group photo, click the person to change.</p></div>
+    <div class="go-wrap">
+      <label class="rights"><input type="checkbox" id="rights"><span>I have the right to use these faces: they are mine, or the people in the photos agreed. <a href="/terms" target="_blank" rel="noopener">Terms</a></span></label>
+      <button class="go" id="go" type="button" disabled>Swap all</button>
+      <p class="cost" id="cost" aria-live="polite"></p>
+      <div id="low" hidden></div>
+      <button class="ghost" id="stop" type="button" style="width:100%;margin-top:10px" hidden>Stop after this photo</button>
+    </div>
+  </section>
+
+  <section class="stage" style="grid-column:2/-1">
+    <div id="demo"><div class="b-head"><div><h2>One face, a whole set of photos</h2><p>Real results. The same new person in four different shots.</p></div></div>
+      <div class="b-demo"><div><img src="/faceswap-pro/media/ref_a.webp" alt="The new face"><p>The new face</p></div><div class="b-four"><img src="/faceswap-pro/media/single07_out.webp" alt="Neon portrait with the new face"><img src="/faceswap-pro/media/small01_out.webp" alt="Group photo with the new face"><img src="/faceswap-pro/media/sunglasses01_out.webp" alt="Portrait by the sea with the new face"><img src="/faceswap-pro/media/mask03_out.webp" alt="Person in a face mask with the new face"></div></div></div>
+    <div id="work" hidden><div class="b-head"><div><h2 id="sum"></h2><p id="sub"></p></div><button class="solid" id="zip" type="button" hidden>Download all</button></div><div class="bar" id="barWrap" style="margin:0 0 18px" hidden><i id="bar"></i></div><div class="b-grid" id="grid"></div></div>
+  </section>
+</main>
+
+<footer class="foot"><p>FaceSwap Pro by <a href="/">NanoPocket.ai</a></p><p>Only use photos of people who have agreed to it. Follow the law and respect the rights of others.</p></footer>
+
+<script src="/faceswap-pro/config.js"></script>
+<script src="/out-of-credits.js"></script>
+<script src="/faceswap-pro/common.js?v=caec5712bd"></script>
+<script src="/faceswap-pro/batch.js?v=caec5712bd"></script>
+</body>
+</html>

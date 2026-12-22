@@ -4,7 +4,7 @@
  * product, mode and job. The tool says which job; the server reads the mode from the job's reservation.
  *
  *   window.npResultFeedback(host, {
- *     service: "facestudio" | "headswap-pro" | "imageedit" | "facestudio-v",
+ *     service: "facestudio" | "headswap-pro" | "faceswap-pro" | "imageedit" | "facestudio-v",
  *     job: "<the job id the tool polls>",
  *     kind: "photo" | "edit" | "video",      which reasons to offer
  *     watermark: true,                         the result carries the free mark: offer "The watermark"

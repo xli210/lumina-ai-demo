@@ -8,10 +8,8 @@ import { NavbarAuth } from "./navbar-auth";
 import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
-import { NAV_GROUP_LABEL, SPOTEDIT_MENU_TITLE, TOOL_ICON, TOOL_ROW, toolHref, type ToolId } from "@/lib/home-tools";
+import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ICON, TOOL_ROW, VERSION_MENU_TITLE, toolHref, type ToolId } from "@/lib/home-tools";
 
-/** Tools with a NEW badge in the menus. */
-const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);  // retouch = SpotEdit 2.0
 
 /** A navbar group: opens on hover or keyboard focus (CSS only), each item with a one-line description. */
 function ToolMenu({ label, items, locale, newLabel }: { label: string; items: ToolId[]; locale: AppLocale; newLabel: string }) {
@@ -32,10 +30,10 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
             const Icon = TOOL_ICON[id];
             return (
               <div key={id}>
-              {/* The two SpotEdit versions under one small heading: "AI photo edit". */}
-              {id === "retouch" && (
+              {/* Two versions of one tool under one small heading: "Photo face swap", "AI photo edit". */}
+              {MENU_HEADING.has(id) && (
                 <p className="mx-3 mt-1 border-t border-neutral-100 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-                  {cards.retouch.title}
+                  {cards[id].title}
                 </p>
               )}
               <Link
@@ -47,8 +45,8 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
                 </span>
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 text-sm font-semibold text-black">
-                    {SPOTEDIT_MENU_TITLE[id] ?? cards[id].title}
-                    {NEW_TOOLS.has(id) && (
+                    {VERSION_MENU_TITLE[id] ?? cards[id].title}
+                    {NEW_IN_MENU.has(id) && (
                       <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
                         {newLabel}
                       </span>
@@ -84,11 +82,12 @@ export function Navbar() {
           <Wordmark className="h-5 w-auto text-black sm:h-6" />
         </Link>
 
-        {/* The tools, grouped the way they are made: Photo (face swap, head swap, retouch: SpotEdit 2.0 and 1.0) and Video (face swap, head
+        {/* The tools, grouped the way they are made: Photo (head swap, face swap: FaceSwap Pro and FaceStudio, retouch: SpotEdit 2.0 and 1.0) and Video (face swap, head
             swap). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
         <div className="hidden shrink-0 items-center gap-1 pl-6 lg:flex xl:pl-10">
-          <ToolMenu label={groups.photo} items={["photoHead", "photoFace", "retouch", "retouchV1"]} locale={locale} newLabel={t("new")} />
-          <ToolMenu label={groups.video} items={["videoFace", "videoHead"]} locale={locale} newLabel={t("new")} />
+          {MENU_GROUPS.map((m) => (
+            <ToolMenu key={m.key} label={groups[m.key]} items={m.items} locale={locale} newLabel={t("new")} />
+          ))}
         </div>
 
         {/* The middle links take whatever room is left and wrap onto a second line that is clipped, so on a

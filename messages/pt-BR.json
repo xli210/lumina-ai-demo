@@ -122,7 +122,7 @@
         },
         {
           "q": "Qual a diferença entre as ferramentas?",
-          "a": "Nano FaceStudio Online troca rostos em fotos, até 6 por foto. Nano HeadSwap Pro troca a cabeça inteira (rosto, cabelo e formato da cabeça) e, numa foto em grupo, pode trocar só uma pessoa. Video FaceSwap Online trabalha com vídeo: troca o rosto ou a cabeça inteira e mantém o áudio original. SpotEdit edita fotos a partir de uma descrição em texto."
+          "a": "Nano FaceSwap Pro 1.0 é a ferramenta mais nova para rostos em fotos: um rosto novo para uma pessoa ou para todas na imagem. Nano FaceStudio Online, a anterior, troca até 6 rostos por foto. Nano HeadSwap Pro troca a cabeça inteira (rosto, cabelo e formato da cabeça) e, numa foto em grupo, pode trocar só uma pessoa. Video FaceSwap Online trabalha com vídeo: troca o rosto ou a cabeça inteira e mantém o áudio original. SpotEdit edita fotos a partir de uma descrição em texto."
         },
         {
           "q": "Existe versão desktop?",
@@ -139,7 +139,7 @@
     }
   },
   "OnlineTools": {
-    "heading": "Quatro ferramentas online, direto no navegador",
+    "heading": "Cinco ferramentas online, direto no navegador",
     "intro": "Basta uma conta grátis da NanoPocket; contas novas recebem {grant} créditos (uma vez por pessoa). Cada ferramenta mostra o custo em créditos antes de começar e trabalhos que falham são reembolsados automaticamente. Sem instalação e sem GPU própria.",
     "openCta": "Ver e começar",
     "faceStudio": {
@@ -368,7 +368,7 @@
     },
     "myImages": {
       "title": "Minhas imagens",
-      "subtitle": "Suas imagens das últimas {hours} horas no Nano FaceStudio Online, no Nano HeadSwap Pro e no SpotEdit.",
+      "subtitle": "Suas imagens das últimas {hours} horas no Nano FaceSwap Pro, no Nano FaceStudio Online, no Nano HeadSwap Pro e no SpotEdit.",
       "notice": "As imagens aparecem aqui por 24 horas depois de criadas; depois disso deixam de aparecer aqui, então baixe as que quiser. Uma imagem criada é cobrada; uma que não pôde ser criada, não. Você pode sair da página enquanto a imagem é criada: ela estará aqui quando voltar.",
       "addCredits": "<credits>Compre créditos</credits> uma vez para criar até 3 imagens ao mesmo tempo em vez de 1.",
       "failed": "Não foi possível carregar suas imagens agora. Tente novamente em um minuto.",

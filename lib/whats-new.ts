@@ -21,6 +21,14 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: "faceswap-pro",
+    date: "2026-12-22",
+    title: "Nano FaceSwap Pro 1.0",
+    text: "A new photo face swap. Give one person or everyone in a photo a new face from 1 to 4 photos; hair, pose, light and whatever is in front of the face stay. FaceStudio, the earlier face swap, is still there.",
+    href: "/faceswap-pro",
+    short: "New: FaceSwap Pro 1.0 for photos",
+  },
+  {
     id: "head-swap-retry",
     date: "2026-12-18",
     title: "Video head swap tries again",

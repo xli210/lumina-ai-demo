@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME } from "@/lib/faceswap-pro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CreditCard, Laptop, RefreshCw, Mail, Receipt, KeyRound, ShieldCheck } from "lucide-react";
@@ -65,6 +66,7 @@ export default function BusinessPage() {
   ];
 
   const jobs = [
+    { tool: `${FACESWAP_PRO_LATEST_NAME} — photo face swap`, price: `${FACESWAP_PRO_CREDITS_PER_FACE} credits per face per result` },
     { tool: `${FACE_STUDIO_NAME} — photo face swap`, price: `${FACE_SWAP_CREDITS} credits per face` },
     {
       tool: `${HEADSWAP_PRO_LATEST_NAME} — photo head swap`,

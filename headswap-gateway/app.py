@@ -1398,6 +1398,12 @@ try:
 except Exception as _e:  # noqa: BLE001
     _spotedit2_app = None
     print(json.dumps({"event": "spotedit2_not_loaded", "error": f"{type(_e).__name__}: {_e}"[:300]}), flush=True)
+# FaceSwap Pro 1.0 (faceswap1/app.py) the same way, under /fs1/.
+try:
+    from faceswap1.app import app as _faceswap1_app
+except Exception as _e:  # noqa: BLE001
+    _faceswap1_app = None
+    print(json.dumps({"event": "faceswap1_not_loaded", "error": f"{type(_e).__name__}: {_e}"[:300]}), flush=True)
 
 
 async def app(scope, receive, send):  # noqa: F811  (uvicorn app:app serves this)
@@ -1407,4 +1413,10 @@ async def app(scope, receive, send):  # noqa: F811  (uvicorn app:app serves this
             raw = scope.get("raw_path") or path.encode()
             scope = dict(scope, path=path[4:], raw_path=raw[4:] if raw.startswith(b"/se2/") else path[4:].encode())
             return await _spotedit2_app(scope, receive, send)
+    if _faceswap1_app is not None and scope["type"] == "http":
+        path = scope.get("path", "")
+        if path.startswith("/fs1/"):
+            raw = scope.get("raw_path") or path.encode()
+            scope = dict(scope, path=path[4:], raw_path=raw[4:] if raw.startswith(b"/fs1/") else path[4:].encode())
+            return await _faceswap1_app(scope, receive, send)
     return await _headswap_app(scope, receive, send)

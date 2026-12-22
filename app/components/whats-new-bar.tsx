@@ -3,7 +3,7 @@
 import { SPOTEDIT2_CREDITS_FROM, spotedit2ChargeNow, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, Video, ArrowRight, X, Palette, Wand2 } from "lucide-react";
+import { Sparkles, Video, ArrowRight, X, Palette, ScanFace, Wand2 } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_LABEL, blackFridayOn, blackFridayUpcoming, formatUsdCents } from "@/lib/black-friday";
 
@@ -21,6 +21,15 @@ interface WhatsNewItem {
 }
 
 const ITEMS: WhatsNewItem[] = [
+  {
+    id: "faceswap-pro",
+    label: "NEW",
+    labelClassName: "bg-amber-100 text-amber-800 ring-amber-200",
+    icon: ScanFace,
+    iconClassName: "text-amber-600",
+    text: "FaceSwap Pro 1.0 is live: a new face in the same photo, for one person or a whole group",
+    href: "/faceswap-pro",
+  },
   {
     id: "head-swap-retry",
     label: "NEW",
@@ -74,7 +83,8 @@ const ITEMS: WhatsNewItem[] = [
 // older news (owner 2026-12-16); a bar dismissed before shows again.
 // v24: Glitch fix for Video FaceSwap Fast (2026-12-17).
 // v25: the automatic second try for video head swaps (2026-12-18).
-const STORAGE_KEY = "nanopocket_whats_new_dismissed_v25";
+// v26: FaceSwap Pro 1.0 (2026-12-22).
+const STORAGE_KEY = "nanopocket_whats_new_dismissed_v26";
 
 
 /**
@@ -196,7 +206,7 @@ export function WhatsNewBar() {
   if (!visible) return null;
 
   const pro = facestudioProItem();
-  // SpotEdit 2.0 leads (launched 2026-12-16), Glitch fix next (2026-12-17), then the sale while it is on, otherwise Nano FaceStudio Pro 1.2.
+  // FaceSwap Pro 1.0 leads (2026-12-22), SpotEdit 2.0 (2026-12-16) and Glitch fix after it (2026-12-17), then the sale while it is on, otherwise Nano FaceStudio Pro 1.2.
   const items = [...ITEMS, pro.item];
   const scrolling = overflowing && !reduceMotion;
   // A second copy lets the loop run without a jump.

@@ -43,3 +43,5 @@ services:
         value: "6"
       - key: HS_GROUP_PARALLEL         # takes of all groups running at once; the rest wait their turn
         value: "3"
+      # FaceSwap Pro (faceswap1/, served under /fs1/) needs nothing more: it uses the same RunPod key, storage and signing secret.
+      # Optional: FS_ENDPOINT_ID (its RunPod endpoint), FACESWAP_PRO_PREFIX (its folder in the bucket; the same value on the site).

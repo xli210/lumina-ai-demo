@@ -4,12 +4,13 @@ import type { CreditHoldRecord } from "@/lib/credits-server";
 import { FACESTUDIO_SERVICE, isFaceStudioJobId } from "@/lib/facestudio";
 import { resultObjectKey } from "@/lib/facestudio-result";
 import { HEADSWAP_PRO_SERVICE, isGatewayJobId } from "@/lib/headswap-pro";
+import { FACESWAP_PRO_SERVICE, isFaceswapJobId } from "@/lib/faceswap-pro";
 import { IMAGEEDIT_SERVICE } from "@/lib/imageedit";
 import { settleOpenEdits, storedResultKey } from "@/lib/imageedit-server";
 import { presignR2Get, r2DownloadsConfig } from "@/lib/r2-sign";
 
 /**
- * "My images": the signed-in person's recent Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit renders.
+ * "My images": the signed-in person's recent Nano FaceStudio Online, Nano HeadSwap Pro, Nano FaceSwap Pro and SpotEdit renders.
  *
  * Neither page remembered a render once its tab was closed: the job id lived in a variable, so a person who left while the GPU was starting
  * (or was made to wait behind a long line) could not find the picture, and a HeadSwap Pro swap that finished meanwhile was still charged.
@@ -31,7 +32,7 @@ const LINK_TTL_SECONDS = 60 * 60;
 export interface MyImage {
   job: string;
   hold: string;
-  product: "facestudio" | "headswap-pro" | "spotedit";
+  product: "facestudio" | "headswap-pro" | "faceswap-pro" | "spotedit";
   createdAt: string;
   credits: number;
   /** open: being made; captured: made and charged; released or expired: not charged. */
@@ -58,10 +59,11 @@ export interface ImageResult {
 const PRODUCT_OF: Record<string, MyImage["product"]> = {
   [FACESTUDIO_SERVICE]: "facestudio",
   [HEADSWAP_PRO_SERVICE]: "headswap-pro",
+  [FACESWAP_PRO_SERVICE]: "faceswap-pro",
   [IMAGEEDIT_SERVICE]: "spotedit",
 };
 
-export async function imagesOf(userId: string, limit = 40, products: MyImage["product"][] = ["facestudio", "headswap-pro", "spotedit"]): Promise<MyImage[]> {
+export async function imagesOf(userId: string, limit = 40, products: MyImage["product"][] = ["facestudio", "headswap-pro", "faceswap-pro", "spotedit"]): Promise<MyImage[]> {
   // So the list says what was charged, and SpotEdit edits nobody is watching any more are not left "being made".
   await settleOpenEdits(userId).catch((err: unknown) => {
     console.error("[my-images] settling SpotEdit edits failed:", err instanceof Error ? err.message : err);
@@ -166,6 +168,22 @@ async function resultOf(hold: CreditHoldRecord): Promise<ImageResult | null> {
       if (!images.length) return null;
       return { images, before: hasBefore ? sign(`${dir}/before.png`) : undefined };
     }
+    case "faceswap-pro": {
+      if (hold.status !== "captured" || !isFaceswapJobId(job)) return null;
+      // The gateway files a swap as faceswap/site/out/<job>/v1 ... vN: PNG, or the marked JPEG of an account that has not bought credits.
+      const free = hold.estimate?.watermark !== false;
+      const dir = `${(process.env.FACESWAP_PRO_PREFIX || "faceswap/site").replace(/^\/+|\/+$/g, "")}/out/${job}`;
+      const ext = free ? "jpg" : "png";
+      const before = free ? `${dir}/original.jpg` : `${dir}/original`;
+      const n = Math.min(4, Math.max(1, num(hold.estimate?.variations) ?? 1));
+      const keys = Array.from({ length: n }, (_, i) => `${dir}/v${i + 1}.${ext}`);
+      const [hasBefore, ...have] = await Promise.all([exists(before), ...keys.map(exists)]);
+      const images = keys
+        .filter((_, i) => have[i])
+        .map((k, i) => ({ preview: sign(k), download: sign(k, `nanopocket-face-swap-${i + 1}.${ext}`) }));
+      if (!images.length) return null;
+      return { images, before: hasBefore ? sign(before) : undefined, watermarked: free };
+    }
     default:
       return null;
   }
@@ -175,6 +193,7 @@ async function resultOf(hold: CreditHoldRecord): Promise<ImageResult | null> {
 export function imageLink(i: MyImage): string {
   const job = encodeURIComponent(i.job);
   if (i.product === "spotedit") return `/image-edit/index.html?job=${job}`;
+  if (i.product === "faceswap-pro") return `/faceswap-pro/index.html?job=${job}`;
   return i.product === "headswap-pro"
     ? `/headswap-pro/index.html?job=${job}&hold=${encodeURIComponent(i.hold)}`
     : `/face-studio/index.html?job=${job}`;

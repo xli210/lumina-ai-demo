@@ -109,10 +109,10 @@ const nextConfig = {
       // overridden on Vercel, so it is set here. Keep in step with middleware.ts.
       {
         // Exact pages. /image-edit and /face-studio only: their sub-paths need a session.
-        // /headswap-pro only: /headswap-pro/config.js is read fresh (no-store) on purpose.
+        // /headswap-pro and /faceswap-pro only: their config.js is read fresh (no-store) on purpose.
         // /status and /data/ are left out on purpose: they show live figures.
         source:
-          "/:path(|about|blog|face-swap|image-edit|spotedit-1|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
+          "/:path(|about|blog|face-swap|image-edit|spotedit-1|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|faceswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
         headers: PUBLIC_PAGE,
       },
       {
@@ -135,7 +135,7 @@ const nextConfig = {
         // browser asked about every one again. A day, not a year: some files are replaced
         // under the same name (bump ?v= on the reference when it must show at once).
         source:
-          "/:dir(images|videos|email|face-studio|facestudio-v|facestudio-v-pro|facestudio-pro-1-2|headswap-pro|image-edit)/:rest*(jpg|jpeg|png|webp|avif|gif|svg|mp4|webm)",
+          "/:dir(images|videos|email|face-studio|facestudio-v|facestudio-v-pro|facestudio-pro-1-2|headswap-pro|faceswap-pro|image-edit)/:rest*(jpg|jpeg|png|webp|avif|gif|svg|mp4|webm)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
         ],

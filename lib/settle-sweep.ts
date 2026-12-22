@@ -59,6 +59,8 @@ export interface SweepSteps {
   settleEdits: () => Promise<unknown>;
   /** Nano FaceStudio Online's (photo face swap), as its gateway says (lib/facestudio-settle.ts). */
   settlePhotos: () => Promise<unknown>;
+  /** FaceSwap Pro's, as its gateway says (lib/faceswap-pro-server.ts). */
+  settleFaceswap: () => Promise<unknown>;
   /** Every service's reservations past their time, returned in full. */
   releaseExpired: () => Promise<unknown>;
 }
@@ -70,6 +72,7 @@ export interface SweepResult {
   headswap: StepOutcome;
   edits: StepOutcome;
   photos: StepOutcome;
+  faceswap: StepOutcome;
   /** null when it was not run: some settle above did not finish (see `held_back`). */
   expired: StepOutcome | null;
   held_back?: string;
@@ -99,10 +102,10 @@ async function within(p: () => Promise<unknown>, ms: number): Promise<StepOutcom
 }
 
 /**
- * The settles (video, HeadSwap Pro, SpotEdit, photo face swap), then the expiry sweep, in `budgetMs`.
+ * The settles (video, HeadSwap Pro, SpotEdit, photo face swap, FaceSwap Pro), then the expiry sweep, in `budgetMs`.
  *
  * The expiry sweep returns the credits of every reservation past its time and cannot tell a made
- * video from one that never ran, so it runs only after all three settles finished: a settle cut off
+ * video from one that never ran, so it runs only after all the settles finished: a settle cut off
  * by the budget (a studio or a gateway that does not answer) may have left made work unsettled, and
  * the sweep would then give it away. It is not lost: the next run, or the next paid video, does it.
  */
@@ -113,12 +116,14 @@ export async function runSweep(steps: SweepSteps, budgetMs: number, now: () => n
   const headswap = await within(steps.settleHeadswap, left());
   const edits = await within(steps.settleEdits, left());
   const photos = await within(steps.settlePhotos, left());
+  const faceswap = await within(steps.settleFaceswap, left());
   const unfinished = (
     [
       ["video", video],
       ["headswap", headswap],
       ["edits", edits],
       ["photos", photos],
+      ["faceswap", faceswap],
     ] as const
   ).filter(([, o]) => !o.ok);
   if (unfinished.length) {
@@ -127,11 +132,12 @@ export async function runSweep(steps: SweepSteps, budgetMs: number, now: () => n
       headswap,
       edits,
       photos,
+      faceswap,
       expired: null,
       held_back: "not run: " + unfinished.map(([name, o]) => `${name} ${(o as { why: string }).why}`).join(", "),
       ms: now() - t0,
     };
   }
   const expired = await within(steps.releaseExpired, left());
-  return { video, headswap, edits, photos, expired, ms: now() - t0 };
+  return { video, headswap, edits, photos, faceswap, expired, ms: now() - t0 };
 }

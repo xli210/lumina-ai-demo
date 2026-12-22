@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FACESTUDIO_SERVICE } from "@/lib/facestudio";
+import { FACESWAP_PRO_SERVICE } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_SERVICE } from "@/lib/headswap-pro";
 import { IMAGEEDIT_SERVICE } from "@/lib/imageedit";
 import {
@@ -13,7 +14,7 @@ import {
 } from "@/lib/pro-member";
 
 /** The photo tools whose charged jobs count towards Pro (video is priced per second and counted by money instead). */
-const PHOTO_SERVICES = [FACESTUDIO_SERVICE, HEADSWAP_PRO_SERVICE, IMAGEEDIT_SERVICE];
+const PHOTO_SERVICES = [FACESTUDIO_SERVICE, HEADSWAP_PRO_SERVICE, FACESWAP_PRO_SERVICE, IMAGEEDIT_SERVICE];
 
 export interface ProStatus {
   active: boolean;

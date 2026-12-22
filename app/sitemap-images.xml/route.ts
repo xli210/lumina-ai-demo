@@ -177,6 +177,17 @@ const IMAGE_GROUPS: PageImageGroup[] = [
     ],
   },
   {
+    page: `${BASE}/faceswap-pro`,
+    images: [
+      {
+        src: `${BASE}/faceswap-pro/media/beige4_out.webp`,
+        title: "Nano FaceSwap Pro 1.0: new faces in a group photo",
+        caption: "Four people in beige clothes, with new faces made by FaceSwap Pro; hair, pose and light are the photo's own",
+        license: LICENSE,
+      },
+    ],
+  },
+  {
     page: `${BASE}/face-studio`,
     images: [
       {

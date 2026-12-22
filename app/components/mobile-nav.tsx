@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
-import { NAV_GROUP_LABEL, SPOTEDIT_MENU_TITLE, TOOL_ROW, toolHref, type ToolId } from "@/lib/home-tools";
+import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ROW, VERSION_MENU_TITLE, toolHref } from "@/lib/home-tools";
 
 /**
  * The navigation below the md breakpoint, where the link row is hidden.
@@ -28,13 +28,6 @@ import { NAV_GROUP_LABEL, SPOTEDIT_MENU_TITLE, TOOL_ROW, toolHref, type ToolId }
  * Styled to match the bar it opens from (white, black text), not the dark
  * page behind it.
  */
-
-// Same groups, tools and order as the desktop bar (lib/home-tools.ts).
-const GROUPS: { key: "photo" | "video"; items: ToolId[] }[] = [
-  { key: "photo", items: ["photoHead", "photoFace", "retouch", "retouchV1"] },
-  { key: "video", items: ["videoFace", "videoHead"] },
-];
-const NEW_TOOLS = new Set<ToolId>(["photoHead", "videoFace", "videoHead", "retouch"]);  // retouch = SpotEdit 2.0
 
 const SECONDARY = [
   { href: "/#showcase-features", key: "showcase", englishOnly: true },
@@ -76,7 +69,8 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
         </SheetDescription>
 
         <nav className="flex h-full flex-col overflow-y-auto px-4 pb-6 pt-16">
-          {GROUPS.map((g) => (
+          {/* Same groups, tools and order as the desktop bar (lib/home-tools.ts). */}
+          {MENU_GROUPS.map((g) => (
             <div key={g.key} className="mb-2">
               <div className="px-3 pb-1 pt-2 text-sm font-medium text-neutral-400">
                 {NAV_GROUP_LABEL[locale][g.key]}
@@ -84,9 +78,9 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
               <div className="space-y-0.5">
                 {g.items.map((id) => (
                   <div key={id}>
-                    {/* The two SpotEdit versions under one small heading: "AI photo edit". */}
-                    {id === "retouch" && (
-                      <div className="px-3 pb-0.5 pt-2 text-xs font-medium text-neutral-400">{TOOL_ROW[locale].cards.retouch.title}</div>
+                    {/* Two versions of one tool under one small heading: "Photo face swap", "AI photo edit". */}
+                    {MENU_HEADING.has(id) && (
+                      <div className="px-3 pb-0.5 pt-2 text-xs font-medium text-neutral-400">{TOOL_ROW[locale].cards[id].title}</div>
                     )}
                     <Link
                       href={toolHref(id, locale)}
@@ -94,16 +88,16 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
                       className={`${row} font-semibold text-black`}
                     >
                       <span className="flex items-center gap-2">
-                        {SPOTEDIT_MENU_TITLE[id] ?? TOOL_ROW[locale].cards[id].title}
-                        {NEW_TOOLS.has(id) && (
+                        {VERSION_MENU_TITLE[id] ?? TOOL_ROW[locale].cards[id].title}
+                        {NEW_IN_MENU.has(id) && (
                           <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
                             {t("new")}
                           </span>
                         )}
                       </span>
-                      {id === "retouch" && (
+                      {MENU_HEADING.has(id) && (
                         <span className="mt-0.5 block whitespace-normal text-xs font-normal leading-snug text-neutral-500">
-                          {TOOL_ROW[locale].cards.retouch.line}
+                          {TOOL_ROW[locale].cards[id].line}
                         </span>
                       )}
                     </Link>

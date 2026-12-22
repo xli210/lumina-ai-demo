@@ -1,3 +1,6 @@
+import { FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
+import { FACESWAP_PRO_CARD } from "@/lib/faceswap-pro-card-copy";
+import { TOOL_ROW } from "@/lib/home-tools";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,7 +97,9 @@ export default async function LocalizedPricingPage({ params }: PageProps) {
   const fill = (text: string, values: Record<string, string | number>) => fillCopy(text, values);
   const page = (path: string) => translatedOrEnglish(path, locale);
 
+  const fsp = FACESWAP_PRO_CARD[locale];
   const tools = [
+    { href: FACESWAP_PRO_PATH, name: FACESWAP_PRO_LATEST_NAME, pay: TOOL_ROW[locale].cards.photoFace.price, tip: [...fsp.bullets, fsp.englishOnly].filter(Boolean).join(" · ") },
     { href: page("/face-studio"), name: "Nano FaceStudio Online", pay: c.faceStudioPay, tip: c.faceStudioNote },
     { href: page("/headswap-pro"), name: HEADSWAP_PRO_NAME, pay: c.headswapPay, tip: c.headswapNote },
     { href: page("/facestudio-v"), name: FACESTUDIO_V_NAME, pay: c.videoPay, tip: c.videoNote },

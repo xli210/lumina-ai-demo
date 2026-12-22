@@ -23,6 +23,7 @@ import {
 } from "@/lib/demos";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { facestudioProPrice } from "@/lib/facestudio-pro-price";
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_PATH, FACESWAP_PRO_TOOL_URL } from "@/lib/faceswap-pro";
 import { FACE_SWAP_CREDITS } from "@/lib/face-studio-facts";
 import {
   HEADSWAP_PRO_BATCH_MAX,
@@ -68,6 +69,14 @@ import {
 type Vote = "like" | "dislike";
 
 const FACESTUDIO_ID = "image-faceswap-pro"; // feedback id; keep stable for vote history
+
+const FACESWAP_PRO_POINTS = [
+  "Hair, hands, leaves and straps in front of the face stay",
+  `Several people in one photo, each with their own new face`,
+  `1 to ${FACESWAP_PRO_MAX_REFS} photos of the new face, up to ${FACESWAP_PRO_MAX_RESULTS} results to choose from`,
+  "Refine face edges: brush your own hair or glasses back in",
+  `Batch: one face into up to ${FACESWAP_PRO_BATCH_MAX} photos (accounts that have bought credits)`,
+];
 
 const FACESTUDIO_POINTS = [
   `Up to ${FACESTUDIO_MAX_FACES} faces in one photo`,
@@ -286,6 +295,27 @@ function HeadSwapProComparePair() {
         ))}
       </div>
       <p className="mt-2 text-[11px] text-muted-foreground">Same photo, same new head from a daylight headshot, one run each, no retouching.</p>
+    </Link>
+  );
+}
+
+/** One saved FaceSwap Pro run on a group photo, before and after. */
+function FaceSwapProPair() {
+  return (
+    <Link href={FACESWAP_PRO_PATH} className="group mt-5 block" aria-label="See more FaceSwap Pro examples">
+      <div className="grid grid-cols-2 gap-2">
+        {[
+          { src: "/faceswap-pro/media/beige4_in.webp", label: "Your photo", alt: "Four people in beige clothes" },
+          { src: "/faceswap-pro/media/beige4_out.webp", label: "FaceSwap Pro 1.0", alt: "The same photo with new faces made by FaceSwap Pro" },
+        ].map((p) => (
+          <figure key={p.src} className="overflow-hidden rounded-xl border border-border/60 bg-muted/30">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.src} alt={p.alt} width={1600} height={1067} loading="lazy" decoding="async" className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            <figcaption className="px-2.5 py-2 text-[11px] font-semibold leading-snug text-foreground">{p.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] text-muted-foreground">One run, no retouching.</p>
     </Link>
   );
 }
@@ -629,6 +659,21 @@ export function AnnouncementSection() {
           </ProductCard>
 
           <ProductCard
+            icon={ScanFace}
+            pill="New"
+            live
+            highlight="New model: version 1.0"
+            title={FACESWAP_PRO_LATEST_NAME}
+            lede="A new face in the same photo. The hair, the pose, the light and whatever is in front of the face stay as they were."
+            points={FACESWAP_PRO_POINTS}
+            priceLine={`${FACESWAP_PRO_CREDITS_PER_FACE} credits for each face in each result · new accounts start with free credits · a face that could not be swapped costs nothing`}
+            cta={{ href: FACESWAP_PRO_TOOL_URL, label: "Try FaceSwap Pro 1.0" }}
+            learnMore={{ href: FACESWAP_PRO_PATH, label: "See examples" }}
+          >
+            <FaceSwapProPair />
+          </ProductCard>
+
+          <ProductCard
             icon={Wand2}
             pill="New"
             live
@@ -654,12 +699,13 @@ export function AnnouncementSection() {
             learnMore={{ href: FACESTUDIO_V_DEMO, label: "Learn more", plain: true }}
           />
 
+          <div className="md:col-span-2">
           <ProductCard
             icon={ScanFace}
             pill="Live"
             live
             title="Nano FaceStudio Online"
-            lede="Swap faces, or a whole head, in a photo. Diffusion-grade identity at the full resolution you upload."
+            lede="Our earlier face swap, with one free swap every day. Swap faces, or a whole head, at the full resolution you upload."
             points={FACESTUDIO_POINTS}
             priceLine={`${FACE_SWAP_CREDITS} credits per face`}
             cta={{ href: demoRedirectPath("image"), label: "Try Nano FaceStudio Online" }}
@@ -671,6 +717,7 @@ export function AnnouncementSection() {
               onSubmit={(vote) => submitVote(FACESTUDIO_ID, vote)}
             />
           </ProductCard>
+          </div>
         </div>
 
         <div className="mt-6">

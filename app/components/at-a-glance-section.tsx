@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
@@ -25,9 +26,15 @@ import { SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/sp
 
 const TOOLS = [
   {
+    name: FACESWAP_PRO_LATEST_NAME,
+    href: FACESWAP_PRO_PATH,
+    what: `Photo face swap. Puts a new face on one person or on everyone in a photo; hair, pose, light and whatever is in front of the face stay. Give it 1 to ${FACESWAP_PRO_MAX_REFS} photos of the new face. Batch: one face into up to ${FACESWAP_PRO_BATCH_MAX} photos, for accounts that have bought credits.`,
+    price: `${FACESWAP_PRO_CREDITS_PER_FACE} credits per face per result`,
+  },
+  {
     name: FACE_STUDIO_NAME,
     href: FACE_STUDIO_URL,
-    what: "Photo face swap. Swaps up to six faces in one photo; you choose who gets which face.",
+    what: "The earlier photo face swap. Swaps up to six faces in one photo; you choose who gets which face.",
     price: `${FACE_SWAP_CREDITS} credits per face; head swap ${HEAD_SWAP_CREDITS} credits; ${DAILY_FREE_FACE_SWAPS} free face swap (one face) every day`,
   },
   {
@@ -56,7 +63,7 @@ const FACTS = [
   `Free top-ups after a first purchase: an account that has bought credits is topped back up to ${FREE_TOPUP_CREDITS} free credits (${FREE_RENDERS_PER_TOPUP} photo swaps) whenever it runs low.`,
   "Free desktop apps: Nano FaceSwap, Nano FacialEdit and Nano ImageTryon are free for good; the paid apps have a 7-day free trial.",
   "No subscription. Credits are prepaid and never expire. A job that fails is refunded in full.",
-  `${HEADSWAP_PRO_NAME} images, videos and photo edits from an account that has never bought credits carry a NanoPocket watermark; one purchase removes it. ${FACE_STUDIO_NAME} photos from such an account have no watermark: they come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small nanopocket.ai mark in one corner, and one purchase gives full resolution without it.`,
+  `${HEADSWAP_PRO_NAME} and FaceSwap Pro images, videos and photo edits from an account that has never bought credits carry a NanoPocket watermark; one purchase removes it. ${FACE_STUDIO_NAME} photos from such an account have no watermark: they come out at up to ${FREE_PHOTO_MAX_SIDE} px with a small nanopocket.ai mark in one corner, and one purchase gives full resolution without it.`,
   "The online tools run in any modern browser. Nothing to install and no GPU needed.",
   "The desktop apps run offline on your own NVIDIA GPU (Windows) and are sold as one-time licences.",
 ];

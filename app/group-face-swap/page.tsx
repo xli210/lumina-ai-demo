@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
@@ -67,6 +68,13 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
+  {
+    name: FACESWAP_PRO_LATEST_NAME,
+    href: FACESWAP_PRO_PATH,
+    changes: `The faces you choose, up to ${FACESWAP_PRO_MAX_PEOPLE} people in one photo, each from up to ${FACESWAP_PRO_MAX_REFS} photos of the new face; hair and everything in front of a face stay`,
+    price: `${FACESWAP_PRO_CREDITS_PER_FACE} credits per face per result, up to ${FACESWAP_PRO_MAX_RESULTS} results per run; a face that could not be swapped costs nothing`,
+    output: `The photo's own size, up to ${FACESWAP_PRO_MAX_SIDE} px on the longer side`,
+  },
   {
     name: FACE_STUDIO_NAME,
     href: "/face-studio",

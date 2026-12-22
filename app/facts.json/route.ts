@@ -1,3 +1,4 @@
+import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LAUNCH_DATE, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { SIGNUP_GRANT_CREDITS, CREDITS_PER_USD } from "@/lib/credits";
 import {
   CREDIT_PACKS,
@@ -100,7 +101,7 @@ function buildFacts() {
       free_on_sign_up_equals_photo_face_swaps: SIGNUP_FREE_SWAPS,
       free_top_up_after_first_purchase_to: FREE_TOPUP_CREDITS,
       failed_job_charged: false,
-      watermark: `Nano FaceStudio Online photos from an account that has never bought credits have no watermark: up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, a small nanopocket.ai mark in one corner, and AI-generated metadata. Nano HeadSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark${DF ? ", except the daily free video, which has none" : ""}. One purchase gives full resolution and removes both.`,
+      watermark: `Nano FaceStudio Online photos from an account that has never bought credits have no watermark: up to ${FREE_PHOTO_MAX_SIDE} px on the longer side, a small nanopocket.ai mark in one corner, and AI-generated metadata. Nano HeadSwap Pro, Nano FaceSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark${DF ? ", except the daily free video, which has none" : ""}. One purchase gives full resolution and removes both.`,
       daily_free_photo_face_swap: {
         since: DAILY_FREE_SINCE,
         tool: "Nano FaceStudio Online",
@@ -159,7 +160,7 @@ function buildFacts() {
       limits: FREE_TIER.en.limits,
       page: `${BASE}/face-swap#free`,
       compared_with_other_free_sites: `${BASE}/best-free-face-swap`,
-      not_included_on_free: `Online, an email sign-up is required. The sign-up credits are given once; the daily free is one Nano FaceStudio Online face swap (one face) a day${DF ? ` and one ${DF_S}-second Fast video face swap a day` : ""}. Free photos there are up to 1536 px with a small corner mark, and ${DF ? "videos made with the sign-up credits" : "free video"} and HeadSwap Pro results carry a watermark until the first top-up. The free Windows apps below have no usage limit, and Nano FaceSwap has no watermark.`,
+      not_included_on_free: `Online, an email sign-up is required. The sign-up credits are given once; the daily free is one Nano FaceStudio Online face swap (one face) a day${DF ? ` and one ${DF_S}-second Fast video face swap a day` : ""}. Free photos there are up to 1536 px with a small corner mark, and ${DF ? "videos made with the sign-up credits" : "free video"} and HeadSwap Pro and FaceSwap Pro results carry a watermark until the first top-up. The free Windows apps below have no usage limit, and Nano FaceSwap has no watermark.`,
       free_desktop_app: {
         name: "Nano FaceSwap",
         url: `${BASE}/apps/nano-faceswap`,
@@ -263,6 +264,27 @@ function buildFacts() {
         my_faces: "Keep up to 20 reference faces or heads (asks before saving) and pick them again with one click; the same list works in Nano FaceStudio Online and Nano HeadSwap Pro",
         fix_a_detail: `Under a result, opens it in ${SPOTEDIT2_NAME} to change one spot and keep the rest; charged as one ${SPOTEDIT2_NAME} edit`,
         page_can_be_closed: "A render keeps going if the page is closed; the result waits in My images",
+      },
+      {
+        name: FACESWAP_PRO_NAME,
+        url: `${BASE}${FACESWAP_PRO_PATH}`,
+        does: "Puts a new face on one person or several people in a photo; hair, pose, light and whatever is in front of the face stay.",
+        model_type: "diffusion",
+        model_version: "1.0",
+        model_version_since: FACESWAP_PRO_LAUNCH_DATE,
+        price_credits_per_face_per_result: FACESWAP_PRO_CREDITS_PER_FACE,
+        max_results_per_job: FACESWAP_PRO_MAX_RESULTS,
+        max_photos_of_the_new_face: FACESWAP_PRO_MAX_REFS,
+        max_people_per_photo: FACESWAP_PRO_MAX_PEOPLE,
+        max_output_side_px: FACESWAP_PRO_MAX_SIDE,
+        face_that_could_not_be_swapped_charged: false,
+        watermark: "Until the account has bought credits once",
+        batch: {
+          url: `${BASE}${FACESWAP_PRO_BATCH_URL}`,
+          does: "One new face into many photos.",
+          max_photos: FACESWAP_PRO_BATCH_MAX,
+          open_to: "accounts that have bought credits at least once",
+        },
       },
       {
         name: FACE_STUDIO_NAME,

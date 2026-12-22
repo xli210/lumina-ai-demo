@@ -49,6 +49,7 @@ export const SERVICE_LABELS: Record<string, string> = {
   imageedit: "SpotEdit 1.0",
   spotedit2: "SpotEdit 2.0",
   "headswap-pro": "Nano HeadSwap Pro",
+  "faceswap-pro": "Nano FaceSwap Pro",
 };
 
 const MODE_LABELS: Record<string, string> = {
@@ -73,6 +74,7 @@ export function modeOf(h: Pick<HoldRow, "service" | "estimate"> & { created_at?:
     return VIDEO_MODE_LABELS[m] ?? "Mode not recorded";
   }
   if (h.service === "headswap-pro") return headswapModeOf(h);
+  if (h.service === "faceswap-pro") return e.kind === "batch" ? "Batch" : typeof e.people === "number" && e.people > 1 ? "Several people" : "One person";
   return "All modes";
 }
 

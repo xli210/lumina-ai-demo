@@ -122,7 +122,7 @@
         },
         {
           "q": "¿Qué diferencia hay entre las herramientas?",
-          "a": "Nano FaceStudio Online cambia caras en fotos, hasta 6 caras por foto. Nano HeadSwap Pro cambia la cabeza entera (cara, pelo y forma de la cabeza) y en una foto de grupo puede cambiar solo a una persona. Video FaceSwap Online trabaja con vídeo: cambia la cara o la cabeza entera y conserva el audio original. SpotEdit edita fotos a partir de una descripción en texto."
+          "a": "Nano FaceSwap Pro 1.0 es la herramienta más nueva para caras en fotos: una cara nueva para una persona o para todas las de la imagen. Nano FaceStudio Online, la anterior, cambia hasta 6 caras por foto. Nano HeadSwap Pro cambia la cabeza entera (cara, pelo y forma de la cabeza) y en una foto de grupo puede cambiar solo a una persona. Video FaceSwap Online trabaja con vídeo: cambia la cara o la cabeza entera y conserva el audio original. SpotEdit edita fotos a partir de una descripción en texto."
         },
         {
           "q": "¿Hay versión de escritorio?",
@@ -139,7 +139,7 @@
     }
   },
   "OnlineTools": {
-    "heading": "Cuatro herramientas online, directamente en el navegador",
+    "heading": "Cinco herramientas online, directamente en el navegador",
     "intro": "Solo necesitas una cuenta gratuita de NanoPocket; las cuentas nuevas reciben {grant} créditos (una vez por persona). Cada herramienta muestra su coste en créditos antes de empezar y los trabajos fallidos se reembolsan solos. Sin instalación y sin GPU propia.",
     "openCta": "Ver y empezar",
     "faceStudio": {
@@ -368,7 +368,7 @@
     },
     "myImages": {
       "title": "Mis imágenes",
-      "subtitle": "Tus imágenes de las últimas {hours} horas en Nano FaceStudio Online, Nano HeadSwap Pro y SpotEdit.",
+      "subtitle": "Tus imágenes de las últimas {hours} horas en Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro y SpotEdit.",
       "notice": "Las imágenes se muestran aquí durante 24 horas después de crearse; después ya no aparecen aquí, así que descarga las que quieras. Una imagen creada se cobra; una que no se pudo crear, no. Puedes salir de la página mientras se crea: la encontrarás aquí al volver.",
       "addCredits": "<credits>Compra créditos</credits> una vez para crear hasta 3 imágenes a la vez en lugar de 1.",
       "failed": "No se pudieron cargar tus imágenes en este momento. Inténtalo de nuevo en un minuto.",

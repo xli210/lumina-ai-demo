@@ -266,7 +266,9 @@ export function Footer() {
   const tr = (path: string) => translatedOrEnglish(path, locale);
 
   const products: FooterLink[] = [
-    { href: tr("/face-swap"), label: t("photoFaceSwap") },
+    // FaceSwap Pro 1.0 (English only for now) in every language; FaceStudio, the earlier one, below
+    { href: "/faceswap-pro", label: t("photoFaceSwap") },
+    { href: tr("/face-swap"), label: "FaceStudio" },
     { href: tr("/headswap-pro"), label: t("photoHeadSwap") },
     { href: tr("/facestudio-v"), label: t("videoFaceSwap") },
     { href: tr("/video-head-swap"), label: g.videoHead },

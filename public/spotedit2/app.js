@@ -655,11 +655,11 @@ addEventListener("drop", e => { e.preventDefault(); $$(".over").forEach(x => x.c
 addEventListener("paste", e => { const f = [...e.clipboardData.files][0]; if (f) own(f); });
 addEventListener("hashchange", route);
 cards("All"); pickHero(0); route();
-// nanopocket.ai: "Fix a detail" on a Face Studio or HeadSwap Pro result (?from=fs / ?from=hs) hands that result over as the photo
+// nanopocket.ai: "Fix a detail" on a Face Studio, HeadSwap Pro or FaceSwap Pro result (?from=fs / hs / fsp) hands that result over as the photo
 // (public/np-handoff.js); the person came to change one spot of it, so it opens in Photo > Custom.
 restore().then(() => {
   const from = new URLSearchParams(location.search).get("from");
-  if ((from !== "fs" && from !== "hs") || !window.npHandoff) return;
+  if ((from !== "fs" && from !== "hs" && from !== "fsp") || !window.npHandoff) return;
   window.npHandoff.take("spotedit").then(d => {
     if (!d || !d.photo) return;
     if (!/^#edit-/.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search + "#edit-photo/custom"); route(); }

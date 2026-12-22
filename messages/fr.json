@@ -122,7 +122,7 @@
         },
         {
           "q": "Quelle est la différence entre les outils ?",
-          "a": "Nano FaceStudio Online échange les visages en photo, jusqu'à 6 par photo. Nano HeadSwap Pro échange la tête entière (visage, cheveux et forme de la tête) et peut ne changer qu'une personne sur une photo de groupe. Video FaceSwap Online travaille sur la vidéo : il échange le visage ou la tête entière et garde le son d'origine. SpotEdit retouche les photos à partir d'une description en texte."
+          "a": "Nano FaceSwap Pro 1.0 est le dernier outil pour les visages en photo : un nouveau visage pour une personne ou pour toutes celles de l'image. Nano FaceStudio Online, l'outil précédent, échange jusqu'à 6 visages par photo. Nano HeadSwap Pro échange la tête entière (visage, cheveux et forme de la tête) et peut ne changer qu'une personne sur une photo de groupe. Video FaceSwap Online travaille sur la vidéo : il échange le visage ou la tête entière et garde le son d'origine. SpotEdit retouche les photos à partir d'une description en texte."
         },
         {
           "q": "Existe-t-il une version bureau ?",
@@ -139,7 +139,7 @@
     }
   },
   "OnlineTools": {
-    "heading": "Quatre outils en ligne, directement dans le navigateur",
+    "heading": "Cinq outils en ligne, directement dans le navigateur",
     "intro": "Il suffit d'un compte NanoPocket gratuit ; les nouveaux comptes reçoivent {grant} crédits (une fois par personne). Chaque outil affiche son coût en crédits avant de commencer et les tâches échouées sont remboursées automatiquement. Sans installation et sans GPU.",
     "openCta": "Découvrir et commencer",
     "faceStudio": {
@@ -368,7 +368,7 @@
     },
     "myImages": {
       "title": "Mes images",
-      "subtitle": "Vos images des {hours} dernières heures dans Nano FaceStudio Online, Nano HeadSwap Pro et SpotEdit.",
+      "subtitle": "Vos images des {hours} dernières heures dans Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro et SpotEdit.",
       "notice": "Les images s'affichent ici pendant 24 heures après leur création, puis n'apparaissent plus ici : téléchargez celles que vous voulez garder. Une image créée est facturée ; une image qui n'a pas pu être créée ne l'est pas. Vous pouvez quitter la page pendant la création : l'image sera ici à votre retour.",
       "addCredits": "<credits>Achetez des crédits</credits> une fois pour créer jusqu'à 3 images à la fois au lieu d'une.",
       "failed": "Impossible de charger vos images pour le moment. Réessayez dans une minute.",

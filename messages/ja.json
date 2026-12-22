@@ -122,7 +122,7 @@
         },
         {
           "q": "4つのツールの違いは?",
-          "a": "Nano FaceStudio Online は写真の顔入れ替えで、1枚で最大6人まで。Nano HeadSwap Pro は頭全体(顔・髪型・頭の形)を入れ替え、集合写真で一人だけを選べます。Video FaceSwap Online は動画用で、顔か頭全体を入れ替え、元の音声を残します。SpotEdit は文章で指示して写真を編集します。"
+          "a": "Nano FaceSwap Pro 1.0 は写真の顔入れ替えの最新ツールで、1人でも写真の全員でも新しい顔にできます。以前からある Nano FaceStudio Online は1枚で最大6人まで。Nano HeadSwap Pro は頭全体(顔・髪型・頭の形)を入れ替え、集合写真で一人だけを選べます。Video FaceSwap Online は動画用で、顔か頭全体を入れ替え、元の音声を残します。SpotEdit は文章で指示して写真を編集します。"
         },
         {
           "q": "デスクトップ版はありますか?",
@@ -146,7 +146,7 @@
     "footerTagline": "ローカル AI クリエイティブスイート — GAN and diffusion models などのモデルをすべてご自身の GPU で実行。サブスク不要、クラウド不要。"
   },
   "OnlineTools": {
-    "heading": "ブラウザでそのまま使える4つのオンラインツール",
+    "heading": "ブラウザでそのまま使える5つのオンラインツール",
     "intro": "無料の NanoPocket アカウントを作るだけで使えます。新規アカウントには {grant} クレジットを進呈(お一人様1回)。どのツールも開始前に必要なクレジットが表示され、失敗した処理は自動で返却されます。インストール不要、手元の GPU も不要です。",
     "openCta": "詳しく見て始める",
     "faceStudio": {
@@ -368,7 +368,7 @@
     },
     "myImages": {
       "title": "マイ画像",
-      "subtitle": "Nano FaceStudio Online、Nano HeadSwap Pro、SpotEdit で過去 {hours} 時間に作成した画像です。",
+      "subtitle": "Nano FaceSwap Pro、Nano FaceStudio Online、Nano HeadSwap Pro、SpotEdit で過去 {hours} 時間に作成した画像です。",
       "notice": "画像は作成から 24 時間ここに表示され、その後はここに表示されなくなります。必要な画像はダウンロードしてください。作成できた画像には課金され、作成できなかった画像には課金されません。作成中にページを離れても、戻ればここで確認できます。",
       "addCredits": "<credits>クレジットを一度購入</credits>すると、同時に 1 枚ではなく最大 3 枚まで作成できます。",
       "failed": "現在、画像を読み込めません。1 分ほどしてからもう一度お試しください。",

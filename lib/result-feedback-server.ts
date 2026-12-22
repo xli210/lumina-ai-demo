@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { hasEverPurchased } from "@/lib/credits-server";
 import { FACESTUDIO_SERVICE } from "@/lib/facestudio";
 import { FACESTUDIO_V_SERVICE } from "@/lib/facestudio-v";
+import { FACESWAP_PRO_SERVICE } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_SERVICE } from "@/lib/headswap-pro";
 import { IMAGEEDIT_SERVICE } from "@/lib/imageedit";
 
@@ -13,7 +14,7 @@ import { IMAGEEDIT_SERVICE } from "@/lib/imageedit";
  * so it always names one product, mode and job, and nobody can fill the table with someone else's jobs.
  */
 
-export const FEEDBACK_SERVICES: readonly string[] = [FACESTUDIO_SERVICE, HEADSWAP_PRO_SERVICE, IMAGEEDIT_SERVICE, FACESTUDIO_V_SERVICE];
+export const FEEDBACK_SERVICES: readonly string[] = [FACESTUDIO_SERVICE, HEADSWAP_PRO_SERVICE, FACESWAP_PRO_SERVICE, IMAGEEDIT_SERVICE, FACESTUDIO_V_SERVICE];
 
 /** The reason codes the widget offers. Anything else is dropped, so the table stays countable. */
 export const FEEDBACK_REASONS: readonly string[] = [
