@@ -96,8 +96,8 @@ const EXAMPLES = [
   { n: "straw", w: 900, h: 1350, cap: "One loose strand: it stays over the mouth, and the sun through the hat still falls on the skin." },
   { n: "cup01", w: 734, h: 1100, cap: "Behind a cup: the cup, the earrings and the hair are the ones in the photo." },
   { n: "leaf", w: 900, h: 1350, cap: "A leaf across the lips: the leaf is whole, and the new lips sit behind it." },
-  { n: "single07", w: 1100, h: 735, cap: "Half hidden in neon: a daylight portrait of the new face, relit by the cyan and red of the scene." },
   { n: "side04", w: 733, h: 1100, cap: "Window light, full profile: made from 4 photos of the new face, two of them from the side." },
+  { n: "single07", w: 1100, h: 735, cap: "Half hidden in neon: a daylight portrait of the new face, relit by the cyan and red of the scene." },
   { n: "hair01", w: 1100, h: 749, cap: "Hair across the face: every loose strand stays in front of the new face." },
 ];
 
@@ -226,8 +226,9 @@ export default function Page() {
           </div>
 
           <h2 className={h2}>The hard cases, before and after</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {EXAMPLES.map((e) => (
+          {[EXAMPLES.filter((e) => e.h > e.w), EXAMPLES.filter((e) => e.h <= e.w)].map((group, gi) => (
+          <div key={gi} className={`grid items-start gap-5 sm:grid-cols-2 ${gi ? "mt-5" : ""}`}>
+            {group.map((e) => (
               <figure key={e.n} className="overflow-hidden rounded-2xl border border-border bg-card">
                 <div className="grid grid-cols-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,6 +242,7 @@ export default function Page() {
               </figure>
             ))}
           </div>
+          ))}
           <p className="mt-3 text-xs text-muted-foreground">
             No retouching. <Link href={`${FACESWAP_PRO_PATH}#examples`} className="text-primary hover:underline">More examples, with a divider to compare</Link>
           </p>
