@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/tools.js?v=6"></script>
+<script src="/i18n/tools.js?v=7"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nano HeadSwap Pro — Batch</title>
 <meta name="robots" content="noindex,follow">
@@ -362,7 +362,12 @@ const abs = (u) => (u && u.startsWith("/") ? API + u : u);
 const PRICE = Number(window.HS_CREDITS_PER_IMAGE || 20);
 const MAX_PHOTOS = 20;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const S = { head: null, headKey: null, items: [], running: false, stopAsked: false, available: null, hold: null, t0: 0 };
+const S = { head: null, headKey: null, headAt: 0, items: [], running: false, stopAsked: false, available: null, hold: null, t0: 0 };
+// The gateway keeps an uploaded head and a checked photo for 3 hours (HS_PHOTO_TTL). A batch left open longer would send
+// what it no longer has, and every photo would be refused (12/23: 60 refusals for one account in two runs). Anything older
+// than this is uploaded or checked again before its credits are reserved.
+const FRESH_MS = 150 * 60 * 1000;
+const stale = (t) => !t || Date.now() - t > FRESH_MS;
 let nextId = 1;
 if (window.HS_PRICING_URL) $("wmLink").href = window.HS_PRICING_URL;
 
@@ -528,7 +533,7 @@ async function onHead(file) {
     if (S.head !== picked) return;
     S.head = file;
   }
-  uploadFile(file, "head").then((k) => { if (S.head === file) { S.headKey = k; update(); } })
+  uploadFile(file, "head").then((k) => { if (S.head === file) { S.headKey = k; S.headAt = Date.now(); update(); } })
     .catch((err) => { if (S.head === file) { S.head = null; S.headKey = null; resetHeadDrop(); update(); showError(err.message, err.requestId); } });
   const drop = $("headDrop");
   drop.classList.add("filled");
@@ -600,7 +605,7 @@ async function detect(it) {
     if (!alive(it)) return;
     // checked again (its first check expired): keep the person chosen before when the same people are found
     const keep = it.photo && it.photo.faces.length === d.faces.length ? it.face : null;
-    it.photo = d; it.face = d.faces.length ? (keep ?? d.default_face) : null;
+    it.photo = d; it.photoAt = Date.now(); it.face = d.faces.length ? (keep ?? d.default_face) : null;
     setItem(it, d.faces.length ? "ready" : "noface");
   } catch (err) {
     if (!alive(it)) return;
@@ -748,9 +753,30 @@ function progress(k, total, label, frac) {
 }
 // The connection to a swap was lost for minutes: the GPU goes on without the page and the server settles it, so it may well be made.
 const LOST = "Lost the connection to this swap. If it was made, it is in My images and charged; if not, it costs nothing.";
+// The same head file again, under a new upload (the old one is no longer kept by the gateway).
+async function refreshHead() {
+  const file = S.head;
+  const key = await uploadFile(file, "head");
+  if (S.head === file) { S.headKey = key; S.headAt = Date.now(); }
+}
+const UPLOAD_GONE = /upload has expired|upload did not finish/i;
+const HEAD_AGAIN_FAILED = "The new head could not be uploaded again. The batch stopped: press Swap all again to go on.";
 // One photo: reserve, start, attach, poll, settle. Returns true when the batch must stop (no credits, signed out).
 async function runOne(it, k, total) {
   const base = (k - 1) / total;
+  // before anything is reserved: what the gateway no longer keeps is sent again
+  if (stale(S.headAt)) {
+    setItem(it, "swapping", "Uploading the new head again…"); progress(k, total, "Uploading the new head again…", base);
+    try { await refreshHead(); }
+    catch (e) { setItem(it, "queued"); report("head upload again", e); showError(HEAD_AGAIN_FAILED); return true; }
+  }
+  if (stale(it.photoAt)) {
+    progress(k, total, "Checking the photo again…", base);
+    await detect(it);
+    if (!alive(it)) return false;
+    if (it.state === "noface") { it.error = "No face found any more: not swapped."; setItem(it, "failed"); return false; }
+    if (it.state !== "ready") { it.error = it.error || "The photo could not be checked again: not swapped."; setItem(it, "failed"); return false; }
+  }
   setItem(it, "swapping", "Reserving credits…"); setBar(it, 0.02);
   progress(k, total, "Reserving credits…", base);
   let hold = null;
@@ -779,6 +805,13 @@ async function runOne(it, k, total) {
     if (err.status === 409) { setItem(it, "queued"); showError(err.message + " The batch stopped: press Swap all again to go on."); return true; }
     // the gateway's hourly limit per connection: stop instead of failing every photo left
     if (err.status === 429) { setItem(it, "queued"); showError("You have reached the hourly limit of swaps. The batch stopped: wait a while, then press Swap all again to go on."); return true; }
+    // the gateway no longer has the head (kept 3 hours): upload it again once, then swap
+    if (err.status === 400 && UPLOAD_GONE.test(err.message || "") && !it.headRetried) {
+      it.headRetried = true;
+      try { await refreshHead(); }
+      catch (e) { setItem(it, "queued"); report("head upload again", e); showError(HEAD_AGAIN_FAILED); return true; }
+      return runOne(it, k, total);
+    }
     // the gateway no longer has this photo (kept 3 hours; also lost when it restarts): check it again once, then swap
     if (err.status === 404 && !it.rechecked) {
       it.rechecked = true;

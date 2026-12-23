@@ -135,7 +135,7 @@
     reveal();
   }
 
-  fetch("/i18n/tools-" + locale + ".json?v=13")
+  fetch("/i18n/tools-" + locale + ".json?v=14")
     .then(function (r) {
       return r.ok ? r.json() : {};
     })
