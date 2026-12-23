@@ -238,13 +238,23 @@ def get_json(key):
 
 
 # ------------------------------------------------------------------ the model
+FLAKY = re.compile(r"name resolution|timed out|timeout|temporar|connection (reset|refused|aborted)|HTTP 5\d\d", re.I)
+
+
 def model(inp, uid, note=lambda waiting: None, paid=None):
     """one call of the model, waited for; a fault of the machine is tried once more. -> the worker's answer
     paid (True/False) for the swap steps: they wait for their turn in the gateway's one line (attach)"""
     err = None
     for go in range(2):
         try:
-            return _model(inp, uid, note, lab=go == 0, paid=paid)      # the second try always runs at RunPod
+            r = _model(inp, uid, note, lab=go == 0, paid=paid)      # the second try always runs at RunPod
+            if go == 0 and r.get("error_code") == "image_download_failed" and FLAKY.search(str(r.get("error_message") or r.get("error") or "")):
+                # the machine could not reach the bucket for a moment (2026-12-22: "Temporary failure in name resolution" on the lab
+                # box, and the person was told the photo could not be read): once more, and that try runs at RunPod
+                log("download_retry", "warning", action=inp["action"], user=uid, error=str(r.get("error_message") or r.get("error"))[:200])
+                time.sleep(1.5)
+                continue
+            return r
         except (requests.RequestException, RuntimeError, ValueError) as e:
             err = e
             log("model_fault", "warning", action=inp["action"], user=uid, attempt=go + 1, error=repr(e)[:300])
@@ -656,6 +666,32 @@ def billable(J):
     return sum(map(len, J["swapped"]))
 
 
+def check_refs(J, people, note):
+    """Before any swap: a new-face photo with no face in it. Only where it saves something: a group photo (the people swapped
+    before were thrown away when a later one's photo had no face: 2026-12-22, three tries in a minute) or a person with more
+    than one photo (that one is left out and the others are used). One person with one photo: the swap itself says so at once."""
+    if len(people) < 2 and all(len(p["refs"]) < 2 for p in people):
+        return
+    found = {}
+    for p in people:
+        keep = []
+        for i, key in enumerate(p["refs"]):
+            if key not in found:
+                q = model({"action": "detect", "photo": link(key)}, J["uid"], note)
+                found[key] = bool(q.get("faces")) if q.get("ok", True) else None      # None: not read; the swap will say why
+            if found[key] is not False:
+                keep.append(key)
+        dropped = len(p["refs"]) - len(keep)
+        if not keep:
+            who = f"Person {p['face'] + 1}: " if len(J["photo"]["faces"]) > 1 else ""
+            n = len(p["refs"])
+            raise Refused(who + ("No face was found in the new-face photo." if n == 1 else f"No face was found in any of the {n} new-face photos.")
+                          + " Use a photo with a clearly visible face.", True)
+        if dropped:
+            log("refs_dropped", "info", job=J["id"], user=J["uid"], face=p["face"], dropped=dropped, kept=len(keep))
+            p["refs"] = keep
+
+
 def steps(J, people, batch):
     P, uid = J["photo"], J["uid"]
 
@@ -665,6 +701,7 @@ def steps(J, people, batch):
         elif J.get("wake"):
             J["t0"] += time.time() - J["wake_at"]
             J["wake"] = False
+    check_refs(J, people, note)
     for k in range(J["n"]):
         now, ok = None, []
         for p in people:

@@ -255,6 +255,36 @@ fs.upload_key = real
 j = wait(f"/fs1/api/job/{r['job']}", "a")
 check("a new face without a face: says who and why, no charge", j["error"].startswith("Person 2: No face") and j["ref"] is True and j["billable_images"] == 0)
 
+# ---- new-face photos are looked at before any swap (2026-12-22: a group photo, person 2's photo had no face, three tries)
+blank = up("a", "face", png(np.zeros((64, 64, 3), "uint8")))
+before = len(CALLS)
+_, r = go("a", pa, [{"face": 0, "refs": [f1]}, {"face": 1, "refs": [blank]}], 1, True)
+j = wait(f"/fs1/api/job/{r['job']}", "a")
+swaps = [c for c in CALLS[before:] if c["action"] == "swap"]
+check("group photo, one person's photo has no face: refused before any swap, says who", not swaps and j["status"] == "error" and j["error"].startswith("Person 2: No face")
+      and j["ref"] is True and j["billable_images"] == 0)
+before = len(CALLS)
+_, r = go("a", pa, [{"face": 0, "refs": [blank, f1]}], 1, True)
+j = wait(f"/fs1/api/job/{r['job']}", "a")
+swaps = [c for c in CALLS[before:] if c["action"] == "swap"]
+check("a person with two photos, one without a face: that one is left out, the swap is made", j["status"] == "done" and j["billable_images"] == 1
+      and [len(c["refs"]) for c in swaps] == [1])
+before = len(CALLS)
+_, r = go("a", pa, [{"face": 0, "refs": [blank, blank]}], 1, True)
+j = wait(f"/fs1/api/job/{r['job']}", "a")
+check("none of a person's photos has a face: said so, no swap", not [c for c in CALLS[before:] if c["action"] == "swap"] and "any of the 2" in j["error"])
+before = len(CALLS)
+_, r = go("a", pa, one, 1, True)
+wait(f"/fs1/api/job/{r['job']}", "a")
+check("one person, one photo: no extra look", [c["action"] for c in CALLS[before:]] == ["swap"])
+flaky = [{"ok": False, "error_code": "image_download_failed", "error_message": "could not download input.photo from x: <urlopen error [Errno -3] Temporary failure in name resolution>"}, {"ok": True, "faces": []}]
+seen = []
+fs._model, real_m = (lambda inp, uid, note, lab=True, paid=None: (seen.append(lab), flaky[len(seen) - 1])[1]), fs._model
+fs.model = real_model
+got = fs.model({"action": "detect", "photo": "x"}, "a")
+fs.model, fs._model = fake_model, real_m
+check("a download that failed on the network is tried once more, at RunPod", got.get("ok") is True and seen == [True, False])
+
 # ---- a free account
 pf, _ = add("f", P)
 g = up("f", "face", F)
