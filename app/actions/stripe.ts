@@ -7,6 +7,7 @@ import { cookies, headers } from 'next/headers'
 import { LOCALE_COOKIE, negotiateLocale, stripeLocale } from '@/lib/i18n/locales'
 import { firstTouchMetadata, recordFirstTouch } from '@/lib/first-touch-server'
 import { invoiceCheckoutParams } from '@/lib/checkout-invoice'
+import { FACESTUDIO_V_PRO_LAUNCH_CAMPAIGN, blackFridayOn, facestudioVProLaunchPriceOn } from '@/lib/black-friday'
 
 // `invoice`: the buyer ticked "I need an invoice" (lib/checkout-invoice.ts).
 export async function startCheckoutSession(productId: string, invoice = false) {
@@ -53,6 +54,12 @@ export async function startCheckoutSession(productId: string, invoice = false) {
 
   await recordFirstTouch(user.id)
   const firstTouch = await firstTouchMetadata(user.id)
+  // V Pro bought at the January launch price ($94.90, 25 Dec to 24 Jan) is tagged so it can be counted.
+  const now = Date.now()
+  const launchCampaign =
+    product.id === 'nano-facestudio-v-pro' && !blackFridayOn(now) && facestudioVProLaunchPriceOn(now)
+      ? FACESTUDIO_V_PRO_LAUNCH_CAMPAIGN
+      : undefined
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -79,6 +86,7 @@ export async function startCheckoutSession(productId: string, invoice = false) {
         supabase_user_id: user.id,
         ...firstTouch,
         ...(invoice ? { invoice: '1' } : {}),
+        ...(launchCampaign ? { campaign: launchCampaign } : {}),
       },
     })
 

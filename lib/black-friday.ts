@@ -13,9 +13,10 @@
  *   during the sale are charged the sale price too.
  * - Desktop app licences: Nano FaceStudio Pro $49.90 (regular $69.90, the price it has sold at
  *   since 1 November); the other paid apps 30% off.
- * - Nano FaceStudio V Pro goes on sale at a launch price of $84.90, and $119.90 after the sale. Shown
- *   as $119.90 struck through next to $84.90 (owner's choice, 2026-11-23), always with the date the
- *   $119.90 applies from.
+ * - Nano FaceStudio V Pro goes on sale at a launch price of $84.90; after the sale it stays at a
+ *   launch price of $94.90 until 24 January, then $119.90 (see FACESTUDIO_V_PRO_* below). Shown as
+ *   $119.90 struck through next to the launch price (owner's choice, 2026-11-23), always with the
+ *   dates the next prices apply from.
  * - Photo face swaps in Face Studio Online cost 5 credits per face instead of 10 for an account that
  *   has bought credits (owner's decision, 2026-11-23); everyone else, and head swaps, keep the
  *   regular price. The rule lives in lib/facestudio.ts (`creditsPerFaceFor`).
@@ -64,12 +65,67 @@ export const BLACK_FRIDAY_APP_PRICE_CENTS: Readonly<Record<string, number>> = {
   "nano-videogen": 2090, // regular 2990
 };
 
-/** Nano FaceStudio V Pro: launch price until the sale ends, then the regular price. */
+/**
+ * Nano FaceStudio V Pro's launch, in two steps (owner, 2026-12-23: keep a launch window for a month
+ * after Black Friday, a little dearer): $84.90 until the sale ends, then $94.90 until 24 January
+ * 2027, 11:59 pm PT, then the regular $119.90. Each step is charged by the clock, like the sale.
+ */
 export const FACESTUDIO_V_PRO_LAUNCH_PRICE_CENTS = 8490;
+export const FACESTUDIO_V_PRO_LAUNCH2_PRICE_CENTS = 9490;
 export const FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS = 11990;
+/** 25 January 2027, 00:00 PST: the first instant at the regular price. */
+export const FACESTUDIO_V_PRO_LAUNCH_ENDS_AT = Date.parse("2027-01-25T08:00:00Z");
+export const FACESTUDIO_V_PRO_LAUNCH_ENDS_LABEL = "Jan 24, 11:59 pm PT";
+export const FACESTUDIO_V_PRO_LAUNCH_LAST_DAY = "2027-01-24";
+/** Stamped on V Pro checkouts during the second step, so they can be counted apart. */
+export const FACESTUDIO_V_PRO_LAUNCH_CAMPAIGN = "vpro-launch-2027-01";
 
+/** Any launch price (either step). */
 export function facestudioVProLaunchPriceOn(now: number = Date.now()): boolean {
-  return now < BLACK_FRIDAY_ENDS_AT;
+  return now < FACESTUDIO_V_PRO_LAUNCH_ENDS_AT;
+}
+
+/** What V Pro costs at this instant. */
+export function facestudioVProPriceCents(now: number = Date.now()): number {
+  if (now < BLACK_FRIDAY_ENDS_AT) return FACESTUDIO_V_PRO_LAUNCH_PRICE_CENTS;
+  if (now < FACESTUDIO_V_PRO_LAUNCH_ENDS_AT) return FACESTUDIO_V_PRO_LAUNCH2_PRICE_CENTS;
+  return FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS;
+}
+
+/** When the current launch step ends (the instant, the YYYY-MM-DD last day and the copy label); null after the launch. */
+export function facestudioVProStepEnd(now: number = Date.now()): { at: number; lastDay: string; label: string } | null {
+  if (now < BLACK_FRIDAY_ENDS_AT) return { at: BLACK_FRIDAY_ENDS_AT, lastDay: BLACK_FRIDAY_LAST_DAY, label: BLACK_FRIDAY_ENDS_LABEL };
+  if (now < FACESTUDIO_V_PRO_LAUNCH_ENDS_AT)
+    return { at: FACESTUDIO_V_PRO_LAUNCH_ENDS_AT, lastDay: FACESTUDIO_V_PRO_LAUNCH_LAST_DAY, label: FACESTUDIO_V_PRO_LAUNCH_ENDS_LABEL };
+  return null;
+}
+
+/**
+ * The price steps after the current one, as copy: during the sale "$94.90 until Jan 24, 11:59 pm PT,
+ * then $119.90"; in January "$119.90"; null after the launch.
+ */
+export function facestudioVProThenText(now: number = Date.now()): string | null {
+  if (now < BLACK_FRIDAY_ENDS_AT)
+    return `${formatUsdCents(FACESTUDIO_V_PRO_LAUNCH2_PRICE_CENTS)} until ${FACESTUDIO_V_PRO_LAUNCH_ENDS_LABEL}, then ${formatUsdCents(FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS)}`;
+  if (now < FACESTUDIO_V_PRO_LAUNCH_ENDS_AT) return formatUsdCents(FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS);
+  return null;
+}
+
+/** The copy label for a promoValidUntil day: "Dec 24, 11:59 pm PT", "Jan 24, 11:59 pm PT", or the day itself. */
+export function promoUntilLabel(day: string | undefined): string {
+  if (!day || day === BLACK_FRIDAY_LAST_DAY) return BLACK_FRIDAY_ENDS_LABEL;
+  if (day === FACESTUDIO_V_PRO_LAUNCH_LAST_DAY) return FACESTUDIO_V_PRO_LAUNCH_ENDS_LABEL;
+  return day;
+}
+
+/** "23 days left" until `end`; null once it has passed. */
+export function timeLeftUntil(end: number, now: number = Date.now()): string | null {
+  const ms = end - now;
+  if (ms <= 0) return null;
+  const hours = Math.ceil(ms / 3_600_000);
+  if (hours <= 1) return "under an hour left";
+  if (hours <= 48) return `${hours} hours left`;
+  return `${Math.floor(ms / 86_400_000)} days left`;
 }
 
 /**
@@ -82,13 +138,7 @@ export const NEO_SALE_ENDS_LABEL = "Dec 4, 7 pm PT";
 
 /** "23 days left", "5 hours left"; null once the sale has ended. */
 export function blackFridayTimeLeft(now: number = Date.now()): string | null {
-  const ms = BLACK_FRIDAY_ENDS_AT - now;
-  if (ms <= 0) return null;
-  const hours = Math.ceil(ms / 3_600_000);
-  if (hours <= 1) return "under an hour left";
-  if (hours <= 48) return `${hours} hours left`;
-  const days = Math.floor(ms / 86_400_000);
-  return `${days} days left`;
+  return timeLeftUntil(BLACK_FRIDAY_ENDS_AT, now);
 }
 
 /** "$16", "$37.50". */

@@ -1,10 +1,12 @@
 import {
   BLACK_FRIDAY_APP_PRICE_CENTS,
   BLACK_FRIDAY_LAST_DAY,
-  FACESTUDIO_V_PRO_LAUNCH_PRICE_CENTS,
   FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS,
   blackFridayOn,
   facestudioVProLaunchPriceOn,
+  facestudioVProPriceCents,
+  facestudioVProStepEnd,
+  facestudioVProThenText,
 } from "@/lib/black-friday"
 
 export interface Product {
@@ -29,6 +31,11 @@ export interface Product {
    * originalPriceInCents; absent when there is no offer.
    */
   promoKind?: "launch" | "sale"
+  /**
+   * What the price becomes after promoValidUntil, as copy, when that is not simply
+   * originalPriceInCents (V Pro's launch has two steps: "$94.90 until Jan 24, 11:59 pm PT, then $119.90").
+   */
+  promoThenText?: string
   /** Number of days for free trial. 0 or undefined = no trial. */
   trialDays?: number
   features: string[]
@@ -212,19 +219,23 @@ export const PRODUCTS: Product[] = [
     name: "Nano FaceStudio V Pro",
     description:
       "AI Video Face Studio — Swap a face in a video, enhance it to 1080p or 4K, and lip-sync it, in a local Windows desktop app running on your own NVIDIA GPU.",
-    // Listed from the Black Friday launch (2026-11-23): $84.90 until 24 December, then $119.90.
-    // It was never sold at $119.90 before, so pages call $84.90 a launch price, not a discount.
+    // Listed from the Black Friday launch (2026-11-23): $84.90 until 24 December, $94.90 until
+    // 24 January (owner, 2026-12-23), then $119.90 (lib/black-friday.ts). It was never sold at
+    // $119.90 before, so pages call the lower prices launch prices, not discounts.
     get priceInCents() {
-      return facestudioVProLaunchPriceOn() ? FACESTUDIO_V_PRO_LAUNCH_PRICE_CENTS : FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS
+      return facestudioVProPriceCents()
     },
     get originalPriceInCents() {
       return facestudioVProLaunchPriceOn() ? FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS : undefined
     },
     get promoValidUntil() {
-      return facestudioVProLaunchPriceOn() ? BLACK_FRIDAY_LAST_DAY : undefined
+      return facestudioVProStepEnd()?.lastDay
     },
     get promoKind() {
       return facestudioVProLaunchPriceOn() ? ("launch" as const) : undefined
+    },
+    get promoThenText() {
+      return facestudioVProThenText() ?? undefined
     },
     // No trial (owner, 2026-11-23).
     features: [

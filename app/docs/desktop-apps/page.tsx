@@ -30,7 +30,7 @@ function priceOf(p: Product): string {
   const trial = p.trialDays ? `; ${p.trialDays}-day free trial` : "; no trial";
   if (p.originalPriceInCents && p.originalPriceInCents > p.priceInCents && p.promoValidUntil) {
     const kind = p.promoKind === "launch" ? "launch price" : "sale price";
-    return `${usd(p.priceInCents)} ${kind} until ${p.promoValidUntil}, then ${usd(p.originalPriceInCents)} (${once}${trial})`;
+    return `${usd(p.priceInCents)} ${kind} until ${p.promoValidUntil}, then ${p.promoThenText ?? usd(p.originalPriceInCents)} (${once}${trial})`;
   }
   return `${usd(p.priceInCents)} (${once}${trial})`;
 }

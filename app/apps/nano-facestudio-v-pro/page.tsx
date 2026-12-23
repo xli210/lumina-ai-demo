@@ -34,10 +34,11 @@ import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
 import { PRODUCTS } from "@/lib/products";
 import {
-  BLACK_FRIDAY_ENDS_LABEL,
   FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS,
+  blackFridayOn,
   facestudioVProLaunchPriceOn,
   formatUsdCents,
+  promoUntilLabel,
 } from "@/lib/black-friday";
 import { VProLaunchCountdown } from "./launch-countdown";
 import { BeforeAfterVideo } from "./before-after-video";
@@ -59,9 +60,10 @@ import { BeforeAfterVideo } from "./before-after-video";
  *   "Enhance only" mode: 1.0.1 does not offer it;
  * - speed only as measured on one RTX 4080 SUPER 16 GB.
  *
- * Price: read from PRODUCTS at render time. $84.90 is a launch price that rises to $119.90 after the
- * Black Friday sale ends. $119.90 is shown struck through next to it (the owner's choice, 2026-11-23),
- * always with the date it applies from. The page re-renders every 10 minutes so the price changes on time.
+ * Price: read from PRODUCTS at render time. The launch price is $84.90 until the Black Friday sale
+ * ends, then $94.90 until 24 January (owner, 2026-12-23), then $119.90 (lib/black-friday.ts). $119.90
+ * is shown struck through next to it (the owner's choice, 2026-11-23), always with the dates the next
+ * prices apply from. The page re-renders every 10 minutes so the price changes on time.
  */
 
 export const revalidate = 600;
@@ -119,16 +121,17 @@ function pricing() {
     currentNumber: (currentCents / 100).toFixed(2),
     regular: formatUsdCents(regularCents),
     validUntil: launch ? product?.promoValidUntil : undefined,
+    until: promoUntilLabel(product?.promoValidUntil),
+    then: product?.promoThenText ?? formatUsdCents(regularCents),
+    blackFriday: blackFridayOn(),
   };
 }
 
 type Pricing = ReturnType<typeof pricing>;
 
-/** "Launch price $84.90 until Dec 24, 11:59 pm PT. $119.90 after." or just "$119.90". */
+/** "Launch price $94.90 until Jan 24, 11:59 pm PT. Then $119.90." or just "$119.90". */
 function priceSentence(p: Pricing): string {
-  return p.launch
-    ? `Launch price ${p.current} until ${BLACK_FRIDAY_ENDS_LABEL}. ${p.regular} after.`
-    : p.current;
+  return p.launch ? `Launch price ${p.current} until ${p.until}. Then ${p.then}.` : p.current;
 }
 
 const softwareJsonLd = (p: Pricing) => ({
@@ -554,7 +557,7 @@ export default function NanoFaceStudioVProPage() {
           <div className="mt-10">
             <Ctas p={p} />
           </div>
-          {p.launch && (
+          {p.blackFriday && (
             <p className="mt-6 text-xs text-white/40">
               <Link href={BLACK_FRIDAY_HREF} className="underline decoration-white/20 underline-offset-4 hover:text-white/70 hover:decoration-white/60">
                 See all Black Friday offers
@@ -1044,7 +1047,7 @@ export default function NanoFaceStudioVProPage() {
           <p className="mt-10 text-[11px] uppercase tracking-[0.22em] text-white/40">
             {p.launch ? priceSentence(p) : p.current} · one-time license · one Windows PC
           </p>
-          {p.launch && (
+          {p.blackFriday && (
             <p className="mt-4 text-xs text-white/40">
               <Link href={BLACK_FRIDAY_HREF} className="underline decoration-white/20 underline-offset-4 hover:text-white/70 hover:decoration-white/60">
                 See all Black Friday offers

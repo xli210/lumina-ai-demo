@@ -78,7 +78,7 @@ function ProductPrice({ id }: { id: string }) {
       )}
       {launch && (
         <p className="mt-1 text-sm font-medium text-amber-600 dark:text-amber-300">
-          Launch price until {BLACK_FRIDAY_ENDS_LABEL}; {formatUsdCents(p.originalPriceInCents!)} after
+          Launch price until {BLACK_FRIDAY_ENDS_LABEL}; then {p.promoThenText ?? formatUsdCents(p.originalPriceInCents!)}
         </p>
       )}
     </div>

@@ -9,6 +9,7 @@ import {
   FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS,
   facestudioVProLaunchPriceOn,
   formatUsdCents,
+  promoUntilLabel,
 } from "@/lib/black-friday";
 
 /**
@@ -67,7 +68,7 @@ function prices() {
   const vRegular = formatUsdCents(v?.originalPriceInCents ?? v?.priceInCents ?? FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS);
   return {
     pro: fs.sale ? `$${fs.price} one time until ${BLACK_FRIDAY_ENDS_LABEL} ($${fs.regular} after)` : `$${fs.regular} one time`,
-    vpro: vLaunch ? `${vCurrent} one time until ${BLACK_FRIDAY_ENDS_LABEL} (${vRegular} after)` : `${vCurrent} one time`,
+    vpro: vLaunch ? `${vCurrent} one time until ${promoUntilLabel(v?.promoValidUntil)} (then ${v?.promoThenText ?? vRegular})` : `${vCurrent} one time`,
   };
 }
 

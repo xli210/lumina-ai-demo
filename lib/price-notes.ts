@@ -3,24 +3,21 @@
  * Price wording stays in English on every locale, like the rest of the billing text.
  */
 import type { Product } from "@/lib/products";
-import { BLACK_FRIDAY_ENDS_LABEL, BLACK_FRIDAY_LAST_DAY, formatUsdCents } from "@/lib/black-friday";
+import { BLACK_FRIDAY_ENDS_LABEL, formatUsdCents, promoUntilLabel } from "@/lib/black-friday";
 import { formatPackListPrice, packPercentOff, type CreditPack } from "@/lib/credit-packs";
 
-function untilLabel(day: string | undefined): string {
-  return !day || day === BLACK_FRIDAY_LAST_DAY ? BLACK_FRIDAY_ENDS_LABEL : day;
-}
 
 /**
  * " (Black Friday price until Dec 24, 11:59 pm PT; regular $69.90)" for a discount from a price the
- * product has sold at, " (launch price until Dec 24, 11:59 pm PT; $119.90 after)" for a new
- * product's opening price, "" when there is no offer.
+ * product has sold at, " (launch price until Jan 24, 11:59 pm PT; then $119.90)" for a new
+ * product's opening price (promoThenText when the launch has more steps), "" when there is no offer.
  */
 export function productPriceNote(p: Product): string {
   if (!p.originalPriceInCents || p.originalPriceInCents <= p.priceInCents) return "";
-  const until = untilLabel(p.promoValidUntil);
+  const until = promoUntilLabel(p.promoValidUntil);
   const other = formatUsdCents(p.originalPriceInCents);
   return p.promoKind === "launch"
-    ? ` (launch price until ${until}; ${other} after)`
+    ? ` (launch price until ${until}; then ${p.promoThenText ?? other})`
     : ` (Black Friday price until ${until}; regular ${other})`;
 }
 

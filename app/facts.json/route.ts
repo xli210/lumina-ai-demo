@@ -326,7 +326,7 @@ function buildFacts() {
       price_usd: usd(p.priceInCents),
       ...(p.originalPriceInCents && p.originalPriceInCents > p.priceInCents
         ? p.promoKind === "launch"
-          ? { launch_price_until: p.promoValidUntil, price_usd_after_launch: usd(p.originalPriceInCents) }
+          ? { launch_price_until: p.promoValidUntil, price_usd_after_launch: usd(p.originalPriceInCents), ...(p.promoThenText ? { price_after_launch_step: p.promoThenText } : {}) }
           : { sale_price_until: p.promoValidUntil, regular_price_usd: usd(p.originalPriceInCents) }
         : {}),
       payment: p.priceInCents === 0 ? "free" : "one-time licence, no subscription",

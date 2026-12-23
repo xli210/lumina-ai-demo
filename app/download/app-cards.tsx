@@ -30,7 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
-import { BLACK_FRIDAY_ENDS_LABEL, BLACK_FRIDAY_LAST_DAY } from "@/lib/black-friday";
+import { promoUntilLabel } from "@/lib/black-friday";
 import { HELD_DOWNLOADS } from "@/lib/download-holds";
 
 interface PlatformDownload {
@@ -569,8 +569,8 @@ export function AppCards({ strings, locale }: { strings: Strings; locale: AppLoc
                       product.promoValidUntil && (
                         <p className="mt-1 text-xs font-medium text-amber-500">
                           {product.promoKind === "sale"
-                            ? t("Black Friday price through {date} · regular {price}", { date: product.promoValidUntil === BLACK_FRIDAY_LAST_DAY ? BLACK_FRIDAY_ENDS_LABEL : product.promoValidUntil, price: formatPrice(product.originalPriceInCents) })
-                            : t("Launch price through {date} · then {price}", { date: product.promoValidUntil === BLACK_FRIDAY_LAST_DAY ? BLACK_FRIDAY_ENDS_LABEL : product.promoValidUntil, price: formatPrice(product.originalPriceInCents) })}
+                            ? t("Black Friday price through {date} · regular {price}", { date: promoUntilLabel(product.promoValidUntil), price: formatPrice(product.originalPriceInCents) })
+                            : t("Launch price through {date} · then {price}", { date: promoUntilLabel(product.promoValidUntil), price: product.promoThenText ?? formatPrice(product.originalPriceInCents) })}
                         </p>
                       )}
                   </div>
