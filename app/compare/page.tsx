@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, FileCheck2, Scale } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare";
 const LAST_VERIFIED = "2026-05-29";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/compare"),
   title: "Compare NanoPocket — Face Swap App Comparisons",
   description:
     "Head-to-head comparisons of NanoPocket vs Reface, DeepSwap, FaceFusion, Akool, and Magic Hour. Each comparison covers identity model, video support, privacy posture, pricing, and verifiability with an honest verdict.",

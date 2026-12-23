@@ -13,6 +13,7 @@ import {
   NP_VIDEO_LIMITS,
   SKIN_TEST,
 } from "@/lib/compare-facts";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-magic-hour";
 
@@ -21,6 +22,7 @@ const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-magic-hour";
  * Quality figures are from our skin test (2026-11-25) against Magic Hour's free, no-sign-up tier only.
  */
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-magic-hour"),
   title: "NanoPocket vs Magic Hour — Honest 2026 Comparison",
   description:
     "NanoPocket vs Magic Hour, checked December 2026: skin detail measured on the same photos and clips, head swap, 1080p/4K output, free tiers, credits vs subscription, and where Magic Hour's bigger AI-video suite is the better pick.",

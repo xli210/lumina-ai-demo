@@ -13,6 +13,7 @@ import {
   NP_VIDEO_LIMITS,
   SKIN_TEST,
 } from "@/lib/compare-facts";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-akool";
 
@@ -21,6 +22,7 @@ const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-akool";
  * test inputs, so this page makes no quality claim against it.
  */
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-akool"),
   title: "NanoPocket vs Akool — Honest 2026 Comparison",
   description:
     "NanoPocket vs Akool, checked December 2026: free tiers, credits vs per-seat plans, video length and resolution, head swap, real-time and API, and which one fits a creator or a business.",

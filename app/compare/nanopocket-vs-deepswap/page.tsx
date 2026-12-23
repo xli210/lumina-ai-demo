@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-deepswap";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-deepswap"),
   title: "NanoPocket vs DeepSwap — Honest 2026 Comparison",
   description:
     "Nano FaceStudio Pro (desktop, local, one-time license) vs DeepSwap (cloud web + mobile, subscription). Identity fidelity, video, privacy, total cost of ownership compared.",

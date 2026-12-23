@@ -5,6 +5,7 @@ import { Tag, Sparkles, Bug, Zap, ArrowLeft } from "lucide-react";
 import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
 import { appReleases, type ReleaseChange } from "@/lib/release-data";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const typeConfig = {
   feature: { icon: Sparkles, label: "New", className: "bg-primary/10 text-primary" },
@@ -41,6 +42,7 @@ export async function generateMetadata({
     .join(", ");
   const versions = app.releases.length;
   return {
+    ...googleNoindex(`/release-notes/${slug}`),
     title: `${app.app} Release Notes — v${latest.version}`,
     description:
       `${app.app} release notes and changelog. Version ${latest.version} (${latest.date})` +

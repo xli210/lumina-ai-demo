@@ -15,6 +15,7 @@ import {
 } from "@/lib/image-edit-facts";
 import { IMAGE_EDIT_EXAMPLES } from "@/lib/image-edit-examples";
 import { IMAGE_EDIT_USE_CASES, getUseCase } from "@/lib/image-edit-use-cases";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /**
  * /use-cases/<slug>: one page per audience for SpotEdit.
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lead = IMAGE_EDIT_EXAMPLES.find((e) => e.id === u.exampleIds[0]);
   const url = abs(`/use-cases/${u.slug}`);
   return {
+    ...googleNoindex(`/use-cases/${u.slug}`),
     title: u.title,
     description: u.description,
     keywords: [...u.searchPhrases, IMAGE_EDIT_NAME],

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-wavespeed";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-wavespeed"),
   title: "NanoPocket vs WaveSpeed AI — Honest 2026 Face Swap Comparison",
   description:
     "WaveSpeed AI is a broad cloud generative-AI suite where face swap is one feature among many. NanoPocket is a specialised face-swap stack with free-to-start in-browser tools and an optional fully-local desktop release. Identity model, pricing, privacy, and TCO compared.",

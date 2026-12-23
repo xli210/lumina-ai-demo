@@ -11,6 +11,7 @@ import {
   NP_VIDEO_LIMITS,
   SKIN_TEST,
 } from "@/lib/compare-facts";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-facefusion";
 
@@ -20,6 +21,7 @@ const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-facefusion";
  * the page says so wherever the figures appear.
  */
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-facefusion"),
   title: "NanoPocket vs FaceFusion — Honest 2026 Comparison",
   description:
     "NanoPocket vs FaceFusion, checked December 2026: skin detail measured on the same photos, whole-head swap vs inner-face swap, setup and hardware, privacy, cost, and where free, open-source FaceFusion is the better pick.",

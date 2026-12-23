@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /**
  * "NanoPocket vs Nano Banana" exists to tell two things with similar names apart.
@@ -13,6 +14,7 @@ import { ComparisonShell, type ComparisonData } from "@/app/components/compariso
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-nano-banana";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-nano-banana"),
   title: "NanoPocket vs Nano Banana: Two Different Products (2026)",
   description:
     "NanoPocket is not Nano Banana. NanoPocket makes online and desktop tools for face swap and photo and video editing. Nano Banana is the nickname for Google's Gemini image models. Who makes each, where they run, how they are priced.",

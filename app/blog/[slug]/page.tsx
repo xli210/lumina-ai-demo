@@ -9,6 +9,7 @@ import { zhGuideFor } from "@/lib/zh-guides";
 import { ptGuideFor } from "@/lib/pt-guides";
 import { renderMarkdown } from "../../components/markdown-content";
 import { fillBlogPrices as fillPrices } from "@/lib/blog-price-tokens";
+import { googleNoindex } from "@/lib/google-noindex";
 
 // Prices in a post ({{fsPro}}, {{vPro}}) are filled from the product getters at render; re-rendered at least hourly.
 export const revalidate = 3600;
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return {};
   return {
+    ...googleNoindex(`/blog/${post.slug}`),
     title: post.metaTitle ?? post.title,
     description: post.description,
     keywords: post.keywords,

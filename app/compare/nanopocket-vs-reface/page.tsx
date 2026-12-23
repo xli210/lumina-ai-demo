@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ComparisonShell, type ComparisonData } from "@/app/components/comparison-shell";
 import { DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
+import { googleNoindex } from "@/lib/google-noindex";
 
 const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-reface";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/compare/nanopocket-vs-reface"),
   title: "NanoPocket vs Reface — Honest 2026 Comparison",
   description:
     "Nano FaceStudio Pro (desktop, diffusion stack, local) vs Reface (mobile-first, cloud, GAN). Identity fidelity, video, privacy, pricing, and platform compared dimension by dimension.",

@@ -18,6 +18,7 @@ import {
 } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { OTHER_APPS_READ_ON, OTHER_APPS_READ_ON_ISO, OTHER_HEAD_SWAP_TOOLS } from "@/lib/head-swap-competitors";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /**
  * /best-ai-head-swap: a dated, vendor-disclosed comparison for the short generic question we lose.
@@ -45,6 +46,7 @@ const H1 = "The best AI head swap tools in 2026, for swapping the whole head wit
 const DESCRIPTION = "Which AI tools swap the whole head, hair included: NanoPocket, Magic Hour, iSamurai, iMideo, oVideo and AKOOL on video length, resolution, free tier and price.";
 
 export const metadata: Metadata = {
+  ...googleNoindex(PATH),
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [

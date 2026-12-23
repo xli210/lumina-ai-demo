@@ -14,6 +14,7 @@ import {
   type SiteRow,
 } from "@/lib/best-free-face-swap-copy";
 import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /** /best-free-face-swap and /pt-BR/best-free-face-swap. Copy and every figure are in lib/best-free-face-swap-copy.ts. */
 
@@ -25,6 +26,7 @@ const pageUrl = (lang: Lang) => `${BASE}${lang === "en" ? "" : `/${lang}`}${BEST
 export function bestFreeMetadata(lang: Lang): Metadata {
   const c = BEST_FREE_COPY[lang];
   return {
+    ...googleNoindex(`${lang === "en" ? "" : `/${lang}`}${BEST_FREE_PATH}`),
     title: { absolute: c.title },
     description: c.description,
     keywords:

@@ -6,6 +6,7 @@ import { Navbar } from "../../../components/navbar";
 import { Footer } from "../../../components/footer";
 import { renderMarkdown } from "../../../components/markdown-content";
 import { ZH_GUIDES } from "@/lib/zh-guides";
+import { googleNoindex } from "@/lib/google-noindex";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
   const url = `https://nanopocket.ai/zh-CN/guides/${guide.slug}`;
   return {
+    ...googleNoindex(`/zh-CN/guides/${guide.slug}`),
     title: guide.title,
     description: guide.description,
     keywords: guide.keywords,

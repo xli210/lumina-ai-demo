@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { facestudioProPriceText } from "@/lib/facestudio-pro-price";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /**
  * /facefusion-alternative (2026-12-15): the /video-face-swap pattern for the desktop apps (Nano FaceStudio Pro, paid;
@@ -37,6 +38,7 @@ export const revalidate = 600;
 
 export function generateMetadata(): Metadata {
   return {
+  ...googleNoindex("/facefusion-alternative"),
   title: TITLE,
   description: DESCRIPTION(),
   keywords: [

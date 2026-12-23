@@ -13,6 +13,7 @@ import {
   HEADSWAP_PRO_NAME,
   HEADSWAP_PRO_TOOL_URL,
 } from "@/lib/headswap-pro";
+import { googleNoindex } from "@/lib/google-noindex";
 
 /**
  * /magic-hour-head-swap-alternative (2026-12-14): the /video-face-swap pattern for Nano HeadSwap Pro (photo).
@@ -44,6 +45,7 @@ const DESCRIPTION = `In our test the same photo came back 640×344 from Magic Ho
 const ANSWER = `If Magic Hour's free head swap comes out too small or too soft, ${HEADSWAP_PRO_LATEST_NAME} from NanoPocket is the alternative built for size and detail. In our test on ${"November 25, 2026"}, the same 2816×1536 photo came back 640×344 from Magic Hour's free, no-sign-up head swap and 2080×1120 from ${HEADSWAP_PRO_NAME}: about ten times the pixels, with pores, stubble and wrinkles still visible. It swaps the whole head, hair included, gives a new head to each of up to ${HEADSWAP_PRO_MAX_PEOPLE} people in one group photo, and after a first top-up puts one head into up to ${HEADSWAP_PRO_BATCH_MAX} photos at once. A new account gets ${SIGNUP_GRANT_CREDITS} free credits (email, no card): ${PRO_FREE} head swaps at ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits each, with a watermark until the first top-up. Magic Hour is still the better pick if you want a head swap with no account and no watermark at all.`;
 
 export const metadata: Metadata = {
+  ...googleNoindex("/magic-hour-head-swap-alternative"),
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["magic hour head swap alternative", "magic hour alternative", "head swap high resolution", "head swap full resolution", "head swap group photo", "AI head swap with hair"],
