@@ -394,7 +394,7 @@
       "head-back-hands": { "title": "Laughing, with hands in the hair", "body": "Hands touch the face and hair, and the head goes back with the laugh. The swap keeps up the whole way." },
       "profile-back": { "title": "A dim profile, then a turn to the camera", "body": "A side view in very low light, then a turn towards the camera. The face stays on the head throughout." }
     },
-    "watchAlone": "Watch on its own",
+    "watchAlone": "In the examples gallery",
     "stepsHeading": "Three steps",
     "steps": [
       { "title": "Upload a video", "body": "Any video with people in it, up to 1080p. Every face in the frame is found and tracked, and the original sound is kept." },

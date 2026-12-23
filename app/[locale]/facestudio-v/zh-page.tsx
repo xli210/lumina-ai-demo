@@ -301,7 +301,7 @@ export default function ZhVideoFaceSwapPage() {
                   <h3 className="mb-1 font-semibold text-foreground">{title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
                   <Link href={videoExamplePath(v!)} className="mt-2 inline-block text-xs text-primary underline-offset-4 hover:underline">
-                    单独观看
+                    在示例合集里看
                   </Link>
                 </div>
               </li>

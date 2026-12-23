@@ -1,9 +1,11 @@
-// One public watch page per Video FaceSwap Online example clip, at /video-face-swap-examples/<slug>.
+// The Video FaceSwap Online example clips, all on one page: /video-face-swap-examples, one section
+// per clip at /video-face-swap-examples#<slug>.
 //
-// Search Console found the nineteen clips on /facestudio-v as valid VideoObjects but indexed none of
-// them: Google indexes a video only where it is the main content of the page, and on /facestudio-v
-// they are illustrations on a product page. Each clip gets a page of its own here, built from the
-// same list as the video sitemap and the markup on /facestudio-v (lib/facestudio-v-videos.ts).
+// Until 12/22/2026 each clip also had a watch page of its own (/video-face-swap-examples/<slug>), so
+// Google could index the videos (13 of 19 were, for 9 clicks in 90 days). Nineteen near-identical
+// pages of ~100 words each read as templated pages after the 12/22 Google demotion, so they were
+// merged into the gallery and each old address now redirects to its section (next.config.mjs).
+// Built from the same list as the video sitemap and the markup on /facestudio-v (lib/facestudio-v-videos.ts).
 
 import { FACESTUDIO_V_VIDEOS, type FacestudioVVideo } from "@/lib/facestudio-v-videos";
 
@@ -15,7 +17,7 @@ export interface VideoExample extends FacestudioVVideo {
   headSwap: boolean;
   /**
    * The description without its last clause, which points at the original clip and reference face shown
-   * beside the result on /facestudio-v; a watch page shows the result alone.
+   * beside the result on /facestudio-v; the gallery shows the result alone.
    */
   summary: string;
 }
@@ -33,8 +35,9 @@ export function videoExample(slug: string): VideoExample | undefined {
   return VIDEO_EXAMPLES.find((v) => v.slug === slug);
 }
 
+/** The clip's section on the gallery page. */
 export function videoExamplePath(v: VideoExample): string {
-  return `${VIDEO_EXAMPLES_PATH}/${v.slug}`;
+  return `${VIDEO_EXAMPLES_PATH}#${v.slug}`;
 }
 
 /** ISO 8601 duration for VideoObject, whole seconds. */

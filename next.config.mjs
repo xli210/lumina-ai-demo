@@ -68,6 +68,8 @@ const nextConfig = {
       { source: "/spotedit2/index.html", destination: "/image-edit", permanent: true },
       // Addresses Google found linked from outside the site (Search Console 404s, 2026-11-11).
       { source: "/faq", destination: "/#faq", permanent: true },
+      // 12/22/2026: the nineteen example watch pages were merged into the gallery (lib/video-examples.ts).
+      { source: "/video-face-swap-examples/:slug", destination: "/video-face-swap-examples#:slug", permanent: true },
       // /video-face-swap (12/4) is the page that answers "video face swap"; the studio is one click from it.
       { source: "/face-swap-video", destination: "/video-face-swap", permanent: true },
       // Blog addresses that never existed but were crawled (Search Console 404s, 2026-12-06): send them to the page on that topic.

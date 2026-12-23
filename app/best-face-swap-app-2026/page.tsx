@@ -7,7 +7,6 @@ import {
   ExternalLink,
   FileCheck2,
   Flag,
-  Trophy,
   XCircle,
 } from "lucide-react";
 import { Navbar } from "../components/navbar";
@@ -24,8 +23,9 @@ const PUBLISHED = "2026-05-29";
  *  April–May test results are unchanged. */
 const LAST_VERIFIED = "2026-11-29";
 const TEST_PERIOD = "April–May 2026";
-/** When the page was last edited (our own entry's facts), as distinct from when the ranking was tested. */
-const LAST_EDITED = "2026-11-29";
+/** When the page was last edited, as distinct from when the tools were tested. 12/22: NanoPocket's own tools were
+ *  taken out of the list and described in a section of their own, so the list no longer puts us first. */
+const LAST_EDITED = "2026-12-22";
 
 export const metadata: Metadata = {
   // absolute: the "| NanoPocket" suffix would push the title past what Google shows.
@@ -54,7 +54,8 @@ export const metadata: Metadata = {
 };
 
 interface Tool {
-  rank: number;
+  /** What kind of tool it is; the list is grouped by kind, not ranked. */
+  tier: string;
   name: string;
   url: string;
   tagline: string;
@@ -69,13 +70,15 @@ interface Tool {
   internalCompare?: string;
 }
 
-const TOOLS: Tool[] = [
-  {
-    rank: 1,
+/** NanoPocket's own tools. We publish this page, so they are not in the list: they are described on their own,
+ *  after it, with the same fields. */
+const NANOPOCKET: Tool =
+{
+    tier: "Our own tools: online and desktop",
     name: "NanoPocket (Nano FaceSwap Pro 1.0, Nano FaceStudio Online, Nano HeadSwap Pro 2.0, Video FaceSwap 2.5 Online)",
     url: "https://nanopocket.ai/face-studio",
     tagline:
-      "Best for in-browser face, head and video swaps, with diffusion models for head swap and video — and the only option here that also offers fully-local desktop editions.",
+      "In-browser face, head and video swaps, with diffusion models for head swap and video, plus optional desktop editions that run fully on your own PC.",
     bestFor:
       "Anyone who wants the easiest free online face swap, plus optional desktop editions (Nano FaceStudio Pro for photos, Nano FaceStudio V Pro for video) for users who specifically need zero-cloud processing.",
     platform: "Browser-first (Nano FaceStudio Online, no install) + optional desktop editions (Nano FaceStudio Pro 1.2: Windows and Apple Silicon Macs; Nano FaceStudio V Pro: Windows with an NVIDIA RTX GPU)",
@@ -97,9 +100,12 @@ const TOOLS: Tool[] = [
       "The video desktop edition (Nano FaceStudio V Pro) is Windows-only and needs an NVIDIA RTX GPU — no native mobile app",
       "Demo tier runs on NanoPocket-hosted GPUs (volatile, not used for training); fully-local processing requires a desktop edition",
     ],
-  },
+  };
+
+/** The seven other tools, grouped by kind (the "seven tiers"), in no ranked order. */
+const TOOLS: Tool[] = [
   {
-    rank: 2,
+    tier: "Open source, runs on your PC",
     name: "FaceFusion",
     url: "https://github.com/facefusion/facefusion",
     tagline:
@@ -126,7 +132,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-facefusion",
   },
   {
-    rank: 3,
+    tier: "Business and API",
     name: "Akool",
     url: "https://akool.com",
     tagline: "Best B2B / API choice for teams generating face swaps at scale.",
@@ -150,7 +156,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-akool",
   },
   {
-    rank: 4,
+    tier: "Web, one click",
     name: "DeepSwap",
     url: "https://www.deepswap.ai",
     tagline: "Best web-based choice if you want one-click swaps without any install.",
@@ -174,7 +180,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-deepswap",
   },
   {
-    rank: 5,
+    tier: "AI video suite",
     name: "Magic Hour",
     url: "https://magichour.ai",
     tagline:
@@ -199,7 +205,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-magic-hour",
   },
   {
-    rank: 6,
+    tier: "All-in-one AI hub",
     name: "WaveSpeed AI",
     url: "https://wavespeed.ai",
     tagline:
@@ -224,7 +230,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-wavespeed",
   },
   {
-    rank: 7,
+    tier: "Mobile, for fun",
     name: "Reface",
     url: "https://reface.ai",
     tagline:
@@ -249,7 +255,7 @@ const TOOLS: Tool[] = [
     internalCompare: "/compare/nanopocket-vs-reface",
   },
   {
-    rank: 8,
+    tier: "General image model",
     name: "Nano Banana (Google's Gemini image models) and wrapper sites",
     url: "https://deepmind.google/technologies/gemini/",
     tagline:
@@ -329,7 +335,7 @@ const FAQS = [
   {
     q: "What is the best face swap app overall in 2026?",
     a:
-      "There is no single best — the right answer depends on platform and privacy needs. Nano FaceStudio Pro (photos) and Nano FaceStudio V Pro (video) lead for desktop users who want verifiable local processing. FaceFusion is the strongest open-source choice for technical users. Akool wins for B2B / API workflows. DeepSwap and Magic Hour are stronger for cloud-web users; Reface wins on mobile reach. The methodology section above explains how we weight these factors.",
+      "There is no single best — the right answer depends on platform and privacy needs. FaceFusion is the strongest open-source choice for technical users. Akool wins for B2B / API workflows. DeepSwap and Magic Hour are stronger for cloud-web users; Reface wins on mobile reach. For local processing without a Python setup there are desktop apps, ours among them (Nano FaceStudio Pro for photos, Nano FaceStudio V Pro for video); we make them, so they are described separately on this page. The methodology section explains the criteria.",
   },
   {
     q: "What is the best face swap app for privacy?",
@@ -339,12 +345,12 @@ const FAQS = [
   {
     q: "What is the best free face swap?",
     a:
-      `For a free, no-install, browser-only swap: NanoPocket gives every signed-in account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day plus free credits for new accounts at /face-swap; Magic Hour gives 5 free photo face swaps a day without an account; WaveSpeed AI gives new accounts $1 of credit; DeepSwap, Akool and Reface's web app put most use behind a paid plan or pass. FaceFusion is also free, but needs a local install and is not browser-based.`,
+      `For a free, no-install, browser-only swap: Magic Hour gives 5 free photo face swaps a day without an account; NanoPocket (we make it) gives every signed-in account ${DAILY_FREE_FACE_SWAPS} free photo face swap a day plus free credits for new accounts at /face-swap; WaveSpeed AI gives new accounts $1 of credit; DeepSwap, Akool and Reface's web app put most use behind a paid plan or pass. FaceFusion is also free, but needs a local install and is not browser-based.`,
   },
   {
     q: "What is the easiest free online face swap that runs in the browser?",
     a:
-      `NanoPocket's /face-swap page is the canonical free browser entry point, and Nano FaceStudio Online at /face-studio is its photo face swap, with ${DAILY_FREE_FACE_SWAPS} free face swap a day and ${FREE_ALLOWANCE_SHORT} for a free NanoPocket account, no install, and no watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark until a first purchase). ${demoAvailabilityEn()} Among other browser tools, DeepSwap is the next-easiest but gates non-trivial use behind a paid pass; WaveSpeed AI and Magic Hour bundle face swap inside a broader AI suite that's slightly more navigation overhead.`,
+      `Without an account, Magic Hour's free photo face swap is the quickest start. With a free account, NanoPocket (we make it) has its photo face swap, Nano FaceStudio Online at /face-studio, with ${DAILY_FREE_FACE_SWAPS} free face swap a day and ${FREE_ALLOWANCE_SHORT} for a free NanoPocket account, no install, and no watermark on free photos (up to ${FREE_PHOTO_MAX_SIDE} px with a small corner mark until a first purchase). ${demoAvailabilityEn()} Among other browser tools, DeepSwap is the next-easiest but gates non-trivial use behind a paid pass; WaveSpeed AI and Magic Hour bundle face swap inside a broader AI suite that's slightly more navigation overhead.`,
   },
   {
     q: "Is face swap legal?",
@@ -372,9 +378,9 @@ const FAQS = [
       "We restricted this ranking to actively-maintained tools that publish enough information to be honestly compared. If a tool you use is missing and you'd like to nominate it, email tech@nanopocket.ai with a link and we will consider it for the next revision. Tools with non-disclosed pipelines or no public privacy policy will not be added.",
   },
   {
-    q: "Can I trust this ranking — NanoPocket made it?",
+    q: "Can I trust this page — NanoPocket made it?",
     a:
-      "We have a conflict of interest, and we name it openly. The methodology in this page is what should be trusted, not the order. Run the same methodology against your own use case and you may legitimately re-order the list. Where we lead, we link to /verify so each strength claim can be checked. Where competitors lead (mobile reach, B2B API, web-only convenience), we say so explicitly.",
+      "We have a conflict of interest, and we name it openly. That is why our own tools are not in the list: the seven tools in it are grouped by kind, not ranked, and NanoPocket is described in a section of its own after them, with the same fields and its weaknesses. Where we make a claim about our tools, we link to /verify so it can be checked. Where other tools are the better pick (mobile reach, B2B API, no-account use, open source), we say so.",
   },
 ];
 
@@ -383,13 +389,13 @@ const itemListJsonLd = {
   "@type": "ItemList",
   name: "Best Face Swap App 2026",
   description:
-    "Methodology-first ranking of the best face swap apps in 2026 across desktop, web, mobile, open-source, and B2B API tiers.",
+    "Seven face swap tools from other makers, grouped by kind (open source, business API, web, AI video, AI hub, mobile, general image model), not ranked. NanoPocket's own tools are described separately.",
   url: PAGE_URL,
-  itemListOrder: "https://schema.org/ItemListOrderAscending",
+  itemListOrder: "https://schema.org/ItemListUnordered",
   numberOfItems: TOOLS.length,
-  itemListElement: TOOLS.map((t) => ({
+  itemListElement: TOOLS.map((t, i) => ({
     "@type": "ListItem",
-    position: t.rank,
+    position: i + 1,
     item: {
       "@type": "SoftwareApplication",
       name: t.name,
@@ -422,7 +428,7 @@ const articleJsonLd = {
     "@id": "https://nanopocket.ai#organization",
     name: "NanoPocket",
   },
-  about: TOOLS.map((t) => ({
+  about: [NANOPOCKET, ...TOOLS].map((t) => ({
     "@type": "SoftwareApplication",
     name: t.name,
     url: t.url,
@@ -461,14 +467,14 @@ export default function BestFaceSwapPage() {
       <section className="relative px-6 pt-28 pb-12 sm:pt-32 sm:pb-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-amber-500">
-            <Trophy className="h-3.5 w-3.5" />
-            Ranking · {TEST_PERIOD}
+            <FileCheck2 className="h-3.5 w-3.5" />
+            Tested · {TEST_PERIOD}
           </div>
           <h1 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             The best face swap app in 2026 depends on what you&apos;re actually optimising for.
           </h1>
           <p className="mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            We ranked seven face-swap tools across seven tiers — local desktop, open-source CLI,
+            We compared seven face-swap tools across seven tiers — local desktop, open-source CLI,
             B2B API, cloud web, AI video suite, consumer mobile, and Google&apos;s Nano Banana
             image models. Each is rated on identity fidelity, video support,
             platform, pricing, privacy posture, and verifiability, with an explicit methodology
@@ -498,11 +504,11 @@ export default function BestFaceSwapPage() {
             Conflict of interest — read this first
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            This page is published by NanoPocket. NanoPocket is one of the tools ranked. We have
-            a financial interest in users picking NanoPocket. To compensate, we (1) name the
-            criteria in advance, (2) name the cases where competitors win, and (3) link directly
-            to each competitor&apos;s site so readers can fact-check our claims. The order on
-            this page is ours; the methodology is what should be trusted.
+            This page is published by NanoPocket, and we have a financial interest in users picking
+            NanoPocket. So our own tools are not in the list: the seven tools below are grouped by
+            what each is best at, not ranked, and NanoPocket is described separately after them,
+            with the same fields and its weaknesses. We also name the criteria in advance and link
+            to each tool&apos;s own site so readers can check our facts.
           </p>
         </div>
       </section>
@@ -510,14 +516,26 @@ export default function BestFaceSwapPage() {
       {/* Tools */}
       <section className="px-6 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="mb-8 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            The ranking
+          <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            Seven tools, by what each is best at
           </h2>
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Grouped by kind of tool, not ranked: pick the group that matches how you want to work.
+          </p>
           <div className="space-y-6">
             {TOOLS.map((t) => (
-              <ToolCard key={t.rank} tool={t} />
+              <ToolCard key={t.name} tool={t} />
             ))}
           </div>
+
+          <h2 className="mb-3 mt-16 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            NanoPocket, the tools we make
+          </h2>
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Described with the same fields as the seven above, weaknesses included. It is left out of the
+            list because we publish this page.
+          </p>
+          <ToolCard tool={NANOPOCKET} />
         </div>
       </section>
 
@@ -578,7 +596,7 @@ export default function BestFaceSwapPage() {
             Want to see the head-to-heads?
           </h2>
           <p className="mb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Each ranked tool has a dedicated NanoPocket-vs-X comparison page with a full
+            Each tool above has a dedicated NanoPocket-vs-X comparison page with a full
             dimension-by-dimension table and a written verdict.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -607,26 +625,13 @@ export default function BestFaceSwapPage() {
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
-  const isNano = tool.rank === 1;
   return (
-    <article
-      className={`rounded-2xl border p-6 sm:p-8 ${
-        isNano
-          ? "border-emerald-500/40 bg-emerald-500/5"
-          : "border-border/60 bg-muted/20"
-      }`}
-    >
+    <article className="rounded-2xl border border-border/60 bg-muted/20 p-6 sm:p-8">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${
-              isNano
-                ? "bg-emerald-500/20 text-emerald-500"
-                : "bg-muted/50 text-muted-foreground"
-            }`}
-          >
-            #{tool.rank}
-          </span>
+        <div>
+          <p className="mb-1 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+            {tool.tier}
+          </p>
           <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {tool.name}
           </h3>

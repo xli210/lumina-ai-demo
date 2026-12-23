@@ -8,11 +8,11 @@
 // VideoObject structured data (public/facestudio-v/index.html). Both are generated from
 // lib/facestudio-v-videos.ts, so the sitemap, the markup and the page agree.
 //
-// Google indexes a video only where it is the main content of the page, which on /facestudio-v
-// it is not, so each clip is also listed on its own watch page (lib/video-examples.ts).
+// The same clips are also listed under the example gallery, /video-face-swap-examples, where since
+// 12/22/2026 they all sit on one page (the per-clip watch pages were merged into it; lib/video-examples.ts).
 
 import { FACESTUDIO_V_VIDEOS, type FacestudioVVideo } from "@/lib/facestudio-v-videos";
-import { VIDEO_EXAMPLES, videoExamplePath } from "@/lib/video-examples";
+import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH } from "@/lib/video-examples";
 
 const BASE = "https://nanopocket.ai";
 
@@ -37,12 +37,7 @@ function videoTag(v: FacestudioVVideo, description: string): string {
 
 function buildXml(): string {
   const productPage = FACESTUDIO_V_VIDEOS.map((v) => videoTag(v, v.description)).join("\n");
-  const watchPages = VIDEO_EXAMPLES.map(
-    (v) => `  <url>
-    <loc>${BASE}${videoExamplePath(v)}</loc>
-${videoTag(v, v.summary)}
-  </url>`
-  ).join("\n");
+  const gallery = VIDEO_EXAMPLES.map((v) => videoTag(v, v.summary)).join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
@@ -50,7 +45,10 @@ ${videoTag(v, v.summary)}
     <loc>${BASE}/facestudio-v</loc>
 ${productPage}
   </url>
-${watchPages}
+  <url>
+    <loc>${BASE}${VIDEO_EXAMPLES_PATH}</loc>
+${gallery}
+  </url>
 </urlset>
 `;
 }

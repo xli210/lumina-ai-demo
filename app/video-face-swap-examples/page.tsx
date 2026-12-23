@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FREE_VIDEO_FACE_SWAP_SECONDS } from "@/lib/free-tier";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_MEASURED_VERSION, FACESTUDIO_V_MEASURED } from "@/lib/facestudio-v";
-import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH, videoExamplePath } from "@/lib/video-examples";
+import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH, isoDuration } from "@/lib/video-examples";
+import { ExampleClip } from "./example-clip";
 
 const BASE = "https://nanopocket.ai";
 const PAGE_URL = `${BASE}${VIDEO_EXAMPLES_PATH}`;
@@ -43,8 +44,19 @@ const collectionJsonLd = {
     itemListElement: VIDEO_EXAMPLES.map((v, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${BASE}${videoExamplePath(v)}`,
-      name: v.title,
+      url: `${PAGE_URL}#${v.slug}`,
+      item: {
+        "@type": "VideoObject",
+        "@id": `${PAGE_URL}#${v.slug}`,
+        name: `${v.title}: ${FACESTUDIO_V_NAME}`,
+        description: v.summary,
+        thumbnailUrl: [`${BASE}${v.thumbnailUrl}`],
+        uploadDate: v.uploadDate,
+        duration: isoDuration(v.durationSeconds),
+        contentUrl: `${BASE}${v.contentUrl}`,
+        isFamilyFriendly: true,
+        inLanguage: "en",
+      },
     })),
   },
 };
@@ -94,38 +106,62 @@ export default function VideoExamplesPage() {
         </div>
       </section>
 
-      <section className="px-6 pb-20">
-        <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <nav aria-label="Examples on this page" className="px-6 pb-10">
+        <ul className="mx-auto flex max-w-6xl flex-wrap gap-2">
           {VIDEO_EXAMPLES.map((v) => (
             <li key={v.slug}>
-              <Link
-                href={videoExamplePath(v)}
-                className="group block overflow-hidden rounded-2xl border border-border/60 bg-background/60 transition hover:border-border"
+              <a
+                href={`#${v.slug}`}
+                className="inline-block rounded-full border border-border/60 px-3 py-1 text-xs text-muted-foreground transition hover:border-border hover:text-foreground"
               >
-                <div className="relative aspect-video bg-muted">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={v.thumbnailUrl}
-                    alt={`${v.title}: ${v.headSwap ? "head swap" : "face swap"} result`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white transition group-hover:scale-110">
-                      <Play className="h-5 w-5" />
-                    </span>
-                  </span>
-                </div>
-                <div className="p-4">
-                  <p className="mb-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                    {v.headSwap ? "Head swap" : "Face swap"} · {Math.round(v.durationSeconds)} s
-                  </p>
-                  <h2 className="text-base font-semibold text-foreground">{v.title}</h2>
-                </div>
-              </Link>
+                {v.title}
+              </a>
             </li>
           ))}
         </ul>
+      </nav>
+
+      <section className="px-6 pb-20">
+        <ol className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+          {VIDEO_EXAMPLES.map((v) => (
+            <li key={v.slug} id={v.slug} className="scroll-mt-28">
+              <p className="mb-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                {v.headSwap ? "Head swap" : "Face swap"} · {Math.round(v.durationSeconds)} s
+              </p>
+              <h2 className="mb-3 text-xl font-semibold text-foreground">
+                <a href={`#${v.slug}`} className="hover:underline">{v.title}</a>
+              </h2>
+              <ExampleClip
+                src={v.contentUrl}
+                poster={v.thumbnailUrl}
+                alt={`${v.title}: ${v.headSwap ? "head swap" : "face swap"} result`}
+              />
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">{v.summary}</p>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <dt className="text-muted-foreground">Replaced</dt>
+                  <dd className="font-medium text-foreground">{v.headSwap ? "Face, hair and head shape" : "The face"}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Kept as filmed</dt>
+                  <dd className="font-medium text-foreground">Everyone else, the sound</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mx-auto mt-16 max-w-6xl rounded-2xl border border-border/60 bg-muted/30 p-6">
+          <h2 className="mb-2 text-xl font-bold text-foreground">Make one like these</h2>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {SIGNUP_GRANT_CREDITS} free credits at sign-up, enough for a short clip like the ones above.
+          </p>
+          <Button asChild className="rounded-full bg-foreground text-background">
+            <Link href={FACESTUDIO_V_PAGE}>
+              Try {FACESTUDIO_V_NAME} <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <Footer />

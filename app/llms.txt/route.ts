@@ -207,8 +207,8 @@ function buildLlmsTxt(): string {
     ),
     bullet(
       "/video-face-swap-examples",
-      "Video face swap examples: real results, one page per clip",
-      "Nineteen real renders from Video FaceSwap Online 1.1.0, the version before 2.0, each on its own page with the video: profile turns, a hand over the face, an arm sweeping past, low light, group selfies where only one person changes, and whole-head swaps.",
+      "Video face swap examples: nineteen real results on one page",
+      "Nineteen real renders from Video FaceSwap Online 1.1.0, the version before 2.0, all on one page, each with its video and a short note: profile turns, a hand over the face, an arm sweeping past, low light, group selfies where only one person changes, and whole-head swaps.",
     ),
     bullet(
       "/video-face-swap-test-results",

@@ -4,7 +4,7 @@ import { ZH_GUIDES, zhGuideFor } from "@/lib/zh-guides";
 import { PT_GUIDES, ptGuideFor } from "@/lib/pt-guides";
 import { appReleases } from "@/lib/release-data";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
-import { VIDEO_EXAMPLES, VIDEO_EXAMPLES_PATH, videoExamplePath } from "@/lib/video-examples";
+import { VIDEO_EXAMPLES_PATH } from "@/lib/video-examples";
 import { TRANSLATED_PAGES } from "@/lib/i18n/locales";
 
 const BASE = "https://nanopocket.ai";
@@ -123,9 +123,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
     // Neo, the model behind Best quality: its own launch page.
     ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20"),
-    // One watch page per example clip, so Google can index the videos (see lib/video-examples.ts).
-    { url: `${BASE}${VIDEO_EXAMPLES_PATH}`, lastModified: new Date("2026-10-30"), changeFrequency: "monthly", priority: 0.8 },
-    ...VIDEO_EXAMPLES.map((v) => ({ url: `${BASE}${videoExamplePath(v)}`, lastModified: new Date("2026-10-30"), changeFrequency: "monthly" as const, priority: 0.6 })),
+    // The example gallery: all nineteen clips on one page since 12/22 (see lib/video-examples.ts).
+    { url: `${BASE}${VIDEO_EXAMPLES_PATH}`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.8 },
     // The catalogue of desktop apps and the index of release notes: the parents of the per-app pages.
     { url: `${BASE}/apps`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/download`, lastModified: new Date("2026-11-09"), changeFrequency: "weekly", priority: 0.85 },
