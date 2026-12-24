@@ -6,21 +6,14 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Nano ImageEdit — Local AI Midjourney Alternative",
+    "Nano ImageEdit — Local AI Image Generator and Editor for NVIDIA GPUs",
   description:
     "Nano ImageEdit is a local desktop image generator and editor running GAN and diffusion models on a single NVIDIA GPU. Text-to-image, image-to-image, and reference conditioning ship in one app, with a streaming DiT path for GPUs with under 12 GB of VRAM.",
   keywords: [
     "Nano ImageEdit",
-    "local Midjourney alternative",
     "local AI image generator",
     "text to image local",
     "image to image local",
-    "Stable Diffusion alternative",
-    "DALL-E alternative",
-    "Adobe Firefly alternative",
-    "Leonardo AI alternative",
-    "Krea AI alternative",
-    "Playground AI alternative",
     "AI image generator NVIDIA",
     "12 GB VRAM image generator",
   ],

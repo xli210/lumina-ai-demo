@@ -1,5 +1,5 @@
 /**
- * Other head swap tools, as their own sites describe them, for /best-ai-head-swap and /head-swap-app.
+ * Other head swap tools, as their own sites describe them, for /best-ai-head-swap (and /head-swap-app until it was merged into /head-swap on 2026-12-23).
  * Every line comes from the vendor's own page at the URL in `source` (and `pricing`), read on OTHER_APPS_READ_ON.
  * Nothing here is from our own testing of their tools.
  *
@@ -99,7 +99,7 @@ export interface PhoneApp {
   free: string;
 }
 
-/** The phone-relevant subset, for /head-swap-app. */
+/** The phone-relevant subset, once shown on /head-swap-app (merged into /head-swap on 2026-12-23); not used now. */
 export const OTHER_PHONE_APPS: PhoneApp[] = OTHER_HEAD_SWAP_TOOLS.filter((t) => t.name !== "AKOOL").map((t) => ({
   name: t.name,
   source: t.source,

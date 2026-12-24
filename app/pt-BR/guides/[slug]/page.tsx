@@ -6,8 +6,14 @@ import { Navbar } from "../../../components/navbar";
 import { Footer } from "../../../components/footer";
 import { renderMarkdown } from "../../../components/markdown-content";
 import { PT_GUIDES } from "@/lib/pt-guides";
+import { BLOG_POSTS } from "@/lib/blog-posts";
+import { googleNoindex } from "@/lib/google-noindex";
 
-/** A Brazilian Portuguese guide; its English pair is /blog/<same slug> (lib/pt-guides.ts). */
+/**
+ * A Brazilian Portuguese guide; its English pair is /blog/<same slug> (lib/pt-guides.ts), where that post still exists.
+ * Two English head swap guides were merged into /head-swap and /video-head-swap on 2026-12-23; their Portuguese guides stay.
+ */
+const hasEnglish = (slug: string) => BLOG_POSTS.some((p) => p.slug === slug);
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -23,12 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
   const url = `https://nanopocket.ai/pt-BR/guides/${guide.slug}`;
   return {
+    ...googleNoindex(`/pt-BR/guides/${guide.slug}`),
     title: guide.metaTitle ?? guide.title,
     description: guide.description,
     keywords: guide.keywords,
     alternates: {
       canonical: `/pt-BR/guides/${guide.slug}`,
-      languages: { en: `https://nanopocket.ai/blog/${guide.slug}`, "pt-BR": url },
+      languages: { ...(hasEnglish(guide.slug) ? { en: `https://nanopocket.ai/blog/${guide.slug}` } : {}), "pt-BR": url },
     },
     openGraph: {
       type: "article",
@@ -103,12 +110,14 @@ export default async function PtGuidePage({ params }: Props) {
               {guide.cta.label}
             </Link>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Versão em inglês:{" "}
-            <Link href={`/blog/${guide.slug}`} className="text-primary underline-offset-4 hover:underline">
-              /blog/{guide.slug}
-            </Link>
-          </p>
+          {hasEnglish(guide.slug) && (
+            <p className="mt-6 text-sm text-muted-foreground">
+              Versão em inglês:{" "}
+              <Link href={`/blog/${guide.slug}`} className="text-primary underline-offset-4 hover:underline">
+                /blog/{guide.slug}
+              </Link>
+            </p>
+          )}
         </div>
       </article>
       <Footer />

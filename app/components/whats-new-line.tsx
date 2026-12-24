@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { WHATS_NEW, whatsNewShortDate } from "@/lib/whats-new";
+import { whatsNewHomeEntry, whatsNewShortDate } from "@/lib/whats-new";
 
 /**
  * One line at the top of the home page: the newest update only, with its date, and a link to the
@@ -11,7 +11,7 @@ import { WHATS_NEW, whatsNewShortDate } from "@/lib/whats-new";
  * once, nobody could tell what was new). Clicks go to GA4 as whats_new_click.
  */
 export function WhatsNewLine() {
-  const latest = WHATS_NEW[0];
+  const latest = whatsNewHomeEntry();
   if (!latest) return null;
   return (
     <p className="mx-auto max-w-6xl px-6 pb-3 text-center text-sm leading-6">

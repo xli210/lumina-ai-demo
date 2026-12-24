@@ -391,7 +391,7 @@ All three options keep your data 100% local and private.`,
   {
     slug: "fix-over-smoothed-ai-faces-from-gemini-and-faceswap",
     title: "How to fix over-smoothed AI faces from Gemini, Firefly, Roop, and cloud face-swap",
-    metaTitle: "Fix Plastic, Over-Smoothed AI Faces from Gemini and Roop",
+    metaTitle: "Fix Plastic, Over-Smoothed AI Faces and Bring Back Skin Texture",
     description: "Field notes on removing the AI taste from portraits produced by Google Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services. NanoFace Vivid as the post-processor that restores pore-level skin texture without changing identity.",
     date: "2026-06-02",
     keywords: [

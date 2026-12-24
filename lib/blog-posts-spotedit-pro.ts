@@ -40,7 +40,7 @@ const caseRows = [SPOTEDIT_HERO, ...SPOTEDIT_EXAMPLES]
 export const SPOTEDIT_PRO_POSTS: BlogPost[] = [
   {
     slug: "ai-retouching-vs-photoshop",
-    title: "Pixel-Exact AI Retouching vs Photoshop, Nano Banana, FLUX",
+    title: "Pixel-Exact AI Retouching vs Photoshop: a Check You Can Run",
     description:
       "Can AI replace Photoshop for retouching? SpotEdit vs Photoshop, Nano Banana and FLUX on native resolution, background drift and a pixel check you can run.",
     date: "2026-11-08",

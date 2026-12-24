@@ -238,7 +238,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "Can I swap a face in a 4K video?",
-        a: "Yes. Every account, free ones included, can choose 1080p or 4K output. 4K costs twice the credits of 1080p.",
+        a: "Yes. Every account, free ones included, can choose 1080p or 4K output, with the original sound kept. 4K is not an enlarged 1080p: every video is finished by our own enhancement model, which rebuilds skin pores, fine hair and edges at the output size, so how much real detail you get still depends on how sharp your clip and photo are. Choose 4K for a TV, a monitor or a projector; 1080p is enough for phones and social feeds. 4K costs twice the credits of 1080p.",
       },
       {
         q: "How long can the video be?",
@@ -270,7 +270,7 @@ export const VIDEO_FACE_SWAP_COPY: Record<VideoFaceSwapLang, VideoFaceSwapCopy> 
       },
       {
         q: "Does it work on side profiles, glasses and hands over the face?",
-        a: `Mostly. On December 19, 2026 we re-tested ten hard stock clips on the live studio: full profiles, glasses with a hand in front, arms and sleeves across faces, smoke and coloured light. With the better of Fast and Best quality, ${HARD_BEST_OF_TWO_87} of the 10 became the new person in 87% of frames or more. Strong orange light with both hands at the face was the hardest. If one mode misses, try the other; the per-clip table is on the realistic video face swap page.`,
+        a: `Mostly. On December 19, 2026 we re-tested ten hard stock clips on the live studio: full profiles, glasses with a hand in front, arms and sleeves across faces, smoke and coloured light. With the better of Fast and Best quality, ${HARD_BEST_OF_TWO_87} of the 10 became the new person in 87% of frames or more. Strong orange light with both hands at the face was the hardest. If one mode misses, try the other; the per-clip table is on the video face swap test results page.`,
       },
       VIDEO_FACE_LIKENESS_FAQ.en,
       PRIVACY_FAQ.en,

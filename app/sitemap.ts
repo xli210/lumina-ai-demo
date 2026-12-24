@@ -1,3 +1,7 @@
+import { BLACK_FRIDAY_ENDS_AT } from "@/lib/black-friday";
+
+// Rebuilt hourly rather than only at deploy, so dated entries (the Black Friday pages) drop out when the sale ends.
+export const revalidate = 3600;
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { ZH_GUIDES, zhGuideFor } from "@/lib/zh-guides";
@@ -58,7 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(g.date),
       changeFrequency: "monthly" as const,
       priority: 0.75,
-      alternates: { languages: { en: `${BASE}/blog/${g.slug}`, "pt-BR": `${BASE}/pt-BR/guides/${g.slug}` } },
+      ...(BLOG_POSTS.some((p) => p.slug === g.slug)
+        ? { alternates: { languages: { en: `${BASE}/blog/${g.slug}`, "pt-BR": `${BASE}/pt-BR/guides/${g.slug}` } } }
+        : {}),
     })),
   ];
 
@@ -135,9 +141,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-19"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/realistic-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/realistic-video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/4k-video-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/magic-hour-head-swap-alternative`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/facefusion-alternative`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/mac-face-swap-app`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
@@ -147,7 +150,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/free-ai-background-changer`, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/head-swap-test`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/head-swap-app`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
@@ -190,7 +192,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/apps/nano-facestudio-pro", "weekly", 0.95, "2026-11-23"),
     { url: `${BASE}/apps/nano-facestudio-pro-1-2`, lastModified: new Date("2026-11-23"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/apps/nano-facestudio-v-pro`, lastModified: new Date("2026-11-23"), changeFrequency: "weekly", priority: 0.95 },
-    ...translatedEntries("/black-friday", "daily", 0.9, "2026-11-23"),
+    // Only while the sale runs (the sitemap is built at deploy; after Dec 24 the pages are out of Google too).
+    ...(Date.now() < BLACK_FRIDAY_ENDS_AT ? translatedEntries("/black-friday", "daily", 0.9, "2026-11-23") : []),
     { url: `${BASE}/christmas`, lastModified: new Date("2026-12-24"), changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/apps/nano-imageenh-pro`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/apps/nano-videoenhance`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PAY_FAQ } from "@/lib/trust-faq";
+import { ProductHistory } from "../components/product-history";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
@@ -94,6 +95,11 @@ const FAQ = [
   {
     q: "How long does it take?",
     a: "Generation takes about 42 to 60 seconds per 100 frames in Headswap Fast and 81 to 95 seconds in Headswap Best, measured on our GPUs with the models already loaded. Requests are queued, so a clip may wait for its turn, and an account that has never topped up waits behind those that have.",
+  },
+  {
+    // From the video head swap guide, merged into this page on 2026-12-23.
+    q: "How do I prepare a clip for a clean head swap?",
+    a: "Trim it to the part you need first: only that part counts. Keep the person whose head you replace large in the frame and not hidden behind hands, a microphone or props for long. Use a sharp, front-facing photo of the new head with the hair fully visible; if the result does not look like the photo, a sharper, more front-facing reference usually helps. If the head flickers or disappears for a moment, look for backlight, flare or something crossing the face in those frames, and trim around them.",
   },
   {
     q: "What does it cost, and what happens if it fails?",
@@ -502,6 +508,8 @@ export default function VideoHeadSwapPage() {
             <li>If two people are equally prominent, the studio asks you to choose instead of guessing.</li>
           </ul>
         </section>
+
+        <ProductHistory product="video-head" name="Video head swap" dark className="mt-28" />
 
         <section className="mx-auto mt-28 max-w-6xl px-6">
           <SectionHead title="Questions." />

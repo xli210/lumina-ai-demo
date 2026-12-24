@@ -105,7 +105,7 @@ const PICKS: { need: string; pick: string; why: string; href?: string }[] = [
     need: "On a phone",
     pick: "Any of them in the phone browser",
     why: "None of these needs an app for head swaps: they run in a web browser, which on a phone means Safari or Chrome. NanoPocket, iSamurai and oVideo say so on their pages.",
-    href: "/head-swap-app",
+    href: "/head-swap",
   },
 ];
 
@@ -302,8 +302,6 @@ export default function Page() {
               <Link href="/head-swap" className="font-medium text-primary hover:underline">Head swap</Link>
               {" · "}
               <Link href="/video-head-swap" className="font-medium text-primary hover:underline">Video head swap</Link>
-              {" · "}
-              <Link href="/head-swap-app" className="font-medium text-primary hover:underline">Head swap on a phone</Link>
               {" · "}
               <Link href="/best-face-swap-app-2026" className="font-medium text-primary hover:underline">Best face swap apps</Link>
             </p>

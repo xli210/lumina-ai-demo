@@ -176,6 +176,16 @@ export const HEAD_SWAP_COPY: Record<HeadSwapLang, HeadSwapCopy> = {
         q: "Is it a diffusion model or a GAN?",
         a: "Every NanoPocket head swap, for photos and for video, is a diffusion model. That is what lets it redraw the hair and head shape instead of pasting an inner face.",
       },
+      {
+        // From /head-swap-app, merged into this page on 2026-12-23.
+        q: "Is there a head swap app for iPhone or Android?",
+        a: `There is no App Store or Google Play app, and you do not need one: the head swap runs in the phone's browser, Safari on iPhone and Chrome on Android, with the same tools and prices as on a computer. Open nanopocket.ai/headswap-pro, sign in and upload two photos; for video, upload a clip from your camera roll in ${FACESTUDIO_V_NAME}. To open it like an app, add it to the home screen (Safari: Share, then Add to Home Screen; Chrome: the ⋮ menu, then Add to Home screen). The swap runs on our servers, so it needs a connection, and Batch is easier on a computer because the page has to stay open until it finishes.`,
+      },
+      {
+        // From the photo head swap guide, merged into this page on 2026-12-23.
+        q: "What photos can I upload, and how do I get the best result?",
+        a: `JPG, PNG or WebP, up to 25 MB each: the photo to change, and a sharp, front-facing photo of the new head with the whole head and hair visible. Ask for up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations in one run and keep the best take; that is often quicker than trying again one by one. An uploaded photo stays ready for 3 hours, so you can try other heads on it without uploading it again. ${HEADSWAP_PRO_LATEST_NAME} is the default; model 1.0 can still be chosen in the tool, at the same price.`,
+      },
       HEAD_LIKENESS_FAQ.en,
       PRIVACY_FAQ.en,
     ],

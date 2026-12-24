@@ -42,8 +42,6 @@ export function headSwapMetadata(lang: Lang): Metadata {
 
 /** Step-by-step guides (English) in lib/blog-posts-head-swap-guides.ts. */
 const GUIDES = [
-  { href: "/blog/how-to-head-swap-a-photo-online", label: "How to swap a whole head in a photo" },
-  { href: "/blog/how-to-do-a-video-head-swap", label: "How to do a video head swap" },
   { href: "/blog/head-swap-vs-face-swap-which-to-use", label: "Head swap vs face swap" },
 ];
 

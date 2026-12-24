@@ -42,7 +42,7 @@ const jsonLd = {
       item: {
         "@type": "Article",
         headline: e.title,
-        description: e.text,
+        description: e.details?.length ? `${e.text} ${e.details.join(" ")}` : e.text,
         datePublished: e.date,
         url: `https://nanopocket.ai${e.href}`,
       },
@@ -62,8 +62,8 @@ export default function WhatsNewPage() {
             <span className="block text-neutral-500">Newest first.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-7 text-neutral-400">
-            Every change to NanoPocket that you can see or use, with the day it went live. Prices, limits and examples are
-            on each linked page.
+            Every change to NanoPocket that you can see or use, with the day it went live and, where we measured it, the
+            figure and how we measured it. Prices, limits and examples are on each linked page.
           </p>
         </header>
 
@@ -80,6 +80,13 @@ export default function WhatsNewPage() {
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-semibold tracking-[-0.02em] text-white">{e.title}</h2>
                 <p className="mt-3 text-[17px] leading-7 text-neutral-400">{e.text}</p>
+                {e.details && e.details.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-7 text-neutral-400">
+                    {e.details.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                )}
                 <Link
                   href={e.href}
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white underline-offset-4 hover:underline"

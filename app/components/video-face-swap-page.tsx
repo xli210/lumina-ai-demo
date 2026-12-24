@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
+import { ProductHistory } from "./product-history";
 import { FreeTierNote } from "./free-tier-note";
 import { VIDEO_FREE_NOTE } from "@/lib/free-tier-notes";
 import {
@@ -274,6 +275,8 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
 
       {/* The note has English and Portuguese copy only; every language states its video limits in the table above. */}
       {lang !== "zh-CN" && <FreeTierNote copy={VIDEO_FREE_NOTE[lang]} lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />}
+
+      {lang === "en" && <ProductHistory product="video-face" name="Video face swap" className="pb-16" />}
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

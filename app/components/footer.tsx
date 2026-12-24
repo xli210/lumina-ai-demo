@@ -83,8 +83,6 @@ const FOOTER_PT_PAGES: { href: string; label: string }[] = [
 ];
 
 const FOOTER_GUIDES: { href: string; label: string }[] = [
-  { href: "/blog/how-to-head-swap-a-photo-online", label: "How to swap a whole head in a photo" },
-  { href: "/blog/how-to-do-a-video-head-swap", label: "How to do a video head swap" },
   { href: "/blog/head-swap-vs-face-swap-which-to-use", label: "Head swap vs face swap" },
   { href: "/blog/how-to-swap-a-face-in-a-video", label: "How to swap a face in a video" },
   { href: "/blog/best-video-face-swap-tools-2026-how-to-choose", label: "Choosing a video face swap tool" },
@@ -289,9 +287,6 @@ export function Footer() {
     { href: "/group-face-swap", label: g.group },
     { href: "/offline-face-swap", label: g.offline },
     { href: "/free-video-head-swap", label: g.freeVideoHead },
-    { href: "/realistic-face-swap", label: g.realPhoto },
-    { href: "/realistic-video-face-swap", label: g.realVideo },
-    { href: "/4k-video-face-swap", label: g.video4k },
     { href: "/best-ai-head-swap", label: g.bestHead },
     { href: "/magic-hour-head-swap-alternative", label: g.mhAlt },
     { href: "/facefusion-alternative", label: g.ffAlt },
@@ -300,7 +295,6 @@ export function Footer() {
     { href: "/free-virtual-try-on", label: g.tryOn },
     { href: "/free-ai-hairstyle-changer", label: g.hair },
     { href: "/free-ai-background-changer", label: g.bg },
-    { href: "/head-swap-app", label: g.headApp },
     { href: "/fix-lip-sync-after-face-swap", label: g.lipsync },
     { href: tr("/data/face-swap-skin-test"), label: g.skin },
     { href: "/best-face-swap-app-2026", label: "Best of 2026" },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { ProductHistory } from "../components/product-history";
 import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { unavailableReason } from "@/lib/headswap-pro-server";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
@@ -261,6 +262,9 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
           </div>
         </Reveal>
       </section>
+
+      {/* 7b. Version history (English only), from lib/whats-new.ts */}
+      {locale === "en" && <ProductHistory product="photo-head" name="HeadSwap Pro" dark className="border-t border-white/10 py-24" />}
 
       {/* 8. Questions */}
       <section className="border-t border-white/10 px-6 py-20">

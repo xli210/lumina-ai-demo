@@ -3,7 +3,7 @@ import { VividLanding } from "./vivid-landing";
 import { PAGE_URL, LAST_VERIFIED } from "./data";
 
 export const metadata: Metadata = {
-  title: "NanoFace Vivid — Fix Over-Smoothed AI Faces from Gemini, Firefly, and Face Swap",
+  title: "NanoFace Vivid — Fix Plastic, Over-Smoothed AI Faces",
   description:
     "NanoFace Vivid is a face-detail restorer that fixes the plastic, over-smoothed look that Google Gemini 2.5 Flash Image (Nano Banana), Adobe Firefly, Roop, FaceFusion, and cloud face-swap services leave on portraits. Available as an online demo and as the Face Vivid tool built into Nano FaceStudio Pro.",
   keywords: [

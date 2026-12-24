@@ -501,7 +501,7 @@ export default function FaceSwapPage() {
                 Swap a face with FaceSwap Pro <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
-            <Link href="/realistic-face-swap" className="text-sm font-medium text-primary hover:underline">
+            <Link href="/faceswap-pro#faq" className="text-sm font-medium text-primary hover:underline">
               Why it does not look pasted on
             </Link>
             <Link href="/group-face-swap" className="text-sm font-medium text-primary hover:underline">

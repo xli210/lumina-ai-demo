@@ -1,11 +1,26 @@
+import { HARD_BEST_OF_TWO_87, HARD_ROWS, HARD_TESTED } from "@/lib/hard-footage-1219";
+import {
+  FACESWAP_PRO_BATCH_MAX,
+  FACESWAP_PRO_MAX_PEOPLE,
+  FACESWAP_PRO_MAX_REFS,
+  FACESWAP_PRO_MAX_RESULTS,
+} from "@/lib/faceswap-pro";
+import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
+
 /**
- * Dated product updates, newest first. The home page shows only the first entry (one line above
- * the hero title); /whats-new lists them all, and /llms.txt points at that page.
+ * The change record for everything people can see or use, newest first. One list feeds:
+ *   - the home page's one "New" line (the newest entry that is not `quiet`),
+ *   - /whats-new (every entry, with its details),
+ *   - the "Version history" section of each product page (entries of that `product`, app/components/product-history.tsx),
+ *   - /llms.txt (the newest date and title).
  *
- * Each entry says what changed and links to the page with the details, limits and prices; keep the
- * text factual and dated (chatbots quote it), and leave offers and prices out so an entry does not
- * go stale. Add new entries at the top.
+ * Rule (owner, 2026-12-23): every model or product update gets an entry here on the day it goes live, with what changed
+ * and, where we measured it, the figure and how it was measured. Only real, shipped changes. Figures that make a change
+ * look worse are kept out (they stay in our own notes), and no specific model names. Keep text factual and dated
+ * (chatbots quote it), and leave offers and prices out so an entry does not go stale. Add new entries at the top.
  */
+export type ProductLine = "video-face" | "video-head" | "photo-face" | "photo-head" | "photo-edit";
+
 export interface WhatsNewEntry {
   id: string;
   /** ISO date, Pacific time, the day it went live. */
@@ -15,17 +30,54 @@ export interface WhatsNewEntry {
   /** One or two sentences: what changed for the user. */
   text: string;
   href: string;
+  /** Which product page's Version history lists it. */
+  product: ProductLine;
+  /** What changed in more detail and, where measured, the figure and how it was measured. One sentence each. */
+  details?: string[];
   /** Short line for the home page link (falls back to title). */
   short?: string;
+  /** Not for the home page line: a smaller change, listed on /whats-new and the product page only. */
+  quiet?: boolean;
 }
 
+/** The home page's one line: the newest entry that is not quiet. */
+export function whatsNewHomeEntry(): WhatsNewEntry | undefined {
+  return WHATS_NEW.find((e) => !e.quiet);
+}
+
+/** Entries of one product line, newest first, for its Version history section. */
+export function productHistory(product: ProductLine): WhatsNewEntry[] {
+  return WHATS_NEW.filter((e) => e.product === product);
+}
+
+const HARD_CLIPS = HARD_ROWS.length;
+
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    id: "video-colour-steady",
+    date: "2026-12-23",
+    title: "Skin colour stays the same over several passes",
+    text: "When a clip goes through a video face swap or head swap more than once, skin colour now stays as it was, also for people you did not select.",
+    href: "/video-face-swap",
+    product: "video-face",
+    details: [
+      "In our test, three Fast passes on a three-person clip, the skin colour of a person never selected changed by 1.4 on the usual colour-difference scale (around 2 is where the eye starts to notice a difference).",
+      "In Fast, Best quality and head swap, at the same credits.",
+    ],
+    quiet: true,
+  },
   {
     id: "faceswap-pro",
     date: "2026-12-22",
     title: "Nano FaceSwap Pro 1.0",
     text: "A new photo face swap. Give one person or everyone in a photo a new face from 1 to 4 photos; hair, pose, light and whatever is in front of the face stay. FaceStudio, the earlier face swap, is still there.",
     href: "/faceswap-pro",
+    product: "photo-face",
+    details: [
+      `One person or everyone in the photo: up to ${FACESWAP_PRO_MAX_PEOPLE} people, each with their own new face.`,
+      `The new face can come from 1 to ${FACESWAP_PRO_MAX_REFS} photos of the same person, which helps with side views.`,
+      `Up to ${FACESWAP_PRO_MAX_RESULTS} results per run to choose from, and Batch puts one face into up to ${FACESWAP_PRO_BATCH_MAX} photos.`,
+    ],
     short: "New: FaceSwap Pro 1.0 for photos",
   },
   {
@@ -34,6 +86,20 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Video face swap Fast, about 3x faster",
     text: "The Fast video face swap now finishes in about a third of the time it took before, at the same credits. Your clip may still wait for its turn in the queue first.",
     href: "/video-face-swap",
+    product: "video-face",
+    details: [
+      "Measured on our own GPUs with the models already loaded; any wait in the queue comes on top.",
+      "Same credits as before.",
+    ],
+  },
+  {
+    id: "heic-everywhere",
+    date: "2026-12-21",
+    title: "iPhone photos in every HeadSwap Pro tool",
+    text: "HEIC photos from an iPhone now work in HeadSwap Pro, its group page and Batch, for the photo and for the new head.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    quiet: true,
   },
   {
     id: "head-swap-retry",
@@ -41,7 +107,25 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Video head swap tries again",
     text: "If a video head swap brings back the person from the video, it now redraws the head a different way and keeps the version that looks more like your photo. Automatic, in both head swap modes, at no extra cost.",
     href: "/video-head-swap#second-try",
+    product: "video-head",
+    details: [
+      "We re-ran 28 earlier head swaps that had brought back the person from the video: 12 now came out as the new person, against 3 with the old way of retrying.",
+      "It runs on its own in Headswap Fast and Headswap Best, for every account, and the price shown before you start does not change.",
+    ],
     short: "Wrong face in a head swap? It tries again",
+  },
+  {
+    id: "hard-footage-retest",
+    date: "2026-12-19",
+    title: "Hard footage, re-tested on the live studio",
+    text: "We ran the clips people say break face swaps (full profiles, glasses with a hand in front, arms across the face, coloured light) through today's video face swap.",
+    href: "/video-face-swap-test-results#re-test-2026-12-19",
+    product: "video-face",
+    details: [
+      `In ${HARD_BEST_OF_TWO_87} of ${HARD_CLIPS} clips, Fast or Neo made at least 87% of frames look like the new photo, judged by a face-recognition model we do not use to make swaps (${HARD_TESTED}).`,
+      "Every clip, mode by mode, is in the table on the linked page.",
+    ],
+    quiet: true,
   },
   {
     id: "glitch-fix",
@@ -49,6 +133,12 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Glitch fix for Video FaceSwap Fast",
     text: "An option for the Fast face swap that steadies the face when the head turns: less flicker, no dark or light rim along the cheek, and glasses lines kept whole. For accounts that have added credits.",
     href: "/facestudio-v#glitchfix",
+    product: "video-face",
+    details: [
+      "On our test clip with a head turn and glasses, flicker during the turn fell by 59%, and by 49% over the whole clip.",
+      "In the same clip the arm of the glasses was drawn along 80% of its length, against 44% without Glitch fix.",
+      "It is an option in Fast; if it cannot be applied to a clip, its credits come back.",
+    ],
   },
   {
     id: "spotedit-2",
@@ -56,6 +146,11 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "SpotEdit 2.0",
     text: "Photo editing by description, now with face edits, virtual try-on and edits that follow a reference photo. Most edits take about 10 seconds.",
     href: "/image-edit",
+    product: "photo-edit",
+    details: [
+      "New in 2.0: face edits, virtual try-on, and edits that follow a reference photo you add.",
+      "As before, only the part you describe changes; the rest of the photo stays as it was.",
+    ],
   },
   {
     id: "mouth-fix",
@@ -63,6 +158,20 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Mouth fix for video face swaps",
     text: "Where a swapped mouth no longer matches the words, it is drawn again from the original sound. A free check comes first, and you pay only for the frames it changes.",
     href: "/facestudio-v#mouthfix",
+    product: "video-face",
+    details: [
+      "It works after a face swap or a head swap, on the parts of the video where someone speaks.",
+      "The check is free; you pay only for the frames it redraws.",
+    ],
+  },
+  {
+    id: "fix-a-detail",
+    date: "2026-12-14",
+    title: "Fix a detail after a photo head swap",
+    text: "Under a HeadSwap Pro result, Fix a detail opens it in SpotEdit 2.0 to change one part, such as an ear, a strand of hair or a collar, and keep the rest.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    quiet: true,
   },
   {
     id: "headswap-pro-2",
@@ -70,6 +179,33 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Nano HeadSwap Pro 2.0",
     text: "The photo head swap draws the new head in the light of your scene, and a group photo can get a new head for each of up to 6 people.",
     href: "/headswap-pro",
+    product: "photo-head",
+    details: [
+      `In a group photo, up to ${HEADSWAP_PRO_MAX_PEOPLE} people can each get a new head in one run.`,
+      "The new head takes the light of your scene, so it does not look cut out and pasted in.",
+      "Nano HeadSwap Pro 1.0 is still there to choose in the tool.",
+    ],
+  },
+  {
+    id: "headswap-batch",
+    date: "2026-11-29",
+    title: "HeadSwap Pro Batch",
+    text: "Put one new head into many photos in one go, for accounts that have bought credits.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    details: [
+      `Up to ${HEADSWAP_PRO_BATCH_MAX} photos per batch, each charged like a single head swap.`,
+    ],
+    quiet: true,
+  },
+  {
+    id: "my-faces",
+    date: "2026-11-24",
+    title: "My faces: keep the faces you use",
+    text: "Reference photos you use in HeadSwap Pro and Face Studio can be kept and picked again with one click.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    quiet: true,
   },
   {
     id: "daily-free-face-swap",
@@ -77,6 +213,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "1 free photo face swap a day",
     text: "Every signed-in account gets one free photo face swap a day. Free photos come out at up to 1536 px with a small mark in the corner instead of a watermark across the image.",
     href: "/face-studio",
+    product: "photo-face",
   },
   {
     id: "neo",
@@ -84,6 +221,11 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Neo, our own video model",
     text: "Neo is our first in-house multi-step diffusion video model. It now makes every Best quality video face swap.",
     href: "/neo",
+    product: "video-face",
+    details: [
+      "Neo draws the new face again in every frame instead of pasting it on top, which keeps skin texture and light.",
+      "Fast is still there for the quickest result; Best quality now means Neo.",
+    ],
   },
   {
     id: "sharper-face",
@@ -91,6 +233,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Sharper face for video head swaps",
     text: "Small or distant faces in a video head swap come out with real hair, skin and eye detail.",
     href: "/facestudio-v",
+    product: "video-head",
   },
   {
     id: "spotedit",
@@ -98,6 +241,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "SpotEdit",
     text: "Retouching at full resolution: only the spot you name changes, the rest of the photo stays as it was.",
     href: "/spotedit-1",
+    product: "photo-edit",
   },
   {
     id: "free-head-swap-3s",
@@ -105,6 +249,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Free video head swaps are 3 seconds",
     text: "A free video head swap is now 3 seconds long instead of 2, for the same credits.",
     href: "/free-video-head-swap",
+    product: "video-head",
   },
   {
     id: "headswap-fast",
@@ -112,6 +257,22 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     title: "Headswap Fast for video",
     text: "A second video head swap mode that redraws the whole head about 40% faster than Headswap Best.",
     href: "/video-head-swap",
+    product: "video-head",
+    details: [
+      "Headswap Best stays for the most detailed head; Headswap Fast is for when you want the result sooner.",
+    ],
+  },
+  {
+    id: "headswap-pro-1",
+    date: "2026-10-26",
+    title: "Nano HeadSwap Pro 1.0",
+    text: "Photo head swap with a diffusion model: face, hair and head shape change together, and the body, clothes and background stay.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    details: [
+      "Wrinkles, freckles and age spots of the new person are carried over, as our skin test shows.",
+    ],
+    quiet: true,
   },
 ];
 

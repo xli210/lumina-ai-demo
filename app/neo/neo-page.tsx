@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, MessageSquareHeart } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
+import { ProductHistory } from "../components/product-history";
+import { NeoRealism } from "../components/neo-realism";
 import { Button } from "@/components/ui/button";
 import { FACESTUDIO_V_LAUNCH, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { NeoSection } from "../[locale]/facestudio-v/neo-section";
@@ -54,6 +56,8 @@ export function NeoPage({ c, videoHref, locale }: { c: Record<string, string>; v
         </div>
       </section>
       <NeoSection c={{ ...c, feedbackTitle: "" }} />
+      {locale === "en" && <NeoRealism />}
+      {locale === "en" && <ProductHistory product="video-face" name="Neo" only={["video-colour-steady", "hard-footage-retest", "neo"]} className="py-16" />}
       <Footer />
     </main>
   );

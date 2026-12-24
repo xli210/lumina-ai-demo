@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { googleNoindex } from "@/lib/google-noindex";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Navbar } from "../components/navbar";
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: { type: "article", url: URL_, title: TITLE, description: DESCRIPTION },
   other: { "article:modified_time": MODIFIED },
-  robots: HEAD_SWAP_TEST_READY ? undefined : { index: false, follow: false },
+  robots: HEAD_SWAP_TEST_READY ? googleNoindex("/head-swap-test").robots : { index: false, follow: false },
 };
 
 const ANSWER =

@@ -69,6 +69,17 @@ const nextConfig = {
       // Addresses Google found linked from outside the site (Search Console 404s, 2026-11-11).
       { source: "/faq", destination: "/#faq", permanent: true },
       // 12/22/2026: the nineteen example watch pages were merged into the gallery (lib/video-examples.ts).
+      // 12/23/2026: three head swap pages that repeated /head-swap and /video-head-swap were merged into them;
+      // what was only on them (phone use, upload limits, preparing a clip) is now in those pages' FAQ.
+      { source: "/head-swap-app", destination: "/head-swap", permanent: true },
+      { source: "/blog/how-to-head-swap-a-photo-online", destination: "/head-swap", permanent: true },
+      { source: "/blog/how-to-do-a-video-head-swap", destination: "/video-head-swap", permanent: true },
+      // Three pages aimed at a modifier ("realistic", "4K") of a question a product page already answers were folded into it:
+      // the realism explainer and skin figures are on /neo (#realism), the photo twin's answers in /faceswap-pro's FAQ, the 4K
+      // answer in /video-face-swap's FAQ. The hard-footage table was already on /video-face-swap-test-results.
+      { source: "/realistic-video-face-swap", destination: "/neo", permanent: true },
+      { source: "/realistic-face-swap", destination: "/faceswap-pro", permanent: true },
+      { source: "/4k-video-face-swap", destination: "/video-face-swap", permanent: true },
       { source: "/video-face-swap-examples/:slug", destination: "/video-face-swap-examples#:slug", permanent: true },
       // /video-face-swap (12/4) is the page that answers "video face swap"; the studio is one click from it.
       { source: "/face-swap-video", destination: "/video-face-swap", permanent: true },
@@ -114,7 +125,7 @@ const nextConfig = {
         // /headswap-pro and /faceswap-pro only: their config.js is read fresh (no-store) on purpose.
         // /status and /data/ are left out on purpose: they show live figures.
         source:
-          "/:path(|about|blog|face-swap|image-edit|spotedit-1|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|faceswap-pro|realistic-face-swap|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
+          "/:path(|about|blog|face-swap|image-edit|spotedit-1|face-studio|compare|trust|security|privacy|terms|best-face-swap-app-2026|best-free-face-swap|docs|release-notes|apps|pricing|headswap-pro|faceswap-pro|head-swap|video-head-swap|group-face-swap|video-face-swap|offline-face-swap|fix-lip-sync-after-face-swap|use-cases|video-face-swap-examples|video-face-swap-test-results|verify|business|contact|community|black-friday)",
         headers: PUBLIC_PAGE,
       },
       {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { googleNoindex } from "@/lib/google-noindex";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -28,6 +29,7 @@ const TEST_PERIOD = "April–May 2026";
 const LAST_EDITED = "2026-12-22";
 
 export const metadata: Metadata = {
+  ...googleNoindex("/best-face-swap-app-2026"),
   // absolute: the "| NanoPocket" suffix would push the title past what Google shows.
   title: { absolute: "8 Best Face Swap Apps in 2026, Tested (Updated November)" },
   description:

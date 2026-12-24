@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
+import { ProductHistory } from "@/app/components/product-history";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import {
   FACESWAP_PRO_BATCH_MAX,
@@ -9,6 +10,7 @@ import {
   FACESWAP_PRO_CREDITS_PER_FACE as PRICE,
   FACESWAP_PRO_LATEST_NAME,
   FACESWAP_PRO_LAUNCH_DATE,
+  FACESWAP_PRO_MAX_REFS,
   FACESWAP_PRO_MAX_RESULTS,
   FACESWAP_PRO_PATH,
   FACESWAP_PRO_TOOL_URL,
@@ -44,6 +46,9 @@ const FAQ: { q: string; a: string; link?: { href: string; text: string } }[] = [
   { q: "How long does it take?", a: "Usually 10 to 15 seconds for each face in each result, once your photo is uploaded and your turn comes. The first swap after a quiet spell can take about a minute longer, while the model starts." },
   { q: "What does it cost?", a: `${PRICE} credits for each face in each result. Two faces with two results are ${PRICE * 4} credits. You pay nothing for a face that could not be swapped. New accounts get ${SIGNUP_GRANT_CREDITS} free credits, enough for ${FREE} face swaps.` },
   { q: "Can I change several people in one photo?", a: "Yes. Give each person their own new face and swap them all in one go. Anyone you leave out stays as they are." },
+  // The next two came from /realistic-face-swap (2026-12-23, now a 308 to this page).
+  { q: "Why do most photo face swaps look pasted on?", a: "Four things give a swap away: an edge along the hairline or the jaw, because the new face was cut out and laid on top; a hand, a cup or a strand of hair that got painted over; a face lit by a different light from the rest of the photo; and a face that drifts from the person, because one flat selfie leaves the model to guess the side of the nose and the line of the forehead. FaceSwap Pro draws the new face into the photo instead: the hair and the skin around it stay the photo\u2019s own, what was in front stays in front, and the new face takes the light of your photo, from hard studio light to coloured neon." },
+  { q: "Can I use several photos of the face?", a: `Yes, up to ${FACESWAP_PRO_MAX_REFS} photos of the same person, with no training step. Photos from the front, half turned and from the side help most when the face in your photo is turned. In our test of four scenes, a face recognition model found the 4-photo results closer to the person in three of the four.` },
   { q: "How is it different from FaceStudio?", a: "FaceStudio is our earlier face swap. FaceSwap Pro is a new model: it takes up to 4 photos of the new face, keeps things that are in front of the face, and handles close-ups without a visible edge. FaceStudio is still there, with one free face swap a day.", link: { href: "/face-swap", text: "Open FaceStudio" } },
   { q: "Is this a desktop app?", a: "No. FaceSwap Pro runs online, in your browser, with nothing to install. Our desktop apps, Nano FaceStudio Pro and Nano FaceSwap, are separate products with other models.", link: { href: "/download", text: "See the desktop apps" } },
   { q: "Is there a watermark?", a: "Free results carry a light NanoPocket.ai watermark. Once you have bought credits, every new result comes without it." },
@@ -183,6 +188,9 @@ export default function FaceSwapProPage() {
         <section className="end"><h2>Same photo. New face.</h2><a className="solid big" href={FACESWAP_PRO_TOOL_URL}>Swap a face</a><p className="note end-note">Only use photos of people who have agreed to it. Follow the law and respect the rights of others.</p></section>
         <div className="modal" id="modal" hidden><div className="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button className="x" id="mClose" type="button" aria-label="Close">×</button><div id="mPic"></div><div className="m-info"><h3 id="mTitle"></h3><p id="mText"></p><div className="m-ref"><img id="mRef" alt="" /><span id="mRefs"></span></div><a className="solid" href={FACESWAP_PRO_TOOL_URL} id="mGo">Swap a face</a></div></div></div>
       </main>
+      <div className="bg-black py-20">
+        <ProductHistory product="photo-face" name="FaceSwap Pro and photo face swap" dark />
+      </div>
       <Footer />
       <FaceSwapProBoot />
     </>

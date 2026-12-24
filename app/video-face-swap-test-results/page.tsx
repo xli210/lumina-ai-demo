@@ -190,8 +190,8 @@ export default function TestResultsPage() {
           <p className="mb-10 text-sm leading-relaxed text-muted-foreground">
             With the better of the two modes, {HARD_BEST_OF_TWO_87} of the 10 clips reached 87% of frames or more. Neither mode won every
             clip, and strong orange light on both hands at the face stayed the hardest. It is one run per clip on our own product, not a
-            ranking against other tools. The same table, with Neo demos, is on{" "}
-            <Link href="/realistic-video-face-swap#hard-footage" className={link}>realistic video face swap</Link>.
+            ranking against other tools. Why Neo looks filmed rather than pasted on, with skin-detail figures, is on{" "}
+            <Link href="/neo#realism" className={link}>the Neo page</Link>.
           </p>
 
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">What this test does not cover</h2>

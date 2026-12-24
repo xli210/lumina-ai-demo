@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { googleNoindex } from "@/lib/google-noindex";
 import Link from "next/link";
 import { ArrowRight, Activity, ExternalLink, FileCheck2 } from "lucide-react";
 import { Navbar } from "../components/navbar";
@@ -16,6 +17,7 @@ import { demoAvailabilityEn } from "@/lib/demo-availability";
 const MONITORED = DEMOS.filter((d) => !isInternalDemo(d));
 
 export const metadata: Metadata = {
+  ...googleNoindex("/status"),
   title: "NanoPocket Demo Status — Live Uptime for Free Online Face Swap",
   description:
     `Live uptime status for NanoPocket's online face-swap demos, updated every 5 minutes from an independent GitHub Actions runner. ${demoAvailabilityEn()}`,
