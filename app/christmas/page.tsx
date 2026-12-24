@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { ChristmasClaim } from "../components/christmas-claim";
+import { ChristmasDraw } from "../components/christmas-draw";
+import { DRAW_DAILY_TOTAL, DRAW_POOLS, drawRules } from "@/lib/christmas-draw";
 import {
   CHRISTMAS_BUYS,
   CHRISTMAS_CAP,
@@ -42,6 +44,7 @@ function faqs() {
   return [
     { q: "Who can claim the Christmas credits?", a: christmasRules().slice(0, 3).join(" ") },
     { q: "Do the Christmas credits expire?", a: christmasRules()[1] },
+    { q: "How does the Christmas daily draw work?", a: drawRules().slice(0, 4).join(" ") },
     { q: "Is there a discount on credit packs?", a: christmasRules()[5] },
     { q: "What is NanoPocket Pro?", a: christmasProParagraphs().join(" ") },
   ];
@@ -84,6 +87,7 @@ export default function ChristmasPage() {
         )}
 
         <ChristmasClaim className="mt-8" showRulesLink={false} />
+        <ChristmasDraw className="mt-4" />
 
         <h2 className="mt-12 text-2xl font-semibold text-foreground">Where to spend them</h2>
         <ul className="mt-4 divide-y divide-border border-y border-border">
@@ -100,6 +104,31 @@ export default function ChristmasPage() {
         <h2 className="mt-12 text-2xl font-semibold text-foreground">Rules</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-muted-foreground">
           {christmasRules().map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ol>
+
+        <h2 className="mt-12 text-2xl font-semibold text-foreground">The daily draw</h2>
+        <p className="mt-4 text-muted-foreground">
+          Up to {DRAW_DAILY_TOTAL.toLocaleString("en-US")} credits are given out each day. The chances in each pool:
+        </p>
+        <div className="mt-4 grid gap-6 sm:grid-cols-2">
+          {(["paid", "free"] as const).map((id) => (
+            <div key={id}>
+              <p className="font-medium text-foreground">{DRAW_POOLS[id].label}</p>
+              <ul className="mt-2 divide-y divide-border border-y border-border">
+                {DRAW_POOLS[id].prizes.map((x) => (
+                  <li key={x.credits} className="flex items-baseline justify-between py-2 text-sm">
+                    <span className="text-foreground">{x.credits.toLocaleString("en-US")} credits</span>
+                    <span className="text-muted-foreground">{x.percent}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <ol className="mt-6 list-decimal space-y-2 pl-5 text-muted-foreground">
+          {drawRules().map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ol>

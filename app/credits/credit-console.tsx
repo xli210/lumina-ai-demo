@@ -50,6 +50,7 @@ import { creditsPageCopy, fill } from "@/lib/credits-page-copy";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_MAX_SECONDS } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
 import { ChristmasClaim } from "@/app/components/christmas-claim";
+import { ChristmasDraw } from "@/app/components/christmas-draw";
 import {
   PRO_BONUS_PERCENT_REGULAR,
   PRO_BONUS_REGULAR_FROM_LABEL,
@@ -695,6 +696,7 @@ export function CreditConsole({
               />
             )}
             <ChristmasClaim className="mb-4" />
+            <ChristmasDraw className="mb-4" />
             {pro && (
               // NanoPocket Pro (lib/pro-member.ts). Billing wording, so English on every locale.
               <div className="mb-4 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm">

@@ -15,6 +15,7 @@ import { proStatusOf, proUseCaseFrom } from "@/lib/pro-member-server";
 import { proBonusPercent, proBonusRiseSentence, proPackOption } from "@/lib/pro-member";
 import { ProJoinNote } from "./pro-join-note";
 import { ChristmasClaim } from "../components/christmas-claim";
+import { ChristmasDraw } from "../components/christmas-draw";
 import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS } from "@/lib/credit-packs";
 import { HEADSWAP_PRO_BATCH_MAX } from "@/lib/headswap-pro";
 
@@ -73,6 +74,7 @@ export default async function AccountPage() {
           </p>
         </div>
         <ChristmasClaim className="mb-6" />
+        <ChristmasDraw className="mb-6" />
         {pro.active && (
           <ProMemberCard
             purchases={pro.activity.purchases}

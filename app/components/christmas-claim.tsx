@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ChristmasDraw } from "@/app/components/christmas-draw";
 import {
   CHRISTMAS_BUYS,
   CHRISTMAS_CREDITS,
@@ -139,6 +140,7 @@ export function ChristmasClaim({
               <div className="shrink-0">{action}</div>
             </div>
             {error && <p className="mt-3 text-sm text-white">{error}</p>}
+            <ChristmasDraw variant="band" className="mt-6" />
             <p className="mt-6 text-xs text-white/70">
               One claim per account; accounts our free-credit checks refuse can&apos;t claim. Unspent Christmas credits are taken back after{" "}
               {CHRISTMAS_ENDS_LABEL}. {rules}

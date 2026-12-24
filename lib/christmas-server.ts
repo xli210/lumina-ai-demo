@@ -31,7 +31,7 @@ import {
  * expires_at, for taking back what is left unspent after 1 January.
  */
 
-type Admin = ReturnType<typeof createAdminClient>;
+export type Admin = ReturnType<typeof createAdminClient>;
 
 async function alreadyClaimed(supabase: Admin, userId: string): Promise<boolean> {
   const { data, error } = await supabase
@@ -44,7 +44,7 @@ async function alreadyClaimed(supabase: Admin, userId: string): Promise<boolean>
   return (data?.length ?? 0) > 0;
 }
 
-async function farmCleared(supabase: Admin, userId: string): Promise<boolean> {
+export async function farmCleared(supabase: Admin, userId: string): Promise<boolean> {
   const { data, error } = await supabase
     .from("credit_ledger")
     .select("id")
@@ -77,12 +77,12 @@ async function giftWith(supabase: Admin, field: string, value: string, sinceMs?:
   return (data?.length ?? 0) > 0;
 }
 
-interface SignupClaim {
+export interface SignupClaim {
   device_hash: string | null;
   watch_family: string | null;
 }
 
-async function signupClaim(supabase: Admin, userId: string): Promise<SignupClaim> {
+export async function signupClaim(supabase: Admin, userId: string): Promise<SignupClaim> {
   const { data, error } = await supabase
     .from("free_credit_claims")
     .select("device_hash, watch_family")
