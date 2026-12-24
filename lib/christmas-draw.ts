@@ -1,5 +1,5 @@
 /**
- * Christmas daily draw (owner, 2026-12-24: "抽奖好 付费用户和收费用户两个不同的pool ... 每天送积分上限10000积分 送完为止
+ * Christmas daily draw (owner, 2026-12-24: "抽奖好 付费用户和收费用户两个不同的pool ... 每天送积分上限10000积分 送完为止; 12/24 later: "把两个池都降半" = 5,000 a day
  * ... 只有非薅羊毛用户可以参加"). Alongside the Christmas gift (lib/christmas.ts), same window.
  *
  * - One draw per account per Pacific day.
@@ -38,8 +38,9 @@ export const DRAW_POOLS: Record<DrawPoolId, DrawPool> = {
   paid: {
     id: "paid",
     label: "Accounts that have bought credits",
-    // 9-19 paid accounts are active a day (12/14-12/24): average 220 credits, about 18 draws a day.
-    daily: 4000,
+    // 9-19 paid accounts are active a day (12/14-12/24): average 220 credits, about 9 draws a day.
+    // Halved from 4,000 on 12/24 (owner: "把两个池都降半").
+    daily: 2000,
     prizes: [
       { credits: 100, percent: 55 },
       { credits: 200, percent: 30 },
@@ -50,8 +51,9 @@ export const DRAW_POOLS: Record<DrawPoolId, DrawPool> = {
   free: {
     id: "free",
     label: "Accounts that have not bought credits",
-    // 22-92 eligible free accounts are active a day: average 108 credits, about 55 draws a day.
-    daily: 6000,
+    // 22-92 eligible free accounts are active a day: average 108 credits, about 28 draws a day.
+    // Halved from 6,000 on 12/24.
+    daily: 3000,
     prizes: [
       { credits: 50, percent: 60 },
       { credits: 100, percent: 28 },
