@@ -10,7 +10,7 @@ import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-
 /**
  * The change record for everything people can see or use, newest first. One list feeds:
  *   - the home page's one "New" line (the newest entry that is not `quiet`),
- *   - /whats-new (every entry, with its details),
+ *   - /whats-new (every entry, one line each and a link; details only for products without a version history page),
  *   - the "Version history" section of each product page (entries of that `product`, app/components/product-history.tsx),
  *   - /llms.txt (the newest date and title).
  *
@@ -51,6 +51,17 @@ export function productHistory(product: ProductLine): WhatsNewEntry[] {
 }
 
 const HARD_CLIPS = HARD_ROWS.length;
+
+/**
+ * Product lines whose page shows a "Version history" (app/components/product-history.tsx). /whats-new links there for the
+ * details instead of repeating them, so each figure is written on one page only.
+ */
+export const VERSION_HISTORY_PAGE: Partial<Record<ProductLine, string>> = {
+  "video-face": "/video-face-swap",
+  "video-head": "/video-head-swap",
+  "photo-face": "/faceswap-pro",
+  "photo-head": "/headswap-pro",
+};
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
