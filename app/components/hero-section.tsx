@@ -56,7 +56,7 @@ const demoSlides: HeroSlide[] = [
     srcSmall: "/videos/hero-faceswap-pro-sm.mp4",
     poster: "/videos/hero-faceswap-pro-poster.webp",
     type: "video",
-    alt: "Nano FaceSwap Pro 1.0 film: five women in one photo get their five new faces, one after another, shown beside them; then a line sweeps across four portraits, a strand of hair over the mouth, hair blown across the face, a close-up and a chin on a hand, and each takes the face in the photo beside it",
+    alt: "Nano FaceSwap Pro 1.0 film: five women in one photo get their five new faces, one after another, shown beside them; then a line sweeps across four portraits, a strand of hair over the mouth, hair blown across the face, a close-up and a hand on the chin, and each takes the face in the photo beside it. Captions: multi-face, in front of the face, hair across the face, close-up, hands and pose",
     prompt: "FaceSwap Pro: the new face from the photo on the right, hair and light as shot. Examples from the FaceSwap Pro page",
     model: FACESWAP_PRO_NAME,
     tag: "Photo Face Swap",
@@ -386,7 +386,7 @@ export function HeroSection() {
                 Same photo. New face.
               </p>
               <p className="mt-3 hidden max-w-md text-sm text-white/80 sm:block md:text-base">
-                One person or everyone in the picture, up to {FACESWAP_PRO_MAX_PEOPLE}. The hair, the pose and the light stay as you shot them.
+                One face or a group of up to {FACESWAP_PRO_MAX_PEOPLE}. Hair, hands and anything in front of the face stay in front, and the light stays as you shot it.
               </p>
               <div className="mt-3 flex items-center gap-4 sm:mt-6">
                 <a href={FACESWAP_PRO_TOOL_URL} tabIndex={feature === "faceswap-pro" ? 0 : -1}>
