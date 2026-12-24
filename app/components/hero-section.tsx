@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
+import { FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH, FACESWAP_PRO_TOOL_URL } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
 import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { NEO_SALE_END } from "./neo-sale-badge";
@@ -34,7 +35,7 @@ interface HeroSlide {
   tag: string;
   poster?: string;
   /** Slide with its own left-aligned copy instead of the shared headline. */
-  feature?: "neo" | "facestudio-v" | "headswap-pro" | "spotedit";
+  feature?: "neo" | "facestudio-v" | "faceswap-pro" | "headswap-pro" | "spotedit";
 }
 
 const demoSlides: HeroSlide[] = [
@@ -49,7 +50,19 @@ const demoSlides: HeroSlide[] = [
     tag: "Video Face Swap",
     feature: "neo",
   },
-  // Second, while Nano HeadSwap Pro 2.0 is new (2026-12-04); the first slide stays a video face swap, which is what buyers pay for.
+  // Second, while Nano FaceSwap Pro 1.0 is new (2026-12-22): the five women from the top of /faceswap-pro, each face swapped. The first slide stays a video face swap.
+  {
+    src: "/videos/hero-faceswap-pro.mp4",
+    srcSmall: "/videos/hero-faceswap-pro-sm.mp4",
+    poster: "/videos/hero-faceswap-pro-poster.webp",
+    type: "video",
+    alt: "Nano FaceSwap Pro 1.0: a line sweeps across a photo of five women and each one gets a new face, the hair, pose and light as they were",
+    prompt: "FaceSwap Pro: everyone in the photo, in one go. Example from the FaceSwap Pro page",
+    model: FACESWAP_PRO_NAME,
+    tag: "Photo Face Swap",
+    feature: "faceswap-pro",
+  },
+  // Then HeadSwap Pro, new 2026-12-04; the first slide stays a video face swap, which is what buyers pay for.
   {
     src: "/headswap-pro/hero-posters.mp4",
     srcSmall: "/headswap-pro/hero-posters-sm.mp4",
@@ -358,6 +371,41 @@ export function HeroSection() {
           </div>
 
           {/* HeadSwap Pro: the launch film plays full width, so the call to action is a small card in the top-left corner, where it is on screen whatever the window height. On phones the card would cover most of the film, so they get the button below instead. */}
+          {/* Nano FaceSwap Pro 1.0: left-aligned copy over the clip's dark left side, like Neo. On phones the badge, the line and the button. */}
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center px-6 transition-opacity duration-1000 sm:px-10 lg:px-16"
+            style={{ opacity: feature === "faceswap-pro" ? 1 : 0 }}
+            aria-hidden={feature !== "faceswap-pro"}
+          >
+            <div className="pointer-events-auto max-w-[40%] sm:max-w-[36%]">
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs">
+                <Sparkles className="h-3 w-3" />
+                New model · {FACESWAP_PRO_LATEST_NAME}
+              </p>
+              <p className="text-balance text-base font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
+                Same photo. New face.
+              </p>
+              <p className="mt-3 hidden max-w-md text-sm text-white/80 sm:block md:text-base">
+                One person or everyone in the picture, up to {FACESWAP_PRO_MAX_PEOPLE}. The hair, the pose and the light stay as you shot them.
+              </p>
+              <div className="mt-3 flex items-center gap-4 sm:mt-6">
+                <a href={FACESWAP_PRO_TOOL_URL} tabIndex={feature === "faceswap-pro" ? 0 : -1}>
+                  <Button size="sm" className="gap-1.5 rounded-full bg-white px-4 text-black hover:bg-neutral-100 sm:px-5">
+                    Swap a face
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </a>
+                <Link
+                  href={FACESWAP_PRO_PATH}
+                  tabIndex={feature === "faceswap-pro" ? 0 : -1}
+                  className="hidden text-xs font-medium text-white/85 underline-offset-4 hover:text-white hover:underline sm:inline sm:text-sm"
+                >
+                  See what it can do
+                </Link>
+              </div>
+            </div>
+          </div>
+
           <div
             className="pointer-events-none absolute left-8 top-8 hidden max-w-[calc(100%-4rem)] transition-opacity duration-1000 sm:flex"
             style={{ opacity: feature === "headswap-pro" ? 1 : 0 }}
