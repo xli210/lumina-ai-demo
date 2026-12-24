@@ -56,7 +56,7 @@ const demoSlides: HeroSlide[] = [
     srcSmall: "/videos/hero-faceswap-pro-sm.mp4",
     poster: "/videos/hero-faceswap-pro-poster.webp",
     type: "video",
-    alt: "Nano FaceSwap Pro 1.0 film: five women in one photo get their five new faces, one after another, shown beside them; then a line sweeps across four portraits, a strand of hair over the mouth, hair blown across the face, a close-up and a hand on the chin, and each takes the face in the photo beside it. Captions: multi-face, in front of the face, hair across the face, close-up, hands and pose",
+    alt: "Nano FaceSwap Pro 1.0 film: a line sweeps across five women in one photo and each gets the new face shown beside them; then a line sweeps across four portraits, a strand of hair over the mouth, hair blown across the face, a close-up and a hand on the chin, and each takes the face in the photo beside it. Captions: multi-face, in front of the face, hair across the face, close-up, hands and pose",
     prompt: "FaceSwap Pro: the new face from the photo on the right, hair and light as shot. Examples from the FaceSwap Pro page",
     model: FACESWAP_PRO_NAME,
     tag: "Photo Face Swap",
