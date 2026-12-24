@@ -59,6 +59,14 @@ export default function ChristmasPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Navbar />
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/christmas/xmas-header.svg"
+          alt="Merry Christmas from NanoPocket"
+          width={1200}
+          height={440}
+          className="mb-8 h-auto w-full rounded-2xl"
+        />
         <p className="text-sm font-medium text-muted-foreground">
           Christmas and New Year · {CHRISTMAS_STARTS_LABEL} to {CHRISTMAS_ENDS_LABEL}
         </p>

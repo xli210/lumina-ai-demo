@@ -14,11 +14,11 @@
     box.id = "xmasNotice";
     box.setAttribute("style",
       "display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px auto 0;max-width:720px;padding:12px 18px;" +
-      "border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;line-height:1.45");
+      "border:1px solid rgba(140,26,43,.75);border-radius:12px;background:rgba(140,26,43,.22) url(/christmas/snow.svg);background-size:300px 300px;font-size:14px;line-height:1.45");
     var name = document.createElement("strong");
-    name.textContent = "200 free credits for Christmas";
+    name.textContent = "\u2744 200 free credits for Christmas";
     var text = document.createElement("span");
-    text.setAttribute("style", "color:var(--text-muted,#aaa)");
+    text.setAttribute("style", "color:rgba(255,255,255,.82)");
     text.textContent = "Claim once, use on any tool by " + ENDS + " (10 HeadSwap Pro images).";
     var rules = document.createElement("a");
     rules.href = "/christmas";
@@ -60,7 +60,7 @@
           .catch(function () { act.disabled = false; act.textContent = "Claim 200 credits"; });
       };
     }
-    act.setAttribute("style", "margin-left:auto;background:#fff;color:#000;border:0;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none");
+    act.setAttribute("style", "margin-left:auto;background:#fff;color:#8c1a2b;border:0;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none");
     box.appendChild(name);
     box.appendChild(text);
     box.appendChild(rules);
