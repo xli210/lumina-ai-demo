@@ -13,6 +13,7 @@ import { downloadUrl, timeLeft } from "@/lib/facestudio-v-download";
 import { studioConfig, videosOf, type MyVideo } from "@/lib/facestudio-v-server";
 import { Footer } from "../../components/footer";
 import { ProNote } from "@/app/components/pro-note";
+import { ChristmasClaim } from "@/app/components/christmas-claim";
 import { Navbar } from "../../components/navbar";
 
 /**
@@ -111,6 +112,7 @@ export default async function MyVideosPage() {
 
         {/* NanoPocket Pro: video counts toward it (owner, 12/22). */}
         <ProNote className="mb-8" />
+        <ChristmasClaim className="mb-8" />
 
         {failed ? (
           <p className="text-sm text-muted-foreground">{t("failed")}</p>

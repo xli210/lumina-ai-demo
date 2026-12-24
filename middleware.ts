@@ -56,7 +56,7 @@ const CACHEABLE_PREFIXES = [
 // never keep it) would also stop the CDN from caching those pages.
 const DEVICE_COOKIE_PREFIXES = [
   '/auth', '/face-studio/', '/faceswap-pro/', '/image-edit/', '/facestudio-v/launch', '/credits', '/account', '/start', '/checkout',
-  '/download', '/api/facestudio', '/api/faceswap', '/api/imageedit', '/api/credits',
+  '/download', '/api/facestudio', '/api/faceswap', '/api/imageedit', '/api/credits', '/api/christmas',
 ]
 
 function isCacheablePublicPage(request: NextRequest): boolean {

@@ -1,5 +1,6 @@
 import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LAUNCH_DATE, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { SIGNUP_GRANT_CREDITS, CREDITS_PER_USD } from "@/lib/credits";
+import { CHRISTMAS_CAP, CHRISTMAS_CREDITS, CHRISTMAS_ENDS_AT, CHRISTMAS_PATH, CHRISTMAS_STARTS_AT, christmasOn } from "@/lib/christmas";
 import {
   CREDIT_PACKS,
   AUTO_RECHARGE_EXTRA_BONUS_PERCENT,
@@ -92,6 +93,16 @@ function buildFacts() {
             photo_face_swap_credits_per_face_otherwise: FACESTUDIO_PRICE_PER_FACE.face_swap,
           }
         : {}),
+    },
+    christmas_gift: {
+      runs: `${new Date(CHRISTMAS_STARTS_AT).toISOString()} to ${new Date(CHRISTMAS_ENDS_AT).toISOString()}`,
+      on_now: christmasOn(),
+      page: `${BASE}${CHRISTMAS_PATH}`,
+      credits_once_per_account: CHRISTMAS_CREDITS,
+      unspent_gift_credits_taken_back_after: new Date(CHRISTMAS_ENDS_AT).toISOString(),
+      accounts_at_most: CHRISTMAS_CAP,
+      who: "signed-in accounts that pass the free sign-up credit checks (one account per person and device, no throwaway email); accounts that collected free credits with many accounts are excluded",
+      discount_on_credit_packs: false,
     },
     credits: {
       credits_per_usd: CREDITS_PER_USD,

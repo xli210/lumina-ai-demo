@@ -1,6 +1,7 @@
 import { BusinessStrip } from "../components/business-strip";
 import { ToolRow } from "../components/tool-row";
 import { BlackFridayTakeover } from "../components/black-friday-takeover";
+import { ChristmasClaim } from "../components/christmas-claim";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -168,6 +169,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       <div className="pt-16 sm:pt-[4.5rem]">
         <FreeOfferStrip locale={locale} />
         <ToolRow locale={locale} />
+        <ChristmasClaim variant="band" />
         <BlackFridayTakeover locale={locale} hubHref={translatedOrEnglish("/black-friday", locale)} />
       </div>
 

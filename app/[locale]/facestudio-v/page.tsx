@@ -14,6 +14,7 @@ import { VIDEO_EXAMPLES_PATH, isoDuration, videoExample, videoExamplePath } from
 import ZhVideoFaceSwapPage, { metadata as zhMetadata } from "./zh-page";
 import { New25Section } from "./new25-section";
 import { ProNote } from "@/app/components/pro-note";
+import { ChristmasClaim } from "@/app/components/christmas-claim";
 import { SmallFacesSection } from "./small-faces-section";
 import { NeoSection } from "./neo-section";
 import { HeadRetrySection } from "./head-retry-section";
@@ -133,6 +134,7 @@ export default async function LocalizedVideoFaceSwapPage({ params }: PageProps) 
           <p className="mt-3 text-xs text-muted-foreground">{c.accountNote}</p>
           {/* NanoPocket Pro: video counts toward it (owner, 12/22). English billing wording. */}
           <ProNote className="mx-auto mt-6 max-w-2xl text-left" />
+          <ChristmasClaim className="mx-auto mt-4 max-w-2xl text-left" />
         </div>
       </section>
 

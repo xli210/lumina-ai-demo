@@ -1,4 +1,5 @@
 import { BlackFridayTakeover } from "./components/black-friday-takeover";
+import { ChristmasClaim } from "./components/christmas-claim";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
@@ -88,6 +89,7 @@ export default function Page() {
       <ContinueBar offsetClass="px-4 pt-16 -mb-16 sm:pt-[4.5rem] sm:-mb-20" />
       <HeroSection />
       <ToolRow locale="en" id="tools-phone" className="md:hidden" />
+      <ChristmasClaim variant="band" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
       <SpotEditVideo wide />

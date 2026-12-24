@@ -191,6 +191,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/apps/nano-facestudio-pro-1-2`, lastModified: new Date("2026-11-23"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/apps/nano-facestudio-v-pro`, lastModified: new Date("2026-11-23"), changeFrequency: "weekly", priority: 0.95 },
     ...translatedEntries("/black-friday", "daily", 0.9, "2026-11-23"),
+    { url: `${BASE}/christmas`, lastModified: new Date("2026-12-24"), changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/apps/nano-imageenh-pro`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/apps/nano-videoenhance`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/apps/nano-videogen`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },

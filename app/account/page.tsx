@@ -14,6 +14,7 @@ import { ProMemberCard } from "./pro-member-card";
 import { proStatusOf, proUseCaseFrom } from "@/lib/pro-member-server";
 import { proBonusPercent, proBonusRiseSentence, proPackOption } from "@/lib/pro-member";
 import { ProJoinNote } from "./pro-join-note";
+import { ChristmasClaim } from "../components/christmas-claim";
 import { AUTO_RECHARGE_EXTRA_BONUS_PERCENT, CREDIT_PACKS } from "@/lib/credit-packs";
 import { HEADSWAP_PRO_BATCH_MAX } from "@/lib/headswap-pro";
 
@@ -71,6 +72,7 @@ export default async function AccountPage() {
             <span className="text-muted-foreground"> (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit, kept about a day)</span>
           </p>
         </div>
+        <ChristmasClaim className="mb-6" />
         {pro.active && (
           <ProMemberCard
             purchases={pro.activity.purchases}

@@ -8,6 +8,7 @@ import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { ProNote } from "@/app/components/pro-note";
+import { ChristmasClaim } from "@/app/components/christmas-claim";
 
 /**
  * Video head swap, on its own page, so a question about it has one page that answers it.
@@ -246,6 +247,7 @@ export default function VideoHeadSwapPage() {
             </p>
             {/* NanoPocket Pro: video counts toward it (owner, 12/22). */}
             <ProNote className="mx-auto mt-6 max-w-2xl" />
+            <ChristmasClaim className="mx-auto mt-4 max-w-2xl text-left" />
           </div>
 
           {/* Your video + one photo -> the result. */}
