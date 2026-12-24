@@ -378,7 +378,7 @@ export function HeroSection() {
             aria-hidden={feature !== "faceswap-pro"}
           >
             <div className="pointer-events-auto max-w-[34%] sm:max-w-[33%]">
-              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs">
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs whitespace-nowrap">
                 <Sparkles className="h-3 w-3" />
                 New model · FaceSwap Pro {FACESWAP_PRO_VERSION}
               </p>
