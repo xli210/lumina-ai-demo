@@ -180,6 +180,10 @@ export function HeroSection() {
         if (next.readyState === 0) next.load();
       }
     };
+    // A clip left playing after a click on another dot would end later and move the carousel on by itself.
+    videoRefs.current.forEach((v, j) => {
+      if (v && j !== activeSlide && !v.paused) v.pause();
+    });
     if (slide.type === "video") {
       const vid = videoRefs.current[activeSlide];
       if (!vid) {
@@ -260,7 +264,7 @@ export function HeroSection() {
                   preload={i === 0 ? "auto" : "none"}
                   muted
                   playsInline
-                  onEnded={handleVideoEnd}
+                  onEnded={() => { if (i === activeSlide) handleVideoEnd(); }}
                   className="h-full w-full object-cover"
                 />
               ) : (
