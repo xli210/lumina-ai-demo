@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_NAME, FACESTUDIO_V_PAGE, FACESTUDIO_V_LAUNCH, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
-import { FACESWAP_PRO_LATEST_NAME, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH, FACESWAP_PRO_TOOL_URL } from "@/lib/faceswap-pro";
+import { FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH, FACESWAP_PRO_TOOL_URL, FACESWAP_PRO_VERSION } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, HEADSWAP_PRO_TAGLINE, HEADSWAP_PRO_TOOL_URL } from "@/lib/headswap-pro";
 import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { NEO_SALE_END } from "./neo-sale-badge";
@@ -377,10 +377,10 @@ export function HeroSection() {
             style={{ opacity: feature === "faceswap-pro" ? 1 : 0 }}
             aria-hidden={feature !== "faceswap-pro"}
           >
-            <div className="pointer-events-auto max-w-[34%] sm:max-w-[31%]">
+            <div className="pointer-events-auto max-w-[34%] sm:max-w-[33%]">
               <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs">
                 <Sparkles className="h-3 w-3" />
-                New model · {FACESWAP_PRO_LATEST_NAME}
+                New model · FaceSwap Pro {FACESWAP_PRO_VERSION}
               </p>
               <p className="text-balance text-base font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
                 Same photo. New face.
