@@ -50,14 +50,14 @@ const demoSlides: HeroSlide[] = [
     tag: "Video Face Swap",
     feature: "neo",
   },
-  // Second, while Nano FaceSwap Pro 1.0 is new (2026-12-22): the five women from the top of /faceswap-pro, each face swapped. The first slide stays a video face swap.
+  // Second, while Nano FaceSwap Pro 1.0 is new (2026-12-22): four examples from /faceswap-pro, each beside the photo of its new face, then the five women with their five new faces. The first slide stays a video face swap.
   {
     src: "/videos/hero-faceswap-pro.mp4",
     srcSmall: "/videos/hero-faceswap-pro-sm.mp4",
     poster: "/videos/hero-faceswap-pro-poster.webp",
     type: "video",
-    alt: "Nano FaceSwap Pro 1.0: a line sweeps across a photo of five women and each one gets a new face, the hair, pose and light as they were",
-    prompt: "FaceSwap Pro: everyone in the photo, in one go. Example from the FaceSwap Pro page",
+    alt: "Nano FaceSwap Pro 1.0 film: a line sweeps across four portraits, a strand of hair over the mouth, hair blown across the face, a close-up and a chin on a hand, and each takes the face in the photo beside it; then five women in one photo get their five new faces, one after another",
+    prompt: "FaceSwap Pro: the new face from the photo on the right, hair and light as shot. Examples from the FaceSwap Pro page",
     model: FACESWAP_PRO_NAME,
     tag: "Photo Face Swap",
     feature: "faceswap-pro",
