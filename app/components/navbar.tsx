@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { Wordmark } from "./wordmark";
 import { NavbarAuth } from "./navbar-auth";
-import { blackFridayOn, blackFridayUpcoming } from "@/lib/black-friday";
+import { ChristmasNavLink } from "./christmas-draw-link";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
 import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ICON, TOOL_ROW, VERSION_MENU_TITLE, toolHref, type ToolId } from "@/lib/home-tools";
@@ -71,8 +71,6 @@ export function Navbar() {
   const locale = useLocale() as AppLocale;
   const isEnglish = locale === "en";
   const home = translatedOrEnglish("/", locale);
-  // The Black Friday link (24 Nov to 24 Dec 2026, and the day before it starts).
-  const blackFriday = blackFridayOn() || blackFridayUpcoming();
   const groups = NAV_GROUP_LABEL[locale];
 
   return (
@@ -142,14 +140,8 @@ export function Navbar() {
           >
             {BUSINESS_LINK_LABEL[locale]}
           </Link>
-          {blackFriday && (
-            <Link
-              href={translatedOrEnglish("/black-friday", locale)}
-              className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-neutral-950 px-2.5 py-1 text-[11px] sm:inline-flex font-bold uppercase tracking-wide text-amber-300 ring-1 ring-amber-400/60 transition hover:bg-neutral-800 sm:px-3 sm:text-xs"
-            >
-              <span aria-hidden>✦</span> Black Friday
-            </Link>
-          )}
+          {/* Christmas gift (Dec 24 to Jan 1 PT), in the place of the Black Friday link, which ended on Dec 24. */}
+          <ChristmasNavLink />
           <NavbarAuth />
         </div>
       </div>

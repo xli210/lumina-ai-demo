@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChristmasDraw } from "@/app/components/christmas-draw";
+import { DRAW_RANGE } from "@/lib/christmas-draw";
 import {
   CHRISTMAS_BUYS,
   CHRISTMAS_CREDITS,
@@ -26,10 +27,13 @@ export function ChristmasClaim({
   variant = "card",
   className = "",
   showRulesLink = true,
+  showDrawLink = true,
 }: {
   variant?: "band" | "card";
   className?: string;
   showRulesLink?: boolean;
+  /** Card only: a line pointing to the daily draw (off where the draw sits right below). */
+  showDrawLink?: boolean;
 }) {
   const [state, setState] = useState<ChristmasState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -118,7 +122,7 @@ export function ChristmasClaim({
 
   if (band) {
     return (
-      <section aria-label="Christmas gift" className={`px-4 py-10 sm:px-6 ${className}`}>
+      <section id="christmas" aria-label="Christmas gift" className={`scroll-mt-24 px-4 py-10 sm:px-6 ${className}`}>
         <div
           className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-[#8c1a2b] text-white"
           style={{ backgroundImage: "url(/christmas/snow.svg)", backgroundSize: "300px 300px" }}
@@ -165,6 +169,15 @@ export function ChristmasClaim({
       </p>
       <div className="mt-3">{action}</div>
       {error && <p className="mt-2 text-destructive">{error}</p>}
+      {showDrawLink && (
+        <p className="mt-3 border-t border-[#8c1a2b]/40 pt-3 text-muted-foreground">
+          <span aria-hidden="true" className="mr-1.5">🎁</span>
+          Also: open a free gift every day until {CHRISTMAS_ENDS_LABEL}, {DRAW_RANGE}.{" "}
+          <Link href="/christmas#draw" className="font-medium text-primary underline-offset-4 hover:underline">
+            Open today&apos;s gift
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

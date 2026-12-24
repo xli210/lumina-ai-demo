@@ -73,7 +73,7 @@ export default async function AccountPage() {
             <span className="text-muted-foreground"> (Nano FaceSwap Pro, Nano FaceStudio Online, Nano HeadSwap Pro and SpotEdit, kept about a day)</span>
           </p>
         </div>
-        <ChristmasClaim className="mb-6" />
+        <ChristmasClaim className="mb-6" showDrawLink={false} />
         <ChristmasDraw className="mb-6" />
         {pro.active && (
           <ProMemberCard

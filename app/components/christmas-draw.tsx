@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CHRISTMAS_ENDS_LABEL } from "@/lib/christmas";
+import { DRAW_EVENT } from "@/app/components/christmas-draw-link";
 import {
   DRAW_EMPTY,
   DRAW_HEADLINE,
@@ -116,6 +117,7 @@ export function ChristmasDraw({ variant = "card", className = "" }: { variant?: 
         setPhase("open");
         const w = window as unknown as { gtag?: (...a: unknown[]) => void };
         w.gtag?.("event", "christmas_draw", { credits: d.today, pool: d.pool ?? "" });
+        window.dispatchEvent(new CustomEvent(DRAW_EVENT, { detail: d }));
       } else {
         setPhase("idle");
       }
@@ -205,7 +207,7 @@ export function ChristmasDraw({ variant = "card", className = "" }: { variant?: 
 
   if (onDark) {
     return (
-      <div className={`rounded-xl border border-white/25 bg-white/5 p-5 ${className}`}>
+      <div id="christmas-draw" className={`scroll-mt-28 rounded-xl border border-white/25 bg-white/5 p-5 ${className}`}>
         {body}
       </div>
     );

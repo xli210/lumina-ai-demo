@@ -695,7 +695,7 @@ export function CreditConsole({
                 }}
               />
             )}
-            <ChristmasClaim className="mb-4" />
+            <ChristmasClaim className="mb-4" showDrawLink={false} />
             <ChristmasDraw className="mb-4" />
             {pro && (
               // NanoPocket Pro (lib/pro-member.ts). Billing wording, so English on every locale.

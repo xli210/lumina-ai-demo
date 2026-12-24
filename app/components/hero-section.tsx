@@ -12,6 +12,7 @@ import { HEADSWAP_PRO_COMPARE_URL, HEADSWAP_PRO_LATEST_NAME, HEADSWAP_PRO_NAME, 
 import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 import { NEO_SALE_END } from "./neo-sale-badge";
 import { WhatsNewLine } from "./whats-new-line";
+import { ChristmasHomeLine } from "./christmas-draw-link";
 import {
   ArrowRight,
   Download,
@@ -238,6 +239,7 @@ export function HeroSection() {
       {/* The newest update, one line (replaces the fixed What's new bar, 2026-12-18). */}
       <div className="w-full pt-3">
         <WhatsNewLine />
+        <ChristmasHomeLine />
       </div>
       {/* The free offer, first thing under the navbar (owner, 2026-11-25): the hero below fills a desktop screen. */}
       <div className="w-full pb-4">
@@ -382,7 +384,7 @@ export function HeroSection() {
             aria-hidden={feature !== "faceswap-pro"}
           >
             <div className="pointer-events-auto max-w-[34%] sm:max-w-[33%]">
-              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs whitespace-nowrap">
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-200 sm:mb-4 sm:text-xs sm:whitespace-nowrap">
                 <Sparkles className="h-3 w-3" />
                 New model · FaceSwap Pro {FACESWAP_PRO_VERSION}
               </p>

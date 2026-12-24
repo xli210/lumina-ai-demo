@@ -129,7 +129,10 @@ export const DRAW_HEADLINE = "Christmas daily draw";
 
 const ALL_PRIZES = [...DRAW_POOLS.paid.prizes, ...DRAW_POOLS.free.prizes].map((p) => p.credits);
 
-export const DRAW_LINE = `Sign in once a day until ${CHRISTMAS_ENDS_LABEL} and open a gift: ${Math.min(...ALL_PRIZES).toLocaleString("en-US")} to ${Math.max(...ALL_PRIZES).toLocaleString("en-US")} credits, on any tool.`;
+/** "50 to 1,500 credits": the smallest and biggest prize of both pools. */
+export const DRAW_RANGE = `${Math.min(...ALL_PRIZES).toLocaleString("en-US")} to ${Math.max(...ALL_PRIZES).toLocaleString("en-US")} credits`;
+
+export const DRAW_LINE = `Sign in once a day until ${CHRISTMAS_ENDS_LABEL} and open a gift: ${DRAW_RANGE}, on any tool.`;
 
 export const DRAW_NOT_ELIGIBLE =
   "This account can't take part in the daily draw. It follows the same rules as our free sign-up credits: one account per person and device, no throwaway email addresses, and accounts that collected free credits with many accounts are left out.";

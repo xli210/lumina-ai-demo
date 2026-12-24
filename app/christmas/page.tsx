@@ -86,7 +86,7 @@ export default function ChristmasPage() {
           </p>
         )}
 
-        <ChristmasClaim className="mt-8" showRulesLink={false} />
+        <ChristmasClaim className="mt-8" showRulesLink={false} showDrawLink={false} />
         <ChristmasDraw className="mt-4" />
 
         <h2 className="mt-12 text-2xl font-semibold text-foreground">Where to spend them</h2>
