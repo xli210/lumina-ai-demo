@@ -5,6 +5,7 @@
  * everything that works on photos (or videos): first what runs in the browser, then the desktop apps. Every row is
  * the same three parts: the product's name (the title, unique per row), what it does, and one short line on how it differs.
  * Owner 12/25 (second pass): several rows were all titled "Face swap" and could not be told apart at a glance.
+ * Owner 12/25 (third pass): the desktop apps moved out of AI Photo / AI Video into a "Desktop Apps" group of their own.
  *
  * "New" is date-driven: a row carries it for NEW_DAYS after its launch day, then it drops by itself, so the badge
  * never ends up on everything.
@@ -12,7 +13,7 @@
 
 import type { AppLocale } from "@/lib/i18n/locales";
 import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN } from "@/lib/presenter";
-import { toolHref, TOOL_ICON, type ToolId } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL, toolHref, TOOL_ICON, type ToolId } from "@/lib/home-tools";
 import { translatedOrEnglish } from "@/lib/i18n/locales";
 import { Monitor, type LucideIcon } from "lucide-react";
 import { FACESWAP_PRO_MAX_PEOPLE } from "@/lib/faceswap-pro";
@@ -79,12 +80,16 @@ const GROUPS: { key: "photo" | "video"; online: Def[]; apps: Def[] }[] = [
   },
 ];
 
-type Words = { online: string; apps: string; items: Record<MenuKey, [title: string, line: string]> };
+type Words = { online: string; apps: string; appsGroup: string; forPhotos: string; forVideo: string; allApps: string; items: Record<MenuKey, [title: string, line: string]> };
 
 const WORDS: Record<AppLocale, Words> = {
   en: {
     online: "Online, in your browser",
     apps: "Desktop apps, on your PC",
+    appsGroup: "Desktop Apps",
+    forPhotos: "For photos",
+    forVideo: "For video",
+    allApps: "All desktop apps",
     items: {
       photoHead: ["Head swap", "A whole new head, lit like your photo"],
       photoFace: ["Face swap", `Up to ${FSP_FACES} faces; hair, pose and light stay`],
@@ -108,6 +113,10 @@ const WORDS: Record<AppLocale, Words> = {
   "zh-CN": {
     online: "在线使用（浏览器里）",
     apps: "电脑端应用（在你的电脑上运行）",
+    appsGroup: "电脑端应用",
+    forPhotos: "照片",
+    forVideo: "视频",
+    allApps: "全部电脑端应用",
     items: {
       photoHead: ["照片换头", "画出整个新头，光线贴合原照片"],
       photoFace: ["照片换脸", `最多 ${FSP_FACES} 张脸，发型、姿势、光线不变`],
@@ -131,6 +140,10 @@ const WORDS: Record<AppLocale, Words> = {
   ja: {
     online: "オンライン（ブラウザで）",
     apps: "デスクトップアプリ（PC で実行）",
+    appsGroup: "デスクトップアプリ",
+    forPhotos: "写真",
+    forVideo: "動画",
+    allApps: "すべてのアプリ",
     items: {
       photoHead: ["ヘッドスワップ", "写真の光に合わせて頭ごと描き直し"],
       photoFace: ["顔の入れ替え", `最大 ${FSP_FACES} 人。髪・ポーズ・光はそのまま`],
@@ -154,6 +167,10 @@ const WORDS: Record<AppLocale, Words> = {
   ko: {
     online: "온라인 (브라우저에서)",
     apps: "데스크톱 앱 (내 PC에서 실행)",
+    appsGroup: "데스크톱 앱",
+    forPhotos: "사진",
+    forVideo: "영상",
+    allApps: "모든 앱",
     items: {
       photoHead: ["헤드 스왑", "사진의 빛에 맞춰 머리 전체를 새로"],
       photoFace: ["페이스 스왑", `최대 ${FSP_FACES}명, 머리·포즈·빛은 그대로`],
@@ -177,6 +194,10 @@ const WORDS: Record<AppLocale, Words> = {
   es: {
     online: "En línea, en tu navegador",
     apps: "Apps de escritorio, en tu PC",
+    appsGroup: "Apps de escritorio",
+    forPhotos: "Para fotos",
+    forVideo: "Para vídeo",
+    allApps: "Todas las apps",
     items: {
       photoHead: ["Cambio de cabeza", "Una cabeza nueva con la luz de tu foto"],
       photoFace: ["Cambio de cara", `Hasta ${FSP_FACES} caras; pelo, pose y luz se quedan`],
@@ -200,6 +221,10 @@ const WORDS: Record<AppLocale, Words> = {
   "pt-BR": {
     online: "Online, no navegador",
     apps: "Apps para computador, no seu PC",
+    appsGroup: "Apps para PC",
+    forPhotos: "Para fotos",
+    forVideo: "Para vídeo",
+    allApps: "Todos os apps",
     items: {
       photoHead: ["Troca de cabeça", "Uma cabeça nova com a luz da sua foto"],
       photoFace: ["Troca de rosto", `Até ${FSP_FACES} rostos; cabelo, pose e luz ficam`],
@@ -223,6 +248,10 @@ const WORDS: Record<AppLocale, Words> = {
   de: {
     online: "Online, im Browser",
     apps: "Desktop-Apps, auf deinem PC",
+    appsGroup: "Desktop-Apps",
+    forPhotos: "Für Fotos",
+    forVideo: "Für Videos",
+    allApps: "Alle Apps",
     items: {
       photoHead: ["Kopftausch", "Ein neuer Kopf im Licht deines Fotos"],
       photoFace: ["Gesichtstausch", `Bis zu ${FSP_FACES} Gesichter; Haare, Pose, Licht bleiben`],
@@ -246,6 +275,10 @@ const WORDS: Record<AppLocale, Words> = {
   fr: {
     online: "En ligne, dans le navigateur",
     apps: "Applis de bureau, sur votre PC",
+    appsGroup: "Applis de bureau",
+    forPhotos: "Pour les photos",
+    forVideo: "Pour la vidéo",
+    allApps: "Toutes les applis",
     items: {
       photoHead: ["Échange de tête", "Une nouvelle tête, à la lumière de la photo"],
       photoFace: ["Échange de visage", `Jusqu'à ${FSP_FACES} visages ; cheveux, pose, lumière restent`],
@@ -271,7 +304,9 @@ const WORDS: Record<AppLocale, Words> = {
 /** title = the product's own name (unique per row, so two face swaps tell apart at a glance); task = what it does; line = how it differs. */
 export type MenuRow = { key: MenuKey; href: string; title: string; task: string; line: string; isNew: boolean; icon: LucideIcon };
 export type MenuSection = { label: string; rows: MenuRow[] };
-export type MenuGroup = { key: "photo" | "video"; sections: MenuSection[] };
+/** AI Photo and AI Video hold the online tools only; the desktop apps are a group of their own (owner 12/25: "local app
+ * 可以单独放到另外的地方不用一起呈现"). A section with an empty label draws no heading. */
+export type MenuGroup = { key: "photo" | "video" | "apps"; label: string; sections: MenuSection[]; more?: { label: string; href: string } };
 
 function isNew(since: string | undefined, now: number): boolean {
   if (!since) return false;
@@ -292,11 +327,18 @@ export function navMenu(locale: AppLocale, now: number = Date.now()): MenuGroup[
     isNew: isNew(d.since, now),
     icon: d.icon,
   });
-  return GROUPS.map((g) => ({
-    key: g.key,
-    sections: [
-      { label: w.online, rows: g.online.map(row) },
-      { label: w.apps, rows: g.apps.map(row) },
-    ],
-  }));
+  const [photo, video] = GROUPS;
+  return [
+    { key: "photo", label: NAV_GROUP_LABEL[locale].photo, sections: [{ label: "", rows: photo.online.map(row) }] },
+    { key: "video", label: NAV_GROUP_LABEL[locale].video, sections: [{ label: "", rows: video.online.map(row) }] },
+    {
+      key: "apps",
+      label: w.appsGroup,
+      sections: [
+        { label: w.forPhotos, rows: photo.apps.map(row) },
+        { label: w.forVideo, rows: video.apps.map(row) },
+      ],
+      more: { label: w.allApps, href: locale === "en" ? "/apps" : `${translatedOrEnglish("/", locale)}#apps-catalog` },
+    },
+  ];
 }

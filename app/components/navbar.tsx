@@ -8,12 +8,12 @@ import { NavbarAuth } from "./navbar-auth";
 import { ChristmasNavLink } from "./christmas-draw-link";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
-import { NAV_GROUP_LABEL } from "@/lib/home-tools";
 import { navMenu, type MenuGroup } from "@/lib/nav-menu";
 
 
-/** A navbar group: opens on hover or keyboard focus (CSS only). Two columns: online tools, then desktop apps; every row the same shape. */
-function ToolMenu({ label, group, newLabel }: { label: string; group: MenuGroup; newLabel: string }) {
+/** A navbar group: opens on hover or keyboard focus (CSS only). AI Photo / AI Video: one column of online tools; Desktop Apps: photo and video columns. */
+function ToolMenu({ group, newLabel }: { group: MenuGroup; newLabel: string }) {
+  const two = group.sections.length > 1;
   return (
     <div className="group relative">
       <button
@@ -21,14 +21,14 @@ function ToolMenu({ label, group, newLabel }: { label: string; group: MenuGroup;
         aria-haspopup="true"
         className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
       >
-        {label}
+        {group.label}
         <ChevronDown className="h-3.5 w-3.5 text-neutral-500 transition-transform group-hover:rotate-180" aria-hidden="true" />
       </button>
       <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="grid w-[42rem] grid-cols-2 gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
+        <div className={`grid gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl ${two ? "w-[42rem] grid-cols-2" : "w-[22rem] grid-cols-1"}`}>
           {group.sections.map((sec) => (
-            <div key={sec.label}>
-              <p className="mx-3 mb-1 mt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</p>
+            <div key={sec.label || group.key}>
+              {sec.label && <p className="mx-3 mb-1 mt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</p>}
               {sec.rows.map((r) => {
                 const Icon = r.icon;
                 return (
@@ -54,6 +54,11 @@ function ToolMenu({ label, group, newLabel }: { label: string; group: MenuGroup;
               })}
             </div>
           ))}
+          {group.more && (
+            <Link href={group.more.href} className={`${two ? "col-span-2" : ""} mx-3 mb-1 border-t border-neutral-100 pt-2 text-xs font-semibold text-neutral-600 hover:text-black`}>
+              {group.more.label} →
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -67,7 +72,6 @@ export function Navbar() {
   const locale = useLocale() as AppLocale;
   const isEnglish = locale === "en";
   const home = translatedOrEnglish("/", locale);
-  const groups = NAV_GROUP_LABEL[locale];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
@@ -80,7 +84,7 @@ export function Navbar() {
             (lib/nav-menu.ts). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
         <div className="hidden shrink-0 items-center gap-1 pl-6 lg:flex xl:pl-10">
           {navMenu(locale).map((g) => (
-            <ToolMenu key={g.key} label={groups[g.key]} group={g} newLabel={t("new")} />
+            <ToolMenu key={g.key} group={g} newLabel={t("new")} />
           ))}
         </div>
 
@@ -98,12 +102,6 @@ export function Navbar() {
               {t("howItWorks")}
             </Link>
           )}
-          <Link
-            href={isEnglish ? "/apps" : `${home}#apps-catalog`}
-            className="hidden whitespace-nowrap text-sm text-neutral-500 transition-colors hover:text-black min-[1360px]:inline"
-          >
-            {t("apps")}
-          </Link>
           {isEnglish && (
             <Link href="/#faq" className="hidden whitespace-nowrap text-sm text-neutral-500 transition-colors hover:text-black min-[1360px]:inline">
               {t("faq")}

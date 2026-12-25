@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Film, Globe, Image as ImageIcon, Menu, Monitor } from "lucide-react";
+import { ChevronDown, Film, Image as ImageIcon, Menu, Monitor } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 
@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
-import { NAV_GROUP_LABEL } from "@/lib/home-tools";
 import { navMenu } from "@/lib/nav-menu";
 
 /**
@@ -33,7 +32,6 @@ import { navMenu } from "@/lib/nav-menu";
 const SECONDARY = [
   { href: "/#showcase-features", key: "showcase", englishOnly: true },
   { href: "/#how-it-works", key: "howItWorks", englishOnly: true },
-  { href: "/apps", key: "apps" },
   { href: "/#faq", key: "faq", englishOnly: true },
   { href: "/download", key: "download" },
 ];
@@ -73,23 +71,21 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
           {/* Same groups, rows and order as the desktop bar (lib/nav-menu.ts). Each group folds (closed by default) so the
               menu opens short; the group name is clearly bigger than a product, and each product row leads with its own name. */}
           {navMenu(locale).map((g) => {
-            const GroupIcon = g.key === "photo" ? ImageIcon : Film;
+            const GroupIcon = g.key === "photo" ? ImageIcon : g.key === "video" ? Film : Monitor;
             return (
               <details key={g.key} className="group border-b border-neutral-200">
                 <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-4 [&::-webkit-details-marker]:hidden">
                   <GroupIcon className="h-5 w-5 text-neutral-500" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="flex-1 text-lg font-bold text-black">{NAV_GROUP_LABEL[locale][g.key]}</span>
+                  <span className="flex-1 text-lg font-bold text-black">{g.label}</span>
                   <ChevronDown className="h-5 w-5 text-neutral-400 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <div className="pb-3">
                   {g.sections.map((sec, i) => {
-                    const SecIcon = i === 0 ? Globe : Monitor;
                     return (
-                      <div key={sec.label} className={i > 0 ? "mt-2" : ""}>
-                        <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-                          <SecIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                          {sec.label}
-                        </div>
+                      <div key={sec.label || g.key} className={i > 0 ? "mt-2" : ""}>
+                        {sec.label && (
+                          <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</div>
+                        )}
                         {sec.rows.map((r) => (
                           <Link key={r.key} href={r.href} onClick={close} className="block rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100">
                             <span className="flex items-center gap-2 text-[15px] font-semibold text-black">
@@ -108,6 +104,11 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
                       </div>
                     );
                   })}
+                  {g.more && (
+                    <Link href={g.more.href} onClick={close} className="block px-3 pt-2 text-sm font-semibold text-neutral-600 hover:text-black">
+                      {g.more.label} →
+                    </Link>
+                  )}
                 </div>
               </details>
             );

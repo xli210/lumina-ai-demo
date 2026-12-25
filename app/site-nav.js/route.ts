@@ -1,4 +1,3 @@
-import { NAV_GROUP_LABEL } from "@/lib/home-tools";
 import { navMenu, type MenuRow } from "@/lib/nav-menu";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { WORDMARK_SVG } from "@/lib/wordmark-svg";
@@ -26,11 +25,11 @@ function item(r: MenuRow): string {
 function bar(): string {
   const menus = navMenu(L).map(
     (g) =>
-      `<div class="npn-menu"><button type="button" class="npn-top" aria-haspopup="true">${esc(NAV_GROUP_LABEL[L][g.key])}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="npn-drop"><div class="npn-card">${g.sections
-        .map((sec) => `<div class="npn-col"><p class="npn-sub">${esc(sec.label)}</p>${sec.rows.map(item).join("")}</div>`)
-        .join("")}</div></div></div>`
+      `<div class="npn-menu"><button type="button" class="npn-top" aria-haspopup="true">${esc(g.label)}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="npn-drop${g.sections.length > 1 ? "" : " npn-one"}"><div class="npn-card">${g.sections
+        .map((sec) => `<div class="npn-col">${sec.label ? `<p class="npn-sub">${esc(sec.label)}</p>` : ""}${sec.rows.map(item).join("")}</div>`)
+        .join("")}${g.more ? `<a class="npn-more" href="${esc(g.more.href)}">${esc(g.more.label)} →</a>` : ""}</div></div></div>`
   ).join("");
-  const links = `<a class="npn-link" href="/apps">Apps</a><a class="npn-link" href="/download">Download</a><a class="npn-link" href="${esc(BUSINESS_HREF)}">${esc(BUSINESS_LINK_LABEL[L])}</a>`;
+  const links = `<a class="npn-link" href="/download">Download</a><a class="npn-link" href="${esc(BUSINESS_HREF)}">${esc(BUSINESS_LINK_LABEL[L])}</a>`;
   return `<nav id="npn" aria-label="NanoPocket"><div class="npn-in"><a class="npn-logo" href="/" aria-label="NanoPocket home">${WORDMARK_SVG}</a><div class="npn-mid">${menus}${links}</div><div class="npn-right" id="npn-acct"></div><button type="button" class="npn-burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>`;
 }
 
@@ -47,6 +46,10 @@ const CSS = `
 #npn .npn-top:hover,#npn .npn-menu:focus-within .npn-top{background:#f5f5f5}
 #npn .npn-drop{position:absolute;left:0;top:100%;padding-top:8px;visibility:hidden;opacity:0;transition:opacity .15s;width:42rem}
 #npn .npn-menu:hover .npn-drop,#npn .npn-menu:focus-within .npn-drop{visibility:visible;opacity:1}
+#npn .npn-one{width:22rem}
+#npn .npn-one .npn-card{grid-template-columns:1fr}
+#npn .npn-more{grid-column:1/-1;margin:0 12px 4px;padding-top:8px;border-top:1px solid #f5f5f5;font-size:12px;font-weight:600;color:#525252;text-decoration:none}
+#npn .npn-more:hover{color:#000}
 #npn .npn-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
 #npn .npn-item{display:block;padding:9px 12px;border-radius:12px;color:#000;text-decoration:none}
 #npn .npn-item:hover{background:#f5f5f5}
