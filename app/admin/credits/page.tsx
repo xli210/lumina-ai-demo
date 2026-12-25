@@ -252,6 +252,8 @@ function RecentOrders({ orders }: { orders: RecentOrder[] }) {
                 <td className="px-5 py-3 text-right tabular-nums text-muted-foreground">
                   {fmtCredits(o.credits)}
                   {o.bonus_credits > 0 && <span className="text-xs"> +{fmtCredits(o.bonus_credits)} bonus</span>}
+                  {o.pro_bonus_credits > 0 && <span className="text-xs"> +{fmtCredits(o.pro_bonus_credits)} Pro</span>}
+                  {o.auto_bonus_credits > 0 && <span className="text-xs"> +{fmtCredits(o.auto_bonus_credits)} auto top-up</span>}
                 </td>
                 <td className="px-5 py-3">
                   {refunded ? (

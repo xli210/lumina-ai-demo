@@ -848,6 +848,9 @@ export interface RecentOrder {
   paid_cents: number;
   credits: number;
   bonus_credits: number;
+  /** The NanoPocket Pro extra (`:pro_bonus`) and the auto top-up extra (`:auto_bonus`), each its own ledger row. */
+  pro_bonus_credits: number;
+  auto_bonus_credits: number;
   payment_intent_id: string | null;
   /** Credits clawed back by a refund or chargeback against this payment. */
   reversed_credits: number;
@@ -875,14 +878,21 @@ export async function getRecentOrders(limit = 10): Promise<RecentOrder[]> {
     .filter((x): x is string => typeof x === "string" && x.length > 0);
 
   const bonusByIntent = new Map<string, number>();
+  const proBonusByIntent = new Map<string, number>();
+  const autoBonusByIntent = new Map<string, number>();
   const reversedByIntent = new Map<string, number>();
   if (intents.length > 0) {
     const { data: bonuses } = await supabase
       .from("credit_ledger")
       .select("amount, idempotency_key")
-      .in("idempotency_key", intents.map((pi) => `stripe:${pi}:bonus`));
+      .in(
+        "idempotency_key",
+        intents.flatMap((pi) => [`stripe:${pi}:bonus`, `stripe:${pi}:pro_bonus`, `stripe:${pi}:auto_bonus`])
+      );
     for (const b of bonuses ?? []) {
-      bonusByIntent.set(String(b.idempotency_key).replace(/^stripe:/, "").replace(/:bonus$/, ""), Number(b.amount));
+      const [, pi, suffix] = String(b.idempotency_key).split(":");
+      const into = suffix === "pro_bonus" ? proBonusByIntent : suffix === "auto_bonus" ? autoBonusByIntent : bonusByIntent;
+      if (pi) into.set(pi, Number(b.amount));
     }
     const { data: reversals } = await supabase
       .from("credit_ledger")
@@ -923,6 +933,8 @@ export async function getRecentOrders(limit = 10): Promise<RecentOrder[]> {
       paid_cents: Number(ref.amount_total ?? 0),
       credits: Number(r.amount),
       bonus_credits: pi ? bonusByIntent.get(pi) ?? 0 : 0,
+      pro_bonus_credits: pi ? proBonusByIntent.get(pi) ?? 0 : 0,
+      auto_bonus_credits: pi ? autoBonusByIntent.get(pi) ?? 0 : 0,
       payment_intent_id: pi,
       reversed_credits: pi ? reversedByIntent.get(pi) ?? 0 : 0,
     };
