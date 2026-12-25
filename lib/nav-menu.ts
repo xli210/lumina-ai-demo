@@ -3,7 +3,8 @@
  *
  * Owner 12/25: "ai photo 下面应该涵盖所有 photo 相关的应用 video 类似", and every row the same shape. So each group lists
  * everything that works on photos (or videos): first what runs in the browser, then the desktop apps. Every row is
- * the same three parts: what it does (the title), the product's name (small, grey) and one short line.
+ * the same three parts: the product's name (the title, unique per row), what it does, and one short line on how it differs.
+ * Owner 12/25 (second pass): several rows were all titled "Face swap" and could not be told apart at a glance.
  *
  * "New" is date-driven: a row carries it for NEW_DAYS after its launch day, then it drops by itself, so the badge
  * never ends up on everything.
@@ -67,7 +68,7 @@ const GROUPS: { key: "photo" | "video"; online: Def[]; apps: Def[] }[] = [
     key: "video",
     online: [
       tool("videoFace", VIDEO_PRODUCT),
-      tool("videoHead", VIDEO_PRODUCT),
+      tool("videoHead", "Video Head Swap"),
       ...(PRESENTER_OPEN ? [tool("presenter", "AI Avatar 1.0", PRESENTER_LAUNCH_DATE)] : []),
     ],
     apps: [
@@ -267,7 +268,8 @@ const WORDS: Record<AppLocale, Words> = {
   },
 };
 
-export type MenuRow = { key: MenuKey; href: string; title: string; product: string; line: string; isNew: boolean; icon: LucideIcon };
+/** title = the product's own name (unique per row, so two face swaps tell apart at a glance); task = what it does; line = how it differs. */
+export type MenuRow = { key: MenuKey; href: string; title: string; task: string; line: string; isNew: boolean; icon: LucideIcon };
 export type MenuSection = { label: string; rows: MenuRow[] };
 export type MenuGroup = { key: "photo" | "video"; sections: MenuSection[] };
 
@@ -283,8 +285,9 @@ export function navMenu(locale: AppLocale, now: number = Date.now()): MenuGroup[
   const row = (d: Def): MenuRow => ({
     key: d.key,
     href: d.href(locale),
-    title: w.items[d.key][0],
-    product: d.product,
+    title: d.product,
+    // "Video Head Swap · Head swap" says it twice: drop the task when the name already says it.
+    task: d.product.toLowerCase().includes(w.items[d.key][0].toLowerCase()) ? "" : w.items[d.key][0],
     line: w.items[d.key][1],
     isNew: isNew(d.since, now),
     icon: d.icon,

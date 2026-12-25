@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { ChevronDown, Film, Globe, Image as ImageIcon, Menu, Monitor } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 
@@ -70,33 +70,50 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
         </SheetDescription>
 
         <nav className="flex h-full flex-col overflow-y-auto px-4 pb-6 pt-16">
-          {/* Same groups, rows and order as the desktop bar (lib/nav-menu.ts): online tools, then desktop apps, every row the same shape. */}
-          {navMenu(locale).map((g) => (
-            <div key={g.key} className="mb-3">
-              <div className="px-3 pb-1 pt-2 text-sm font-semibold text-black">{NAV_GROUP_LABEL[locale][g.key]}</div>
-              {g.sections.map((sec) => (
-                <div key={sec.label}>
-                  <div className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</div>
-                  {sec.rows.map((r) => (
-                    <Link key={r.key} href={r.href} onClick={close} className="block rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100">
-                      <span className="flex flex-wrap items-center gap-x-1.5 text-[15px] font-semibold text-black">
-                        {r.title}
-                        <span className="text-xs font-normal text-neutral-400">{r.product}</span>
-                        {r.isNew && (
-                          <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
-                            {t("new")}
-                          </span>
-                        )}
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{r.line}</span>
-                    </Link>
-                  ))}
+          {/* Same groups, rows and order as the desktop bar (lib/nav-menu.ts). Each group folds (closed by default) so the
+              menu opens short; the group name is clearly bigger than a product, and each product row leads with its own name. */}
+          {navMenu(locale).map((g) => {
+            const GroupIcon = g.key === "photo" ? ImageIcon : Film;
+            return (
+              <details key={g.key} className="group border-b border-neutral-200">
+                <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-4 [&::-webkit-details-marker]:hidden">
+                  <GroupIcon className="h-5 w-5 text-neutral-500" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="flex-1 text-lg font-bold text-black">{NAV_GROUP_LABEL[locale][g.key]}</span>
+                  <ChevronDown className="h-5 w-5 text-neutral-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="pb-3">
+                  {g.sections.map((sec, i) => {
+                    const SecIcon = i === 0 ? Globe : Monitor;
+                    return (
+                      <div key={sec.label} className={i > 0 ? "mt-2" : ""}>
+                        <div className="flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+                          <SecIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                          {sec.label}
+                        </div>
+                        {sec.rows.map((r) => (
+                          <Link key={r.key} href={r.href} onClick={close} className="block rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100">
+                            <span className="flex items-center gap-2 text-[15px] font-semibold text-black">
+                              {r.title}
+                              {r.isNew && (
+                                <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
+                                  {t("new")}
+                                </span>
+                              )}
+                            </span>
+                            <span className="mt-0.5 block text-xs leading-snug text-neutral-500">
+                              {r.task && <><span className="font-medium text-neutral-700">{r.task}</span> · </>}{r.line}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-          ))}
+              </details>
+            );
+          })}
 
-          <div className="my-3 border-t border-neutral-200" />
+          <div className="my-2" />
 
           <div className="space-y-0.5">
             {SECONDARY.filter((l) => isEnglish || !l.englishOnly).map((l) => (

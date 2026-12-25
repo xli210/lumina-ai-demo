@@ -39,14 +39,15 @@ function ToolMenu({ label, group, newLabel }: { label: string; group: MenuGroup;
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-black">
                         {r.title}
-                        <span className="text-xs font-normal text-neutral-400">{r.product}</span>
                         {r.isNew && (
                           <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
                             {newLabel}
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{r.line}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-neutral-500">
+                        {r.task && <><span className="font-medium text-neutral-700">{r.task}</span> · </>}{r.line}
+                      </span>
                     </span>
                   </Link>
                 );

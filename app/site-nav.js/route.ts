@@ -20,7 +20,7 @@ const L = "en" as const;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function item(r: MenuRow): string {
-  return `<a class="npn-item" href="${esc(r.href)}"><b>${esc(r.title)} <em class="npn-prod">${esc(r.product)}</em>${r.isNew ? ' <i class="npn-new">New</i>' : ""}</b><small>${esc(r.line)}</small></a>`;
+  return `<a class="npn-item" href="${esc(r.href)}"><b>${esc(r.title)}${r.isNew ? ' <i class="npn-new">New</i>' : ""}</b><small>${r.task ? `<em class="npn-task">${esc(r.task)}</em> · ` : ""}${esc(r.line)}</small></a>`;
 }
 
 function bar(): string {
@@ -51,7 +51,7 @@ const CSS = `
 #npn .npn-item{display:block;padding:9px 12px;border-radius:12px;color:#000;text-decoration:none}
 #npn .npn-item:hover{background:#f5f5f5}
 #npn .npn-item b{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14px;font-weight:600}
-#npn .npn-prod{font-style:normal;font-weight:400;font-size:12px;color:#a3a3a3}
+#npn .npn-task{font-style:normal;font-weight:500;color:#404040}
 #npn .npn-item small{display:block;margin-top:2px;font-size:12px;color:#737373}
 #npn .npn-new{font-style:normal;background:#0ea5e9;color:#fff;border-radius:99px;padding:2px 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 #npn .npn-sub{margin:4px 12px 2px;padding:6px 0 2px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3}
@@ -71,7 +71,7 @@ const CSS = `
 #npn.npn-open .npn-mid{display:flex}
 #npn .npn-drop{position:static;visibility:visible;opacity:1;width:auto;padding:0}
 #npn .npn-card{display:block;border:0;box-shadow:none;padding:0}
-#npn .npn-top{padding:10px 14px 2px;font-size:13px;color:#a3a3a3;cursor:default}
+#npn .npn-top{padding:14px 14px 4px;font-size:17px;font-weight:700;color:#000;cursor:default;border-top:1px solid #e5e5e5;width:100%}
 #npn .npn-top svg{display:none}
 #npn .npn-top:hover{background:none}
 #npn .npn-link{padding:10px 14px;font-size:15px;color:#000}
