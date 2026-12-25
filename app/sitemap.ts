@@ -11,6 +11,7 @@ import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import { VIDEO_EXAMPLES_PATH } from "@/lib/video-examples";
 import { TRANSLATED_PAGES } from "@/lib/i18n/locales";
 import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
+import { googleNoindexSince } from "@/lib/google-noindex";
 
 const BASE = "https://nanopocket.ai";
 
@@ -95,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   };
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     {
       url: BASE,
       lastModified: new Date("2026-10-30"),
@@ -259,4 +260,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`, lastModified: new Date("2026-03-19"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/business`, lastModified: new Date("2026-11-07"), changeFrequency: "monthly", priority: 0.6 },
   ];
+
+  // A page that got the Google-only noindex (lib/google-noindex.ts) shows the day it got it, if that is later than its own date,
+  // so Google recrawls it and sees the tag sooner.
+  return entries.map((e) => {
+    const since = googleNoindexSince(e.url.slice(BASE.length) || "/");
+    const own = e.lastModified ? new Date(e.lastModified) : null;
+    return since && (!own || own < since) ? { ...e, lastModified: since } : e;
+  });
 }

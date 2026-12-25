@@ -60,6 +60,30 @@ export const GOOGLE_NOINDEX_PATHS: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * The day each path got the tag, for the sitemap's lastModified (2026-12-25). The page's head changed that day, so the date is
+ * true, and a fresh date is what makes Google come back, see the tag and drop the page: in the first 44 hours it recrawled only
+ * 2 of these pages, and "Request indexing" in Search Console is refused for a noindex page. Paths not listed here got it 12/23.
+ */
+const GOOGLE_NOINDEX_SINCE_LATER: Record<string, string> = {
+  "/pt-BR/guides/how-to-head-swap-a-photo-online": "2026-12-24",
+  "/pt-BR/guides/how-to-do-a-video-head-swap": "2026-12-24",
+  "/release-notes/nano-facestudio-v-pro": "2026-12-24",
+  "/release-notes/nano-facialedit": "2026-12-24",
+  "/release-notes/nano-imageedit": "2026-12-24",
+  "/release-notes/nano-imageenh": "2026-12-24",
+  "/status": "2026-12-24",
+  "/best-face-swap-app-2026": "2026-12-24",
+  "/head-swap-test": "2026-12-24",
+  "/release-notes/nano-faceswap": "2026-12-24",
+};
+
+/** When `path` got the Google-only noindex, or null if it does not have it. */
+export function googleNoindexSince(path: string): Date | null {
+  if (!GOOGLE_NOINDEX_PATHS.has(path)) return null;
+  return new Date(GOOGLE_NOINDEX_SINCE_LATER[path] ?? "2026-12-23");
+}
+
+/**
  * For a dated page (a sale): out of Google's index once `endsAt` has passed, so an "offer ended" page doesn't sit in
  * Google as stale content. The URL stays live for next year's sale. Evaluated per request (the page must not be static).
  */
