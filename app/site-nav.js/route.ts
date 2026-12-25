@@ -1,4 +1,5 @@
-import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ROW, VERSION_MENU_TITLE, toolHref, type ToolId } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL } from "@/lib/home-tools";
+import { navMenu, type MenuRow } from "@/lib/nav-menu";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { WORDMARK_SVG } from "@/lib/wordmark-svg";
 
@@ -18,19 +19,16 @@ const L = "en" as const;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function item(id: ToolId): string {
-  const c = TOOL_ROW[L].cards[id];
-  const head = MENU_HEADING.has(id) ? `<p class="npn-sub">${esc(c.title)}</p>` : "";
-  return (
-    head +
-    `<a class="npn-item" href="${esc(toolHref(id, L))}"><b>${esc(VERSION_MENU_TITLE[id] ?? c.title)}${NEW_IN_MENU.has(id) ? ' <i class="npn-new">New</i>' : ""}</b><small>${esc(c.line)}</small></a>`
-  );
+function item(r: MenuRow): string {
+  return `<a class="npn-item" href="${esc(r.href)}"><b>${esc(r.title)} <em class="npn-prod">${esc(r.product)}</em>${r.isNew ? ' <i class="npn-new">New</i>' : ""}</b><small>${esc(r.line)}</small></a>`;
 }
 
 function bar(): string {
-  const menus = MENU_GROUPS.map(
+  const menus = navMenu(L).map(
     (g) =>
-      `<div class="npn-menu"><button type="button" class="npn-top" aria-haspopup="true">${esc(NAV_GROUP_LABEL[L][g.key])}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="npn-drop"><div class="npn-card">${g.items.map(item).join("")}</div></div></div>`
+      `<div class="npn-menu"><button type="button" class="npn-top" aria-haspopup="true">${esc(NAV_GROUP_LABEL[L][g.key])}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="npn-drop"><div class="npn-card">${g.sections
+        .map((sec) => `<div class="npn-col"><p class="npn-sub">${esc(sec.label)}</p>${sec.rows.map(item).join("")}</div>`)
+        .join("")}</div></div></div>`
   ).join("");
   const links = `<a class="npn-link" href="/apps">Apps</a><a class="npn-link" href="/download">Download</a><a class="npn-link" href="${esc(BUSINESS_HREF)}">${esc(BUSINESS_LINK_LABEL[L])}</a>`;
   return `<nav id="npn" aria-label="NanoPocket"><div class="npn-in"><a class="npn-logo" href="/" aria-label="NanoPocket home">${WORDMARK_SVG}</a><div class="npn-mid">${menus}${links}</div><div class="npn-right" id="npn-acct"></div><button type="button" class="npn-burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>`;
@@ -47,15 +45,16 @@ const CSS = `
 #npn .npn-top{display:flex;align-items:center;gap:4px;background:none;border:0;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600;color:#000;cursor:pointer}
 #npn .npn-top svg{color:#737373}
 #npn .npn-top:hover,#npn .npn-menu:focus-within .npn-top{background:#f5f5f5}
-#npn .npn-drop{position:absolute;left:0;top:100%;padding-top:8px;visibility:hidden;opacity:0;transition:opacity .15s;width:22rem}
+#npn .npn-drop{position:absolute;left:0;top:100%;padding-top:8px;visibility:hidden;opacity:0;transition:opacity .15s;width:42rem}
 #npn .npn-menu:hover .npn-drop,#npn .npn-menu:focus-within .npn-drop{visibility:visible;opacity:1}
-#npn .npn-card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+#npn .npn-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
 #npn .npn-item{display:block;padding:9px 12px;border-radius:12px;color:#000;text-decoration:none}
 #npn .npn-item:hover{background:#f5f5f5}
-#npn .npn-item b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#npn .npn-item b{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14px;font-weight:600}
+#npn .npn-prod{font-style:normal;font-weight:400;font-size:12px;color:#a3a3a3}
 #npn .npn-item small{display:block;margin-top:2px;font-size:12px;color:#737373}
 #npn .npn-new{font-style:normal;background:#0ea5e9;color:#fff;border-radius:99px;padding:2px 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-#npn .npn-sub{margin:4px 12px 0;padding:8px 0 2px;border-top:1px solid #f0f0f0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3}
+#npn .npn-sub{margin:4px 12px 2px;padding:6px 0 2px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3}
 #npn .npn-link{padding:7px 10px;font-size:14px;color:#737373;text-decoration:none;white-space:nowrap}
 #npn .npn-link:hover{color:#000}
 #npn .npn-right{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
@@ -71,7 +70,7 @@ const CSS = `
 #npn .npn-mid{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;background:#fff;border-bottom:1px solid #e5e5e5;padding:8px 12px 16px;max-height:calc(100vh - 60px);overflow:auto}
 #npn.npn-open .npn-mid{display:flex}
 #npn .npn-drop{position:static;visibility:visible;opacity:1;width:auto;padding:0}
-#npn .npn-card{border:0;box-shadow:none;padding:0}
+#npn .npn-card{display:block;border:0;box-shadow:none;padding:0}
 #npn .npn-top{padding:10px 14px 2px;font-size:13px;color:#a3a3a3;cursor:default}
 #npn .npn-top svg{display:none}
 #npn .npn-top:hover{background:none}

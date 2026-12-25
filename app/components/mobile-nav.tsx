@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
-import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ROW, VERSION_MENU_TITLE, toolHref } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL } from "@/lib/home-tools";
+import { navMenu } from "@/lib/nav-menu";
 
 /**
  * The navigation below the md breakpoint, where the link row is hidden.
@@ -69,41 +70,29 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
         </SheetDescription>
 
         <nav className="flex h-full flex-col overflow-y-auto px-4 pb-6 pt-16">
-          {/* Same groups, tools and order as the desktop bar (lib/home-tools.ts). */}
-          {MENU_GROUPS.map((g) => (
-            <div key={g.key} className="mb-2">
-              <div className="px-3 pb-1 pt-2 text-sm font-medium text-neutral-400">
-                {NAV_GROUP_LABEL[locale][g.key]}
-              </div>
-              <div className="space-y-0.5">
-                {g.items.map((id) => (
-                  <div key={id}>
-                    {/* Two versions of one tool under one small heading: "Photo face swap", "AI photo edit". */}
-                    {MENU_HEADING.has(id) && (
-                      <div className="px-3 pb-0.5 pt-2 text-xs font-medium text-neutral-400">{TOOL_ROW[locale].cards[id].title}</div>
-                    )}
-                    <Link
-                      href={toolHref(id, locale)}
-                      onClick={close}
-                      className={`${row} font-semibold text-black`}
-                    >
-                      <span className="flex items-center gap-2">
-                        {VERSION_MENU_TITLE[id] ?? TOOL_ROW[locale].cards[id].title}
-                        {NEW_IN_MENU.has(id) && (
+          {/* Same groups, rows and order as the desktop bar (lib/nav-menu.ts): online tools, then desktop apps, every row the same shape. */}
+          {navMenu(locale).map((g) => (
+            <div key={g.key} className="mb-3">
+              <div className="px-3 pb-1 pt-2 text-sm font-semibold text-black">{NAV_GROUP_LABEL[locale][g.key]}</div>
+              {g.sections.map((sec) => (
+                <div key={sec.label}>
+                  <div className="px-3 pb-0.5 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</div>
+                  {sec.rows.map((r) => (
+                    <Link key={r.key} href={r.href} onClick={close} className="block rounded-lg px-3 py-2 transition-colors hover:bg-neutral-100">
+                      <span className="flex flex-wrap items-center gap-x-1.5 text-[15px] font-semibold text-black">
+                        {r.title}
+                        <span className="text-xs font-normal text-neutral-400">{r.product}</span>
+                        {r.isNew && (
                           <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
                             {t("new")}
                           </span>
                         )}
                       </span>
-                      {MENU_HEADING.has(id) && (
-                        <span className="mt-0.5 block whitespace-normal text-xs font-normal leading-snug text-neutral-500">
-                          {TOOL_ROW[locale].cards[id].line}
-                        </span>
-                      )}
+                      <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{r.line}</span>
                     </Link>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              ))}
             </div>
           ))}
 

@@ -8,12 +8,12 @@ import { NavbarAuth } from "./navbar-auth";
 import { ChristmasNavLink } from "./christmas-draw-link";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
 import { ChevronDown } from "lucide-react";
-import { MENU_GROUPS, MENU_HEADING, NAV_GROUP_LABEL, NEW_IN_MENU, TOOL_ICON, TOOL_ROW, VERSION_MENU_TITLE, toolHref, type ToolId } from "@/lib/home-tools";
+import { NAV_GROUP_LABEL } from "@/lib/home-tools";
+import { navMenu, type MenuGroup } from "@/lib/nav-menu";
 
 
-/** A navbar group: opens on hover or keyboard focus (CSS only), each item with a one-line description. */
-function ToolMenu({ label, items, locale, newLabel }: { label: string; items: ToolId[]; locale: AppLocale; newLabel: string }) {
-  const cards = TOOL_ROW[locale].cards;
+/** A navbar group: opens on hover or keyboard focus (CSS only). Two columns: online tools, then desktop apps; every row the same shape. */
+function ToolMenu({ label, group, newLabel }: { label: string; group: MenuGroup; newLabel: string }) {
   return (
     <div className="group relative">
       <button
@@ -25,39 +25,34 @@ function ToolMenu({ label, items, locale, newLabel }: { label: string; items: To
         <ChevronDown className="h-3.5 w-3.5 text-neutral-500 transition-transform group-hover:rotate-180" aria-hidden="true" />
       </button>
       <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="w-[22rem] rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
-          {items.map((id) => {
-            const Icon = TOOL_ICON[id];
-            return (
-              <div key={id}>
-              {/* Two versions of one tool under one small heading: "Photo face swap", "AI photo edit". */}
-              {MENU_HEADING.has(id) && (
-                <p className="mx-3 mt-1 border-t border-neutral-100 pt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-                  {cards[id].title}
-                </p>
-              )}
-              <Link
-                href={toolHref(id, locale)}
-                className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-100"
-              >
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700">
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-2 text-sm font-semibold text-black">
-                    {VERSION_MENU_TITLE[id] ?? cards[id].title}
-                    {NEW_IN_MENU.has(id) && (
-                      <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
-                        {newLabel}
+        <div className="grid w-[42rem] grid-cols-2 gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
+          {group.sections.map((sec) => (
+            <div key={sec.label}>
+              <p className="mx-3 mb-1 mt-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{sec.label}</p>
+              {sec.rows.map((r) => {
+                const Icon = r.icon;
+                return (
+                  <Link key={r.key} href={r.href} className="flex items-start gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-neutral-100">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-black">
+                        {r.title}
+                        <span className="text-xs font-normal text-neutral-400">{r.product}</span>
+                        {r.isNew && (
+                          <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-white">
+                            {newLabel}
+                          </span>
+                        )}
                       </span>
-                    )}
-                  </span>
-                  <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{cards[id].line}</span>
-                </span>
-              </Link>
-              </div>
-            );
-          })}
+                      <span className="mt-0.5 block text-xs leading-snug text-neutral-500">{r.line}</span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -80,11 +75,11 @@ export function Navbar() {
           <Wordmark className="h-5 w-auto text-black sm:h-6" />
         </Link>
 
-        {/* The tools, grouped the way they are made: Photo (head swap, face swap: FaceSwap Pro and FaceStudio, retouch: SpotEdit 2.0 and 1.0) and Video (face swap, head
-            swap). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
+        {/* The tools, grouped the way they are made: AI Photo and AI Video, each with its online tools and its desktop apps
+            (lib/nav-menu.ts). Outside the clipped row below so the menus can open; the links are in the HTML for crawlers. */}
         <div className="hidden shrink-0 items-center gap-1 pl-6 lg:flex xl:pl-10">
-          {MENU_GROUPS.map((m) => (
-            <ToolMenu key={m.key} label={groups[m.key]} items={m.items} locale={locale} newLabel={t("new")} />
+          {navMenu(locale).map((g) => (
+            <ToolMenu key={g.key} label={groups[g.key]} group={g} newLabel={t("new")} />
           ))}
         </div>
 
