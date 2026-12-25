@@ -29,6 +29,82 @@ const CTA = {
 
 export const AI_AVATAR_POSTS: BlogPost[] = [
   {
+    slug: "ai-avatar-own-voice-video-photo-tips",
+    title: "AI Avatar With Your Own Voice, Video or Face: How to Prepare Each",
+    metaTitle: "AI Avatar From Your Own Video, Voice or Photo: Prep Guide",
+    description:
+      "How to record your voice, film yourself or pick a photo so an AI avatar video comes out right: sound, light, framing, what the upload check turns down and how to fix it.",
+    date: "2026-12-25",
+    keywords: [
+      "AI avatar from my own video",
+      "make an AI avatar of yourself",
+      "AI avatar with my own voice",
+      "lip sync my own video",
+      "photo to talking avatar",
+      "AI avatar video tips",
+    ],
+    image: { src: "/ai-presenter/examples/zh_yuna.jpg", alt: "A woman talking to the camera in a portrait video made with NanoPocket AI Avatar", width: 720, height: 1280 },
+    cta: { ...CTA, label: "Try it with your own file" },
+    content: `## The short answer
+
+[${PRESENTER_NAME}](${PRESENTER_PATH}) can use three things of yours: a **recording** of your voice, a **video** of you talking to the camera, or a **photo** of your face on one of our avatars. The product page lists what each needs in one line. This guide is the longer version: how to make the file so the result looks and sounds right, and what to do when an upload is turned down.
+
+Whatever you upload must be you, or someone who has given you permission. It is used only to make your video, never to train models.
+
+## Your own recording
+
+The avatar speaks with your voice and your timing, so the recording is the soundtrack of the video as it is.
+
+- **A quiet room with soft things in it.** Curtains, a sofa or a wardrobe of clothes stop echo better than any filter. Turn off fans and air conditioning.
+- **The phone or microphone a hand's width from your mouth,** a little to the side so breaths do not pop.
+- **One voice only.** No music under it and nobody else talking; the lip-sync follows whatever it hears.
+- **Speak a little slower than in conversation** and leave a short pause between sentences. Mouths look most natural when the words are distinct.
+- **Trim the silence** at the start and end; you pay for the length of the video, which is the length of the recording.
+- **Limits:** up to ${PRESENTER_MAX_SECONDS} seconds and 25 MB; MP3, WAV, M4A, or a video file whose sound we use.
+
+## Your own video as the avatar
+
+We keep your video and redraw only the lower face to say the new words. Everything else (your eyes, hands, the room) stays as you filmed it, so film the way you want to look.
+
+- **Light from the front.** Face a window or a lamp; light from behind turns the face dark and the mouth hard to read.
+- **Camera at eye level, head and shoulders in the frame.** Your face should fill a good part of the picture: we turn a video down if the face is under 80 pixels across, and a larger face gives a sharper mouth.
+- **Look into the lens** most of the time. A glance away is fine; a face turned to the side for long stretches is turned down.
+- **Keep the mouth clear.** No hand, cup or microphone in front of it, and no chewing gum.
+- **Only you in the shot.** Someone small in the background is fine; a second person as large as you is turned down, because we would not know who speaks.
+- **No cuts and no slow motion.** One continuous take at normal speed. Ten to thirty seconds is enough: a longer script plays the clip back and forth, so calm, natural movement loops best.
+- **Limits:** MP4, MOV or WebM up to 200 MB; the video you get is as long as the script, up to ${PRESENTER_MAX_SECONDS} seconds.
+
+## Your photo on one of our avatars
+
+Your face goes onto the avatar you choose, who then says your script. Only the face changes: the hair, skin tone, beard, glasses, body and room stay the avatar's.
+
+- **A sharp, front-facing photo** in even light, looking at the camera. A phone selfie at arm's length works if it is in focus.
+- **No glasses.** Frames in the photo can leave faint marks under the eyes on the result.
+- **Hair off the face,** and nothing covering the mouth or chin.
+- **Choose an avatar who looks like you:** similar skin tone, hair and age give the most natural result. With very different looks the face can read as a mix of the two people.
+
+## When an upload is turned down
+
+We check every video before you pay. These are the messages you can see, and the fix for each:
+
+| Message | What to do |
+|---|---|
+| We could not find a face | Film yourself facing the camera, in front light. |
+| Your face must be in view for most of the video | Cut the parts where you walk away or turn around. |
+| There is more than one person | Use a take with only you in it, or crop the video. |
+| Your face is too small | Film closer, or use a higher-resolution video. |
+| Your face is turned away or blurred | Use a sharp take of you looking into the lens. |
+| The lips did not pass the check (after making) | Nothing is charged. Try a clearer recording, another voice, or another avatar. |
+
+## Frequently asked
+
+**Can you clone my voice from a sample?** No. Use your own recording, or one of the ${PRESENTER_VOICES} voices.
+
+**How long is my video kept?** It stays in My videos for 7 days; download it to keep it.
+
+**Can I use someone else's face?** Only with their permission, and never a public figure's. The rules on the product page apply to every video.`,
+  },
+  {
     slug: "ai-avatar-video-generator-real-people",
     title: "An AI Avatar Video Generator Built on Real, Filmed People",
     metaTitle: "AI Avatar Video Generator With Real People: How It Works",
@@ -63,11 +139,7 @@ The difference from most avatar tools is where the picture comes from. The avata
 
 ## What can I bring of my own?
 
-- **Your own recording** instead of a typed script: the avatar speaks with your voice.
-- **Your own video** as the avatar: one person, talking to the camera, face in view.
-- **Your photo on one of our avatars**: your face, their body, gestures and room. Hair, skin tone and glasses stay the avatar's, so choose one that looks like you.
-
-You confirm that a face you upload is yours or that you have permission to use it. Voice cloning from a sample is not offered.
+Your own recording instead of a typed script, your own talking video as the avatar, or your photo on one of our avatars. How to prepare each, and why an upload can be turned down, is in [our guide to your own voice, video and photo](/blog/ai-avatar-own-voice-video-photo-tips). Voice cloning from a sample is not offered.
 
 ## How much does it cost and how long does it take?
 
@@ -190,7 +262,7 @@ The same avatar can read the script in ${PRESENTER_LANGUAGES} languages. Transla
 
 ## 4. Use your own voice or face (optional)
 
-Upload a recording to have the avatar speak with your voice, upload a video of yourself talking to the camera, or put your photo on one of the avatars.
+You can also read the script yourself and upload the recording, or be the avatar. See [how to prepare your own voice, video or photo](/blog/ai-avatar-own-voice-video-photo-tips).
 
 ## 5. Download and post
 

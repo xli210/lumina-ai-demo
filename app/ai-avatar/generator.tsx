@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Download, Film, Loader2, Play, RotateCcw, Square, Upload } from "lucide-react";
 import { PRESENTER_PATH, PRESENTER_UPLOAD, PRESENTER_VOICE_NAMES, type PresenterUploadKind } from "@/lib/presenter";
+import { PREFILL_EVENT, type Prefill } from "./prefill-button";
 import { fill, type PrLocale, type PrUi } from "./copy";
 
 /**
@@ -130,6 +131,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
   const [result, setResult] = useState<{ play: string; download: string } | null>(null);
   const [job, setJob] = useState<string | null>(null);
   const [source, setSource] = useState<Source>("ours");
+  const busyRef = useRef(false);
   const [byRecording, setByRecording] = useState(false);
   const [photo, setPhoto] = useState<Brought | null>(null);
   const [own, setOwn] = useState<Brought | null>(null);
@@ -152,6 +154,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
   const key = JSON.stringify(body);
   const maxChars = cat?.max_chars || 3000;
   const busy = phase !== "idle" && phase !== "done" && phase !== "failed";
+  busyRef.current = busy;
   const ok = (x: Brought | null) => !!(x && x.status === "ready" && x.id);
   const ready = !!(
     cat?.enabled &&
@@ -259,6 +262,29 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
       setLang((cat?.languages || []).includes(PAGE_LANG[locale]) ? PAGE_LANG[locale] : v.language);
     }
   };
+
+  // a button on the page (a way of using it, an example's script): set the generator up the same way, unless a video is being made
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<Prefill>).detail || {};
+      if (busyRef.current) return;
+      if (d.source) {
+        setSource(d.source);
+        setConsent(false);
+      }
+      if (d.byRecording !== undefined) setByRecording(d.byRecording);
+      if (d.tpl && (cat?.templates || []).some((t) => t.id === d.tpl)) setTpl(d.tpl);
+      if (d.text !== undefined) {
+        setByRecording(false);
+        setText(d.text.slice(0, maxChars));
+      }
+      if (d.voice && (cat?.voices || []).some((v) => v.id === d.voice)) setVoice(d.voice);
+      if (d.lang) setLang(d.lang);
+      if (d.style) setStyle(d.style);
+    };
+    window.addEventListener(PREFILL_EVENT, on);
+    return () => window.removeEventListener(PREFILL_EVENT, on);
+  }, [cat, maxChars]);
 
   // 3: the price of what is written, a moment after typing stops
   useEffect(() => {

@@ -77,6 +77,7 @@ export interface PrUi {
   leaveNote: string;
   listen: string;
   stopListen: string;
+  useScript: string;
 }
 
 export interface PrCopy {
@@ -88,14 +89,16 @@ export interface PrCopy {
   lead: string;
   priceLine: string;
   try: string;
-  howTitle: string;
-  steps: { title: string; text: string }[];
+  waysTitle: string;
+  waysLead: string;
+  ways: { title: string; text: string; need: string; button: string }[];
+  waysTips: string;
+  scriptTips: string;
   whyTitle: string;
   points: { title: string; text: string }[];
-  usesTitle: string;
-  uses: string[];
   examplesTitle: string;
   examplesLead: string;
+  exampleUses: Record<string, string>;
   factsTitle: string;
   facts: { label: string; value: string }[];
   rulesTitle: string;
@@ -118,12 +121,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "Pick an avatar filmed on camera, write what they should say, choose a voice. In a few minutes you have a 1080p video of them saying it, with the mouth matched to every word.",
     priceLine: "From {min} credits for a short video, about {perMin} credits a minute. You pay for the length you get; a video that fails costs nothing.",
     try: "Make a video",
-    howTitle: "How it works",
-    steps: [
-      { title: "Pick an avatar", text: "Every avatar is a real person filmed on camera, not a generated face." },
-      { title: "Write the script", text: "Up to {max} seconds of speech. Choose one of the voices, the language and the tone." },
-      { title: "Get the video", text: "We read the script aloud, redraw only the mouth to match it, and sharpen the result to 1080p." },
-    ],
     whyTitle: "Why it looks real",
     points: [
       { title: "Real people, not generated faces", text: "The face, hands, light and room are a real recording. Only the mouth is redrawn, so nothing else can look made up." },
@@ -131,10 +128,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 voices, 10 languages", text: "Chinese, English, Japanese and Korean voices, reading in any of 10 languages, calm, energetic or serious." },
       { title: "Minutes, not days", text: "A 20-second video is usually ready in two to three minutes. No camera, no studio, no retakes." },
     ],
-    usesTitle: "Made for",
-    uses: ["Product explainers", "Shop and live-sale clips", "Course and training intros", "Announcements and news", "Social posts in several languages", "Onboarding and FAQs"],
-    examplesTitle: "Examples",
-    examplesLead: "Made with AI Avatar: one script each, in different voices and languages. Turn the sound on.",
+    waysTitle: "Four ways to use it",
+    waysLead: "Start from a typed script, or bring your own voice, video or face. Each button sets up the generator for you.",
+    ways: [
+      { title: "Type a script", text: "Pick one of our avatars, type what they should say and choose a voice, language and tone.", need: "You need: a script of up to {max} seconds read aloud (about 300 English words).", button: "Start with a script" },
+      { title: "Use your own voice", text: "Upload a recording instead of typing. The avatar speaks with your voice and your timing.", need: "You need: one speaker, MP3, WAV, M4A or a video with sound, up to {max} seconds and 25 MB.", button: "Upload a recording" },
+      { title: "Be the avatar", text: "Upload a video of yourself talking to the camera. We redraw your mouth to say the new script.", need: "You need: only you in the shot, face in view most of the time and not turned away; MP4, MOV or WebM up to 200 MB.", button: "Use my video" },
+      { title: "Put your face on an avatar", text: "Upload a photo of yourself. It goes on the avatar you pick, who then says your script. Only the face changes: hair, skin tone and glasses stay the avatar's.", need: "You need: a sharp front photo without glasses, hair off the face. Pick an avatar who looks like you.", button: "Use my photo" },
+    ],
+    waysTips: "Tips for a good recording, video or photo",
+    scriptTips: "How to write a script that sounds natural",
+    examplesTitle: "What people make with it",
+    examplesLead: "Each video below was made from the script under it. Press “Use this script” to try it, then change the words.",
+    exampleUses: { zh_yuna: "Product intro", en_marcus: "Customer announcement", ja_mina: "Service guide", ko_ivy: "Quick pitch", en_sofia: "Social post", zh_ethan_eric: "Launch promo" },
     factsTitle: "The facts",
     facts: [
       { label: "Output", value: "1080p MP4 with sound" },
@@ -233,6 +239,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "You can close this page: the video keeps being made. Find it later in",
       listen: "Listen to this voice",
       stopListen: "Stop",
+      useScript: "Use this script",
     },
   },
 
@@ -245,12 +252,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "选一位实拍的真人数字人，写下要说的话，挑一个声音。几分钟后，你就能拿到一条 1080p 视频：数字人把你的文案说出来，口型对上每一个字。",
     priceLine: "短视频 {min} 积分起，大约每分钟 {perMin} 积分。按实际时长收费，没做成不收钱。",
     try: "开始制作",
-    howTitle: "怎么用",
-    steps: [
-      { title: "选数字人", text: "每位数字人都是实拍的真人，不是 AI 生成的脸。" },
-      { title: "写文案", text: "每条最长 {max} 秒。选声音、语言和语气。" },
-      { title: "拿视频", text: "我们把文案读出来，只重画嘴部对上口型，再增强到 1080p。" },
-    ],
     whyTitle: "为什么看着真",
     points: [
       { title: "真人实拍，不是生成的脸", text: "脸、手、灯光、房间都是真实录像，只重画嘴部，其他地方不会露出 AI 的痕迹。" },
@@ -258,10 +259,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 种声音，10 种语言", text: "中文、英文、日文、韩文声音，可以读 10 种语言，语气有平稳、活泼、严肃。" },
       { title: "几分钟出片", text: "20 秒的视频一般 2–3 分钟做好。不用摄像机，不用棚，不用重拍。" },
     ],
-    usesTitle: "适合做",
-    uses: ["产品讲解", "电商带货短视频", "课程和培训开场", "公告和资讯", "多语言社媒内容", "新手引导和常见问题"],
-    examplesTitle: "示例",
-    examplesLead: "都是用 AI 数字人做的：每条一段文案，不同的声音和语言。记得打开声音。",
+    waysTitle: "四种用法",
+    waysLead: "可以直接写文案，也可以用自己的声音、视频或照片。点下面的按钮，生成器会帮你切换好。",
+    ways: [
+      { title: "写文案", text: "选一位数字人，写下要说的话，再选声音、语言和语气。", need: "需要准备：一段文案，念出来不超过 {max} 秒（中文约 450 字）。", button: "从写文案开始" },
+      { title: "用自己的声音", text: "不用打字，直接上传录音。数字人会用你的声音、按你的节奏说话。", need: "需要准备：只有一个人说话的录音，MP3、WAV、M4A 或带声音的视频，最长 {max} 秒、25 MB 以内。", button: "上传录音" },
+      { title: "自己当数字人", text: "上传一段你对着镜头说话的视频，我们重画你的嘴，让你说出新的文案。", need: "需要准备：画面里只有你，脸大部分时间在画面里、不侧过去；MP4、MOV 或 WebM，200 MB 以内。", button: "用我的视频" },
+      { title: "把你的脸换到数字人上", text: "上传一张你的照片，换到你选的数字人身上，再由数字人说你的文案。只换脸：发型、肤色和眼镜还是数字人自己的。", need: "需要准备：一张清晰的正脸照，不戴眼镜，头发不挡脸。尽量选和你长得像的数字人。", button: "用我的照片" },
+    ],
+    waysTips: "怎么准备录音、视频和照片（英文）",
+    scriptTips: "怎么写出自然的口播文案（英文）",
+    examplesTitle: "大家用它做什么",
+    examplesLead: "下面每条视频都是用它下方的文案做的。点“用这段文案”就能试，再改成你自己的话。",
+    exampleUses: { zh_yuna: "产品介绍", en_marcus: "客户通知", ja_mina: "服务介绍", ko_ivy: "一句话推广", en_sofia: "社交媒体帖子", zh_ethan_eric: "新品促销" },
     factsTitle: "参数",
     facts: [
       { label: "输出", value: "1080p MP4，带声音" },
@@ -360,6 +370,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "可以关掉这个页面，视频会继续制作。之后可以在这里找到：",
       listen: "试听这个声音",
       stopListen: "停止",
+      useScript: "用这段文案",
     },
   },
 
@@ -372,12 +383,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "撮影した実在のアバターを選び、話す内容を書き、声を選ぶだけ。数分で、その人があなたの台本を話す1080p動画ができます。口の動きは一語一語に合わせます。",
     priceLine: "短い動画は{min}クレジットから、1分あたり約{perMin}クレジット。実際の長さ分だけ。失敗した動画は無料です。",
     try: "動画を作る",
-    howTitle: "使い方",
-    steps: [
-      { title: "アバターを選ぶ", text: "全員がカメラで撮影した実在の人物です。AIが生成した顔ではありません。" },
-      { title: "台本を書く", text: "1本最長{max}秒。声、言語、話し方を選びます。" },
-      { title: "動画を受け取る", text: "台本を読み上げ、口元だけを描き直して合わせ、1080pに仕上げます。" },
-    ],
     whyTitle: "本物に見える理由",
     points: [
       { title: "生成ではなく実在の人物", text: "顔、手、光、部屋は本物の映像。描き直すのは口元だけなので、ほかが不自然になりません。" },
@@ -385,10 +390,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9つの声、10の言語", text: "中国語・英語・日本語・韓国語の声で10言語を読み上げ。落ち着いた、元気な、真剣な話し方。" },
       { title: "数日ではなく数分", text: "20秒の動画はふつう2〜3分で完成。カメラもスタジオも撮り直しも不要です。" },
     ],
-    usesTitle: "こんな用途に",
-    uses: ["商品紹介", "ECやライブ販売の動画", "講座や研修の導入", "お知らせ・ニュース", "多言語のSNS投稿", "オンボーディングとFAQ"],
-    examplesTitle: "作例",
-    examplesLead: "AIアバターで作成：台本ひとつずつ、声と言語を変えています。音声をオンにしてご覧ください。",
+    waysTitle: "4つの使い方",
+    waysLead: "台本を入力するだけでも、自分の声・動画・顔写真を使うこともできます。ボタンを押すと作成画面がその設定に切り替わります。",
+    ways: [
+      { title: "台本を入力", text: "アバターを選び、話す内容を入力して、声・言語・トーンを選びます。", need: "用意するもの：読み上げて{max}秒以内の台本（日本語で約500文字）。", button: "台本から始める" },
+      { title: "自分の声を使う", text: "入力する代わりに録音をアップロード。アバターがあなたの声とテンポで話します。", need: "用意するもの：話者が1人の録音（MP3、WAV、M4A、または音声付き動画）、{max}秒・25 MBまで。", button: "録音をアップロード" },
+      { title: "自分がアバターになる", text: "カメラに向かって話している自分の動画をアップロード。口元を描き直して、新しい台本を話させます。", need: "用意するもの：映っているのは自分だけで、顔がほぼずっと映り、横を向いていない動画。MP4、MOV、WebM、200 MBまで。", button: "自分の動画を使う" },
+      { title: "アバターに自分の顔を", text: "自分の写真をアップロードすると、選んだアバターの顔になり、そのアバターが台本を話します。変わるのは顔だけで、髪型・肌の色・眼鏡はアバターのままです。", need: "用意するもの：眼鏡なし、髪が顔にかからない鮮明な正面写真。自分に似たアバターを選んでください。", button: "自分の写真を使う" },
+    ],
+    waysTips: "録音・動画・写真の準備のコツ（英語）",
+    scriptTips: "自然に聞こえる台本の書き方（英語）",
+    examplesTitle: "こんな動画が作れます",
+    examplesLead: "下の動画はそれぞれ、その下の台本から作りました。「この台本を使う」を押して試し、言葉を書き換えてください。",
+    exampleUses: { zh_yuna: "商品紹介", en_marcus: "お客様へのお知らせ", ja_mina: "サービス案内", ko_ivy: "ひとことPR", en_sofia: "SNS投稿", zh_ethan_eric: "新商品のセール告知" },
     factsTitle: "仕様",
     facts: [
       { label: "出力", value: "1080p MP4（音声付き）" },
@@ -487,6 +501,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "このページを閉じても大丈夫です。動画は作成が続きます。あとで見るには：",
       listen: "この声を試聴",
       stopListen: "停止",
+      useScript: "この台本を使う",
     },
   },
 
@@ -499,12 +514,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "촬영한 실제 아바타를 고르고, 할 말을 쓰고, 목소리를 고르세요. 몇 분 뒤 그 사람이 대본을 말하는 1080p 영상이 나옵니다. 입 모양은 단어마다 맞춥니다.",
     priceLine: "짧은 영상은 {min}크레딧부터, 1분에 약 {perMin}크레딧. 실제 길이만큼만 내고, 실패한 영상은 무료입니다.",
     try: "영상 만들기",
-    howTitle: "사용 방법",
-    steps: [
-      { title: "아바타 선택", text: "모든 아바타는 카메라로 촬영한 실제 사람이며, AI로 만든 얼굴이 아닙니다." },
-      { title: "대본 작성", text: "한 편에 최대 {max}초. 목소리, 언어, 말투를 고릅니다." },
-      { title: "영상 받기", text: "대본을 읽고, 입 부분만 다시 그려 맞춘 뒤 1080p로 선명하게 만듭니다." },
-    ],
     whyTitle: "진짜처럼 보이는 이유",
     points: [
       { title: "생성이 아닌 실제 사람", text: "얼굴, 손, 조명, 공간은 실제 촬영본입니다. 입만 다시 그리므로 나머지가 어색해지지 않습니다." },
@@ -512,10 +521,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9가지 목소리, 10개 언어", text: "중국어·영어·일본어·한국어 목소리로 10개 언어를 읽습니다. 차분하게, 활기차게, 진지하게." },
       { title: "며칠이 아니라 몇 분", text: "20초 영상은 보통 2~3분이면 완성됩니다. 카메라도 스튜디오도 재촬영도 필요 없습니다." },
     ],
-    usesTitle: "이런 곳에",
-    uses: ["제품 설명", "쇼핑·라이브 판매 영상", "강의·교육 도입부", "공지와 뉴스", "다국어 SNS 게시물", "온보딩과 FAQ"],
-    examplesTitle: "예시",
-    examplesLead: "AI 아바타로 만들었습니다. 대본 하나씩, 목소리와 언어를 바꿨어요. 소리를 켜고 보세요.",
+    waysTitle: "네 가지 사용법",
+    waysLead: "대본만 입력해도 되고, 내 목소리·영상·얼굴 사진을 써도 됩니다. 버튼을 누르면 만들기 화면이 그 설정으로 바뀝니다.",
+    ways: [
+      { title: "대본 입력", text: "아바타를 고르고, 할 말을 입력한 뒤 목소리·언어·톤을 고르세요.", need: "준비물: 읽었을 때 {max}초 이내인 대본(한국어 약 450자).", button: "대본으로 시작" },
+      { title: "내 목소리 사용", text: "입력 대신 녹음을 올리세요. 아바타가 내 목소리와 속도로 말합니다.", need: "준비물: 한 사람만 말하는 녹음(MP3, WAV, M4A 또는 소리 있는 영상), {max}초·25 MB 이내.", button: "녹음 올리기" },
+      { title: "내가 아바타가 되기", text: "카메라를 보고 말하는 내 영상을 올리세요. 입을 다시 그려 새 대본을 말하게 합니다.", need: "준비물: 나 혼자 나오고, 얼굴이 거의 내내 보이며 옆으로 돌리지 않은 영상. MP4, MOV, WebM, 200 MB 이내.", button: "내 영상 사용" },
+      { title: "아바타에 내 얼굴 넣기", text: "내 사진을 올리면 고른 아바타의 얼굴이 되고, 그 아바타가 대본을 말합니다. 얼굴만 바뀌고 머리 모양·피부색·안경은 아바타 그대로입니다.", need: "준비물: 안경을 쓰지 않고 머리카락이 얼굴을 가리지 않은 선명한 정면 사진. 나와 닮은 아바타를 고르세요.", button: "내 사진 사용" },
+    ],
+    waysTips: "녹음·영상·사진 준비 요령(영어)",
+    scriptTips: "자연스럽게 들리는 대본 쓰는 법(영어)",
+    examplesTitle: "이런 영상을 만들 수 있어요",
+    examplesLead: "아래 영상은 각각 바로 아래 대본으로 만들었습니다. ‘이 대본 사용’을 눌러 써 보고 내용을 바꿔 보세요.",
+    exampleUses: { zh_yuna: "제품 소개", en_marcus: "고객 공지", ja_mina: "서비스 안내", ko_ivy: "짧은 홍보", en_sofia: "SNS 게시물", zh_ethan_eric: "신제품 출시 프로모션" },
     factsTitle: "사양",
     facts: [
       { label: "출력", value: "1080p MP4, 소리 포함" },
@@ -614,6 +632,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "이 페이지를 닫아도 됩니다. 영상은 계속 만들어집니다. 나중에 보려면:",
       listen: "이 목소리 듣기",
       stopListen: "중지",
+      useScript: "이 대본 사용",
     },
   },
 
@@ -626,12 +645,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "Elige un avatar grabado en cámara, escribe lo que debe decir y elige una voz. En unos minutos tienes un vídeo 1080p de esa persona diciéndolo, con la boca ajustada a cada palabra.",
     priceLine: "Desde {min} créditos un vídeo corto, unos {perMin} créditos por minuto. Pagas la duración que recibes; un vídeo que falla no cuesta nada.",
     try: "Crear un vídeo",
-    howTitle: "Cómo funciona",
-    steps: [
-      { title: "Elige un avatar", text: "Cada avatar es una persona real grabada en cámara, no una cara generada." },
-      { title: "Escribe el guion", text: "Hasta {max} segundos de voz. Elige la voz, el idioma y el tono." },
-      { title: "Recibe el vídeo", text: "Leemos el guion en voz alta, redibujamos solo la boca para que coincida y lo afinamos a 1080p." },
-    ],
     whyTitle: "Por qué parece real",
     points: [
       { title: "Personas reales, no caras generadas", text: "La cara, las manos, la luz y la sala son una grabación real. Solo se redibuja la boca, así que nada más parece inventado." },
@@ -639,10 +652,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 voces, 10 idiomas", text: "Voces en chino, inglés, japonés y coreano, que leen en 10 idiomas, con tono tranquilo, enérgico o serio." },
       { title: "Minutos, no días", text: "Un vídeo de 20 segundos suele estar listo en dos o tres minutos. Sin cámara, sin estudio, sin repeticiones." },
     ],
-    usesTitle: "Pensado para",
-    uses: ["Explicaciones de producto", "Vídeos de tienda y venta en directo", "Introducciones de cursos", "Anuncios y noticias", "Publicaciones en varios idiomas", "Bienvenida y preguntas frecuentes"],
-    examplesTitle: "Ejemplos",
-    examplesLead: "Hechos con Avatar IA: un guion cada uno, con distintas voces e idiomas. Activa el sonido.",
+    waysTitle: "Cuatro formas de usarlo",
+    waysLead: "Empieza con un guion escrito o usa tu propia voz, tu vídeo o tu cara. Cada botón prepara el generador por ti.",
+    ways: [
+      { title: "Escribe un guion", text: "Elige uno de nuestros avatares, escribe lo que debe decir y elige voz, idioma y tono.", need: "Necesitas: un guion de hasta {max} segundos leído en voz alta (unas 280 palabras).", button: "Empezar con un guion" },
+      { title: "Usa tu propia voz", text: "Sube una grabación en lugar de escribir. El avatar habla con tu voz y tu ritmo.", need: "Necesitas: una sola persona hablando, MP3, WAV, M4A o un vídeo con sonido, hasta {max} segundos y 25 MB.", button: "Subir una grabación" },
+      { title: "Sé tú el avatar", text: "Sube un vídeo tuyo hablando a cámara. Redibujamos tu boca para que diga el nuevo guion.", need: "Necesitas: solo tú en el plano, la cara visible casi todo el tiempo y sin girarla; MP4, MOV o WebM de hasta 200 MB.", button: "Usar mi vídeo" },
+      { title: "Pon tu cara en un avatar", text: "Sube una foto tuya. Va sobre el avatar que elijas, que luego dice tu guion. Solo cambia la cara: el pelo, el tono de piel y las gafas siguen siendo del avatar.", need: "Necesitas: una foto frontal nítida, sin gafas y sin pelo sobre la cara. Elige un avatar que se parezca a ti.", button: "Usar mi foto" },
+    ],
+    waysTips: "Consejos para la grabación, el vídeo o la foto (en inglés)",
+    scriptTips: "Cómo escribir un guion que suene natural (en inglés)",
+    examplesTitle: "Lo que se puede hacer",
+    examplesLead: "Cada vídeo se hizo con el guion que tiene debajo. Pulsa «Usar este guion» para probarlo y luego cambia las palabras.",
+    exampleUses: { zh_yuna: "Presentación de producto", en_marcus: "Aviso a clientes", ja_mina: "Guía de un servicio", ko_ivy: "Mensaje promocional corto", en_sofia: "Publicación en redes", zh_ethan_eric: "Promoción de lanzamiento" },
     factsTitle: "Datos",
     facts: [
       { label: "Salida", value: "MP4 1080p con sonido" },
@@ -741,6 +763,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "Puedes cerrar esta página: el vídeo se sigue creando. Encuéntralo luego en",
       listen: "Escuchar esta voz",
       stopListen: "Detener",
+      useScript: "Usar este guion",
     },
   },
 
@@ -753,12 +776,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "Escolha um avatar filmado em câmera, escreva o que ele deve dizer e escolha uma voz. Em poucos minutos você tem um vídeo 1080p dele falando, com a boca acompanhando cada palavra.",
     priceLine: "A partir de {min} créditos por vídeo curto, cerca de {perMin} créditos por minuto. Você paga pela duração que recebe; vídeo que falha não custa nada.",
     try: "Criar um vídeo",
-    howTitle: "Como funciona",
-    steps: [
-      { title: "Escolha um avatar", text: "Cada avatar é uma pessoa real filmada em câmera, não um rosto gerado." },
-      { title: "Escreva o roteiro", text: "Até {max} segundos de fala. Escolha a voz, o idioma e o tom." },
-      { title: "Receba o vídeo", text: "Lemos o roteiro em voz alta, redesenhamos só a boca para combinar e deixamos o resultado em 1080p." },
-    ],
     whyTitle: "Por que parece real",
     points: [
       { title: "Pessoas reais, não rostos gerados", text: "Rosto, mãos, luz e ambiente são uma gravação real. Só a boca é redesenhada, então nada mais parece inventado." },
@@ -766,10 +783,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 vozes, 10 idiomas", text: "Vozes em chinês, inglês, japonês e coreano, lendo em 10 idiomas, com tom calmo, animado ou sério." },
       { title: "Minutos, não dias", text: "Um vídeo de 20 segundos costuma ficar pronto em dois a três minutos. Sem câmera, sem estúdio, sem regravar." },
     ],
-    usesTitle: "Feito para",
-    uses: ["Explicação de produtos", "Vídeos de loja e live commerce", "Abertura de cursos e treinamentos", "Avisos e notícias", "Posts em vários idiomas", "Boas-vindas e perguntas frequentes"],
-    examplesTitle: "Exemplos",
-    examplesLead: "Feitos com o Avatar IA: um roteiro cada, com vozes e idiomas diferentes. Ative o som.",
+    waysTitle: "Quatro formas de usar",
+    waysLead: "Comece com um roteiro digitado ou use sua própria voz, seu vídeo ou seu rosto. Cada botão prepara o gerador para você.",
+    ways: [
+      { title: "Digite um roteiro", text: "Escolha um dos nossos avatares, digite o que ele deve dizer e escolha voz, idioma e tom.", need: "Você precisa de: um roteiro de até {max} segundos lido em voz alta (cerca de 280 palavras).", button: "Começar com um roteiro" },
+      { title: "Use sua própria voz", text: "Envie uma gravação em vez de digitar. O avatar fala com a sua voz e o seu ritmo.", need: "Você precisa de: uma só pessoa falando, MP3, WAV, M4A ou um vídeo com som, até {max} segundos e 25 MB.", button: "Enviar uma gravação" },
+      { title: "Seja o avatar", text: "Envie um vídeo seu falando para a câmera. Redesenhamos sua boca para dizer o novo roteiro.", need: "Você precisa de: só você na cena, rosto visível quase o tempo todo e sem virar; MP4, MOV ou WebM de até 200 MB.", button: "Usar meu vídeo" },
+      { title: "Coloque seu rosto em um avatar", text: "Envie uma foto sua. Ela vai para o avatar que você escolher, que então diz o seu roteiro. Só o rosto muda: cabelo, tom de pele e óculos continuam os do avatar.", need: "Você precisa de: uma foto de frente nítida, sem óculos e sem cabelo no rosto. Escolha um avatar parecido com você.", button: "Usar minha foto" },
+    ],
+    waysTips: "Dicas para a gravação, o vídeo ou a foto (em inglês)",
+    scriptTips: "Como escrever um roteiro que soe natural (em inglês)",
+    examplesTitle: "O que dá para fazer",
+    examplesLead: "Cada vídeo foi feito com o roteiro logo abaixo. Toque em “Usar este roteiro” para testar e depois mude as palavras.",
+    exampleUses: { zh_yuna: "Apresentação de produto", en_marcus: "Aviso aos clientes", ja_mina: "Guia de serviço", ko_ivy: "Chamada rápida", en_sofia: "Post para redes sociais", zh_ethan_eric: "Promoção de lançamento" },
     factsTitle: "Os números",
     facts: [
       { label: "Saída", value: "MP4 1080p com som" },
@@ -868,6 +894,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "Você pode fechar esta página: o vídeo continua sendo criado. Encontre-o depois em",
       listen: "Ouvir esta voz",
       stopListen: "Parar",
+      useScript: "Usar este roteiro",
     },
   },
 
@@ -880,12 +907,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "Wählen Sie einen vor der Kamera gefilmten Avatar, schreiben Sie, was er sagen soll, und wählen Sie eine Stimme. In wenigen Minuten haben Sie ein 1080p-Video, in dem er es sagt, mit dem Mund passend zu jedem Wort.",
     priceLine: "Ab {min} Credits für ein kurzes Video, etwa {perMin} Credits pro Minute. Sie zahlen die Länge, die Sie bekommen; ein fehlgeschlagenes Video kostet nichts.",
     try: "Video erstellen",
-    howTitle: "So funktioniert es",
-    steps: [
-      { title: "Avatar wählen", text: "Jeder Avatar ist ein echter, vor der Kamera gefilmter Mensch, kein generiertes Gesicht." },
-      { title: "Skript schreiben", text: "Bis zu {max} Sekunden Sprache. Wählen Sie Stimme, Sprache und Ton." },
-      { title: "Video erhalten", text: "Wir lesen das Skript vor, zeichnen nur den Mund passend neu und schärfen das Ergebnis auf 1080p." },
-    ],
     whyTitle: "Warum es echt aussieht",
     points: [
       { title: "Echte Menschen statt generierter Gesichter", text: "Gesicht, Hände, Licht und Raum sind eine echte Aufnahme. Nur der Mund wird neu gezeichnet, nichts anderes wirkt erfunden." },
@@ -893,10 +914,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 Stimmen, 10 Sprachen", text: "Chinesische, englische, japanische und koreanische Stimmen, die in 10 Sprachen lesen, ruhig, lebhaft oder ernst." },
       { title: "Minuten statt Tage", text: "Ein 20-Sekunden-Video ist meist in zwei bis drei Minuten fertig. Keine Kamera, kein Studio, keine Wiederholungen." },
     ],
-    usesTitle: "Gemacht für",
-    uses: ["Produkterklärungen", "Shop- und Live-Shopping-Clips", "Kurs- und Schulungseinstiege", "Ankündigungen und News", "Beiträge in mehreren Sprachen", "Onboarding und FAQs"],
-    examplesTitle: "Beispiele",
-    examplesLead: "Mit dem KI-Avatar erstellt: je ein Skript, mit verschiedenen Stimmen und Sprachen. Ton einschalten.",
+    waysTitle: "Vier Möglichkeiten",
+    waysLead: "Starten Sie mit einem getippten Skript oder nutzen Sie Ihre eigene Stimme, Ihr Video oder Ihr Gesicht. Jeder Button stellt den Generator passend ein.",
+    ways: [
+      { title: "Skript eingeben", text: "Wählen Sie einen unserer Avatare, schreiben Sie, was er sagen soll, und wählen Sie Stimme, Sprache und Ton.", need: "Sie brauchen: ein Skript, vorgelesen höchstens {max} Sekunden (etwa 250 Wörter).", button: "Mit einem Skript starten" },
+      { title: "Eigene Stimme nutzen", text: "Laden Sie statt eines Textes eine Aufnahme hoch. Der Avatar spricht mit Ihrer Stimme und in Ihrem Tempo.", need: "Sie brauchen: eine Aufnahme mit nur einer sprechenden Person, MP3, WAV, M4A oder ein Video mit Ton, bis {max} Sekunden und 25 MB.", button: "Aufnahme hochladen" },
+      { title: "Selbst der Avatar sein", text: "Laden Sie ein Video hoch, in dem Sie in die Kamera sprechen. Wir zeichnen Ihren Mund neu, damit Sie das neue Skript sprechen.", need: "Sie brauchen: nur Sie im Bild, das Gesicht fast die ganze Zeit sichtbar und nicht abgewandt; MP4, MOV oder WebM bis 200 MB.", button: "Mein Video nutzen" },
+      { title: "Ihr Gesicht auf einem Avatar", text: "Laden Sie ein Foto von sich hoch. Es kommt auf den Avatar Ihrer Wahl, der dann Ihr Skript spricht. Nur das Gesicht ändert sich: Haare, Hautton und Brille bleiben die des Avatars.", need: "Sie brauchen: ein scharfes Frontalfoto ohne Brille, Haare aus dem Gesicht. Wählen Sie einen Avatar, der Ihnen ähnelt.", button: "Mein Foto nutzen" },
+    ],
+    waysTips: "Tipps für Aufnahme, Video und Foto (auf Englisch)",
+    scriptTips: "So schreiben Sie ein natürlich klingendes Skript (auf Englisch)",
+    examplesTitle: "Was man damit macht",
+    examplesLead: "Jedes Video unten entstand aus dem Skript darunter. Klicken Sie auf „Dieses Skript nutzen“, um es zu testen, und ändern Sie dann den Text.",
+    exampleUses: { zh_yuna: "Produktvorstellung", en_marcus: "Kundeninformation", ja_mina: "Service-Anleitung", ko_ivy: "Kurzer Werbespot", en_sofia: "Social-Media-Post", zh_ethan_eric: "Launch-Aktion" },
     factsTitle: "Die Fakten",
     facts: [
       { label: "Ausgabe", value: "1080p-MP4 mit Ton" },
@@ -995,6 +1025,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "Sie können diese Seite schließen: Das Video wird weiter erstellt. Später finden Sie es unter",
       listen: "Diese Stimme anhören",
       stopListen: "Stopp",
+      useScript: "Dieses Skript nutzen",
     },
   },
 
@@ -1007,12 +1038,6 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     lead: "Choisissez un avatar filmé, écrivez ce qu'il doit dire, choisissez une voix. En quelques minutes, vous avez une vidéo 1080p où il le dit, la bouche calée sur chaque mot.",
     priceLine: "Dès {min} crédits pour une courte vidéo, environ {perMin} crédits la minute. Vous payez la durée obtenue ; une vidéo qui échoue ne coûte rien.",
     try: "Créer une vidéo",
-    howTitle: "Comment ça marche",
-    steps: [
-      { title: "Choisissez un avatar", text: "Chaque avatar est une vraie personne filmée, pas un visage généré." },
-      { title: "Écrivez le script", text: "Jusqu'à {max} secondes de parole. Choisissez la voix, la langue et le ton." },
-      { title: "Recevez la vidéo", text: "Nous lisons le script à voix haute, redessinons seulement la bouche pour qu'elle corresponde, puis affinons en 1080p." },
-    ],
     whyTitle: "Pourquoi c'est crédible",
     points: [
       { title: "De vraies personnes, pas des visages générés", text: "Le visage, les mains, la lumière et la pièce sont un vrai enregistrement. Seule la bouche est redessinée : rien d'autre ne paraît inventé." },
@@ -1020,10 +1045,19 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { title: "9 voix, 10 langues", text: "Des voix chinoises, anglaises, japonaises et coréennes qui lisent en 10 langues, sur un ton calme, dynamique ou sérieux." },
       { title: "Des minutes, pas des jours", text: "Une vidéo de 20 secondes est en général prête en deux à trois minutes. Ni caméra, ni studio, ni nouvelle prise." },
     ],
-    usesTitle: "Idéal pour",
-    uses: ["Présentations de produits", "Vidéos de boutique et de vente en direct", "Introductions de cours et de formations", "Annonces et actualités", "Publications en plusieurs langues", "Accueil et FAQ"],
-    examplesTitle: "Exemples",
-    examplesLead: "Réalisés avec l'Avatar IA : un script chacun, avec différentes voix et langues. Activez le son.",
+    waysTitle: "Quatre façons de l'utiliser",
+    waysLead: "Partez d'un script tapé, ou utilisez votre propre voix, votre vidéo ou votre visage. Chaque bouton prépare le générateur pour vous.",
+    ways: [
+      { title: "Tapez un script", text: "Choisissez l'un de nos avatars, écrivez ce qu'il doit dire et choisissez la voix, la langue et le ton.", need: "Il vous faut : un script de {max} secondes au plus, lu à voix haute (environ 300 mots).", button: "Commencer par un script" },
+      { title: "Utilisez votre propre voix", text: "Importez un enregistrement au lieu de taper. L'avatar parle avec votre voix et votre rythme.", need: "Il vous faut : une seule personne qui parle, en MP3, WAV, M4A ou une vidéo avec du son, jusqu'à {max} secondes et 25 Mo.", button: "Importer un enregistrement" },
+      { title: "Devenez l'avatar", text: "Importez une vidéo de vous parlant face caméra. Nous redessinons votre bouche pour qu'elle dise le nouveau script.", need: "Il vous faut : vous seul à l'image, le visage visible presque tout le temps et non détourné ; MP4, MOV ou WebM jusqu'à 200 Mo.", button: "Utiliser ma vidéo" },
+      { title: "Votre visage sur un avatar", text: "Importez une photo de vous. Elle va sur l'avatar que vous choisissez, qui dit ensuite votre script. Seul le visage change : cheveux, teint et lunettes restent ceux de l'avatar.", need: "Il vous faut : une photo de face nette, sans lunettes, cheveux dégagés du visage. Choisissez un avatar qui vous ressemble.", button: "Utiliser ma photo" },
+    ],
+    waysTips: "Conseils pour l'enregistrement, la vidéo ou la photo (en anglais)",
+    scriptTips: "Écrire un script qui sonne naturel (en anglais)",
+    examplesTitle: "Ce qu'on peut en faire",
+    examplesLead: "Chaque vidéo ci-dessous a été faite à partir du script affiché dessous. Cliquez sur « Utiliser ce script » pour l'essayer, puis changez le texte.",
+    exampleUses: { zh_yuna: "Présentation produit", en_marcus: "Annonce aux clients", ja_mina: "Présentation d'un service", ko_ivy: "Accroche courte", en_sofia: "Post pour les réseaux", zh_ethan_eric: "Promo de lancement" },
     factsTitle: "En bref",
     facts: [
       { label: "Sortie", value: "MP4 1080p avec son" },
@@ -1122,6 +1156,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       leaveNote: "Vous pouvez fermer cette page : la vidéo continue d'être créée. Retrouvez-la ensuite dans",
       listen: "Écouter cette voix",
       stopListen: "Arrêter",
+      useScript: "Utiliser ce script",
     },
   },
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, AudioLines, FileText, ImageIcon, Video } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
@@ -9,14 +10,17 @@ import {
   PRESENTER_MAX_SECONDS,
   PRESENTER_MIN_CREDITS,
   PRESENTER_PATH,
+  PRESENTER_VOICE_NAMES,
   presenterIsOpen,
 } from "@/lib/presenter";
 import { PR_COPY, PR_LOCALES, PR_TRANSLATED, fill, type PrLocale } from "./copy";
 import { PresenterGenerator } from "./generator";
+import { PrefillButton, type Prefill } from "./prefill-button";
 
 /**
  * AI Presenter: the product page and the generator on one page (like SpotEdit 2.0 on /image-edit). The opening says what it
- * is and the price, the generator follows at once, then how it works, why it looks real, examples, uses, facts, the rules and the FAQ.
+ * is and the price; four ways to use it (each sets the generator up), the generator, why it looks real, examples with their scripts
+ * ("Use this script" fills the generator), the facts, the rules and the FAQ. The longer how-to is on the blog (WAYS_TIPS, SCRIPT_TIPS).
  * One layout for every language; the words are in ./copy.ts. English is /ai-avatar, the others /<locale>/ai-avatar.
  * NEXT_PUBLIC_PRESENTER_SITE=0 makes the page a 404.
  *
@@ -27,14 +31,31 @@ import { PresenterGenerator } from "./generator";
 const BASE = "https://nanopocket.ai";
 const HERO_VIDEO = process.env.NEXT_PUBLIC_PRESENTER_HERO === "0" ? null : "/ai-presenter/hero.mp4";
 /** Examples made by the live studio on 2026-12-25 (demo_avatar/tpl_real/launch_examples, make_examples.py), 720p, each with its poster. */
-const EXAMPLES: { id: string; name: string; lang: string; portrait?: boolean }[] = [
-  { id: "zh_yuna", name: "Yuna", lang: "zh", portrait: true },
-  { id: "en_marcus", name: "Marcus", lang: "en" },
-  { id: "ja_mina", name: "Mina", lang: "ja" },
-  { id: "ko_ivy", name: "Ivy", lang: "ko" },
-  { id: "en_sofia", name: "Sofia", lang: "en" },
-  { id: "zh_ethan_eric", name: "Ethan", lang: "zh" },
+type Example = { id: string; name: string; lang: string; portrait?: boolean; tpl: string; voice: string; style: string; text: string };
+const EXAMPLES: Example[] = [
+  { id: "zh_yuna", name: "Yuna", lang: "zh", portrait: true, tpl: "r01_8048443", voice: "vivian", style: "calm",
+    text: "大家好，这条视频是用 NanoPocket AI 数字人做的。你只要输入文案，选一位数字人和声音，几分钟就能拿到一条真人出镜的讲解视频。" },
+  { id: "en_marcus", name: "Marcus", lang: "en", tpl: "r13_m28287", voice: "aiden", style: "serious",
+    text: "A quick update for our customers: starting next week, every order over fifty dollars ships free. Thank you for being with us." },
+  { id: "ja_mina", name: "Mina", lang: "ja", tpl: "r12_m4834", voice: "ono_anna", style: "calm",
+    text: "こんにちは。新しいサービスのご案内です。文章を入力するだけで、プレゼン動画をすぐに作ることができます。" },
+  { id: "ko_ivy", name: "Ivy", lang: "ko", tpl: "r19_cv_red", voice: "sohee", style: "calm",
+    text: "안녕하세요. 원고만 입력하면 몇 분 만에 발표 영상을 만들 수 있어요. 지금 바로 사용해 보세요." },
+  { id: "en_sofia", name: "Sofia", lang: "en", tpl: "r18_cv_wave", voice: "vivian", style: "energetic",
+    text: "Hey everyone! There is a new video every Friday, so hit follow and don't miss the next one." },
+  { id: "zh_ethan_eric", name: "Ethan", lang: "zh", tpl: "r14_m23887", voice: "eric", style: "energetic",
+    text: "大家好！新品今天正式上线，前一百位下单的朋友还有专属优惠，千万别错过。" },
 ];
+/** The four ways, in the order of PrCopy.ways: what each button sets in the generator. */
+const WAYS: { icon: typeof FileText; prefill: Prefill }[] = [
+  { icon: FileText, prefill: { source: "ours", byRecording: false } },
+  { icon: AudioLines, prefill: { byRecording: true } },
+  { icon: Video, prefill: { source: "own" } },
+  { icon: ImageIcon, prefill: { source: "photo" } },
+];
+/** The longer how-to, in English on the blog (lib/blog-posts-ai-avatar.ts): the page keeps to what each way needs. */
+const WAYS_TIPS = "/blog/ai-avatar-own-voice-video-photo-tips";
+const SCRIPT_TIPS = "/blog/make-a-product-explainer-video-from-a-script";
 
 const pathFor = (locale: PrLocale) => (locale === "en" ? PRESENTER_PATH : `/${locale}${PRESENTER_PATH}`);
 const VARS = { min: PRESENTER_MIN_CREDITS, perMin: PRESENTER_CREDITS_PER_MINUTE, max: PRESENTER_MAX_SECONDS };
@@ -100,26 +121,43 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
         )}
       </section>
 
+      {/* four ways to use it: each button sets the generator up */}
+      <section id="ways" className="scroll-mt-24 px-4 pb-12 sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-3 text-center text-2xl font-semibold tracking-tight sm:text-3xl">{c.waysTitle}</h2>
+          <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-white/60">{c.waysLead}</p>
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {c.ways.map((w, i) => {
+              const Icon = WAYS[i].icon;
+              return (
+                <li key={w.title} className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+                  <div className="mb-2 flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-white/60" aria-hidden="true" />
+                    <h3 className="text-base font-semibold">{w.title}</h3>
+                  </div>
+                  <p className="mb-2 text-sm leading-relaxed text-white/70">{w.text}</p>
+                  <p className="mb-4 text-xs leading-relaxed text-white/50">{f(w.need)}</p>
+                  <PrefillButton
+                    prefill={WAYS[i].prefill}
+                    className="mt-auto self-start rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white hover:bg-white hover:text-black"
+                  >
+                    {w.button}
+                  </PrefillButton>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            <Link href={SCRIPT_TIPS} className="text-white/70 underline underline-offset-4 hover:text-white">{c.scriptTips}</Link>
+            <Link href={WAYS_TIPS} className="text-white/70 underline underline-offset-4 hover:text-white">{c.waysTips}</Link>
+          </p>
+        </div>
+      </section>
+
       {/* the generator */}
       <section id="make" className="scroll-mt-24 px-4 pb-20 sm:px-6">
         <div className="mx-auto max-w-5xl">
           <PresenterGenerator locale={locale} ui={c.ui} />
-        </div>
-      </section>
-
-      {/* how it works */}
-      <section className="border-t border-white/10 px-6 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-semibold tracking-tight">{c.howTitle}</h2>
-          <ol className="grid gap-6 sm:grid-cols-3">
-            {c.steps.map((s, i) => (
-              <li key={s.title} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-                <span className="mb-3 block text-sm font-semibold text-white/40">0{i + 1}</span>
-                <h3 className="mb-2 text-lg font-semibold">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-white/60">{f(s.text)}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -154,8 +192,18 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
                   preload="none"
                   className={`w-full bg-black ${e.portrait ? "aspect-video object-contain" : "aspect-video object-cover"}`}
                 />
-                <figcaption className="px-4 py-3 text-sm text-white/70">
-                  {e.name} · {c.ui.languages[e.lang] || e.lang}
+                <figcaption className="flex flex-col gap-2 px-4 py-4">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-white/50">{c.exampleUses[e.id]}</span>
+                  <q lang={e.lang} className="text-sm leading-relaxed text-white/85">{e.text}</q>
+                  <span className="text-xs text-white/50">
+                    {e.name} · {PRESENTER_VOICE_NAMES[e.voice] || e.voice} · {c.ui.languages[e.lang] || e.lang} · {c.ui.styles[e.style] || e.style}
+                  </span>
+                  <PrefillButton
+                    prefill={{ source: "ours", tpl: e.tpl, text: e.text, voice: e.voice, lang: e.lang, style: e.style }}
+                    className="self-start rounded-full border border-white/25 px-3 py-1.5 text-xs font-medium text-white hover:bg-white hover:text-black"
+                  >
+                    {c.ui.useScript}
+                  </PrefillButton>
                 </figcaption>
               </figure>
             ))}
@@ -163,30 +211,18 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
         </div>
       </section>
 
-      {/* uses + facts */}
+      {/* facts */}
       <section className="border-t border-white/10 px-6 py-20">
-        <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="mb-6 text-2xl font-semibold tracking-tight">{c.usesTitle}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {c.uses.map((u) => (
-                <li key={u} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80">
-                  {u}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="mb-6 text-2xl font-semibold tracking-tight">{c.factsTitle}</h2>
-            <dl className="divide-y divide-white/10 rounded-3xl border border-white/10">
-              {c.facts.map((x) => (
-                <div key={x.label} className="flex justify-between gap-4 px-5 py-3 text-sm">
-                  <dt className="text-white/50">{x.label}</dt>
-                  <dd className="text-right text-white">{f(x.value)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-6 text-2xl font-semibold tracking-tight">{c.factsTitle}</h2>
+          <dl className="divide-y divide-white/10 rounded-3xl border border-white/10">
+            {c.facts.map((x) => (
+              <div key={x.label} className="flex justify-between gap-4 px-5 py-3 text-sm">
+                <dt className="text-white/50">{x.label}</dt>
+                <dd className="text-right text-white">{f(x.value)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
