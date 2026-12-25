@@ -130,8 +130,8 @@ function buildLlmsTxt(): string {
       ? [
           bullet(
             PRESENTER_PATH,
-            `${PRESENTER_NAME}: type a script and a real, filmed presenter says it (live, new ${PRESENTER_LAUNCH_DATE})`,
-            `Text to talking-presenter video. The presenters are real people filmed on camera who consented to read customers' scripts; only the mouth is redrawn to match the voice. 9 voices, 10 languages, up to ${PRESENTER_MAX_SECONDS} seconds, 1080p, about 2 minutes for a 20-second video. From ${PRESENTER_MIN_CREDITS} credits, about ${PRESENTER_CREDITS_PER_MINUTE} a minute; a video that fails or does not pass the lip check costs nothing. Accounts that have bought credits. It does not make an avatar of you or clone your voice.`
+            `${PRESENTER_NAME} (AI avatar video generator): type a script and a real, filmed person says it (live, new ${PRESENTER_LAUNCH_DATE})`,
+            `Text to talking-avatar video. The avatars are real people filmed on camera (stock footage), not generated faces; only the mouth is redrawn to match the voice. Also works with the customer's own recording, own video, or their photo put on an avatar; no voice cloning. 9 voices, 10 languages, up to ${PRESENTER_MAX_SECONDS} seconds, 1080p, about 2 minutes for a 20-second video. From ${PRESENTER_MIN_CREDITS} credits, about ${PRESENTER_CREDITS_PER_MINUTE} a minute; a video that fails or does not pass the lip check costs nothing. Accounts that have bought credits. It does not make an avatar of you or clone your voice.`
           ),
         ]
       : []),

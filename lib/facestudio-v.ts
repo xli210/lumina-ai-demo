@@ -61,7 +61,7 @@ export const FACESTUDIO_V_MODES: Record<string, string> = {
   head_fast: "Headswap Fast",
   enhance_fast: "Fast enhance",
   enhance_best: "Best-quality enhance",
-  presenter: "AI Presenter",
+  presenter: "AI Avatar",
 };
 
 /** The studio opened to the public on this day, UTC (preview 2026-10-10 to 13, one-week trial 2026-10-13 to 20). */

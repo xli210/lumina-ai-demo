@@ -63,6 +63,9 @@ const nextConfig = {
     return [
       // SpotEdit 2.0's static page is shown at /image-edit (app/image-edit/page.tsx), never at its file's own address.
       { source: "/spotedit2", destination: "/image-edit", permanent: true },
+      // 2026-12-25: AI Presenter was renamed AI Avatar on its first day (lib/presenter.ts PRESENTER_OLD_PATH).
+      { source: "/ai-presenter", destination: "/ai-avatar", permanent: true },
+      { source: "/:locale(zh-CN|ja|ko|es|pt-BR|de|fr)/ai-presenter", destination: "/:locale/ai-avatar", permanent: true },
       // 2026-12-19: the old pipeline reference named third-party models and was out of date; the specs live at /docs.
       { source: "/docs/face-swap-pipeline", destination: "/docs", permanent: true },
       { source: "/spotedit2/index.html", destination: "/image-edit", permanent: true },

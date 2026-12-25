@@ -17,7 +17,7 @@ import { PresenterGenerator } from "./generator";
 /**
  * AI Presenter: the product page and the generator on one page (like SpotEdit 2.0 on /image-edit). The opening says what it
  * is and the price, the generator follows at once, then how it works, why it looks real, examples, uses, facts, the rules and the FAQ.
- * One layout for every language; the words are in ./copy.ts. English is /ai-presenter, the others /<locale>/ai-presenter.
+ * One layout for every language; the words are in ./copy.ts. English is /ai-avatar, the others /<locale>/ai-avatar.
  * NEXT_PUBLIC_PRESENTER_SITE=0 makes the page a 404.
  *
  * The opening film (public/ai-presenter/hero.mp4, made by the live studio on 2026-12-25: Leo reads a line about the product; muted until the
@@ -139,7 +139,7 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
       </section>
 
       {/* examples */}
-      <section className="border-t border-white/10 px-6 py-20">
+      <section id="examples" className="scroll-mt-24 border-t border-white/10 px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-3 text-center text-3xl font-semibold tracking-tight">{c.examplesTitle}</h2>
           <p className="mx-auto mb-10 max-w-2xl text-center text-sm text-white/60">{c.examplesLead}</p>

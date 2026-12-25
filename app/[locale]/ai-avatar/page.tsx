@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PresenterLaunchPage, presenterMetadata } from "../../ai-presenter/launch-page";
-import { PR_TRANSLATED, type PrLocale } from "../../ai-presenter/copy";
+import { PresenterLaunchPage, presenterMetadata } from "../../ai-avatar/launch-page";
+import { PR_TRANSLATED, type PrLocale } from "../../ai-avatar/copy";
 
-// The AI Presenter page in the languages it has been translated into (app/ai-presenter/copy.ts). Any other locale 404s.
+// The AI Avatar page in the languages it has been translated into (app/ai-avatar/copy.ts). Any other locale 404s.
 
 export const dynamic = "force-dynamic";
 

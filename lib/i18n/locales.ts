@@ -70,7 +70,7 @@ export const TRANSLATED_PAGES: Record<string, readonly AppLocale[]> = {
   "/": ALL_TRANSLATED,
   "/face-swap": ALL_TRANSLATED,
   "/headswap-pro": ALL_TRANSLATED,
-  "/ai-presenter": ALL_TRANSLATED,
+  "/ai-avatar": ALL_TRANSLATED,
   "/facestudio-v": ALL_TRANSLATED,
   "/neo": ALL_TRANSLATED,
   "/black-friday": ALL_TRANSLATED,

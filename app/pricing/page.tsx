@@ -201,7 +201,7 @@ export default function PricingPage() {
                       <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
                     </td>
                     <td className={td}>From {PRESENTER_MIN_CREDITS} credits for a video up to about 20 seconds, then about {PRESENTER_CREDITS_PER_MINUTE} credits a minute. The price is shown before you start; you pay for the real length.</td>
-                    <td className={td}>A real, filmed presenter reads your script, up to {PRESENTER_MAX_SECONDS} seconds, 1080p. A video that fails or does not pass the lip check costs nothing. For accounts that have bought credits.</td>
+                    <td className={td}>A real, filmed person reads your script, up to {PRESENTER_MAX_SECONDS} seconds, 1080p. A video that fails or does not pass the lip check costs nothing. For accounts that have bought credits.</td>
                   </tr>
                 )}
                 <tr className="border-b border-border">

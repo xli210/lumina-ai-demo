@@ -19,6 +19,7 @@ import { Footer } from "../components/footer";
 import { ContinueBar } from "../components/continue-bar";
 import { SpotEditVideo } from "../components/spotedit-video";
 import { NeoAnnouncement } from "../components/neo-announcement";
+import { AvatarAnnouncement } from "../components/avatar-announcement";
 import { pageCopy } from "@/lib/i18n/page-copy";
 import { Button } from "@/components/ui/button";
 import { OnlineToolCards } from "./online-tools";
@@ -237,6 +238,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
         </div>
       </section>
 
+      <AvatarAnnouncement locale={locale} />
       {neo && <NeoAnnouncement c={neo} pageHref={translatedOrEnglish("/neo", locale)} />}
       <SpotEditVideo wide locale={locale} toolHref={translatedOrEnglish("/image-edit", locale)} />
 

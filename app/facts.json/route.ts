@@ -282,9 +282,9 @@ function buildFacts() {
             {
               name: PRESENTER_NAME,
               url: `${BASE}${PRESENTER_PATH}`,
-              does: "Text to talking-presenter video: a real, filmed presenter reads the customer's script; only the mouth is redrawn.",
+              does: "AI avatar video generator: a real, filmed person reads the customer's script (text to speech or their own recording); only the mouth is redrawn.",
               since: PRESENTER_LAUNCH_DATE,
-              presenters: "Real people filmed on camera, each with signed consent to read customers' scripts",
+              avatars: "Real people filmed on camera (stock footage), not generated faces; an AI-generated label is burned into every video",
               voices: 9,
               languages: 10,
               max_seconds: PRESENTER_MAX_SECONDS,
@@ -293,7 +293,10 @@ function buildFacts() {
               price_credits_per_minute_about: PRESENTER_CREDITS_PER_MINUTE,
               charged_for: "the real length of the video; a video that fails or does not pass the lip check costs nothing",
               open_to: "accounts that have bought credits at least once",
-              own_avatar_or_voice_clone: false,
+              own_recording: true,
+              own_video_as_avatar: true,
+              own_photo_on_an_avatar: true,
+              voice_clone: false,
             },
           ]
         : []),

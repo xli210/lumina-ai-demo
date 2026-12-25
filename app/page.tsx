@@ -9,6 +9,7 @@ import { ContinueBar } from "./components/continue-bar";
 import { HeroSection } from "./components/hero-section";
 import { AnnouncementSection } from "./components/announcement-section";
 import { NeoAnnouncement } from "./components/neo-announcement";
+import { AvatarAnnouncement } from "./components/avatar-announcement";
 import enCopy from "@/messages/pages/en.source.json";
 import { DemoSection } from "./components/demo-section";
 import { FeatureShowcase } from "./components/feature-showcase";
@@ -91,6 +92,7 @@ export default function Page() {
       <ToolRow locale="en" id="tools-phone" className="md:hidden" />
       <ChristmasClaim variant="band" />
       <BlackFridayTakeover locale="en" hubHref="/black-friday" />
+      <AvatarAnnouncement />
       <NeoAnnouncement c={enCopy.video.neo} pageHref="/neo" />
       <SpotEditVideo wide />
       <AnnouncementSection />

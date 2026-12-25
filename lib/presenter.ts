@@ -2,26 +2,28 @@
  * AI Presenter: a real, filmed presenter reads the customer's script (text -> voice -> the template's mouth redrawn -> 1080p).
  *
  * The video is made by the video studio (swap_pipelines studio_server, pipeline "presenter") and billed like every studio video:
- * /api/facestudio-v/{me,hold,job,settle} with a studio token. The difference is the page: it is on this site (/ai-presenter),
+ * /api/facestudio-v/{me,hold,job,settle} with a studio token. The difference is the page: it is on this site (/ai-avatar),
  * and its calls to the studio go through /api/presenter/studio/*, which adds the studio's access key on the server.
  *
  * Live since 2026-12-25. NEXT_PUBLIC_PRESENTER_SITE=0 hides it all again (the page 404s, no menu entry, no homepage card, no sitemap line).
  */
 
-export const PRESENTER_PATH = "/ai-presenter";
+export const PRESENTER_PATH = "/ai-avatar";
+/** Its first address (2026-12-25, as "AI Presenter"); next.config.mjs sends it to PRESENTER_PATH. */
+export const PRESENTER_OLD_PATH = "/ai-presenter";
 /** The day it goes live, Pacific time (What's new, sitemap, facts.json). Set on launch day. */
 export const PRESENTER_LAUNCH_DATE = "2026-12-25";
-export const PRESENTER_NAME = "Nano AI Presenter";
-/** Its short name per site language (footer, menus). The page's own words are in app/ai-presenter/copy.ts. */
+export const PRESENTER_NAME = "NanoPocket AI Avatar";
+/** Its short name per site language (footer, menus). The page's own words are in app/ai-avatar/copy.ts. */
 export const PRESENTER_SHORT_NAME: Record<string, string> = {
-  en: "AI Presenter",
-  "zh-CN": "AI 主播",
-  ja: "AIプレゼンター",
-  ko: "AI 프레젠터",
-  es: "Presentador IA",
-  "pt-BR": "Apresentador IA",
-  de: "KI-Moderator",
-  fr: "Présentateur IA",
+  en: "AI Avatar",
+  "zh-CN": "AI 数字人",
+  ja: "AIアバター",
+  ko: "AI 아바타",
+  es: "Avatar IA",
+  "pt-BR": "Avatar IA",
+  de: "KI-Avatar",
+  fr: "Avatar IA",
 };
 
 /**

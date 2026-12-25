@@ -109,6 +109,7 @@ const VIDEO_MODE_LABELS: Record<string, string> = {
   head_fast: "Headswap Fast",
   enhance_fast: "Fast enhance",
   enhance_best: "Best-quality enhance",
+  presenter: "AI Avatar",
 };
 
 export interface Tally {
