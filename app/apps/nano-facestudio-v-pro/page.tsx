@@ -33,6 +33,8 @@ import {
 import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
 import { PRODUCTS } from "@/lib/products";
+import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import {
   FACESTUDIO_V_PRO_REGULAR_PRICE_CENTS,
   blackFridayOn,
@@ -177,7 +179,7 @@ const faqs = (p: Pricing): { q: string; a: string }[] => [
   },
   {
     q: "Can I try it before I buy?",
-    a: "There is no trial of the desktop app. You can try video face swap in your browser first with Nano FaceStudio-V Online at /facestudio-v. If you buy it and have not activated it yet, you can ask for a full refund within 14 days.",
+    a: `There is no trial of the desktop app. You can try video face swap in your browser first with ${FACESTUDIO_V_NAME} at /facestudio-v. If you buy it and have not activated it yet, you can ask for a full refund within 14 days.`,
   },
   {
     q: "I already use the free Nano FaceSwap. What does V Pro add?",
@@ -475,6 +477,13 @@ function Ctas({ p }: { p: Pricing }) {
           <Arrow />
         </Link>
         <Link
+          href={ONLINE_HREF}
+          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
+        >
+          Try video face swap online first
+          <Arrow />
+        </Link>
+        <Link
           href={DOWNLOAD_HREF}
           className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
         >
@@ -483,11 +492,13 @@ function Ctas({ p }: { p: Pricing }) {
         </Link>
       </div>
       <p className="text-xs text-white/45">Installer digitally signed by NanoPocket AI LLC · Not activated yet? Full refund on request within 14 days.</p>
-      <p className="text-sm text-white/55">
-        Want to see video face swap first?{" "}
+      {/* Owner 12/25: the app has no trial, so say where to try it first. */}
+      <p className="text-sm text-white/60">
+        The app has no trial. Try video face swap in your browser first with{" "}
         <Link href={ONLINE_HREF} className="text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">
-          Try Nano FaceStudio-V Online in your browser
+          {FACESTUDIO_V_NAME}
         </Link>
+        ; new accounts get {SIGNUP_GRANT_CREDITS} free credits.
       </p>
     </div>
   );

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
+import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { facestudioProPrice, type FacestudioProPrice } from "@/lib/facestudio-pro-price";
 import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
 
@@ -389,13 +391,17 @@ export default function NanoFaceStudioProPage() {
               href="/face-swap"
               className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
             >
-              Try free online demos first
+              Try face swap online first
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 <path d="M3 7h8M8 3l3 4-3 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
           </div>
           <p className="mt-4 text-xs text-white/45">Signed installers for Windows and Mac · Not activated yet? Full refund on request within 14 days.</p>
+          {/* Owner 12/25: the app has no trial, so say where to try it first. */}
+          <p className="mt-3 text-sm text-white/60">
+            The app has no trial. Try face swap in your browser first: {DAILY_FREE_FACE_SWAPS} free swap a day, and {SIGNUP_GRANT_CREDITS} free credits for new accounts.
+          </p>
         </div>
       </section>
 
@@ -854,7 +860,7 @@ export default function NanoFaceStudioProPage() {
               href="/face-swap"
               className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-8 py-3 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
             >
-              Try free online demos
+              Try face swap online first
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 <path d="M3 7h8M8 3l3 4-3 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
