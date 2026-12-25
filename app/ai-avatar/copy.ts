@@ -94,6 +94,8 @@ export interface PrCopy {
   ways: { title: string; text: string; need: string; button: string }[];
   waysTips: string;
   scriptTips: string;
+  pipelineTitle: string;
+  pipeline: { title: string; text: string }[];
   whyTitle: string;
   points: { title: string; text: string }[];
   examplesTitle: string;
@@ -113,14 +115,21 @@ const LANG_NAMES_EN = { zh: "Chinese", en: "English", ja: "Japanese", ko: "Korea
 export const PR_COPY: Record<PrLocale, PrCopy> = {
   en: {
     name: "AI Avatar",
-    metaTitle: "AI Avatar Video Generator: type a script, a real person says it | NanoPocket",
+    metaTitle: "AI Avatar Video Generator With Real People",
     metaDescription:
-      "Turn a script into a talking-avatar video. Real people filmed on camera, not generated faces: pick an avatar, type what they should say, get a 1080p video in minutes. From {min} credits.",
+      "AI avatar videos from {min} credits: type a script and a real, filmed person says it in 1080p, lips matched. 9 voices, 10 languages, ready in 2–3 minutes.",
     kicker: "New · AI Avatar",
     title: "Type a script. A real person says it.",
-    lead: "Pick an avatar filmed on camera, write what they should say, choose a voice. In a few minutes you have a 1080p video of them saying it, with the mouth matched to every word.",
+    lead: "NanoPocket AI Avatar is an AI avatar video generator: type a script and a real, filmed person says it in a 1080p video, with the mouth matched to every word. Pick an avatar, write the words, choose a voice; it takes a few minutes.",
     priceLine: "From {min} credits for a short video, about {perMin} credits a minute. You pay for the length you get; a video that fails costs nothing.",
     try: "Make a video",
+    pipelineTitle: "What happens to your script",
+    pipeline: [
+      { title: "The voice", text: "Your script is read aloud in the voice, language and tone you chose, or your own recording is used." },
+      { title: "The picture", text: "The avatar's recording plays for as long as the speech lasts; a short clip loops back and forth." },
+      { title: "The mouth", text: "A lip-sync model redraws only the lower face, frame by frame, to follow the speech." },
+      { title: "The check", text: "Each video is scored for how well the lips follow the voice. One that fails is not delivered and the credits come back." },
+      { title: "The finish", text: "The video is sharpened to 1080p and gets a small AI-generated label." },    ],
     whyTitle: "Why it looks real",
     points: [
       { title: "Real people, not generated faces", text: "The face, hands, light and room are a real recording. Only the mouth is redrawn, so nothing else can look made up." },
@@ -140,7 +149,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "How to write a script that sounds natural",
     examplesTitle: "What people make with it",
     examplesLead: "Each video below was made from the script under it. Press “Use this script” to try it, then change the words.",
-    exampleUses: { zh_yuna: "Product intro", en_marcus: "Customer announcement", ja_mina: "Service guide", ko_ivy: "Quick pitch", en_sofia: "Social post", zh_ethan_eric: "Launch promo" },
+    exampleUses: { zh_yuna: "Product intro", en_marcus: "Team onboarding", ja_mina: "Service guide", ko_ivy: "Quick pitch", en_sofia: "Social post", zh_ethan_eric: "Weekly update" },
     factsTitle: "The facts",
     facts: [
       { label: "Output", value: "1080p MP4 with sound" },
@@ -245,13 +254,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   "zh-CN": {
     name: "AI 数字人",
-    metaTitle: "AI 数字人视频生成：输入文案，真人出镜替你说 | NanoPocket",
-    metaDescription: "把文案变成真人数字人口播视频。数字人都是实拍的真人，不是生成的脸：选数字人、写台词，几分钟拿到 1080p 视频。{min} 积分起。",
+    metaTitle: "AI 数字人视频生成：输入文案，真人出镜替你说",
+    metaDescription: "AI 数字人视频 {min} 积分起：输入文案，实拍真人出镜替你说，1080p、口型对上。9 个声音、10 种语言，2–3 分钟出片。",
     kicker: "新品 · AI 数字人",
     title: "输入文案，真人出镜替你说。",
-    lead: "选一位实拍的真人数字人，写下要说的话，挑一个声音。几分钟后，你就能拿到一条 1080p 视频：数字人把你的文案说出来，口型对上每一个字。",
+    lead: "NanoPocket AI 数字人是一款 AI 数字人视频生成工具：输入文案，实拍的真人就会在 1080p 视频里替你说出来，口型对上每一个字。选数字人、写文案、挑声音，几分钟就好。",
     priceLine: "短视频 {min} 积分起，大约每分钟 {perMin} 积分。按实际时长收费，没做成不收钱。",
     try: "开始制作",
+    pipelineTitle: "你的文案经过哪几步",
+    pipeline: [
+      { title: "配音", text: "按你选的声音、语言和语气把文案读出来；用自己的录音时直接用录音。" },
+      { title: "画面", text: "数字人的原片按语音长度播放，短片段会来回循环。" },
+      { title: "口型", text: "对口型模型逐帧只重画嘴部，跟上语音。" },
+      { title: "检查", text: "每条视频都会检查口型是否跟上声音，不合格的不交付，积分退回。" },
+      { title: "收尾", text: "画质增强到 1080p，并加上一个小的 AI 生成标记。" },    ],
     whyTitle: "为什么看着真",
     points: [
       { title: "真人实拍，不是生成的脸", text: "脸、手、灯光、房间都是真实录像，只重画嘴部，其他地方不会露出 AI 的痕迹。" },
@@ -271,7 +287,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "怎么写出自然的口播文案（英文）",
     examplesTitle: "大家用它做什么",
     examplesLead: "下面每条视频都是用它下方的文案做的。点“用这段文案”就能试，再改成你自己的话。",
-    exampleUses: { zh_yuna: "产品介绍", en_marcus: "客户通知", ja_mina: "服务介绍", ko_ivy: "一句话推广", en_sofia: "社交媒体帖子", zh_ethan_eric: "新品促销" },
+    exampleUses: { zh_yuna: "产品介绍", en_marcus: "新员工入职", ja_mina: "服务介绍", ko_ivy: "一句话推广", en_sofia: "社交媒体帖子", zh_ethan_eric: "每周更新" },
     factsTitle: "参数",
     facts: [
       { label: "输出", value: "1080p MP4，带声音" },
@@ -376,13 +392,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   ja: {
     name: "AIアバター",
-    metaTitle: "AIアバター動画生成：台本を入力すると実在の人物が話します | NanoPocket",
-    metaDescription: "台本を話すアバター動画に。生成された顔ではなく、撮影した実在の人物です。アバターを選び、台本を書けば数分で1080p動画に。{min}クレジットから。",
+    metaTitle: "AIアバター動画生成：台本を実在の人物が話します",
+    metaDescription: "AIアバター動画が{min}クレジットから。台本を入力すると、撮影した実在の人物が1080pで話します。9種類の声・10言語、2〜3分で完成。",
     kicker: "新登場 · AIアバター",
     title: "台本を入力。実在の人物が話します。",
-    lead: "撮影した実在のアバターを選び、話す内容を書き、声を選ぶだけ。数分で、その人があなたの台本を話す1080p動画ができます。口の動きは一語一語に合わせます。",
+    lead: "NanoPocket AIアバターは、台本を入力すると撮影した実在の人物が話す1080p動画を作る、AIアバター動画生成ツールです。口の動きは一語一語に合わせます。アバターを選び、台本を書き、声を選ぶだけで、数分で完成します。",
     priceLine: "短い動画は{min}クレジットから、1分あたり約{perMin}クレジット。実際の長さ分だけ。失敗した動画は無料です。",
     try: "動画を作る",
+    pipelineTitle: "台本が動画になるまで",
+    pipeline: [
+      { title: "音声", text: "選んだ声・言語・トーンで台本を読み上げます。自分の録音ならそれを使います。" },
+      { title: "映像", text: "アバターの撮影映像を音声の長さだけ再生します。短い映像は往復でループします。" },
+      { title: "口元", text: "リップシンクモデルが口元だけを1コマずつ描き直し、音声に合わせます。" },
+      { title: "チェック", text: "口の動きが音声に合っているかを動画ごとに確認します。合格しない動画は納品せず、クレジットは戻ります。" },
+      { title: "仕上げ", text: "1080pに高画質化し、小さな「AI生成」表示を入れます。" },    ],
     whyTitle: "本物に見える理由",
     points: [
       { title: "生成ではなく実在の人物", text: "顔、手、光、部屋は本物の映像。描き直すのは口元だけなので、ほかが不自然になりません。" },
@@ -402,7 +425,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "自然に聞こえる台本の書き方（英語）",
     examplesTitle: "こんな動画が作れます",
     examplesLead: "下の動画はそれぞれ、その下の台本から作りました。「この台本を使う」を押して試し、言葉を書き換えてください。",
-    exampleUses: { zh_yuna: "商品紹介", en_marcus: "お客様へのお知らせ", ja_mina: "サービス案内", ko_ivy: "ひとことPR", en_sofia: "SNS投稿", zh_ethan_eric: "新商品のセール告知" },
+    exampleUses: { zh_yuna: "商品紹介", en_marcus: "新入社員向け案内", ja_mina: "サービス案内", ko_ivy: "ひとことPR", en_sofia: "SNS投稿", zh_ethan_eric: "週次アップデート" },
     factsTitle: "仕様",
     facts: [
       { label: "出力", value: "1080p MP4（音声付き）" },
@@ -507,13 +530,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   ko: {
     name: "AI 아바타",
-    metaTitle: "AI 아바타: 대본을 입력하면 실제 사람이 말합니다 | NanoPocket",
-    metaDescription: "대본을 말하는 아바타 영상으로. 생성된 얼굴이 아니라 촬영한 실제 사람입니다. 아바타를 고르고 대본을 쓰면 몇 분 만에 1080p 영상. {min}크레딧부터.",
+    metaTitle: "AI 아바타 영상 생성: 대본을 실제 사람이 말합니다",
+    metaDescription: "AI 아바타 영상 {min}크레딧부터. 대본을 입력하면 촬영한 실제 사람이 1080p로 말합니다. 목소리 9개, 10개 언어, 2~3분 완성.",
     kicker: "신규 · AI 아바타",
     title: "대본을 입력하세요. 실제 사람이 말합니다.",
-    lead: "촬영한 실제 아바타를 고르고, 할 말을 쓰고, 목소리를 고르세요. 몇 분 뒤 그 사람이 대본을 말하는 1080p 영상이 나옵니다. 입 모양은 단어마다 맞춥니다.",
+    lead: "NanoPocket AI 아바타는 대본을 입력하면 촬영한 실제 사람이 1080p 영상으로 말해 주는 AI 아바타 영상 생성기입니다. 입 모양은 단어마다 맞춥니다. 아바타를 고르고, 대본을 쓰고, 목소리를 고르면 몇 분이면 됩니다.",
     priceLine: "짧은 영상은 {min}크레딧부터, 1분에 약 {perMin}크레딧. 실제 길이만큼만 내고, 실패한 영상은 무료입니다.",
     try: "영상 만들기",
+    pipelineTitle: "대본이 영상이 되기까지",
+    pipeline: [
+      { title: "음성", text: "고른 목소리·언어·톤으로 대본을 읽습니다. 내 녹음이면 그대로 씁니다." },
+      { title: "화면", text: "아바타의 촬영 영상을 음성 길이만큼 재생합니다. 짧은 영상은 앞뒤로 반복됩니다." },
+      { title: "입 모양", text: "립싱크 모델이 아래 얼굴만 프레임마다 다시 그려 음성을 따라가게 합니다." },
+      { title: "검사", text: "영상마다 입 모양이 목소리를 잘 따라가는지 검사합니다. 통과하지 못하면 전달하지 않고 크레딧을 돌려드립니다." },
+      { title: "마무리", text: "1080p로 선명하게 만들고 작은 ‘AI 생성’ 표시를 넣습니다." },    ],
     whyTitle: "진짜처럼 보이는 이유",
     points: [
       { title: "생성이 아닌 실제 사람", text: "얼굴, 손, 조명, 공간은 실제 촬영본입니다. 입만 다시 그리므로 나머지가 어색해지지 않습니다." },
@@ -533,7 +563,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "자연스럽게 들리는 대본 쓰는 법(영어)",
     examplesTitle: "이런 영상을 만들 수 있어요",
     examplesLead: "아래 영상은 각각 바로 아래 대본으로 만들었습니다. ‘이 대본 사용’을 눌러 써 보고 내용을 바꿔 보세요.",
-    exampleUses: { zh_yuna: "제품 소개", en_marcus: "고객 공지", ja_mina: "서비스 안내", ko_ivy: "짧은 홍보", en_sofia: "SNS 게시물", zh_ethan_eric: "신제품 출시 프로모션" },
+    exampleUses: { zh_yuna: "제품 소개", en_marcus: "신규 입사자 안내", ja_mina: "서비스 안내", ko_ivy: "짧은 홍보", en_sofia: "SNS 게시물", zh_ethan_eric: "주간 업데이트" },
     factsTitle: "사양",
     facts: [
       { label: "출력", value: "1080p MP4, 소리 포함" },
@@ -638,13 +668,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   es: {
     name: "Avatar IA",
-    metaTitle: "Avatar IA: escribe un guion y una persona real lo dice | NanoPocket",
-    metaDescription: "Convierte un guion en un vídeo con avatar. Personas reales grabadas, no caras generadas: elige un avatar, escribe lo que debe decir y recibe un vídeo 1080p en minutos. Desde {min} créditos.",
+    metaTitle: "Generador de avatar IA con personas reales",
+    metaDescription: "Vídeos con avatar IA desde {min} créditos: escribe un guion y una persona real grabada lo dice en 1080p. 9 voces, 10 idiomas, listo en 2–3 minutos.",
     kicker: "Nuevo · Avatar IA",
     title: "Escribe un guion. Una persona real lo dice.",
-    lead: "Elige un avatar grabado en cámara, escribe lo que debe decir y elige una voz. En unos minutos tienes un vídeo 1080p de esa persona diciéndolo, con la boca ajustada a cada palabra.",
+    lead: "NanoPocket Avatar IA es un generador de vídeos con avatar IA: escribe un guion y una persona real, grabada en cámara, lo dice en un vídeo 1080p con la boca ajustada a cada palabra. Elige un avatar, escribe el texto y elige una voz: tarda unos minutos.",
     priceLine: "Desde {min} créditos un vídeo corto, unos {perMin} créditos por minuto. Pagas la duración que recibes; un vídeo que falla no cuesta nada.",
     try: "Crear un vídeo",
+    pipelineTitle: "Qué pasa con tu guion",
+    pipeline: [
+      { title: "La voz", text: "Tu guion se lee en voz alta con la voz, el idioma y el tono que elegiste, o se usa tu propia grabación." },
+      { title: "La imagen", text: "La grabación del avatar se reproduce mientras dura el audio; un clip corto se repite hacia delante y hacia atrás." },
+      { title: "La boca", text: "Un modelo de sincronización labial redibuja solo la parte baja de la cara, fotograma a fotograma." },
+      { title: "La comprobación", text: "Cada vídeo se puntúa según cómo siguen los labios a la voz. Si no pasa, no se entrega y se devuelven los créditos." },
+      { title: "El acabado", text: "El vídeo se mejora a 1080p y lleva una pequeña etiqueta de «generado con IA»." },    ],
     whyTitle: "Por qué parece real",
     points: [
       { title: "Personas reales, no caras generadas", text: "La cara, las manos, la luz y la sala son una grabación real. Solo se redibuja la boca, así que nada más parece inventado." },
@@ -664,7 +701,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "Cómo escribir un guion que suene natural (en inglés)",
     examplesTitle: "Lo que se puede hacer",
     examplesLead: "Cada vídeo se hizo con el guion que tiene debajo. Pulsa «Usar este guion» para probarlo y luego cambia las palabras.",
-    exampleUses: { zh_yuna: "Presentación de producto", en_marcus: "Aviso a clientes", ja_mina: "Guía de un servicio", ko_ivy: "Mensaje promocional corto", en_sofia: "Publicación en redes", zh_ethan_eric: "Promoción de lanzamiento" },
+    exampleUses: { zh_yuna: "Presentación de producto", en_marcus: "Bienvenida al equipo", ja_mina: "Guía de un servicio", ko_ivy: "Mensaje promocional corto", en_sofia: "Publicación en redes", zh_ethan_eric: "Novedades de la semana" },
     factsTitle: "Datos",
     facts: [
       { label: "Salida", value: "MP4 1080p con sonido" },
@@ -769,13 +806,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   "pt-BR": {
     name: "Avatar IA",
-    metaTitle: "Avatar IA: digite um roteiro e uma pessoa real fala | NanoPocket",
-    metaDescription: "Transforme um roteiro em vídeo com avatar. Pessoas reais filmadas, não rostos gerados: escolha um avatar, escreva o que ele deve dizer e receba um vídeo 1080p em minutos. A partir de {min} créditos.",
+    metaTitle: "Gerador de avatar IA com pessoas reais",
+    metaDescription: "Vídeos com avatar IA a partir de {min} créditos: digite um roteiro e uma pessoa real filmada fala em 1080p. 9 vozes, 10 idiomas, pronto em 2–3 minutos.",
     kicker: "Novo · Avatar IA",
     title: "Digite um roteiro. Uma pessoa real fala.",
-    lead: "Escolha um avatar filmado em câmera, escreva o que ele deve dizer e escolha uma voz. Em poucos minutos você tem um vídeo 1080p dele falando, com a boca acompanhando cada palavra.",
+    lead: "NanoPocket Avatar IA é um gerador de vídeos com avatar IA: digite um roteiro e uma pessoa real, filmada em câmera, fala em um vídeo 1080p com a boca acompanhando cada palavra. Escolha um avatar, escreva o texto e escolha uma voz: leva poucos minutos.",
     priceLine: "A partir de {min} créditos por vídeo curto, cerca de {perMin} créditos por minuto. Você paga pela duração que recebe; vídeo que falha não custa nada.",
     try: "Criar um vídeo",
+    pipelineTitle: "O que acontece com o seu roteiro",
+    pipeline: [
+      { title: "A voz", text: "Seu roteiro é lido em voz alta na voz, idioma e tom escolhidos, ou usamos a sua própria gravação." },
+      { title: "A imagem", text: "A gravação do avatar toca enquanto dura a fala; um clipe curto vai e volta em loop." },
+      { title: "A boca", text: "Um modelo de sincronização labial redesenha só a parte de baixo do rosto, quadro a quadro." },
+      { title: "A verificação", text: "Cada vídeo recebe uma nota de quanto os lábios acompanham a voz. Se não passar, não é entregue e os créditos voltam." },
+      { title: "O acabamento", text: "O vídeo é melhorado para 1080p e recebe um pequeno selo de “gerado por IA”." },    ],
     whyTitle: "Por que parece real",
     points: [
       { title: "Pessoas reais, não rostos gerados", text: "Rosto, mãos, luz e ambiente são uma gravação real. Só a boca é redesenhada, então nada mais parece inventado." },
@@ -795,7 +839,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "Como escrever um roteiro que soe natural (em inglês)",
     examplesTitle: "O que dá para fazer",
     examplesLead: "Cada vídeo foi feito com o roteiro logo abaixo. Toque em “Usar este roteiro” para testar e depois mude as palavras.",
-    exampleUses: { zh_yuna: "Apresentação de produto", en_marcus: "Aviso aos clientes", ja_mina: "Guia de serviço", ko_ivy: "Chamada rápida", en_sofia: "Post para redes sociais", zh_ethan_eric: "Promoção de lançamento" },
+    exampleUses: { zh_yuna: "Apresentação de produto", en_marcus: "Boas-vindas à equipe", ja_mina: "Guia de serviço", ko_ivy: "Chamada rápida", en_sofia: "Post para redes sociais", zh_ethan_eric: "Novidades da semana" },
     factsTitle: "Os números",
     facts: [
       { label: "Saída", value: "MP4 1080p com som" },
@@ -900,13 +944,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   de: {
     name: "KI-Avatar",
-    metaTitle: "KI-Avatar: Skript eingeben, ein echter Mensch spricht es | NanoPocket",
-    metaDescription: "Aus einem Skript wird ein Avatar-Video. Echte, gefilmte Menschen statt generierter Gesichter: Avatar wählen, Text schreiben, in Minuten ein 1080p-Video erhalten. Ab {min} Credits.",
+    metaTitle: "KI-Avatar-Video-Generator mit echten Menschen",
+    metaDescription: "KI-Avatar-Videos ab {min} Credits: Skript eingeben, ein echter, gefilmter Mensch spricht es in 1080p. 9 Stimmen, 10 Sprachen, fertig in 2–3 Minuten.",
     kicker: "Neu · KI-Avatar",
     title: "Skript eingeben. Ein echter Mensch spricht es.",
-    lead: "Wählen Sie einen vor der Kamera gefilmten Avatar, schreiben Sie, was er sagen soll, und wählen Sie eine Stimme. In wenigen Minuten haben Sie ein 1080p-Video, in dem er es sagt, mit dem Mund passend zu jedem Wort.",
+    lead: "NanoPocket KI-Avatar ist ein KI-Avatar-Video-Generator: Sie geben ein Skript ein, und ein echter, gefilmter Mensch spricht es in einem 1080p-Video, lippensynchron Wort für Wort. Avatar wählen, Text schreiben, Stimme wählen: in wenigen Minuten fertig.",
     priceLine: "Ab {min} Credits für ein kurzes Video, etwa {perMin} Credits pro Minute. Sie zahlen die Länge, die Sie bekommen; ein fehlgeschlagenes Video kostet nichts.",
     try: "Video erstellen",
+    pipelineTitle: "Was mit Ihrem Skript passiert",
+    pipeline: [
+      { title: "Die Stimme", text: "Ihr Skript wird in der gewählten Stimme, Sprache und Tonlage vorgelesen, oder Ihre eigene Aufnahme wird genutzt." },
+      { title: "Das Bild", text: "Die Aufnahme des Avatars läuft so lange wie die Sprache; ein kurzer Clip läuft vor und zurück." },
+      { title: "Der Mund", text: "Ein Lippensynchron-Modell zeichnet nur das untere Gesicht Bild für Bild neu." },
+      { title: "Die Prüfung", text: "Jedes Video wird darauf geprüft, wie gut die Lippen der Stimme folgen. Fällt es durch, wird es nicht geliefert und die Credits kommen zurück." },
+      { title: "Der Feinschliff", text: "Das Video wird auf 1080p geschärft und erhält einen kleinen Hinweis „KI-generiert“." },    ],
     whyTitle: "Warum es echt aussieht",
     points: [
       { title: "Echte Menschen statt generierter Gesichter", text: "Gesicht, Hände, Licht und Raum sind eine echte Aufnahme. Nur der Mund wird neu gezeichnet, nichts anderes wirkt erfunden." },
@@ -926,7 +977,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "So schreiben Sie ein natürlich klingendes Skript (auf Englisch)",
     examplesTitle: "Was man damit macht",
     examplesLead: "Jedes Video unten entstand aus dem Skript darunter. Klicken Sie auf „Dieses Skript nutzen“, um es zu testen, und ändern Sie dann den Text.",
-    exampleUses: { zh_yuna: "Produktvorstellung", en_marcus: "Kundeninformation", ja_mina: "Service-Anleitung", ko_ivy: "Kurzer Werbespot", en_sofia: "Social-Media-Post", zh_ethan_eric: "Launch-Aktion" },
+    exampleUses: { zh_yuna: "Produktvorstellung", en_marcus: "Einarbeitung neuer Kollegen", ja_mina: "Service-Anleitung", ko_ivy: "Kurzer Werbespot", en_sofia: "Social-Media-Post", zh_ethan_eric: "Wochen-Update" },
     factsTitle: "Die Fakten",
     facts: [
       { label: "Ausgabe", value: "1080p-MP4 mit Ton" },
@@ -1031,13 +1082,20 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
 
   fr: {
     name: "Avatar IA",
-    metaTitle: "Avatar IA : tapez un script, une vraie personne le dit | NanoPocket",
-    metaDescription: "Transformez un script en vidéo avec avatar. De vraies personnes filmées, pas des visages générés : choisissez un avatar, écrivez son texte, recevez une vidéo 1080p en quelques minutes. Dès {min} crédits.",
+    metaTitle: "Générateur d'avatar IA avec de vraies personnes",
+    metaDescription: "Vidéos avatar IA dès {min} crédits : tapez un script, une vraie personne filmée le dit en 1080p. 9 voix, 10 langues, prête en 2 à 3 minutes.",
     kicker: "Nouveau · Avatar IA",
     title: "Tapez un script. Une vraie personne le dit.",
-    lead: "Choisissez un avatar filmé, écrivez ce qu'il doit dire, choisissez une voix. En quelques minutes, vous avez une vidéo 1080p où il le dit, la bouche calée sur chaque mot.",
+    lead: "NanoPocket Avatar IA est un générateur de vidéos avatar IA : tapez un script et une vraie personne filmée le dit dans une vidéo 1080p, la bouche calée sur chaque mot. Choisissez un avatar, écrivez le texte, choisissez une voix : quelques minutes suffisent.",
     priceLine: "Dès {min} crédits pour une courte vidéo, environ {perMin} crédits la minute. Vous payez la durée obtenue ; une vidéo qui échoue ne coûte rien.",
     try: "Créer une vidéo",
+    pipelineTitle: "Ce que devient votre script",
+    pipeline: [
+      { title: "La voix", text: "Votre script est lu à voix haute avec la voix, la langue et le ton choisis, ou nous utilisons votre propre enregistrement." },
+      { title: "L'image", text: "L'enregistrement de l'avatar est lu aussi longtemps que la parole ; un clip court tourne en boucle dans les deux sens." },
+      { title: "La bouche", text: "Un modèle de synchronisation labiale redessine seulement le bas du visage, image par image." },
+      { title: "La vérification", text: "Chaque vidéo est notée selon la façon dont les lèvres suivent la voix. Si elle échoue, elle n'est pas livrée et les crédits sont rendus." },
+      { title: "La finition", text: "La vidéo est affinée en 1080p et reçoit une petite mention « généré par IA »." },    ],
     whyTitle: "Pourquoi c'est crédible",
     points: [
       { title: "De vraies personnes, pas des visages générés", text: "Le visage, les mains, la lumière et la pièce sont un vrai enregistrement. Seule la bouche est redessinée : rien d'autre ne paraît inventé." },
@@ -1057,7 +1115,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     scriptTips: "Écrire un script qui sonne naturel (en anglais)",
     examplesTitle: "Ce qu'on peut en faire",
     examplesLead: "Chaque vidéo ci-dessous a été faite à partir du script affiché dessous. Cliquez sur « Utiliser ce script » pour l'essayer, puis changez le texte.",
-    exampleUses: { zh_yuna: "Présentation produit", en_marcus: "Annonce aux clients", ja_mina: "Présentation d'un service", ko_ivy: "Accroche courte", en_sofia: "Post pour les réseaux", zh_ethan_eric: "Promo de lancement" },
+    exampleUses: { zh_yuna: "Présentation produit", en_marcus: "Accueil des nouveaux", ja_mina: "Présentation d'un service", ko_ivy: "Accroche courte", en_sofia: "Post pour les réseaux", zh_ethan_eric: "Le point de la semaine" },
     factsTitle: "En bref",
     facts: [
       { label: "Sortie", value: "MP4 1080p avec son" },

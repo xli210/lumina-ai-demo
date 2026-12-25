@@ -25,6 +25,8 @@ export const GOOGLE_NOINDEX_PATHS: ReadonlySet<string> = new Set([
   "/best-ai-head-swap",
   "/magic-hour-head-swap-alternative",
   "/facefusion-alternative",
+  // 2026-12-25: the AI Avatar comparison post, kept out of Google during the freeze (read 1/7-1/21); Bing and ChatGPT still get it.
+  "/blog/heygen-alternative-real-person-avatar",
   // Blog lists and comparisons
   "/blog/best-video-face-swap-tools-2026-how-to-choose",
   "/zh-CN/guides/best-video-face-swap-tools-2026-how-to-choose",

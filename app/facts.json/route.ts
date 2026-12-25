@@ -289,6 +289,7 @@ function buildFacts() {
               languages: 10,
               max_seconds: PRESENTER_MAX_SECONDS,
               output: "1080p MP4 with sound",
+              typical_time: "2 to 3 minutes for a 20-second video",
               price_credits_min: PRESENTER_MIN_CREDITS,
               price_credits_per_minute_about: PRESENTER_CREDITS_PER_MINUTE,
               charged_for: "the real length of the video; a video that fails or does not pass the lip check costs nothing",

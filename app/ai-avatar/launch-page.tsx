@@ -7,6 +7,7 @@ import { Footer } from "../components/footer";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
 import {
   PRESENTER_CREDITS_PER_MINUTE,
+  PRESENTER_LAUNCH_DATE,
   PRESENTER_MAX_SECONDS,
   PRESENTER_MIN_CREDITS,
   PRESENTER_PATH,
@@ -36,7 +37,7 @@ const EXAMPLES: Example[] = [
   { id: "zh_yuna", name: "Yuna", lang: "zh", portrait: true, tpl: "r01_8048443", voice: "vivian", style: "calm",
     text: "大家好，这条视频是用 NanoPocket AI 数字人做的。你只要输入文案，选一位数字人和声音，几分钟就能拿到一条真人出镜的讲解视频。" },
   { id: "en_marcus", name: "Marcus", lang: "en", tpl: "r13_m28287", voice: "aiden", style: "serious",
-    text: "A quick update for our customers: starting next week, every order over fifty dollars ships free. Thank you for being with us." },
+    text: "Welcome to the team! In the next minute I will show you where to find your tools, who to ask for help, and what to do on your first day." },
   { id: "ja_mina", name: "Mina", lang: "ja", tpl: "r12_m4834", voice: "ono_anna", style: "calm",
     text: "こんにちは。新しいサービスのご案内です。文章を入力するだけで、プレゼン動画をすぐに作ることができます。" },
   { id: "ko_ivy", name: "Ivy", lang: "ko", tpl: "r19_cv_red", voice: "sohee", style: "calm",
@@ -44,7 +45,7 @@ const EXAMPLES: Example[] = [
   { id: "en_sofia", name: "Sofia", lang: "en", tpl: "r18_cv_wave", voice: "vivian", style: "energetic",
     text: "Hey everyone! There is a new video every Friday, so hit follow and don't miss the next one." },
   { id: "zh_ethan_eric", name: "Ethan", lang: "zh", tpl: "r14_m23887", voice: "eric", style: "energetic",
-    text: "大家好！新品今天正式上线，前一百位下单的朋友还有专属优惠，千万别错过。" },
+    text: "大家好！欢迎收看本周更新，三分钟带你看完这周最重要的三个变化。" },
 ];
 /** The four ways, in the order of PrCopy.ways: what each button sets in the generator. */
 const WAYS: { icon: typeof FileText; prefill: Prefill }[] = [
@@ -81,7 +82,7 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: c.name,
+      name: `NanoPocket ${c.name}`,
       url: `${BASE}${pathFor(locale)}`,
       description: f(c.metaDescription),
       inLanguage: locale,
@@ -89,6 +90,20 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
       operatingSystem: "Any (web browser)",
       publisher: { "@type": "Organization", name: "NanoPocket", url: BASE },
     },
+    ...(HERO_VIDEO
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: `NanoPocket ${c.name}`,
+            description: f(c.metaDescription),
+            thumbnailUrl: `${BASE}/ai-presenter/hero-poster.jpg`,
+            contentUrl: `${BASE}${HERO_VIDEO}`,
+            uploadDate: PRESENTER_LAUNCH_DATE,
+            inLanguage: "en",
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -173,6 +188,22 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* what happens to the script (the steps the first launch post explained; folded in here so the page and the blog do not repeat) */}
+      <section className="border-t border-white/10 px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-10 text-center text-3xl font-semibold tracking-tight">{c.pipelineTitle}</h2>
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {c.pipeline.map((s, i) => (
+              <li key={s.title} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+                <span className="mb-2 block text-sm font-semibold text-white/40">0{i + 1}</span>
+                <h3 className="mb-2 text-base font-semibold">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-white/60">{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

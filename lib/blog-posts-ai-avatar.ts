@@ -11,7 +11,8 @@ import {
 } from "@/lib/presenter";
 
 /**
- * Posts for the AI Avatar launch (2026-12-25; first named AI Presenter). What they may say, and must not:
+ * Posts for the AI Avatar launch (2026-12-25; first named AI Presenter). The how-it-works post was folded into the page (GEO review: it
+ * repeated /ai-avatar); the HeyGen comparison is noindexed for Google (lib/google-noindex.ts). What they may say, and must not:
  * - The avatars are stock footage of real people (Pexels, Mixkit, Coverr), not generated faces and not actors who signed anything for
  *   us: never write that they agreed, consented or were filmed for this.
  * - Speed as measured on the live service (2026-12-24/25): 20 s of video in about 1.5 to 3 minutes; 45 s in about 6 minutes on the slower GPU.
@@ -105,71 +106,6 @@ We check every video before you pay. These are the messages you can see, and the
 **Can I use someone else's face?** Only with their permission, and never a public figure's. The rules on the product page apply to every video.`,
   },
   {
-    slug: "ai-avatar-video-generator-real-people",
-    title: "An AI Avatar Video Generator Built on Real, Filmed People",
-    metaTitle: "AI Avatar Video Generator With Real People: How It Works",
-    description:
-      "How NanoPocket AI Avatar turns a script into a talking video: real filmed people instead of generated faces, only the mouth redrawn, 9 voices, 10 languages, 1080p, pay per second.",
-    date: "2026-12-25",
-    keywords: [
-      "AI avatar video generator",
-      "text to video avatar",
-      "talking avatar video",
-      "AI spokesperson video",
-      "realistic AI avatar",
-      "AI presenter video",
-      "lip sync avatar",
-      "NanoPocket AI Avatar",
-    ],
-    image: { src: "/ai-presenter/examples/en_marcus.jpg", alt: "An avatar in a suit in front of a green screen, from a video made with NanoPocket AI Avatar", width: 1280, height: 720 },
-    cta: CTA,
-    content: `## The short answer
-
-[${PRESENTER_NAME}](${PRESENTER_PATH}) turns a written script into a video of a real person saying it. You pick one of the avatars, type up to ${PRESENTER_MAX_CHARS.toLocaleString("en-US")} characters, choose one of ${PRESENTER_VOICES} voices, the language and the tone, and a few minutes later you download a 1080p MP4 with sound. Every video carries a small "AI-generated" mark in the corner.
-
-The difference from most avatar tools is where the picture comes from. The avatars are recordings of real people filmed on camera, not faces drawn by a model. Only the mouth is redrawn to match the new words, so the eyes, hands, light and room are what the camera saw.
-
-## How does it work?
-
-1. **The voice.** The script is read aloud by a text-to-speech model in the voice and language you chose (calm, energetic, serious or plain).
-2. **The picture.** The avatar's recording is played for as long as the speech lasts; a short clip is looped back and forth.
-3. **The mouth.** A lip-sync model redraws the lower face, frame by frame, to follow the speech.
-4. **The check.** Each video is scored for how well the lips follow the voice. One that does not pass is not delivered and its credits are returned.
-5. **The finish.** The result is sharpened to 1080p and the "AI-generated" label is burned in.
-
-## What can I bring of my own?
-
-Your own recording instead of a typed script, your own talking video as the avatar, or your photo on one of our avatars. How to prepare each, and why an upload can be turned down, is in [our guide to your own voice, video and photo](/blog/ai-avatar-own-voice-video-photo-tips). Voice cloning from a sample is not offered.
-
-## How much does it cost and how long does it take?
-
-| | |
-|---|---|
-| Price | ${PRICE} |
-| Charged for | the real length of the video; a failed video costs nothing |
-| Length | up to ${PRESENTER_MAX_SECONDS} seconds of speech per video |
-| Speed | about 2 to 3 minutes for a 20-second video |
-| Output | 1080p MP4 with sound, kept 7 days in My videos |
-| Languages | ${PRESENTER_LANGUAGES} (Chinese, English, Japanese, Korean, German, French, Spanish, Italian, Portuguese, Russian) |
-| Who can use it | accounts that have bought credits at least once |
-
-You can close the page while a video is being made; it waits in My videos.
-
-## What is it good for, and what not?
-
-Good for: product explainers, shop and live-sale clips, course and training intros, announcements, FAQ and onboarding videos, and the same message in several languages.
-
-Not for: long videos (make several and join them), two people talking to each other, or choosing gestures; the avatar moves the way it moved on camera. And it is not for impersonation: do not present an avatar as a real spokesperson, doctor, official or customer, and say the video was made with AI wherever the platform asks for it.
-
-## Frequently asked
-
-**Are the avatars real people?** Yes. Each one is a real person filmed on camera; we start from that recording and redraw only the mouth.
-
-**Can I remove the AI-generated label?** No, and please don't crop or cover it.
-
-**Can I use the videos commercially?** Yes, for your own products, courses and posts, within our terms.`,
-  },
-  {
     slug: "heygen-alternative-real-person-avatar",
     title: "A HeyGen Alternative for Short Avatar Videos, Paid by the Second",
     metaTitle: "HeyGen Alternative: Real-Person Avatar Videos, No Subscription",
@@ -180,7 +116,6 @@ Not for: long videos (make several and join them), two people talking to each ot
       "HeyGen alternative",
       "Synthesia alternative",
       "D-ID alternative",
-      "cheap AI avatar video",
       "AI avatar without subscription",
       "AI spokesperson generator",
       "realistic talking avatar",
