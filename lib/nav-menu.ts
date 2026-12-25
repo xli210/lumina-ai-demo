@@ -14,6 +14,16 @@ import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN } from "@/lib/presenter";
 import { toolHref, TOOL_ICON, type ToolId } from "@/lib/home-tools";
 import { translatedOrEnglish } from "@/lib/i18n/locales";
 import { Monitor, type LucideIcon } from "lucide-react";
+import { FACESWAP_PRO_MAX_PEOPLE } from "@/lib/faceswap-pro";
+import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
+import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
+import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
+
+// Figures and names come from the same constants as the product pages, so the menu (on every page) cannot drift from them.
+const FSP_FACES = FACESWAP_PRO_MAX_PEOPLE;
+const FS_FACES = FACESTUDIO_MAX_FACES;
+const FREE_A_DAY = DAILY_FREE_FACE_SWAPS;
+const VIDEO_PRODUCT = FACESTUDIO_V_NAME.replace(/ Online$/, "");
 
 export const NEW_DAYS = 21;
 
@@ -56,8 +66,8 @@ const GROUPS: { key: "photo" | "video"; online: Def[]; apps: Def[] }[] = [
   {
     key: "video",
     online: [
-      tool("videoFace", "Video FaceSwap 2.5"),
-      tool("videoHead", "Video FaceSwap 2.5"),
+      tool("videoFace", VIDEO_PRODUCT),
+      tool("videoHead", VIDEO_PRODUCT),
       ...(PRESENTER_OPEN ? [tool("presenter", "AI Avatar 1.0", PRESENTER_LAUNCH_DATE)] : []),
     ],
     apps: [
@@ -76,8 +86,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "Desktop apps, on your PC",
     items: {
       photoHead: ["Head swap", "A whole new head, lit like your photo"],
-      photoFace: ["Face swap", "Up to 20 faces; hair, pose and light stay"],
-      photoFaceV1: ["Face swap", "Up to 6 faces · 1 free swap a day"],
+      photoFace: ["Face swap", `Up to ${FSP_FACES} faces; hair, pose and light stay`],
+      photoFaceV1: ["Face swap", `Up to ${FS_FACES} faces · ${FREE_A_DAY} free swap a day`],
       retouch: ["Edit and try-on", "Face edit, try-on, edit from a reference"],
       retouchV1: ["Spot edit", "Change one spot, every other pixel stays"],
       videoFace: ["Face swap", "Frame by frame; the sound stays"],
@@ -99,8 +109,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "电脑端应用（在你的电脑上运行）",
     items: {
       photoHead: ["照片换头", "画出整个新头，光线贴合原照片"],
-      photoFace: ["照片换脸", "最多 20 张脸，发型、姿势、光线不变"],
-      photoFaceV1: ["照片换脸", "最多 6 张脸 · 每天免费 1 次"],
+      photoFace: ["照片换脸", `最多 ${FSP_FACES} 张脸，发型、姿势、光线不变`],
+      photoFaceV1: ["照片换脸", `最多 ${FS_FACES} 张脸 · 每天免费 ${FREE_A_DAY} 次`],
       retouch: ["修图和试穿", "人脸编辑、虚拟试穿、参考图编辑"],
       retouchV1: ["局部修改", "只改一处，其余像素原样不动"],
       videoFace: ["视频换脸", "逐帧替换，原声保留"],
@@ -122,8 +132,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "デスクトップアプリ（PC で実行）",
     items: {
       photoHead: ["ヘッドスワップ", "写真の光に合わせて頭ごと描き直し"],
-      photoFace: ["顔の入れ替え", "最大 20 人。髪・ポーズ・光はそのまま"],
-      photoFaceV1: ["顔の入れ替え", "最大 6 人 · 毎日 1 回無料"],
+      photoFace: ["顔の入れ替え", `最大 ${FSP_FACES} 人。髪・ポーズ・光はそのまま`],
+      photoFaceV1: ["顔の入れ替え", `最大 ${FS_FACES} 人 · 毎日 ${FREE_A_DAY} 回無料`],
       retouch: ["写真編集と試着", "顔の編集、試着、参考画像で編集"],
       retouchV1: ["部分編集", "1 か所だけ変え、ほかはそのまま"],
       videoFace: ["顔の入れ替え", "1 フレームずつ、音声はそのまま"],
@@ -145,8 +155,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "데스크톱 앱 (내 PC에서 실행)",
     items: {
       photoHead: ["헤드 스왑", "사진의 빛에 맞춰 머리 전체를 새로"],
-      photoFace: ["페이스 스왑", "최대 20명, 머리·포즈·빛은 그대로"],
-      photoFaceV1: ["페이스 스왑", "최대 6명 · 매일 1회 무료"],
+      photoFace: ["페이스 스왑", `최대 ${FSP_FACES}명, 머리·포즈·빛은 그대로`],
+      photoFaceV1: ["페이스 스왑", `최대 ${FS_FACES}명 · 매일 ${FREE_A_DAY}회 무료`],
       retouch: ["사진 편집과 가상 착용", "얼굴 편집, 착용, 참고 이미지 편집"],
       retouchV1: ["부분 편집", "한 곳만 바꾸고 나머지는 그대로"],
       videoFace: ["페이스 스왑", "프레임마다 교체, 소리는 그대로"],
@@ -168,8 +178,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "Apps de escritorio, en tu PC",
     items: {
       photoHead: ["Cambio de cabeza", "Una cabeza nueva con la luz de tu foto"],
-      photoFace: ["Cambio de cara", "Hasta 20 caras; pelo, pose y luz se quedan"],
-      photoFaceV1: ["Cambio de cara", "Hasta 6 caras · 1 gratis al día"],
+      photoFace: ["Cambio de cara", `Hasta ${FSP_FACES} caras; pelo, pose y luz se quedan`],
+      photoFaceV1: ["Cambio de cara", `Hasta ${FS_FACES} caras · ${FREE_A_DAY} gratis al día`],
       retouch: ["Edición y prueba de ropa", "Editar caras, probar ropa, editar con referencia"],
       retouchV1: ["Edición puntual", "Cambia un punto, el resto queda igual"],
       videoFace: ["Cambio de cara", "Fotograma a fotograma; el sonido se queda"],
@@ -191,8 +201,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "Apps para computador, no seu PC",
     items: {
       photoHead: ["Troca de cabeça", "Uma cabeça nova com a luz da sua foto"],
-      photoFace: ["Troca de rosto", "Até 20 rostos; cabelo, pose e luz ficam"],
-      photoFaceV1: ["Troca de rosto", "Até 6 rostos · 1 grátis por dia"],
+      photoFace: ["Troca de rosto", `Até ${FSP_FACES} rostos; cabelo, pose e luz ficam`],
+      photoFaceV1: ["Troca de rosto", `Até ${FS_FACES} rostos · ${FREE_A_DAY} grátis por dia`],
       retouch: ["Edição e provador", "Editar rosto, provar roupa, editar por referência"],
       retouchV1: ["Edição pontual", "Muda um ponto, o resto fica igual"],
       videoFace: ["Troca de rosto", "Quadro a quadro; o som fica"],
@@ -214,8 +224,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "Desktop-Apps, auf deinem PC",
     items: {
       photoHead: ["Kopftausch", "Ein neuer Kopf im Licht deines Fotos"],
-      photoFace: ["Gesichtstausch", "Bis zu 20 Gesichter; Haare, Pose, Licht bleiben"],
-      photoFaceV1: ["Gesichtstausch", "Bis zu 6 Gesichter · 1 gratis pro Tag"],
+      photoFace: ["Gesichtstausch", `Bis zu ${FSP_FACES} Gesichter; Haare, Pose, Licht bleiben`],
+      photoFaceV1: ["Gesichtstausch", `Bis zu ${FS_FACES} Gesichter · ${FREE_A_DAY} gratis pro Tag`],
       retouch: ["Bearbeiten und Anprobe", "Gesicht bearbeiten, anprobieren, nach Vorlage"],
       retouchV1: ["Punktuell bearbeiten", "Eine Stelle ändern, der Rest bleibt"],
       videoFace: ["Gesichtstausch", "Bild für Bild; der Ton bleibt"],
@@ -237,8 +247,8 @@ const WORDS: Record<AppLocale, Words> = {
     apps: "Applis de bureau, sur votre PC",
     items: {
       photoHead: ["Échange de tête", "Une nouvelle tête, à la lumière de la photo"],
-      photoFace: ["Échange de visage", "Jusqu'à 20 visages ; cheveux, pose, lumière restent"],
-      photoFaceV1: ["Échange de visage", "Jusqu'à 6 visages · 1 gratuit par jour"],
+      photoFace: ["Échange de visage", `Jusqu'à ${FSP_FACES} visages ; cheveux, pose, lumière restent`],
+      photoFaceV1: ["Échange de visage", `Jusqu'à ${FS_FACES} visages · ${FREE_A_DAY} gratuit par jour`],
       retouch: ["Retouche et essayage", "Retouche du visage, essayage, retouche d'après modèle"],
       retouchV1: ["Retouche ciblée", "Un seul endroit change, le reste reste"],
       videoFace: ["Échange de visage", "Image par image ; le son reste"],
