@@ -51,7 +51,7 @@ import { FREE_TIER } from "@/lib/free-tier";
 import { HEAD_SWAP_COPY } from "@/lib/head-swap-copy";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
 import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S, VIDEO_DAILY_FREE_SINCE } from "@/lib/facestudio-v-daily-free-rules";
-import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
+import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_FREE_CHARS, PRESENTER_FREE_CHARS_CJK, PRESENTER_FREE_SECONDS, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 const BASE = "https://nanopocket.ai";
 const TRANSLATED_PAGE_NAMES: Record<string, string> = {
@@ -131,7 +131,7 @@ function buildLlmsTxt(): string {
           bullet(
             PRESENTER_PATH,
             `${PRESENTER_NAME} (AI avatar video generator): type a script and a real, filmed person says it (live, new ${PRESENTER_LAUNCH_DATE})`,
-            `Text to talking-avatar video. The avatars are real people filmed on camera (stock footage), not generated faces; only the mouth is redrawn to match the voice. Also works with the customer's own recording, own video, or their photo put on an avatar; no voice cloning. 9 voices, 10 languages, up to ${PRESENTER_MAX_SECONDS} seconds, 1080p, 2 to 3 minutes for a 20-second video. From ${PRESENTER_MIN_CREDITS} credits, about ${PRESENTER_CREDITS_PER_MINUTE} a minute; a video that fails or does not pass the lip check costs nothing. Accounts that have bought credits. No voice cloning.`
+            `Text to talking-avatar video. The avatars are real people filmed on camera (stock footage), not generated faces; only the mouth is redrawn to match the voice. Also works with the customer's own recording, own video, or their photo put on an avatar; no voice cloning. 9 voices, 10 languages, up to ${PRESENTER_MAX_SECONDS} seconds, 1080p, 2 to 3 minutes for a 20-second video. From ${PRESENTER_MIN_CREDITS} credits, about ${PRESENTER_CREDITS_PER_MINUTE} a minute; a video that fails or does not pass the lip check costs nothing. Free accounts can try it with up to ${PRESENTER_FREE_CHARS} characters (${PRESENTER_FREE_CHARS_CJK} in Chinese, Japanese or Korean) or a ${PRESENTER_FREE_SECONDS}-second recording, with a watermark; after one purchase, up to ${PRESENTER_MAX_SECONDS} seconds without it. Every video carries a small AI-generated label.`
           ),
         ]
       : []),

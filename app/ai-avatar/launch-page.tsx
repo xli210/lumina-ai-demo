@@ -7,6 +7,9 @@ import { Footer } from "../components/footer";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
 import {
   PRESENTER_CREDITS_PER_MINUTE,
+  PRESENTER_FREE_CHARS,
+  PRESENTER_FREE_CHARS_CJK,
+  PRESENTER_FREE_SECONDS,
   PRESENTER_LAUNCH_DATE,
   PRESENTER_MAX_SECONDS,
   PRESENTER_MIN_CREDITS,
@@ -59,7 +62,14 @@ const WAYS_TIPS = "/blog/ai-avatar-own-voice-video-photo-tips";
 const SCRIPT_TIPS = "/blog/make-a-product-explainer-video-from-a-script";
 
 const pathFor = (locale: PrLocale) => (locale === "en" ? PRESENTER_PATH : `/${locale}${PRESENTER_PATH}`);
-const VARS = { min: PRESENTER_MIN_CREDITS, perMin: PRESENTER_CREDITS_PER_MINUTE, max: PRESENTER_MAX_SECONDS };
+const VARS = {
+  min: PRESENTER_MIN_CREDITS,
+  perMin: PRESENTER_CREDITS_PER_MINUTE,
+  max: PRESENTER_MAX_SECONDS,
+  freeChars: PRESENTER_FREE_CHARS,
+  freeCjk: PRESENTER_FREE_CHARS_CJK,
+  freeS: PRESENTER_FREE_SECONDS,
+};
 
 export function presenterMetadata(locale: PrLocale): Metadata {
   const c = PR_COPY[locale];

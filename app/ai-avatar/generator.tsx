@@ -2,7 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Download, Film, Loader2, Play, RotateCcw, Square, Upload } from "lucide-react";
-import { PRESENTER_PATH, PRESENTER_UPLOAD, PRESENTER_VOICE_NAMES, type PresenterUploadKind } from "@/lib/presenter";
+import {
+  PRESENTER_FREE_CHARS,
+  PRESENTER_FREE_CHARS_CJK,
+  PRESENTER_FREE_SECONDS,
+  PRESENTER_PATH,
+  PRESENTER_UPLOAD,
+  PRESENTER_VOICE_NAMES,
+  type PresenterUploadKind,
+} from "@/lib/presenter";
 import { PREFILL_EVENT, type Prefill } from "./prefill-button";
 import { fill, type PrLocale, type PrUi } from "./copy";
 
@@ -300,8 +308,8 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         setQuote(null);
         setQuoteKey("");
         const err = e as ApiError;
-        setNeedTopUp(err.data?.code === "paid_only");
-        setMsg(err.data?.code === "paid_only" ? ui.paidOnly : err.message);
+        setNeedTopUp(err.data?.code === "paid_only" || err.data?.code === "free_limit");
+        setMsg(errorText(err, ui));
       }
     }, 700);
     return () => clearTimeout(timer);
@@ -440,8 +448,8 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
       await call("/api/facestudio-v/job", token, { hold_id: hold, job: jobId });
     } catch (e) {
       const err = e as ApiError;
-      let text = err.data?.code === "paid_only" ? ui.paidOnly : err.message;
-      if (err.status === 402 || err.data?.code === "paid_only") setNeedTopUp(true);
+      let text = errorText(err, ui);
+      if (err.status === 402 || err.data?.code === "paid_only" || err.data?.code === "free_limit") setNeedTopUp(true);
       if (hold && !jobId) {
         const st = await settle(hold, null);
         if (st === "released" || st === "refunded") text += ` ${ui.refunded}`;
@@ -615,6 +623,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         <span>{fill(ui.chars, { n: text.length, max: maxChars })}</span>
         {quote && quoteKey === key && quote.seconds ? <span>{fill(ui.estimate, { s: Math.round(quote.seconds) })}</span> : null}
       </div>
+      <p className="-mt-4 mb-6 text-xs text-white/40">{freeNote(ui)}</p>
 
       {/* 3. voice */}
       <h3 className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">{ui.step3}</h3>
@@ -743,6 +752,22 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
       )}
     </div>
   );
+}
+
+/** The free tier's limits in words (the studio's numbers when it sent them with a refusal). */
+function freeNote(ui: PrUi, d?: Record<string, unknown>): string {
+  const n = (v: unknown, dflt: number) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : dflt);
+  return fill(ui.freeNote, {
+    chars: n(d?.chars, PRESENTER_FREE_CHARS),
+    cjk: n(d?.chars_cjk, PRESENTER_FREE_CHARS_CJK),
+    s: n(d?.seconds, PRESENTER_FREE_SECONDS),
+  });
+}
+
+function errorText(err: ApiError, ui: PrUi): string {
+  if (err.data?.code === "paid_only") return ui.paidOnly;
+  if (err.data?.code === "free_limit") return freeNote(ui, err.data as Record<string, unknown>);
+  return err.message;
 }
 
 function Tabs({ value, options, onChange, disabled }: { value: string; options: [string, string][]; onChange: (v: string) => void; disabled?: boolean }) {

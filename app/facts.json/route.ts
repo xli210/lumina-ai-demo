@@ -47,7 +47,7 @@ import {
   VIDEO_DAILY_FREE_SECONDS as DF_S,
   VIDEO_DAILY_FREE_SINCE,
 } from "@/lib/facestudio-v-daily-free-rules";
-import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
+import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_FREE_CHARS, PRESENTER_FREE_CHARS_CJK, PRESENTER_FREE_SECONDS, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 const BASE = "https://nanopocket.ai";
 
@@ -293,7 +293,13 @@ function buildFacts() {
               price_credits_min: PRESENTER_MIN_CREDITS,
               price_credits_per_minute_about: PRESENTER_CREDITS_PER_MINUTE,
               charged_for: "the real length of the video; a video that fails or does not pass the lip check costs nothing",
-              open_to: "accounts that have bought credits at least once",
+              open_to: "every signed-in account; accounts that have never bought credits get a short trial with a watermark",
+              free_trial: {
+                max_characters: PRESENTER_FREE_CHARS,
+                max_characters_chinese_japanese_korean: PRESENTER_FREE_CHARS_CJK,
+                max_recording_seconds: PRESENTER_FREE_SECONDS,
+                watermark: "NanoPocket watermark, until the account has bought credits once",
+              },
               own_recording: true,
               own_video_as_avatar: true,
               own_photo_on_an_avatar: true,

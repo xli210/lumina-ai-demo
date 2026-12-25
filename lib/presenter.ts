@@ -43,6 +43,10 @@ export const PRESENTER_MIN_CREDITS = 40; // a video up to about 20 seconds
 export const PRESENTER_CREDITS_PER_MINUTE = 112;
 export const PRESENTER_MAX_SECONDS = 120; // STUDIO_PRESENTER_MAX_S on the studio at launch
 export const PRESENTER_MAX_CHARS = 3000;
+// What a free account may send (studio: presenter_studio.free_limits, STUDIO_PRESENTER_FREE_*; free trial since 2026-12-25, with the watermark)
+export const PRESENTER_FREE_CHARS = 200;
+export const PRESENTER_FREE_CHARS_CJK = 60;
+export const PRESENTER_FREE_SECONDS = 15;
 export const PRESENTER_LANGUAGES = 10;
 export const PRESENTER_VOICES = 9;
 
