@@ -16,7 +16,7 @@ import { PresenterGenerator } from "./generator";
 
 /**
  * AI Presenter: the product page and the generator on one page (like SpotEdit 2.0 on /image-edit). The opening says what it
- * is and the price, the generator follows at once, then how it works, why it looks real, uses, facts, the rules and the FAQ.
+ * is and the price, the generator follows at once, then how it works, why it looks real, examples, uses, facts, the rules and the FAQ.
  * One layout for every language; the words are in ./copy.ts. English is /ai-presenter, the others /<locale>/ai-presenter.
  * NEXT_PUBLIC_PRESENTER_SITE=0 makes the page a 404.
  *
@@ -26,6 +26,15 @@ import { PresenterGenerator } from "./generator";
 
 const BASE = "https://nanopocket.ai";
 const HERO_VIDEO = process.env.NEXT_PUBLIC_PRESENTER_HERO === "0" ? null : "/ai-presenter/hero.mp4";
+/** Examples made by the live studio on 2026-12-25 (demo_avatar/tpl_real/launch_examples, make_examples.py), 720p, each with its poster. */
+const EXAMPLES: { id: string; name: string; lang: string; portrait?: boolean }[] = [
+  { id: "zh_yuna", name: "Yuna", lang: "zh", portrait: true },
+  { id: "en_marcus", name: "Marcus", lang: "en" },
+  { id: "ja_mina", name: "Mina", lang: "ja" },
+  { id: "ko_ivy", name: "Ivy", lang: "ko" },
+  { id: "en_sofia", name: "Sofia", lang: "en" },
+  { id: "zh_ethan_eric", name: "Ethan", lang: "zh" },
+];
 
 const pathFor = (locale: PrLocale) => (locale === "en" ? PRESENTER_PATH : `/${locale}${PRESENTER_PATH}`);
 const VARS = { min: PRESENTER_MIN_CREDITS, perMin: PRESENTER_CREDITS_PER_MINUTE, max: PRESENTER_MAX_SECONDS };
@@ -124,6 +133,31 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
                 <h3 className="mb-2 text-lg font-semibold">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-white/60">{p.text}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* examples */}
+      <section className="border-t border-white/10 px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-3 text-center text-3xl font-semibold tracking-tight">{c.examplesTitle}</h2>
+          <p className="mx-auto mb-10 max-w-2xl text-center text-sm text-white/60">{c.examplesLead}</p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {EXAMPLES.map((e) => (
+              <figure key={e.id} className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+                <video
+                  src={`/ai-presenter/examples/${e.id}.mp4`}
+                  poster={`/ai-presenter/examples/${e.id}.jpg`}
+                  controls
+                  playsInline
+                  preload="none"
+                  className={`w-full bg-black ${e.portrait ? "aspect-video object-contain" : "aspect-video object-cover"}`}
+                />
+                <figcaption className="px-4 py-3 text-sm text-white/70">
+                  {e.name} · {c.ui.languages[e.lang] || e.lang}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>

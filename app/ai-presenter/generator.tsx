@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Download, Loader2, RotateCcw, Upload } from "lucide-react";
+import { Check, Download, Film, Loader2, Play, RotateCcw, Square, Upload } from "lucide-react";
 import { PRESENTER_PATH, PRESENTER_UPLOAD, PRESENTER_VOICE_NAMES, type PresenterUploadKind } from "@/lib/presenter";
 import { fill, type PrLocale, type PrUi } from "./copy";
 
@@ -30,10 +30,32 @@ interface Quote { credits: number; seconds?: number; quote?: string }
 type Phase = "idle" | "pricing" | "reserving" | "starting" | "queued" | "making" | "done" | "failed";
 type Source = "ours" | "photo" | "own";
 interface Brought { id?: string; name: string; status: "uploading" | "checking" | "ready" | "error"; error?: string; seconds?: number }
-interface Saved { job: string; hold: string | null; at: number; tpl?: string }
+interface Saved { job: string; hold: string | null; at: number; tpl?: string; ran?: number; extra?: number }
+type Step = "voice" | "lips" | "finish" | "almost";
 
 const SAVE_KEY = "np_presenter_job";
+const MY_VIDEOS = "/facestudio-v/videos";
+/** Voices with a sample in public/ai-presenter/voices/<id>.mp3 (cut from videos the live studio made). */
+const VOICE_SAMPLES = new Set(["serena", "vivian", "uncle_fu", "eric", "dylan", "ryan", "aiden", "ono_anna", "sohee"]);
+
+/**
+ * How long a video of `seconds` takes once a GPU has it, on the slowest of our own GPUs (measured 2026-12-24/25: 20 s in 75-176 s, 45 s in 365 s,
+ * 70 s in about 7.5 min), plus a minute when a photo is put on the presenter first. The studio says only "running", so the bar is this
+ * estimate (never past 95 %) until the video is there; the steps follow the same clock.
+ */
+function makingEstimate(seconds: number, extra: number): number {
+  return 40 + 6 * seconds + extra;
+}
+const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const PAGE_LANG: Record<PrLocale, string> = { en: "en", "zh-CN": "zh", ja: "ja", ko: "ko", es: "es", "pt-BR": "pt", de: "de", fr: "fr" };
+
+function readSaved(): Saved | null {
+  try {
+    return JSON.parse(window.localStorage.getItem(SAVE_KEY) || "null") as Saved | null;
+  } catch {
+    return null;
+  }
+}
 
 class ApiError extends Error {
   constructor(message: string, public status: number, public data: Record<string, unknown> = {}) {
@@ -99,6 +121,10 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
   const [quoteKey, setQuoteKey] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [pct, setPct] = useState(0);
+  const [step, setStep] = useState<Step>("voice");
+  const [clock, setClock] = useState<{ elapsed: number; left: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [msg, setMsg] = useState("");
   const [needTopUp, setNeedTopUp] = useState(false);
   const [result, setResult] = useState<{ play: string; download: string } | null>(null);
@@ -248,6 +274,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         setQuote(null);
         setQuoteKey("");
         const err = e as ApiError;
+        setNeedTopUp(err.data?.code === "paid_only");
         setMsg(err.data?.code === "paid_only" ? ui.paidOnly : err.message);
       }
     }, 700);
@@ -292,9 +319,27 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         }
         const pr = (s.progress || {}) as { stage?: string; frame?: number; total?: number };
         if (s.state === "running") {
-          setPhase(pr.stage === "queued" ? "queued" : "making");
-          setPct(pr.total ? Math.min(0.99, (pr.frame || 0) / pr.total) : 0);
+          if (pr.stage === "queued") {
+            setPhase("queued");
+            setClock(null);
+          } else {
+            setPhase("making");
+            const saved = readSaved();
+            let ran = saved && saved.job === jobId ? saved.ran : undefined;
+            if (!ran) {
+              ran = Date.now();
+              if (saved && saved.job === jobId) window.localStorage.setItem(SAVE_KEY, JSON.stringify({ ...saved, ran }));
+            }
+            const est = makingEstimate((pr.total || 0) / 25, saved?.extra || 0);
+            const elapsed = (Date.now() - ran) / 1000;
+            const f = elapsed / est;
+            const real = pr.total && pr.frame ? pr.frame / pr.total : 0;           // a studio that counts frames wins over the clock
+            setPct(Math.min(0.95, Math.max(real, f)));
+            setStep(f >= 1 ? "almost" : f < 0.2 ? "voice" : f < 0.85 ? "lips" : "finish");
+            setClock({ elapsed, left: Math.max(0, est - elapsed) });
+          }
         } else {
+          setClock(null);
           const ok = s.state === "done";
           const st = await settle(hold, jobId);
           window.localStorage.removeItem(SAVE_KEY);
@@ -324,7 +369,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
   useEffect(() => {
     if (!token) return;
     try {
-      const s = JSON.parse(window.localStorage.getItem(SAVE_KEY) || "null") as Saved | null;
+      const s = readSaved();
       if (s && s.job && Date.now() - s.at < 3 * 3600 * 1000) {
         if (s.tpl) setTpl(s.tpl);
         void follow(s.job, s.hold);
@@ -365,12 +410,12 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
       setPhase("starting");
       const j = await studio("run", token, { ...body, quote: q.quote, entitlement: hr.entitlement || null });
       jobId = String(j.job);
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify({ job: jobId, hold, at: Date.now(), tpl } satisfies Saved));
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify({ job: jobId, hold, at: Date.now(), tpl, extra: source === "photo" ? 60 : 0 } satisfies Saved));
       await call("/api/facestudio-v/job", token, { hold_id: hold, job: jobId });
     } catch (e) {
       const err = e as ApiError;
       let text = err.data?.code === "paid_only" ? ui.paidOnly : err.message;
-      if (err.status === 402) setNeedTopUp(true);
+      if (err.status === 402 || err.data?.code === "paid_only") setNeedTopUp(true);
       if (hold && !jobId) {
         const st = await settle(hold, null);
         if (st === "released" || st === "refunded") text += ` ${ui.refunded}`;
@@ -399,23 +444,51 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
     setMsg("");
     setJob(null);
     setPct(0);
+    setClock(null);
   };
+
+  // a voice's sample, played on the page (one at a time)
+  const listen = () => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (playing) {
+      a.pause();
+      setPlaying(false);
+      return;
+    }
+    a.src = `/ai-presenter/voices/${voice}.mp3`;
+    a.currentTime = 0;
+    void a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  };
+  useEffect(() => {
+    audioRef.current?.pause();
+    setPlaying(false);
+  }, [voice]);
 
   const templates = (cat?.templates || []).filter((t) => source !== "photo" || t.photo !== false);
   const voices = cat?.voices || [];
+  const stepLabel = step === "voice" ? ui.stepVoice : step === "lips" ? ui.stepLips : step === "finish" ? ui.stepFinish : ui.almost;
   const label =
-    phase === "pricing" ? ui.checkingPrice : phase === "reserving" ? ui.reserving : phase === "starting" ? ui.starting : phase === "queued" ? ui.queued : phase === "making" ? ui.making : "";
+    phase === "pricing" ? ui.checkingPrice : phase === "reserving" ? ui.reserving : phase === "starting" ? ui.starting : phase === "queued" ? ui.queued : phase === "making" ? stepLabel : "";
 
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 text-left text-white shadow-2xl backdrop-blur sm:p-8">
       {/* 1. presenters */}
       <div className="mb-2 flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold uppercase tracking-widest text-white/70">{ui.step1}</h3>
-        {me?.available != null && <span className="text-xs text-white/50">{fill(ui.balance, { n: me.available })}</span>}
+        <span className="flex items-center gap-3 text-xs text-white/50">
+          {me?.available != null && <span>{fill(ui.balance, { n: me.available })}</span>}
+          {signedIn && (
+            <a href={MY_VIDEOS} className="inline-flex items-center gap-1 font-medium text-white/80 underline-offset-4 hover:text-white hover:underline">
+              <Film className="h-3.5 w-3.5" /> {ui.myVideos}
+            </a>
+          )}
+        </span>
       </div>
       {!cat && !catErr && <p className="py-8 text-center text-sm text-white/60">{ui.loading}</p>}
       {catErr && <p className="py-8 text-center text-sm text-white/60">{ui.unavailable}</p>}
       {cat && (!cat.enabled || templates.length === 0) && <p className="py-8 text-center text-sm text-white/60">{ui.noPresenters}</p>}
+      <audio ref={audioRef} preload="none" onEnded={() => setPlaying(false)} className="hidden" />
       <input
         ref={fileRef}
         type="file"
@@ -510,7 +583,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         disabled={busy}
         rows={5}
         placeholder={ui.scriptPlaceholder}
-        className="mb-1 w-full resize-y rounded-2xl border border-white/10 bg-black/40 p-4 text-sm leading-relaxed text-white placeholder:text-white/30 focus:border-white/40 focus:outline-none"
+        className="mb-1 w-full resize-y rounded-2xl border border-white/10 bg-black/40 p-4 text-base leading-relaxed sm:text-sm text-white placeholder:text-white/30 focus:border-white/40 focus:outline-none"
       />
       <div className="mb-6 flex justify-between text-xs text-white/40">
         <span>{fill(ui.chars, { n: text.length, max: maxChars })}</span>
@@ -522,7 +595,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <label className="text-xs text-white/50">
           {ui.voice}
-          <select value={voice} onChange={(e) => setVoice(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-sm text-white">
+          <select value={voice} onChange={(e) => setVoice(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-base text-white sm:text-sm">
             <option value="" disabled>
               —
             </option>
@@ -532,10 +605,15 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
               </option>
             ))}
           </select>
+          {voice && VOICE_SAMPLES.has(voice) && (
+            <button type="button" onClick={listen} className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-white/70 hover:text-white">
+              {playing ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />} {playing ? ui.stopListen : ui.listen}
+            </button>
+          )}
         </label>
         <label className="text-xs text-white/50">
           {ui.language}
-          <select value={lang} onChange={(e) => setLang(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-sm text-white">
+          <select value={lang} onChange={(e) => setLang(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-base text-white sm:text-sm">
             {(cat?.languages || Object.keys(ui.languages)).map((l) => (
               <option key={l} value={l}>
                 {ui.languages[l] || l}
@@ -545,7 +623,7 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
         </label>
         <label className="text-xs text-white/50">
           {ui.style}
-          <select value={style} onChange={(e) => setStyle(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-sm text-white">
+          <select value={style} onChange={(e) => setStyle(e.target.value)} disabled={busy} className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-base text-white sm:text-sm">
             {(cat?.styles || ["calm", "energetic", "serious", "none"]).map((s) => (
               <option key={s} value={s}>
                 {ui.styles[s] || s}
@@ -579,7 +657,9 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
             <button type="button" onClick={reset} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:border-white/60">
               <RotateCcw className="h-4 w-4" /> {ui.another}
             </button>
-            <span className="text-xs text-white/40">{ui.keptFor}</span>
+            <a href={MY_VIDEOS} className="text-xs text-white/50 underline-offset-4 hover:text-white hover:underline">
+              {ui.keptFor}
+            </a>
           </div>
         </div>
       ) : busy ? (
@@ -588,13 +668,27 @@ export function PresenterGenerator({ locale, ui }: { locale: PrLocale; ui: PrUi 
             <Loader2 className="h-4 w-4 animate-spin" /> {label}
             {phase === "making" && pct > 0 ? <span className="text-white/50">{Math.round(pct * 100)}%</span> : null}
           </div>
+          {phase === "making" && clock && (
+            <p className="mb-2 text-xs text-white/50">
+              {fill(ui.elapsed, { t: mmss(clock.elapsed) })}
+              {clock.left > 20 ? ` · ${fill(ui.left, { m: Math.max(1, Math.round(clock.left / 60)) })}` : ""}
+            </p>
+          )}
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-white transition-all" style={{ width: `${Math.max(4, Math.round(pct * 100))}%` }} />
           </div>
           {job && (phase === "queued" || phase === "making") && (
-            <button type="button" onClick={stop} className="text-xs text-white/50 underline-offset-4 hover:underline">
-              {ui.cancel}
-            </button>
+            <>
+              <p className="mb-2 text-xs text-white/60">
+                {ui.leaveNote}{" "}
+                <a href={MY_VIDEOS} className="font-medium text-white underline underline-offset-4">
+                  {ui.myVideos}
+                </a>
+              </p>
+              <button type="button" onClick={stop} className="text-xs text-white/50 underline-offset-4 hover:underline">
+                {ui.cancel}
+              </button>
+            </>
           )}
         </div>
       ) : (

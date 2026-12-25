@@ -41,6 +41,7 @@ const MODE_KEYS = {
   head_fast: "modeHeadFast",
   enhance_fast: "modeEnhanceFast",
   enhance_best: "modeEnhanceBest",
+  presenter: "modePresenter",
 } as const;
 
 export default async function MyVideosPage() {
