@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { translatedOrEnglish, type AppLocale } from "@/lib/i18n/locales";
 import { Wordmark } from "./wordmark";
 import { BUSINESS_HREF, BUSINESS_LINK_LABEL } from "@/lib/business-link";
+import { PRESENTER_OPEN, PRESENTER_PATH, PRESENTER_SHORT_NAME } from "@/lib/presenter";
 
 /**
  * Guides that AI search indexers only find through links on pages they already crawl: ChatGPT's indexer re-reads the
@@ -270,6 +271,7 @@ export function Footer() {
     { href: tr("/headswap-pro"), label: t("photoHeadSwap") },
     { href: tr("/facestudio-v"), label: t("videoFaceSwap") },
     { href: tr("/video-head-swap"), label: g.videoHead },
+    ...(PRESENTER_OPEN ? [{ href: tr(PRESENTER_PATH), label: PRESENTER_SHORT_NAME[locale] ?? PRESENTER_SHORT_NAME.en }] : []),
     // SpotEdit 2.0 (English only for now) in every language
     { href: "/image-edit", label: t("aiImageEdit") },
     { href: tr("/neo"), label: "Neo" },

@@ -25,6 +25,7 @@ import {
 } from "@/lib/facestudio-daily-free-rules";
 import { FACESTUDIO_V_FAST_10S_CREDITS, FACESTUDIO_V_NAME, FACESTUDIO_V_VERSION } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_PEOPLE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 /**
  * One page that states what NanoPocket costs. Every figure is read from the code
@@ -193,6 +194,16 @@ export default function PricingPage() {
                   </td>
                   <td className={td}>Swaps the whole head: face, hair and head shape. <Link href="/headswap-pro/group.html" className={textLink}>Group</Link>: a new head for each of up to {HEADSWAP_PRO_MAX_PEOPLE} people in one photo. Up to {HEADSWAP_PRO_MAX_VARIATIONS} variations a run; each costs the same, and a failed swap costs nothing. <Link href="/headswap-pro/batch.html" className={textLink}>Batch</Link>: one head into up to {HEADSWAP_PRO_BATCH_MAX} photos at a time, at the same price per photo, for accounts that have bought credits.</td>
                 </tr>
+                {PRESENTER_OPEN && (
+                  <tr className="border-b border-border">
+                    <td className={td}>
+                      <Link href={PRESENTER_PATH} className={textLink}>{PRESENTER_NAME}</Link>{" "}
+                      <span className="rounded-full bg-sky-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
+                    </td>
+                    <td className={td}>From {PRESENTER_MIN_CREDITS} credits for a video up to about 20 seconds, then about {PRESENTER_CREDITS_PER_MINUTE} credits a minute. The price is shown before you start; you pay for the real length.</td>
+                    <td className={td}>A real, filmed presenter reads your script, up to {PRESENTER_MAX_SECONDS} seconds, 1080p. A video that fails or does not pass the lip check costs nothing. For accounts that have bought credits.</td>
+                  </tr>
+                )}
                 <tr className="border-b border-border">
                   <td className={td}><Link href="/facestudio-v" className={textLink}>{FACESTUDIO_V_NAME}</Link></td>
                   <td className={td}>Priced per video from the mode, output size, clip length and number of people, and shown before you start.</td>

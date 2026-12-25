@@ -47,6 +47,7 @@ import {
   VIDEO_DAILY_FREE_SECONDS as DF_S,
   VIDEO_DAILY_FREE_SINCE,
 } from "@/lib/facestudio-v-daily-free-rules";
+import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 const BASE = "https://nanopocket.ai";
 
@@ -276,6 +277,26 @@ function buildFacts() {
         fix_a_detail: `Under a result, opens it in ${SPOTEDIT2_NAME} to change one spot and keep the rest; charged as one ${SPOTEDIT2_NAME} edit`,
         page_can_be_closed: "A render keeps going if the page is closed; the result waits in My images",
       },
+      ...(PRESENTER_OPEN
+        ? [
+            {
+              name: PRESENTER_NAME,
+              url: `${BASE}${PRESENTER_PATH}`,
+              does: "Text to talking-presenter video: a real, filmed presenter reads the customer's script; only the mouth is redrawn.",
+              since: PRESENTER_LAUNCH_DATE,
+              presenters: "Real people filmed on camera, each with signed consent to read customers' scripts",
+              voices: 9,
+              languages: 10,
+              max_seconds: PRESENTER_MAX_SECONDS,
+              output: "1080p MP4 with sound",
+              price_credits_min: PRESENTER_MIN_CREDITS,
+              price_credits_per_minute_about: PRESENTER_CREDITS_PER_MINUTE,
+              charged_for: "the real length of the video; a video that fails or does not pass the lip check costs nothing",
+              open_to: "accounts that have bought credits at least once",
+              own_avatar_or_voice_clone: false,
+            },
+          ]
+        : []),
       {
         name: FACESWAP_PRO_NAME,
         url: `${BASE}${FACESWAP_PRO_PATH}`,

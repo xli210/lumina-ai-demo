@@ -51,6 +51,7 @@ import { FREE_TIER } from "@/lib/free-tier";
 import { HEAD_SWAP_COPY } from "@/lib/head-swap-copy";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
 import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S, VIDEO_DAILY_FREE_SINCE } from "@/lib/facestudio-v-daily-free-rules";
+import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_LAUNCH_DATE, PRESENTER_MAX_SECONDS, PRESENTER_MIN_CREDITS, PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 const BASE = "https://nanopocket.ai";
 const TRANSLATED_PAGE_NAMES: Record<string, string> = {
@@ -125,6 +126,15 @@ function buildLlmsTxt(): string {
   ]);
 
   const primary = section("Primary entry points", [
+    ...(PRESENTER_OPEN
+      ? [
+          bullet(
+            PRESENTER_PATH,
+            `${PRESENTER_NAME}: type a script and a real, filmed presenter says it (live, new ${PRESENTER_LAUNCH_DATE})`,
+            `Text to talking-presenter video. The presenters are real people filmed on camera who consented to read customers' scripts; only the mouth is redrawn to match the voice. 9 voices, 10 languages, up to ${PRESENTER_MAX_SECONDS} seconds, 1080p, about 2 minutes for a 20-second video. From ${PRESENTER_MIN_CREDITS} credits, about ${PRESENTER_CREDITS_PER_MINUTE} a minute; a video that fails or does not pass the lip check costs nothing. Accounts that have bought credits. It does not make an avatar of you or clone your voice.`
+          ),
+        ]
+      : []),
     bullet(
       FACESWAP_PRO_PATH,
       "Nano FaceSwap Pro 1.0: a new face in the same photo, for one person or a whole group (live, new 2026-12-22)",

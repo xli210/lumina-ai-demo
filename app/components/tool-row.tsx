@@ -16,12 +16,13 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
       <div className="mx-auto max-w-6xl">
         {/* Not a heading: the page H1 comes after this row on desktop, and the outline should stay as it was. */}
         <p className="mb-3 text-lg font-semibold tracking-tight text-foreground">{row.heading}</p>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <ul className={`grid grid-cols-2 gap-3 md:grid-cols-3 ${TOOL_ORDER.length === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
           {TOOL_ORDER.map((id, i) => {
+            const wideLast = i === TOOL_ORDER.length - 1 && TOOL_ORDER.length % 2 === 1; // (an odd count: the last card fills the phone row)
             const c = row.cards[id];
             const Icon = TOOL_ICON[id];
             return (
-              <li key={id} className={i === TOOL_ORDER.length - 1 ? "col-span-2 md:col-span-1" : undefined}>
+              <li key={id} className={wideLast ? "col-span-2 md:col-span-1" : undefined}>
                 <Link
                   href={TOOL_LAUNCH[id]}
                   className="flex h-full flex-col rounded-2xl border border-border/60 bg-muted/30 p-4 transition-colors hover:border-foreground/40 hover:bg-muted/50"
@@ -32,6 +33,11 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
                     </span>
                     {/* FaceSwap Pro 1.0 went live 2026-12-22. */}
                     {id === "photoFace" && (
+                      <span className="whitespace-nowrap rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-500">
+                        {FACESWAP_PRO_CARD[locale].badge}
+                      </span>
+                    )}
+                    {id === "presenter" && (
                       <span className="whitespace-nowrap rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-500">
                         {FACESWAP_PRO_CARD[locale].badge}
                       </span>
@@ -47,11 +53,11 @@ export function ToolRow({ locale, id = "tools", className = "" }: { locale: AppL
                   <span className="text-base font-semibold leading-snug text-foreground">{c.title}</span>
                   {/* Phone: only the wide last card (photo edit) keeps its line; it needs it most. */}
                   <span
-                    className={`mt-1 flex-1 text-sm leading-snug text-muted-foreground ${i === TOOL_ORDER.length - 1 ? "block" : "hidden sm:block"}`}
+                    className={`mt-1 flex-1 text-sm leading-snug text-muted-foreground ${wideLast ? "block" : "hidden sm:block"}`}
                   >
                     {c.line}
                   </span>
-                  {i !== TOOL_ORDER.length - 1 && <span className="flex-1 sm:hidden" />}
+                  {!wideLast && <span className="flex-1 sm:hidden" />}
                   <span className="mt-3 text-xs font-medium text-foreground/80">{c.price}</span>
                 </Link>
               </li>

@@ -6,6 +6,7 @@ import {
   FACESWAP_PRO_MAX_RESULTS,
 } from "@/lib/faceswap-pro";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
+import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 /**
  * The change record for everything people can see or use, newest first. One list feeds:
@@ -19,7 +20,7 @@ import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-
  * look worse are kept out (they stay in our own notes), and no specific model names. Keep text factual and dated
  * (chatbots quote it), and leave offers and prices out so an entry does not go stale. Add new entries at the top.
  */
-export type ProductLine = "video-face" | "video-head" | "photo-face" | "photo-head" | "photo-edit";
+export type ProductLine = "video-face" | "video-head" | "photo-face" | "photo-head" | "photo-edit" | "presenter";
 
 export interface WhatsNewEntry {
   id: string;
@@ -64,6 +65,23 @@ export const VERSION_HISTORY_PAGE: Partial<Record<ProductLine, string>> = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  ...(PRESENTER_OPEN
+    ? [
+        {
+          id: "ai-presenter",
+          date: PRESENTER_LAUNCH_DATE,
+          title: "Nano AI Presenter",
+          text: "A new video tool: type a script and a real, filmed presenter says it, with the mouth matched to every word. 9 voices, 10 languages, 1080p.",
+          href: PRESENTER_PATH,
+          product: "presenter" as ProductLine,
+          details: [
+            "The presenters are real people filmed on camera who agreed to read our customers' scripts; only the mouth is redrawn.",
+            "A 20-second video takes about two minutes. A video that does not pass the lip check is not delivered and costs nothing.",
+          ],
+          short: "New: AI Presenter, text to talking video",
+        },
+      ]
+    : []),
   {
     id: "video-colour-steady",
     date: "2026-12-23",

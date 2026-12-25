@@ -10,6 +10,7 @@ import { appReleases } from "@/lib/release-data";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import { VIDEO_EXAMPLES_PATH } from "@/lib/video-examples";
 import { TRANSLATED_PAGES } from "@/lib/i18n/locales";
+import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 
 const BASE = "https://nanopocket.ai";
 
@@ -127,6 +128,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Video FaceSwap Online 1.1.0: the public page of the release (its studio is behind sign-in).
     ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-19"),
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
+    // AI Presenter: the product page with its generator, in every language (only once it is open).
+    ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, PRESENTER_LAUNCH_DATE) : []),
     // Neo, the model behind Best quality: its own launch page.
     ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20"),
     // The example gallery: all nineteen clips on one page since 12/22 (see lib/video-examples.ts).
