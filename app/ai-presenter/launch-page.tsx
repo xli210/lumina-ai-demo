@@ -20,12 +20,12 @@ import { PresenterGenerator } from "./generator";
  * One layout for every language; the words are in ./copy.ts. English is /ai-presenter, the others /<locale>/ai-presenter.
  * NEXT_PUBLIC_PRESENTER_SITE=0 makes the page a 404.
  *
- * The opening film (public/ai-presenter/hero.mp4) may only show presenters whose consent is signed; until it exists the
- * opening is text only.
+ * The opening film (public/ai-presenter/hero.mp4, made by the live studio on 2026-12-25: Leo reads a line about the product; muted until the
+ * visitor turns the sound on). NEXT_PUBLIC_PRESENTER_HERO=0 leaves the opening text only.
  */
 
 const BASE = "https://nanopocket.ai";
-const HERO_VIDEO = process.env.NEXT_PUBLIC_PRESENTER_HERO === "1" ? "/ai-presenter/hero.mp4" : null;
+const HERO_VIDEO = process.env.NEXT_PUBLIC_PRESENTER_HERO === "0" ? null : "/ai-presenter/hero.mp4";
 
 const pathFor = (locale: PrLocale) => (locale === "en" ? PRESENTER_PATH : `/${locale}${PRESENTER_PATH}`);
 const VARS = { min: PRESENTER_MIN_CREDITS, perMin: PRESENTER_CREDITS_PER_MINUTE, max: PRESENTER_MAX_SECONDS };
@@ -86,7 +86,7 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
         </div>
         {HERO_VIDEO && (
           <div className="relative mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border border-white/10">
-            <video src={HERO_VIDEO} autoPlay muted loop playsInline preload="none" className="w-full" />
+            <video src={HERO_VIDEO} poster="/ai-presenter/hero-poster.jpg" autoPlay muted loop playsInline controls preload="metadata" className="w-full" />
           </div>
         )}
       </section>
