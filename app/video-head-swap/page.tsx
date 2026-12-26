@@ -352,7 +352,7 @@ export default function VideoHeadSwapPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${HSG}/${e.ref}.jpg`}
-                    alt=""
+                    alt="The one reference photo for this head swap"
                     width={56}
                     height={56}
                     loading="lazy"
