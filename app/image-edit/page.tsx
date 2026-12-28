@@ -4,6 +4,8 @@ import { Navbar } from "@/app/components/navbar";
 import { Footer } from "@/app/components/footer";
 import Link from "next/link";
 import {
+  SPOTEDIT1_NAME,
+  SPOTEDIT1_PATH,
   SPOTEDIT2_CREDIT_TIERS,
   SPOTEDIT2_LAUNCH_ENDS_LABEL,
   SPOTEDIT2_LAUNCH_PERCENT_OFF,
@@ -15,6 +17,12 @@ import {
 import { blackFridayOn } from "@/lib/black-friday";
 import { SPOTEDIT2_ASSET_VERSION, SPOTEDIT2_BODY, SPOTEDIT2_JSONLD } from "./spotedit2-html";
 import { SpotEdit2Boot } from "./spotedit2-boot";
+
+/** Last real change to this page's content (the "More on SpotEdit" block below, 2026-12-28); also its WebPage and
+ *  SoftwareApplication dateModified, which otherwise come from the static page's build. */
+const UPDATED = "2026-12-28";
+const UPDATED_LABEL = "December 28, 2026";
+const jsonLd = (j: string) => j.replace(/"dateModified": "\d{4}-\d{2}-\d{2}"/, `"dateModified": "${UPDATED}"`);
 
 /**
  * /image-edit: SpotEdit 2.0, the landing page and the editor in one (the editor opens from the #edit-photo/... hash).
@@ -105,12 +113,38 @@ export default function SpotEdit2Page() {
       <link rel="stylesheet" href={`/spotedit2/site.css?v=${SPOTEDIT2_ASSET_VERSION}`} />
       <link rel="stylesheet" href={`/spotedit2/app.css?v=${SPOTEDIT2_ASSET_VERSION}`} />
       {SPOTEDIT2_JSONLD.map((j, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: j }} />
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(j) }} />
       ))}
       <Navbar />
       <LaunchPrice />
       <div className="se2-root" dangerouslySetInnerHTML={{ __html: SPOTEDIT2_BODY }} />
       <div className="se2-foot">
+        <section aria-label="About this page" className="se2-note" style={{ paddingTop: 0 }}>
+          <p>
+            Last updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Prices, sizes and limits above are the editor&rsquo;s live
+            settings, the same ones that set the price you see before an edit. Full specifications are in the{" "}
+            <Link href="/docs/image-edit" style={{ color: "inherit", textDecoration: "underline" }}>{SPOTEDIT2_NAME} docs</Link>. {SPOTEDIT2_NAME} replaced{" "}
+            {SPOTEDIT1_NAME} here on December 16, 2026; every change since is on{" "}
+            <Link href="/whats-new" style={{ color: "inherit", textDecoration: "underline" }}>What&rsquo;s new</Link>.
+          </p>
+          <p style={{ marginTop: 8 }}>
+            More on SpotEdit: <Link href="/free-ai-hairstyle-changer" style={{ color: "inherit", textDecoration: "underline" }}>free hairstyle changer</Link>
+            {" · "}
+            <Link href="/free-ai-background-changer" style={{ color: "inherit", textDecoration: "underline" }}>free background changer</Link>
+            {" · "}
+            <Link href="/free-virtual-try-on" style={{ color: "inherit", textDecoration: "underline" }}>free virtual try-on</Link>
+            {" · "}
+            <Link href="/edit-one-part-of-a-photo" style={{ color: "inherit", textDecoration: "underline" }}>edit only one part of a photo</Link>
+            {" · "}
+            <Link href="/blog/change-text-in-photos-with-ai" style={{ color: "inherit", textDecoration: "underline" }}>change the text on a sign</Link>
+            {" · "}
+            <Link href="/blog/remove-objects-from-photos-with-ai" style={{ color: "inherit", textDecoration: "underline" }}>remove an object</Link>
+            {" · "}
+            <Link href="/blog/ai-retouching-vs-photoshop" style={{ color: "inherit", textDecoration: "underline" }}>pixel-exact retouching vs Photoshop</Link>
+            {" · "}
+            <Link href={SPOTEDIT1_PATH} style={{ color: "inherit", textDecoration: "underline" }}>{SPOTEDIT1_NAME} (lossless PNG)</Link>
+          </p>
+        </section>
         <Footer />
       </div>
       <SpotEdit2Boot version={SPOTEDIT2_ASSET_VERSION} />

@@ -186,7 +186,8 @@ export default function Page() {
       <article className="px-6 pb-8 pt-28">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
-          <p className="mb-5 text-xs text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
+          <p className="mb-5 mt-3 text-xs text-muted-foreground">
             By NanoPocket, the maker of SpotEdit and Nano ImageTryon · every picture below is an unretouched result · speeds measured on our GPUs, December 2026 ·{" "}
             <time dateTime={MODIFIED}>{READ_ON}</time>
           </p>
@@ -212,7 +213,6 @@ export default function Page() {
               {Math.floor(SIGNUP_GRANT_CREDITS / spotedit2LaunchCredits(EDIT_CREDITS_4MP))} try-ons.
             </p>
           )}
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={TRYON} className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Try clothes on free
@@ -334,6 +334,12 @@ export default function Page() {
               <Link href="/apps/nano-imagetryon" className="font-medium text-primary hover:underline">Nano ImageTryon</Link>
               {" · "}
               <Link href="/edit-one-part-of-a-photo" className="font-medium text-primary hover:underline">Edit one part of a photo</Link>
+              {" · "}
+              <Link href="/free-ai-hairstyle-changer" className="font-medium text-primary hover:underline">Free hairstyle changer</Link>
+              {" · "}
+              <Link href="/free-ai-background-changer" className="font-medium text-primary hover:underline">Free background changer</Link>
+              {" · "}
+              <Link href="/pricing" className="font-medium text-primary hover:underline">Prices</Link>
               {" · "}
               <Link href="/credits" className="font-medium text-primary hover:underline">Credits</Link>
             </p>

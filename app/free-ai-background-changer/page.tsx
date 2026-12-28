@@ -192,7 +192,8 @@ export default function Page() {
       <article className="px-6 pb-8 pt-28">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
-          <p className="mb-5 text-xs text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
+          <p className="mb-5 mt-3 text-xs text-muted-foreground">
             By NanoPocket, the maker of SpotEdit · every picture below is an unretouched result · speeds measured on our GPUs, December 2026 ·{" "}
             <time dateTime={MODIFIED}>{DATE_LABEL}</time>
           </p>
@@ -218,7 +219,6 @@ export default function Page() {
               Change the light or the sky
             </a>
           </div>
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER}</p>
 
           <h2 className={h2}>A new place, shown in a photo</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -324,6 +324,10 @@ export default function Page() {
               <Link href="/free-virtual-try-on" className="font-medium text-primary hover:underline">Free virtual try-on</Link>
               {" · "}
               <Link href="/edit-one-part-of-a-photo" className="font-medium text-primary hover:underline">Edit one part of a photo</Link>
+              {" · "}
+              <Link href="/free-ai-hairstyle-changer" className="font-medium text-primary hover:underline">Free hairstyle changer</Link>
+              {" · "}
+              <Link href="/pricing" className="font-medium text-primary hover:underline">Prices</Link>
               {" · "}
               <Link href="/credits" className="font-medium text-primary hover:underline">Credits</Link>
             </p>

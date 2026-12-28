@@ -7,6 +7,7 @@ import {
   IMAGE_EDIT_PRICE_TEXT,
   IMAGE_EDIT_WARM_SECONDS,
 } from "@/lib/image-edit-facts";
+import { SPOTEDIT1_PATH, SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_MAX_MP, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
 
 /**
  * Three how-to guides for SpotEdit, one per search it answers. Each one is
@@ -19,16 +20,18 @@ import {
  */
 
 const DATE = "2026-11-08";
+/** The note on SpotEdit 2.0 in `common` and the CTA pointing at it. */
+const UPDATED = "2026-12-28";
 const IMG = "/images/image-edit";
 
 const cta = {
   title: `Try it on your own photo`,
-  body: `${IMAGE_EDIT_NAME} costs from ${IMAGE_EDIT_PRICE_CREDITS} credits per edit, and an edit that fails is not charged. New accounts get free credits.`,
-  href: "/image-edit",
-  label: `Open ${IMAGE_EDIT_NAME}`,
+  body: `${SPOTEDIT2_NAME} costs from ${SPOTEDIT2_CREDITS_FROM} credits per edit, by photo size, and an edit that fails is not charged. New accounts get free credits.`,
+  href: SPOTEDIT2_PATH,
+  label: `Open ${SPOTEDIT2_NAME}`,
 };
 
-const common = `Prices and times on this page are those of ${IMAGE_EDIT_NAME} on the day it was written: ${IMAGE_EDIT_PRICE_TEXT}. An edit usually takes ${IMAGE_EDIT_WARM_SECONDS}, and the first one after a quiet period takes ${IMAGE_EDIT_COLD_START}.`;
+const common = `Prices and times on this page are those of ${IMAGE_EDIT_NAME} on the day it was written: ${IMAGE_EDIT_PRICE_TEXT}. An edit usually takes ${IMAGE_EDIT_WARM_SECONDS}, and the first one after a quiet period takes ${IMAGE_EDIT_COLD_START}. Since December 16, 2026 the [SpotEdit page](${SPOTEDIT2_PATH}) runs ${SPOTEDIT2_NAME}, which makes this kind of edit too, in about 10 seconds on photos up to ${SPOTEDIT2_MAX_MP} MP, as a high-quality JPEG; the steps here are for ${IMAGE_EDIT_NAME}, still at [${SPOTEDIT1_PATH}](${SPOTEDIT1_PATH}) for a lossless PNG.`;
 
 const steps = (example: string) => `1. Sign in, open the [editor](/image-edit/launch) and add your photo.
 2. Write the change in plain words, for example ${example}.
@@ -43,6 +46,7 @@ export const IMAGE_EDIT_GUIDE_POSTS: BlogPost[] = [
     description:
       "Remove a car, a person or any object from a photo by describing it, and have the background filled in. A step-by-step guide with a real before and after.",
     date: DATE,
+    updated: UPDATED,
     keywords: [
       "remove objects from photos AI",
       "remove object from photo online",
@@ -105,6 +109,7 @@ The street photo is "Parked Panek car, Batuty street, Warsaw.jpg" from Wikimedia
     description:
       "Swap one object for another in a photo by describing both, with the rest of the photo left alone. A guide with a real before and after.",
     date: DATE,
+    updated: UPDATED,
     keywords: [
       "replace object in photo AI",
       "swap object in picture online",
@@ -157,6 +162,7 @@ The fruit photo is "Fruit Bowl (4880797613).jpg" from Wikimedia Commons, license
     description:
       "Rewrite the words on a shop sign, label or poster in a photo and keep the look of the lettering. A guide with a real before and after.",
     date: DATE,
+    updated: UPDATED,
     keywords: [
       "change text in image AI",
       "edit text in a photo",

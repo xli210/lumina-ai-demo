@@ -28,7 +28,7 @@ function latestReleaseDate(dates: string[]): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogEntries = BLOG_POSTS.map((post) => ({
     url: `${BASE}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "monthly" as const,
     priority: 0.7,
     // A guide with a Chinese counterpart points at it, and the counterpart points back.
@@ -119,7 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/face-studio", "weekly", 0.95, "2026-11-25"),
     // SpotEdit 2.0 (since 2026-12-15; English only, so no language alternates), then SpotEdit 1.0's pages in the other
     // languages, which still describe 1.0 and are not translations of it.
-    { url: `${BASE}/image-edit`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly" as const, priority: 0.95 },
+    { url: `${BASE}/image-edit`, lastModified: new Date("2026-12-28"), changeFrequency: "weekly" as const, priority: 0.95 },
     ...TRANSLATED_PAGES["/image-edit"].map((l) => ({
       url: `${BASE}/${l}/image-edit`,
       lastModified: new Date("2026-11-01"),

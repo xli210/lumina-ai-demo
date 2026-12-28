@@ -128,6 +128,14 @@ export default async function BlogPostPage({ params }: Props) {
               month: "long",
               day: "numeric",
             })}
+            {post.updated && post.updated !== post.date && (
+              <>
+                {" · Updated "}
+                <time dateTime={post.updated}>
+                  {new Date(post.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+                </time>
+              </>
+            )}
           </p>
 
           <h1 className="mb-6 text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
