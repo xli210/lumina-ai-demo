@@ -81,14 +81,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const l of TRANSLATED_PAGES["/"]) homeLanguages[l] = `${BASE}/${l}`;
 
   /** A page's English address and its translations, each pointing at all the others. */
-  const translatedEntries = (path: string, changeFrequency: "weekly" | "daily", priority: number, lastModified: string) => {
+  const translatedEntries = (path: string, changeFrequency: "weekly" | "daily", priority: number, lastModified: string, localeLastModified = "2026-11-01") => {
     const languages: Record<string, string> = { en: `${BASE}${path}`, "x-default": `${BASE}${path}` };
     for (const l of TRANSLATED_PAGES[path]) languages[l] = `${BASE}/${l}${path}`;
     return [
       { url: `${BASE}${path}`, lastModified: new Date(lastModified), changeFrequency, priority, alternates: { languages } },
       ...TRANSLATED_PAGES[path].map((l) => ({
         url: `${BASE}/${l}${path}`,
-        lastModified: new Date("2026-11-01"),
+        lastModified: new Date(localeLastModified),
         changeFrequency: "weekly" as const,
         priority: priority - 0.1,
         alternates: { languages },
@@ -132,7 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // AI Presenter: the product page with its generator, in every language (only once it is open).
     ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, "2026-12-28") : []),
     // Neo, the model behind Best quality: its own launch page.
-    ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20"),
+    ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20", "2026-12-28"), // translations got the realism, skin and questions sections 12/28
     // The example gallery: all nineteen clips on one page since 12/22 (see lib/video-examples.ts).
     { url: `${BASE}${VIDEO_EXAMPLES_PATH}`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.8 },
     // The catalogue of desktop apps and the index of release notes: the parents of the per-app pages.
@@ -184,7 +184,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         ...faceSwapLocales.map((l) => ({
           url: `${BASE}/${l}/face-swap`,
-          lastModified: new Date("2026-10-30"),
+          lastModified: new Date("2026-12-28"), // FaceSwap Pro section added 12/28
           changeFrequency: "weekly" as const,
           priority: 0.9,
           alternates: { languages: faceSwapLanguages },

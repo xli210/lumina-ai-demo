@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FaceSwapProPill } from "../../components/faceswap-pro-pill";
+import { FaceSwapProSection } from "../../components/faceswap-pro-section";
 import { Navbar } from "../../components/navbar";
 import { Footer } from "../../components/footer";
 import { Button } from "@/components/ui/button";
@@ -206,6 +207,9 @@ export default async function LocalizedFaceSwapPage({ params }: PageProps) {
       </section>
 
       {locale === "pt-BR" && <FreeTierBlock lang="pt-BR" signUpHref={SIGN_UP_TO_FACE_STUDIO} />}
+
+      {/* FaceSwap Pro, as on the English /face-swap (translated 2026-12-28). Below the hero: title, H1 and first paragraph unchanged. */}
+      <FaceSwapProSection locale={locale} />
 
       {/* The online tools */}
       <section className="px-6 pb-12">
