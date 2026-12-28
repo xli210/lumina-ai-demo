@@ -117,15 +117,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // of the hosted product, and because /api/demos/open?id=image — every
     // "Try online" button on the site — now lands on it.
     ...translatedEntries("/face-studio", "weekly", 0.95, "2026-11-25", "2026-12-28"), // translations got speed and limits, desktop note, two price questions 12/28
-    // SpotEdit 2.0 (since 2026-12-15; English only, so no language alternates), then SpotEdit 1.0's pages in the other
-    // languages, which still describe 1.0 and are not translations of it.
-    { url: `${BASE}/image-edit`, lastModified: new Date("2026-12-28"), changeFrequency: "weekly" as const, priority: 0.95 },
-    ...TRANSLATED_PAGES["/image-edit"].map((l) => ({
-      url: `${BASE}/${l}/image-edit`,
-      lastModified: new Date("2026-11-01"),
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    })),
+    // SpotEdit 2.0 (since 2026-12-16) and, since 2026-12-28, its pages in the other languages, rewritten from 1.0.
+    ...translatedEntries("/image-edit", "weekly", 0.95, "2026-12-28", "2026-12-28"),
     // Video FaceSwap Online 1.1.0: the public page of the release (its studio is behind sign-in).
     ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-27"),
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),

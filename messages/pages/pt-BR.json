@@ -415,77 +415,85 @@
   },
   "imageEdit": {
     "title": "SpotEdit: retoque de fotos com IA em resolução total",
-    "description": "Retoque uma foto descrevendo a mudança. Ela volta em tamanho total, até 49 MP, e cada pixel fora da edição fica idêntico. {grant} créditos grátis no cadastro.",
+    "description": "Edite fotos, roupas e rostos descrevendo a mudança. O SpotEdit 2.0 devolve a maioria das edições em cerca de 10 segundos no tamanho original da sua foto, até {mp} MP, e tudo fora da edição continua como estava. {grant} créditos grátis no cadastro.",
     "kicker": "Ferramenta online · no navegador",
     "h1": "Retoque em resolução total. Só muda o ponto que você indicar.",
-    "lead": "Envie uma foto e diga o que deve mudar: remover uma pessoa ou um objeto, substituir algo ou alterar o texto de uma placa. Sua foto volta no tamanho original, e tudo fora da edição é idêntico ao arquivo enviado.",
-    "cta": "Abrir o SpotEdit",
-    "note": "É preciso uma conta gratuita da NanoPocket. {grant} créditos grátis no cadastro, {edit} créditos por edição conforme o tamanho da foto.",
-    "promptNote": "O modelo de edição é testado com instruções em inglês, então escreva em inglês para ter os resultados mais confiáveis.",
+    "lead": "Envie uma foto e diga o que deve mudar: tirar uma pessoa ou um objeto, mudar a cor de um carro, provar uma jaqueta, mudar a cor do cabelo ou um sorriso. A maioria das edições volta em cerca de 10 segundos, no tamanho original da sua foto, e tudo fora da edição continua como estava.",
+    "cta": "Abrir o SpotEdit 2.0",
+    "note": "É preciso uma conta gratuita da NanoPocket. {grant} créditos grátis no cadastro; cada edição concluída custa de {from} a {maxc} créditos, conforme o tamanho da foto.",
+    "promptNote": "O editor, os exemplos e as instruções estão em inglês; escreva o pedido em inglês para ter os resultados mais confiáveis.",
     "examplesHeading": "Resultados reais",
     "beforeLabel": "Antes",
     "afterLabel": "Depois",
     "examples": {
-      "wedding": "Convidados desfocados do primeiro plano removidos para mostrar o casal.",
-      "group": "Uma pessoa removida de uma foto de grupo, com o fundo preenchido.",
-      "photobomber": "Um intruso removido do primeiro plano.",
-      "suit": "Uma camiseta trocada por paletó e camisa."
+      "car": "O carro repintado de azul metálico brilhante; janelas, rodas e fundo não foram mexidos.",
+      "glasses": "O reflexo dos óculos removido para que o olho apareça.",
+      "hoodie": "Uma jaqueta jeans trocada por couro preto.",
+      "braces": "O aparelho removido dos dentes dela."
     },
     "toolsHeading": "O que ele pode fazer",
     "tools": [
       {
-        "title": "Só aquele ponto muda",
-        "body": "O resto da foto não é tocado, até o último pixel."
+        "title": "Três editores",
+        "body": "Foto, Roupas e Rosto, com 20 funções prontas, como Remover, Provar, Cor do cabelo e Expressão, além de Personalizado para qualquer outra coisa."
       },
       {
-        "title": "Resolução total",
-        "body": "De 1K a 8K, até 49 MP. Sua foto nunca é reduzida."
+        "title": "Cerca de 10 segundos",
+        "body": "Cerca de 9 segundos por edição nos nossos testes (de 7 a 17 s na GPU). Uma foto de 58 MP levou cerca de 31 s."
       },
       {
-        "title": "Pincel opcional",
-        "body": "Pinte a parte que pode mudar. A edição fica ali, com a borda suave."
+        "title": "O tamanho da sua foto",
+        "body": "Até {mp} MP e 40 MB, nunca reduzida, como um JPEG de alta qualidade que mantém o perfil de cor."
       },
       {
-        "title": "Pronta para o seu fluxo de trabalho",
-        "body": "PNG sem perdas no tamanho da sua foto. Em nosso teste, o perfil de cor e o EXIF foram mantidos."
+        "title": "Mostre com uma imagem",
+        "body": "Adicione uma foto da jaqueta, da garrafa ou do logo como imagem 2 e diga onde ela entra."
       }
     ],
     "stepsHeading": "Como funciona",
     "steps": [
       {
-        "title": "Adicione uma foto",
-        "body": "Arraste, cole ou escolha nos seus arquivos. JPEG, PNG, TIFF ou WebP."
+        "title": "Escolha um editor",
+        "body": "Escolha Foto, Roupas ou Rosto e depois uma função como Remover, Provar ou Cor do cabelo."
       },
       {
-        "title": "Descreva a mudança",
-        "body": "Escreva o que deve mudar e pinte uma área se quiser limitar onde isso acontece."
+        "title": "Adicione uma foto e descreva a mudança",
+        "body": "JPEG, PNG ou WebP, até {mp} MP. Diga o que deve mudar ou mexa nos controles de expressão."
       },
       {
-        "title": "Compare e baixe",
-        "body": "Compare antes e depois, amplie para conferir os detalhes e baixe o PNG em resolução total."
+        "title": "Confira e baixe",
+        "body": "Compare o antes e o depois e dê zoom. Se algo escapou, Adjust the area refaz a mesma edição só onde você pintar."
       }
     ],
     "faqHeading": "Perguntas frequentes",
     "faq": [
       {
         "q": "É grátis?",
-        "a": "Você pode começar de graça com os {grant} créditos que toda conta nova recebe. Depois, cada edição concluída custa {edit} créditos conforme o tamanho da foto, sem assinatura. Uma edição que falha não é cobrada."
+        "a": "Você pode começar de graça com os {grant} créditos que toda conta nova recebe. Depois, paga por edição concluída, conforme o tamanho da foto: {tiers}. Os créditos não expiram, não há assinatura, as prévias do controle de expressão são grátis e uma edição que falha não é cobrada."
       },
       {
         "q": "Tem marca d'água?",
         "a": "Contas que nunca compraram créditos recebem uma marca d'água da NanoPocket.ai. Compre créditos uma vez e todos os resultados saem limpos."
       },
       {
-        "q": "Preciso instalar alguma coisa?",
-        "a": "Não. Funciona no navegador, e o trabalho acontece nas nossas GPUs."
+        "q": "Muda partes da foto que eu não pedi para editar?",
+        "a": "Não. O SpotEdit calcula a área que o seu pedido precisa e mantém tudo fora dela como no original; Show what changed marca essa área. Mudar a luz ou a estação é a exceção: isso afeta a imagem inteira, como deve."
+      },
+      {
+        "q": "Onde ainda erra?",
+        "a": "Letras muito pequenas, como o texto de um rótulo de produto, podem ser inventadas, e estampas ficam parecidas, mas não exatas. O primeiro resultado nem sempre é o melhor; tente outra versão."
       },
       {
         "q": "Minhas fotos são usadas para treinar modelos de IA?",
-        "a": "Não. Arquivos enviados e resultados nunca são usados para treinar modelos, e você mantém todos os direitos sobre o que cria."
+        "a": "Não. Os envios e os resultados nunca são usados para treinar modelos. O servidor de GPU guarda seus arquivos por no máximo 30 minutos, e suas versões ficam no seu próprio navegador por 24 horas; depois são apagadas."
       },
       {
         "q": "Posso editar qualquer foto?",
-        "a": "Só fotos que você tem o direito de editar, inclusive quanto às pessoas que aparecem nelas: elas são você ou concordaram."
+        "a": "Só fotos que você tem direito de editar, incluindo as pessoas nelas: você mesmo ou pessoas que concordaram."
+      },
+      {
+        "q": "O SpotEdit 1.0 ainda está disponível?",
+        "a": "Sim, em /spotedit-1, em inglês. Ele é mais lento e devolve um PNG sem perdas em que cada pixel fora da edição é idêntico ao original."
       }
     ],
     "pricingLink": "Preços",

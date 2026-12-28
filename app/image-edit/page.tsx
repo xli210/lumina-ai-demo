@@ -17,6 +17,7 @@ import {
 import { blackFridayOn } from "@/lib/black-friday";
 import { SPOTEDIT2_ASSET_VERSION, SPOTEDIT2_BODY, SPOTEDIT2_JSONLD } from "./spotedit2-html";
 import { SpotEdit2Boot } from "./spotedit2-boot";
+import { hreflangAlternates, TRANSLATED_PAGES } from "@/lib/i18n/locales";
 
 /** Last real change to this page's content (the "More on SpotEdit" block below, 2026-12-28); also its WebPage and
  *  SoftwareApplication dateModified, which otherwise come from the static page's build. */
@@ -34,7 +35,7 @@ const jsonLd = (j: string) => j.replace(/"dateModified": "\d{4}-\d{2}-\d{2}"/, `
  * /image-edit/launch.
  *
  * The URL, canonical link and structured data are those 1.0 had here, so the page keeps its search ranking. The other
- * languages' /<locale>/image-edit pages still describe 1.0 and are not listed as translations of this one.
+ * languages' /<locale>/image-edit pages were rewritten for 2.0 on 2026-12-28 and are listed as its translations.
  */
 
 const TITLE = `${SPOTEDIT2_NAME}: Full-Resolution AI Photo Retouching in Seconds`;
@@ -62,7 +63,8 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: SPOTEDIT2_PATH,
-    languages: { en: `https://nanopocket.ai${SPOTEDIT2_PATH}`, "x-default": `https://nanopocket.ai${SPOTEDIT2_PATH}` },
+    // Since 2026-12-28 the /<locale>/image-edit pages describe 2.0 too, so they are listed as its translations.
+    languages: hreflangAlternates("https://nanopocket.ai", SPOTEDIT2_PATH, TRANSLATED_PAGES[SPOTEDIT2_PATH]),
   },
   openGraph: {
     type: "website",

@@ -415,77 +415,85 @@
   },
   "imageEdit": {
     "title": "SpotEdit: KI-Fotoretusche in voller Auflösung per Text",
-    "description": "Retuschieren Sie ein Foto, indem Sie die Änderung beschreiben. Es kommt in voller Größe zurück, bis 49 MP, und jedes Pixel außerhalb der Bearbeitung bleibt identisch mit dem Original. {grant} Gratis-Credits bei der Anmeldung.",
+    "description": "Bearbeite Fotos, Kleidung und Gesichter, indem du die Änderung beschreibst. SpotEdit 2.0 liefert die meisten Bearbeitungen in etwa 10 Sekunden in der Originalgröße deines Fotos, bis {mp} MP, und alles außerhalb der Bearbeitung bleibt, wie es war. {grant} kostenlose Credits bei der Anmeldung.",
     "kicker": "Online-Tool · im Browser",
     "h1": "Retusche in voller Auflösung. Nur die genannte Stelle ändert sich.",
-    "lead": "Laden Sie ein Foto hoch und sagen Sie, was sich ändern soll: eine Person oder ein Objekt entfernen, etwas ersetzen oder den Text auf einem Schild ändern. Ihr Foto kommt in Originalgröße zurück, und alles außerhalb der Bearbeitung ist identisch mit der hochgeladenen Datei.",
-    "cta": "SpotEdit öffnen",
-    "note": "Kostenloses NanoPocket-Konto erforderlich. {grant} Gratis-Credits bei der Anmeldung, {edit} Credits pro Bearbeitung je nach Fotogröße.",
-    "promptNote": "Das Bearbeitungsmodell ist mit englischen Anweisungen getestet. Schreibe sie also auf Englisch, um die zuverlässigsten Ergebnisse zu erhalten.",
+    "lead": "Lade ein Foto hoch und sag, was sich ändern soll: eine Person oder einen Gegenstand entfernen, ein Auto umlackieren, eine Jacke anprobieren, Haarfarbe oder Lächeln ändern. Die meisten Bearbeitungen kommen in etwa 10 Sekunden zurück, in der Originalgröße deines Fotos, und alles außerhalb der Bearbeitung bleibt, wie es war.",
+    "cta": "SpotEdit 2.0 öffnen",
+    "note": "Kostenloses NanoPocket-Konto erforderlich. {grant} kostenlose Credits bei der Anmeldung; jede fertige Bearbeitung kostet je nach Fotogröße {from} bis {maxc} Credits.",
+    "promptNote": "Der Editor, seine Beispiele und Anleitungen sind auf Englisch; schreib deine Anweisung auf Englisch, dann sind die Ergebnisse am zuverlässigsten.",
     "examplesHeading": "Echte Ergebnisse",
     "beforeLabel": "Vorher",
     "afterLabel": "Nachher",
     "examples": {
-      "wedding": "Unscharfe Gäste im Vordergrund entfernt, damit das Paar zu sehen ist.",
-      "group": "Eine Person aus einem Gruppenfoto entfernt, der Hintergrund ergänzt.",
-      "photobomber": "Einen Fotobomber aus dem Vordergrund entfernt.",
-      "suit": "T-Shirt in Sakko und Hemd geändert."
+      "car": "Das Auto in hellem Metallic-Blau neu lackiert; Fenster, Räder und Hintergrund bleiben unberührt.",
+      "glasses": "Die Spiegelung in der Brille entfernt, damit das Auge zu sehen ist.",
+      "hoodie": "Eine Jeansjacke in schwarzes Leder verwandelt.",
+      "braces": "Die Zahnspange entfernt."
     },
     "toolsHeading": "Was es kann",
     "tools": [
       {
-        "title": "Nur diese Stelle ändert sich",
-        "body": "Der Rest des Fotos bleibt unberührt, bis aufs Pixel."
+        "title": "Drei Editoren",
+        "body": "Foto, Kleidung und Gesicht, mit 20 fertigen Funktionen wie Entfernen, Anprobieren, Haarfarbe und Ausdruck, dazu Eigene für alles andere."
       },
       {
-        "title": "Volle Auflösung",
-        "body": "Von 1K bis 8K, bis 49 MP. Ihr Foto wird nie verkleinert."
+        "title": "Etwa 10 Sekunden",
+        "body": "Etwa 9 Sekunden pro Bearbeitung in unseren Tests (7 bis 17 s auf der GPU). Ein 58-MP-Foto brauchte etwa 31 s."
       },
       {
-        "title": "Optionaler Pinsel",
-        "body": "Malen Sie den Bereich an, der sich ändern darf. Die Bearbeitung bleibt dort, mit weichem Übergang am Rand."
+        "title": "Die Größe deines Fotos",
+        "body": "Bis {mp} MP und 40 MB, nie verkleinert, als hochwertiges JPEG mit erhaltenem Farbprofil."
       },
       {
-        "title": "Bereit für Ihren Workflow",
-        "body": "Verlustfreies PNG in der Größe Ihres Fotos. In unserem Test blieben Farbprofil und EXIF erhalten."
+        "title": "Mit einem Bild zeigen",
+        "body": "Füge ein Foto der Jacke, der Flasche oder des Logos als Bild 2 hinzu und sag, wohin es soll."
       }
     ],
     "stepsHeading": "So funktioniert’s",
     "steps": [
       {
-        "title": "Foto hinzufügen",
-        "body": "Hineinziehen, einfügen oder auswählen. JPEG, PNG, TIFF oder WebP."
+        "title": "Editor wählen",
+        "body": "Wähle Foto, Kleidung oder Gesicht und dann eine Funktion wie Entfernen, Anprobieren oder Haarfarbe."
       },
       {
-        "title": "Änderung beschreiben",
-        "body": "Schreiben Sie, was sich ändern soll, und malen Sie einen Bereich an, um es einzugrenzen."
+        "title": "Foto hinzufügen und Änderung beschreiben",
+        "body": "JPEG, PNG oder WebP, bis {mp} MP. Sag, was sich ändern soll, oder bewege die Ausdrucksregler."
       },
       {
-        "title": "Vergleichen und herunterladen",
-        "body": "Vergleichen Sie Vorher und Nachher, prüfen Sie Details per Zoom und laden Sie das PNG in voller Auflösung herunter."
+        "title": "Prüfen und herunterladen",
+        "body": "Vergleiche vorher und nachher und zoome hinein. Wurde eine Stelle verfehlt, wiederholt Adjust the area dieselbe Bearbeitung nur dort, wo du malst."
       }
     ],
     "faqHeading": "Häufige Fragen",
     "faq": [
       {
         "q": "Ist es kostenlos?",
-        "a": "Sie können kostenlos mit den {grant} Credits starten, die jedes neue Konto erhält. Danach kostet jede fertige Bearbeitung je nach Fotogröße {edit} Credits, ohne Abo. Eine fehlgeschlagene Bearbeitung wird nicht berechnet."
+        "a": "Du kannst mit den {grant} Credits, die jedes neue Konto bekommt, kostenlos starten. Danach zahlst du pro fertiger Bearbeitung nach Fotogröße: {tiers}. Credits verfallen nicht, es gibt kein Abo, Vorschauen mit den Ausdrucksreglern sind kostenlos, und eine fehlgeschlagene Bearbeitung wird nicht berechnet."
       },
       {
         "q": "Gibt es ein Wasserzeichen?",
-        "a": "Konten, die noch nie Credits gekauft haben, erhalten ein NanoPocket.ai-Wasserzeichen. Einmal Credits kaufen, und jedes Ergebnis ist sauber."
+        "a": "Konten, die noch nie Credits gekauft haben, bekommen ein NanoPocket.ai-Wasserzeichen. Kaufe einmal Credits, und jedes Ergebnis ist sauber."
       },
       {
-        "q": "Muss ich etwas installieren?",
-        "a": "Nein. Es läuft in deinem Browser, und die Arbeit erledigen unsere GPUs."
+        "q": "Ändert es Teile des Fotos, die ich nicht bearbeiten wollte?",
+        "a": "Nein. SpotEdit ermittelt den Bereich, den deine Anweisung braucht, und behält alles außerhalb aus deinem Original; Show what changed markiert diesen Bereich. Licht oder Jahreszeit zu ändern ist die Ausnahme: Das betrifft zu Recht das ganze Bild."
+      },
+      {
+        "q": "Wo klappt es noch nicht?",
+        "a": "Winzige Schrift, etwa der Text auf einem Produktetikett, kann erfunden werden, und Muster sind ähnlich, aber nicht exakt. Das erste Ergebnis ist nicht immer das beste; probiere eine weitere Version."
       },
       {
         "q": "Werden meine Fotos zum Training von KI-Modellen verwendet?",
-        "a": "Nein. Uploads und Ergebnisse werden nie zum Training von Modellen verwendet, und alle Rechte an Ihren Ergebnissen bleiben bei Ihnen."
+        "a": "Nein. Uploads und Ergebnisse werden nie zum Training verwendet. Der GPU-Server behält deine Dateien höchstens 30 Minuten, und deine Versionen bleiben 24 Stunden in deinem eigenen Browser, dann werden sie gelöscht."
       },
       {
-        "q": "Kann ich jedes beliebige Foto bearbeiten?",
-        "a": "Nur Fotos, die du bearbeiten darfst, einschließlich der Personen darauf: Das bist du selbst, oder sie haben zugestimmt."
+        "q": "Kann ich jedes Foto bearbeiten?",
+        "a": "Nur Fotos, die du bearbeiten darfst, auch was die Menschen darauf angeht: du selbst oder Personen, die zugestimmt haben."
+      },
+      {
+        "q": "Gibt es SpotEdit 1.0 noch?",
+        "a": "Ja, unter /spotedit-1 auf Englisch. Es ist langsamer und liefert ein verlustfreies PNG, in dem jedes Pixel außerhalb der Bearbeitung mit deinem Original identisch ist."
       }
     ],
     "pricingLink": "Preise",

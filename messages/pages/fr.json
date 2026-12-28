@@ -415,77 +415,85 @@
   },
   "imageEdit": {
     "title": "SpotEdit : retouche photo IA en pleine résolution par texte",
-    "description": "Retouchez une photo en décrivant le changement. Elle revient en pleine taille, jusqu'à 49 MP, et chaque pixel hors de la retouche est identique à l'original. {grant} crédits offerts à l'inscription.",
+    "description": "Retouchez photos, vêtements et visages en décrivant le changement. SpotEdit 2.0 rend la plupart des retouches en 10 secondes environ, à la taille d'origine de votre photo, jusqu'à {mp} MP, et tout ce qui est hors de la retouche reste tel quel. {grant} crédits gratuits à l'inscription.",
     "kicker": "Outil en ligne · dans votre navigateur",
     "h1": "Retouchez en pleine résolution. Seul l'endroit nommé change.",
-    "lead": "Importez une photo et dites ce qui doit changer : retirer une personne ou un objet, remplacer quelque chose ou modifier le texte d'une enseigne. Votre photo revient à sa taille d'origine, et tout ce qui est hors de la retouche est identique au fichier importé.",
-    "cta": "Ouvrir SpotEdit",
-    "note": "Compte NanoPocket gratuit requis. {grant} crédits offerts à l'inscription, {edit} crédits par retouche selon la taille de la photo.",
-    "promptNote": "Le modèle de retouche est testé avec des instructions en anglais : rédigez-les en anglais pour des résultats plus fiables.",
+    "lead": "Envoyez une photo et dites ce qui doit changer : retirer une personne ou un objet, changer la couleur d'une voiture, essayer une veste, changer la couleur des cheveux ou un sourire. La plupart des retouches reviennent en 10 secondes environ, à la taille d'origine de votre photo, et tout ce qui est hors de la retouche reste tel quel.",
+    "cta": "Ouvrir SpotEdit 2.0",
+    "note": "Compte NanoPocket gratuit requis. {grant} crédits gratuits à l'inscription ; chaque retouche terminée coûte de {from} à {maxc} crédits selon la taille de la photo.",
+    "promptNote": "L'éditeur, ses exemples et ses instructions sont en anglais ; rédigez votre demande en anglais pour des résultats plus fiables.",
     "examplesHeading": "Résultats réels",
     "beforeLabel": "Avant",
     "afterLabel": "Après",
     "examples": {
-      "wedding": "Invités flous du premier plan retirés pour dégager le couple.",
-      "group": "Une personne retirée d'une photo de groupe, l'arrière-plan complété.",
-      "photobomber": "Un intrus retiré du premier plan.",
-      "suit": "Un t-shirt changé en veste de costume et chemise."
+      "car": "La voiture repeinte en bleu métallisé ; les vitres, les roues et l'arrière-plan sont intacts.",
+      "glasses": "Le reflet des lunettes supprimé pour que l'œil soit visible.",
+      "hoodie": "Une veste en jean transformée en cuir noir.",
+      "braces": "L'appareil dentaire retiré de ses dents."
     },
     "toolsHeading": "Ce que l'outil sait faire",
     "tools": [
       {
-        "title": "Seul cet endroit change",
-        "body": "Le reste de la photo n'est pas touché, au pixel près."
+        "title": "Trois éditeurs",
+        "body": "Photo, Vêtements et Visage, avec 20 fonctions prêtes à l'emploi comme Retirer, Essayer, Couleur des cheveux et Expression, plus Personnalisé pour tout le reste."
       },
       {
-        "title": "Pleine résolution",
-        "body": "De 1K à 8K, jusqu'à 49 MP. Votre photo n'est jamais réduite."
+        "title": "Environ 10 secondes",
+        "body": "Environ 9 secondes par retouche dans nos tests (7 à 17 s sur le GPU). Une photo de 58 MP a pris environ 31 s."
       },
       {
-        "title": "Pinceau facultatif",
-        "body": "Peignez la zone qui peut changer. La retouche y reste, avec un bord adouci."
+        "title": "La taille de votre photo",
+        "body": "Jusqu'à {mp} MP et 40 Mo, jamais réduite, en JPEG de haute qualité qui garde son profil colorimétrique."
       },
       {
-        "title": "Prête pour votre flux de travail",
-        "body": "PNG sans perte à la taille de votre photo. Dans notre test, le profil colorimétrique et l'EXIF ont été conservés."
+        "title": "Montrez-le avec une image",
+        "body": "Ajoutez une photo de la veste, de la bouteille ou du logo comme image 2, et dites où la placer."
       }
     ],
     "stepsHeading": "Comment ça marche",
     "steps": [
       {
-        "title": "Ajoutez une photo",
-        "body": "Glissez-la, collez-la ou parcourez vos fichiers. JPEG, PNG, TIFF ou WebP."
+        "title": "Choisissez un éditeur",
+        "body": "Choisissez Photo, Vêtements ou Visage, puis une fonction comme Retirer, Essayer ou Couleur des cheveux."
       },
       {
-        "title": "Décrivez le changement",
-        "body": "Écrivez ce qui doit changer, et peignez une zone pour limiter l'endroit où cela se produit."
+        "title": "Ajoutez une photo et décrivez le changement",
+        "body": "JPEG, PNG ou WebP, jusqu'à {mp} MP. Dites ce qui doit changer, ou déplacez les curseurs d'expression."
       },
       {
-        "title": "Comparez et téléchargez",
-        "body": "Comparez l'avant et l'après, zoomez pour vérifier les détails et téléchargez le PNG en pleine résolution."
+        "title": "Vérifiez et téléchargez",
+        "body": "Comparez l'avant et l'après et zoomez. Si un endroit a été oublié, Adjust the area refait la même retouche uniquement là où vous peignez."
       }
     ],
     "faqHeading": "Questions fréquentes",
     "faq": [
       {
         "q": "Est-ce gratuit ?",
-        "a": "Vous pouvez commencer gratuitement avec les {grant} crédits offerts à chaque nouveau compte. Ensuite, chaque retouche terminée coûte {edit} crédits selon la taille de la photo, sans abonnement. Une retouche échouée n'est pas facturée."
+        "a": "Vous pouvez commencer gratuitement avec les {grant} crédits que reçoit chaque nouveau compte. Ensuite, vous payez par retouche terminée, selon la taille de la photo : {tiers}. Les crédits n'expirent pas, il n'y a pas d'abonnement, les aperçus du curseur d'expression sont gratuits et une retouche qui échoue n'est pas facturée."
       },
       {
         "q": "Y a-t-il un filigrane ?",
-        "a": "Les comptes qui n'ont jamais acheté de crédits reçoivent un filigrane NanoPocket.ai. Achetez des crédits une fois et tous les résultats sont sans filigrane."
+        "a": "Les comptes qui n'ont jamais acheté de crédits reçoivent un filigrane NanoPocket.ai. Achetez des crédits une fois et tous les résultats sont propres."
       },
       {
-        "q": "Dois-je installer quelque chose ?",
-        "a": "Non. L'outil fonctionne dans votre navigateur, et le traitement se fait sur nos GPU."
+        "q": "Modifie-t-il des parties de la photo que je n'ai pas demandé de retoucher ?",
+        "a": "Non. SpotEdit détermine la zone dont votre demande a besoin et garde tout le reste tel quel depuis votre original ; Show what changed marque cette zone. Changer la lumière ou la saison fait exception : cela touche toute l'image, comme il se doit."
+      },
+      {
+        "q": "Où se trompe-t-il encore ?",
+        "a": "Les très petits caractères, comme le texte d'une étiquette de produit, peuvent être inventés, et les motifs sont proches mais pas exacts. Le premier résultat n'est pas toujours le meilleur ; essayez une autre version."
       },
       {
         "q": "Mes photos servent-elles à entraîner des modèles d'IA ?",
-        "a": "Non. Les fichiers importés et les résultats ne servent jamais à entraîner des modèles, et vous gardez tous les droits sur ce que vous créez."
+        "a": "Non. Les photos envoyées et les résultats ne servent jamais à l'entraînement. Le serveur GPU garde vos fichiers 30 minutes au maximum, et vos versions restent 24 heures dans votre propre navigateur, puis sont supprimées."
       },
       {
         "q": "Puis-je retoucher n'importe quelle photo ?",
-        "a": "Uniquement les photos que vous avez le droit de retoucher, y compris pour les personnes qui y figurent : il s'agit de vous, ou elles ont donné leur accord."
+        "a": "Seulement les photos que vous avez le droit de retoucher, y compris pour les personnes qui y figurent : vous-même, ou des personnes qui ont donné leur accord."
+      },
+      {
+        "q": "SpotEdit 1.0 est-il toujours disponible ?",
+        "a": "Oui, sur /spotedit-1, en anglais. Il est plus lent et rend un PNG sans perte dans lequel chaque pixel hors de la retouche est identique à votre original."
       }
     ],
     "pricingLink": "Prix",

@@ -521,77 +521,85 @@
   },
   "imageEdit": {
     "title": "SpotEdit: Full-Resolution AI Photo Retouching by Text",
-    "description": "Retouch a photo by describing the change. It comes back at full size, up to 49 MP, and every pixel outside the edit is identical to your original. {grant} free credits on sign-up.",
+    "description": "Edit photos, clothes and faces by describing the change. SpotEdit 2.0 returns most edits in about 10 seconds at your photo's original size, up to {mp} MP, and everything outside the edit stays as it was. {grant} free credits on sign-up.",
     "kicker": "Online tool · in your browser",
     "h1": "Retouch at full resolution. Only the spot you name changes.",
-    "lead": "Upload a photo and say what should change: remove a person or an object, replace something, or change the text on a sign. Your photo comes back at its original size, and everything outside the edit is identical to the file you uploaded.",
-    "cta": "Open SpotEdit",
-    "note": "Free NanoPocket account required. {grant} free credits on sign-up, {edit} credits per edit depending on the photo's size.",
-    "promptNote": "The editing model is tested with English instructions, so write them in English for the most reliable results.",
+    "lead": "Upload a photo and say what should change: remove a person or an object, recolour a car, try on a jacket, change hair colour or a smile. Most edits come back in about 10 seconds, at your photo's original size, and everything outside the edit stays as it was.",
+    "cta": "Open SpotEdit 2.0",
+    "note": "Free NanoPocket account required. {grant} free credits on sign-up; each finished edit costs {from} to {maxc} credits depending on the photo's size.",
+    "promptNote": "The editor, its examples and its instructions are in English; write your request in English for the most reliable results.",
     "examplesHeading": "Real results",
     "beforeLabel": "Before",
     "afterLabel": "After",
     "examples": {
-      "wedding": "Blurry guests in the foreground removed, so the couple can be seen.",
-      "group": "One person removed from a group photo, with the background filled in.",
-      "photobomber": "A photobomber removed from the foreground.",
-      "suit": "A T-shirt changed to a suit jacket and shirt."
+      "car": "The car repainted bright metallic blue; the windows, wheels and background are untouched.",
+      "glasses": "The glare cleared from the glasses so the eye can be seen.",
+      "hoodie": "A denim jacket changed to black leather.",
+      "braces": "The braces removed from her teeth."
     },
     "toolsHeading": "What it can do",
     "tools": [
       {
-        "title": "Only that spot changes",
-        "body": "The rest of the photo is left alone, down to the pixel."
+        "title": "Three editors",
+        "body": "Photo, Clothes and Face, with 20 ready-made functions such as Remove, Try on, Hair colour and Expression, plus Custom for anything else."
       },
       {
-        "title": "Full resolution",
-        "body": "From 1K to 8K, up to 49 MP. Your photo is never scaled down."
+        "title": "About 10 seconds",
+        "body": "About 9 seconds per edit in our tests (7 to 17 s on the GPU). A 58 MP photo took about 31 s."
       },
       {
-        "title": "Optional brush",
-        "body": "Paint over the part that may change. The edit stays there, with a soft blend at its edge."
+        "title": "Your photo's own size",
+        "body": "Up to {mp} MP and 40 MB, never scaled down, as a high-quality JPEG that keeps its colour profile."
       },
       {
-        "title": "Ready for your workflow",
-        "body": "A lossless PNG at your photo's size. In our test the colour profile and EXIF were kept."
+        "title": "Show it with a picture",
+        "body": "Add a photo of the jacket, the bottle or the logo as image 2, and say where it goes."
       }
     ],
     "stepsHeading": "How it works",
     "steps": [
       {
-        "title": "Add a photo",
-        "body": "Drop it in, paste it or browse your files. JPEG, PNG, TIFF or WebP."
+        "title": "Pick an editor",
+        "body": "Choose Photo, Clothes or Face, then a function such as Remove, Try on or Hair colour."
       },
       {
-        "title": "Describe the change",
-        "body": "Write what should change, and paint an area if you want to limit where it happens."
+        "title": "Add a photo and describe the change",
+        "body": "JPEG, PNG or WebP, up to {mp} MP. Say what should change, or move the expression sliders."
       },
       {
-        "title": "Compare and download",
-        "body": "Compare before and after, zoom in to check the details, and download the full-resolution PNG."
+        "title": "Check and download",
+        "body": "Compare before and after and zoom in. If a spot was missed, Adjust the area runs the same edit again only where you paint."
       }
     ],
     "faqHeading": "Frequently asked questions",
     "faq": [
       {
         "q": "Is it free?",
-        "a": "You can start for free with the {grant} credits every new account gets. After that, each finished edit costs {edit} credits depending on the photo's size, with no subscription. A failed edit is not charged."
+        "a": "You can start for free with the {grant} credits every new account gets. After that you pay per finished edit, by photo size: {tiers}. Credits never expire, there is no subscription, expression slider previews are free and a failed edit is not charged."
       },
       {
         "q": "Is there a watermark?",
         "a": "Accounts that have never bought credits get a NanoPocket.ai watermark. Buy credits once and every result is clean."
       },
       {
-        "q": "Do I need to install anything?",
-        "a": "No. It runs in your browser, and the work happens on our GPUs."
+        "q": "Does it change parts of the photo I did not ask to edit?",
+        "a": "No. SpotEdit works out the area your request needs and keeps everything outside it from your original; Show what changed marks that area. Relighting and changing the season are the exception: they touch the whole picture, as they should."
+      },
+      {
+        "q": "Where does it still slip?",
+        "a": "Tiny print, such as the text on a product label, can be made up, and patterns are close but not exact. The first result is not always the best one; try another version."
       },
       {
         "q": "Are my photos used to train AI models?",
-        "a": "No. Uploads and results are never used to train models, and you keep all rights to what you make."
+        "a": "No. Uploads and results are never used to train models. The GPU server keeps your files for at most 30 minutes, and your versions stay in your own browser for 24 hours, then they are deleted."
       },
       {
         "q": "Can I edit any photo?",
-        "a": "Only photos you have the right to edit, including any people in them: they are you, or they have agreed."
+        "a": "Only photos you have the right to edit, including the people in them: yourself, or people who have agreed."
+      },
+      {
+        "q": "Is SpotEdit 1.0 still available?",
+        "a": "Yes, at /spotedit-1 in English. It is slower and returns a lossless PNG in which every pixel outside the edit is identical to your original."
       }
     ],
     "pricingLink": "Prices",

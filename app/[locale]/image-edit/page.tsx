@@ -2,20 +2,32 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ToolLanding } from "../tool-landing";
-import { SpotEditNav } from "@/app/components/spotedit-nav";
 import { hreflangAlternates, isAppLocale, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { fillCopy, pageCopy } from "@/lib/i18n/page-copy";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
-import { SPOTEDIT_EXAMPLES, SPOTEDIT_HERO } from "@/lib/image-edit-examples";
-import { IMAGEEDIT_NAME, IMAGEEDIT_PRICE_RANGE } from "@/lib/imageedit";
+import {
+  SPOTEDIT2_CREDIT_TIERS,
+  SPOTEDIT2_CREDITS_FROM,
+  SPOTEDIT2_CREDITS_MAX,
+  SPOTEDIT2_LAUNCH,
+  SPOTEDIT2_MAX_MP,
+  SPOTEDIT2_NAME,
+} from "@/lib/spotedit2";
 
-// SpotEdit in the other languages. The English page is app/image-edit/page.tsx.
+// SpotEdit 2.0 in the other languages (rewritten from SpotEdit 1.0 on 2026-12-28). The English page is app/image-edit/page.tsx;
+// the editor is part of that page, so the button opens it there (its words are English, and the copy says so).
+// The examples are four of the English page's own 2.0 pairs (public/spotedit2/media, prompts in public/spotedit2/data.js).
 
 const BASE = "https://nanopocket.ai";
 const PATH = "/image-edit";
-const EXAMPLES = [SPOTEDIT_HERO, ...SPOTEDIT_EXAMPLES.filter((e) => ["group", "photobomber", "suit"].includes(e.id))];
-
-const VALUES = { grant: SIGNUP_GRANT_CREDITS, edit: IMAGEEDIT_PRICE_RANGE };
+const MEDIA = "/spotedit2/media";
+const EXAMPLES = [
+  { id: "car", before: "car", after: "car_blue", width: 1500, height: 1000 },
+  { id: "glasses", before: "glasses", after: "glasses_clear", width: 1500, height: 1000 },
+  { id: "hoodie", before: "hoodie", after: "hoodie_leather", width: 1000, height: 1500 },
+  { id: "braces", before: "braces", after: "braces_off", width: 1000, height: 1500 },
+];
+const IDEOGRAPHIC_COMMA_LOCALES: readonly string[] = ["zh-CN", "ja"];
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -24,7 +36,19 @@ interface PageProps {
 const isTranslated = (l: string): l is AppLocale => isAppLocale(l) && TRANSLATED_PAGES[PATH].includes(l);
 
 async function copyFor(locale: AppLocale) {
-  return fillCopy((await pageCopy(locale)).imageEdit, VALUES);
+  const all = await pageCopy(locale);
+  const n = (v: number) => v.toLocaleString(locale);
+  // The price by size, in the words the pricing page uses (messages/pages/<locale>.json pricing.spotEdit2Tier).
+  const tiers = SPOTEDIT2_CREDIT_TIERS.map(([mp, cr]) => fillCopy(all.pricing.spotEdit2Tier, { c: n(cr), mp: n(mp) })).join(
+    IDEOGRAPHIC_COMMA_LOCALES.includes(locale) ? "、" : ", ",
+  );
+  return fillCopy(all.imageEdit, {
+    grant: SIGNUP_GRANT_CREDITS,
+    tiers,
+    from: SPOTEDIT2_CREDITS_FROM,
+    maxc: SPOTEDIT2_CREDITS_MAX,
+    mp: SPOTEDIT2_MAX_MP,
+  });
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -48,16 +72,15 @@ export default async function LocalizedImageEditPage({ params }: PageProps) {
 
   return (
     <ToolLanding
-      nav={<SpotEditNav />}
       locale={locale}
-      name={IMAGEEDIT_NAME}
+      name={SPOTEDIT2_NAME}
       copy={c}
-      launchHref="/image-edit/launch"
+      launchHref={SPOTEDIT2_LAUNCH}
       englishHref={PATH}
       examples={EXAMPLES.map((e) => ({
         key: e.id,
-        before: e.before,
-        after: e.after,
+        before: `${MEDIA}/${e.before}.webp`,
+        after: `${MEDIA}/${e.after}.webp`,
         width: e.width,
         height: e.height,
       }))}
@@ -65,7 +88,7 @@ export default async function LocalizedImageEditPage({ params }: PageProps) {
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: IMAGEEDIT_NAME,
+          name: SPOTEDIT2_NAME,
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web",
           inLanguage: locale,
