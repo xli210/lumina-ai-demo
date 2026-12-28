@@ -90,6 +90,7 @@ wait their turn. The steps run in this server's threads: a restart ends the grou
 unknown (404) and the site gives the credits back. Group job ids start with "g-".
 """
 import base64
+import calendar
 import contextvars
 import hashlib
 import hmac
@@ -103,7 +104,7 @@ import time
 import traceback
 import uuid
 from collections import defaultdict, deque
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import boto3
 import requests
@@ -531,6 +532,64 @@ def _line_keeper():
             jlog("free_line_error", level="warning", error=repr(e)[:300])
 
 
+# A worker that has just started or woken up is now and then refused by the bucket (HTTP 403) when it fetches its first input,
+# with a link about a minute old to a file that is there. The
+# worker answers image_download_failed. Such a job is sent once more with fresh links, under the id the caller already has.
+DOWNLOAD_RETRY = os.environ.get("HS_DOWNLOAD_RETRY", "1").strip() != "0"
+RP_KEEP_S = 6 * 3600
+RP_SENT = {}                        # RunPod job id -> {"inp", "t", "tried", "again": the second job's id, "told"}
+_RP_LOCK = threading.Lock()
+
+
+def download_failed(s: dict):
+    """The worker's sentence when it could not fetch an input, else None. A file that is gone (404) is not worth a second try."""
+    out = s.get("output") if isinstance(s.get("output"), dict) else {}
+    code, msg = (out.get("error_code"), out.get("error_message")) if s.get("status") == "COMPLETED" else \
+        worker_error(s) if s.get("status") == "FAILED" else (None, None)
+    return str(msg or code) if code == "image_download_failed" and "HTTP 404" not in str(msg) else None
+
+
+def refusal_text(out: dict):
+    """What the page shows for a job the worker refused; its download errors name our storage and mean nothing to a person."""
+    if out.get("error_code") == "image_download_failed":
+        return "Your photo could not be loaded this time. Please try again."
+    return out.get("error_message")
+
+
+def look_at_input(jid: str, inp: dict, why: str, worker):
+    """Record why an input could not be fetched: is the file there, how old was the link, what does the bucket answer to the same
+    link from here (its error code), and to a new one. No file name, link or picture is kept."""
+    m = re.search(r"input\.(photo|head)", why)
+    field = m[1] if m else "photo"
+    url = str(inp.get(field) or "")
+    key = key_from_url(url) if url.startswith("http") else None
+    rec = {"kind": "input_download_failed", "job": jid, "action": inp.get("action"), "field": field, "worker_said": why.rsplit(": ", 1)[-1][:120],
+           "worker": {k: worker.get(k) for k in ("id", "gpu", "job_number", "waited_for_startup_s", "process_age_s")} if isinstance(worker, dict) else None}
+    q = parse_qs(urlsplit(url).query)
+    try:
+        rec["link_age_s"] = round(time.time() - calendar.timegm(time.strptime(q["X-Amz-Date"][0], "%Y%m%dT%H%M%SZ")))
+        rec["link_ttl_s"] = int(q["X-Amz-Expires"][0])
+    except (KeyError, ValueError):
+        pass
+
+    def ask(u):
+        try:            # not `session`: that one carries the RunPod key
+            with requests.get(u, headers={"Range": "bytes=0-0", "User-Agent": "headswap-worker"}, timeout=10, stream=True) as r:
+                code = re.search(rb"<Code>([A-Za-z]{1,60})</Code>", r.raw.read(2000, decode_content=True)) if r.status_code >= 400 else None
+                return {"http": r.status_code, "code": code[1].decode() if code else None}
+        except Exception as e:  # noqa: BLE001
+            return {"error": type(e).__name__}
+    if key:
+        try:
+            h = s3.head_object(Bucket=BUCKET, Key=key)
+            rec["file"] = {"there": True, "bytes": h.get("ContentLength"), "age_s": round(time.time() - h["LastModified"].timestamp())}
+        except Exception as e:  # noqa: BLE001
+            rec["file"] = {"there": False, "error": type(e).__name__}
+        rec["same_link_here"], rec["new_link_here"] = ask(url), ask(link(key))
+    jlog("input_download_failed", level="warning", **{k: v for k, v in rec.items() if k != "kind"})
+    record("errors", rec)
+
+
 def _rp_submit(inp: dict) -> str:
     t = time.time()
     try:
@@ -545,7 +604,12 @@ def _rp_submit(inp: dict) -> str:
         record("errors", {"kind": "runpod_rejected", "call": "run", "action": inp.get("action"), "http": r.status_code,
                           "body": r.text[:2000]})
         raise HTTPException(503, f"The GPU service did not accept the request (HTTP {r.status_code}).")
-    return r.json()["id"]
+    jid = r.json()["id"]
+    with _RP_LOCK:
+        for k in [k for k, v in RP_SENT.items() if t - v["t"] > RP_KEEP_S]:
+            del RP_SENT[k]
+        RP_SENT[jid] = {"inp": inp, "t": t, "tried": not DOWNLOAD_RETRY, "again": None}
+    return jid
 
 
 def rp_status(jid: str) -> dict:
@@ -595,6 +659,39 @@ def rp_status(jid: str) -> dict:
 
 
 def _rp_status(jid: str) -> dict:
+    """The job as RunPod tells it; once its inputs could not be fetched, the second try's (see DOWNLOAD_RETRY)."""
+    sent = RP_SENT.get(jid)
+    if sent and sent["again"]:
+        s = _rp_ask(sent["again"])
+        if s.get("status") in ENDED and not sent.get("told"):
+            sent["told"] = True
+            jlog("download_retry_end", job=jid, second=sent["again"], status=s["status"], helped=download_failed(s) is None)
+        return s
+    s = _rp_ask(jid)
+    why = download_failed(s) if sent else None
+    if not why:
+        return s
+    with _RP_LOCK:                      # several callers poll one job: only one of them sends it again
+        mine = not sent["tried"]
+        sent["tried"] = True
+    if not mine:
+        # another caller is sending it right now; or RunPod did not take the second one ("over"), or this is switched off
+        return s if sent.get("over") or not DOWNLOAD_RETRY else {"status": "IN_QUEUE"}
+    inp = sent["inp"]
+    try:
+        threading.Thread(target=look_at_input, args=(jid, inp, why, s["output"].get("worker") if isinstance(s.get("output"), dict) else None), daemon=True).start()
+        fresh = {k: link(key_from_url(inp[k])) for k in ("photo", "head") if str(inp.get(k) or "").startswith("http") and key_from_url(inp[k])}
+        again = _rp_submit({**inp, **fresh})
+        sent["again"] = again
+        jlog("download_retry", level="warning", job=jid, second=again, action=inp.get("action"))
+    except Exception as e:  # noqa: BLE001  (RunPod did not take it: the first answer stands)
+        sent["over"] = True
+        jlog("download_retry_failed", level="warning", job=jid, error=repr(e)[:200])
+        return s
+    return {"status": "IN_QUEUE"}
+
+
+def _rp_ask(jid: str) -> dict:
     try:
         r = session.get(f"{RP}/status/{jid}", timeout=30)
     except requests.RequestException as e:
@@ -618,6 +715,7 @@ class _RunPod:
         return _rp_status(jid)
 
     def cancel(self, jid: str) -> None:
+        jid = (RP_SENT.get(jid) or {}).get("again") or jid
         try:
             session.post(f"{RP}/cancel/{jid}", timeout=15)
         except requests.RequestException:
@@ -905,7 +1003,7 @@ def photo_status(pid: str):
              elapsed_s=elapsed,
              queue_s=round((s.get("delayTime") or 0) / 1000, 1), exec_s=round((s.get("executionTime") or 0) / 1000, 1))
     elif s["status"] == "COMPLETED":
-        st["error"] = out.get("error_message") or "The photo could not be read."
+        st["error"] = refusal_text(out) or "The photo could not be read."
         jlog("photo_refused", level="warning", request_id=st.get("rid"), photo=pid, job=st["job"], error_code=out.get("error_code"),
              error=out.get("error_message"))
         record("jobs", {"kind": "detect_refused", "photo": pid, "job": st["job"], "photo_request_id": st.get("rid"),
@@ -1055,7 +1153,7 @@ def job(jid: str):
             results.append({"url": r["url"], "seconds": r.get("seconds"), "size": r.get("size"),
                             "download_url": link(k, 86400, f"headswap-pro-{i + 1}.png") if k else r["url"]})
         if first:
-            if jid.startswith((scheduler.MARK, WAIT_MARK)):
+            if jid.startswith((scheduler.MARK, WAIT_MARK)) or (RP_SENT.get(jid) or {}).get("again"):
                 # the worker filed it under its own job id; "My images" looks under the id the page was given
                 threading.Thread(target=keep_swap, args=(jid, out), daemon=True).start()
             w = out.get("worker") or {}
@@ -1073,7 +1171,7 @@ def job(jid: str):
                  error=out.get("error_message"), field=out.get("field"))
             record("jobs", {"kind": "swap_refused", "job": jid, "swap_request_id": j["rid"], "runpod": slim(s)})
         return {**base, "status": "error", "request_id": j["rid"],
-                "error": out.get("error_message") or "The swap could not be done."}
+                "error": refusal_text(out) or "The swap could not be done."}
     code, msg = worker_error(s)
     if first:
         jlog("swap_failed", level="error", job=jid, status=status, **timing, error_code=code, error=msg)
@@ -1117,7 +1215,7 @@ def wait_step(jid: str, what: str) -> dict:
     if st == "COMPLETED" and out.get("ok"):
         return out
     if st == "COMPLETED":
-        raise StepFailed(out.get("error_message") or f"The {what} could not be done.", what + "_refused", job=jid,
+        raise StepFailed(refusal_text(out) or f"The {what} could not be done.", what + "_refused", job=jid,
                          error_code=out.get("error_code"), runpod=slim(s))
     code, msg = worker_error(s)
     raise StepFailed("The GPU ran out of memory. Please try a smaller photo." if code == "gpu_out_of_memory"
