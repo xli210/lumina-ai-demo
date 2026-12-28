@@ -16,6 +16,16 @@ import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib
 const BASE = "https://nanopocket.ai";
 type Lang = HeadSwapLang;
 
+/** Label of the link to the English post /blog/diffusion-head-swap-vs-gan-face-swap. */
+const DIFFUSION_POST_LABEL: Record<Lang, string> = {
+  en: "Diffusion Head Swap vs GAN Face Swap",
+  "pt-BR": "Troca de cabeça por difusão vs troca de rosto GAN (em inglês)",
+  es: "Cambio de cabeza por difusión vs. cambio de cara GAN (en inglés)",
+  de: "Diffusions-Kopftausch vs. GAN-Face-Swap (auf Englisch)",
+  ja: "拡散モデルのヘッドスワップと GAN フェイススワップの違い（英語）",
+  "zh-CN": "扩散模型换头与 GAN 换脸对比（英文）",
+};
+
 const pageUrl = (lang: Lang) => `${BASE}${lang === "en" ? "" : `/${lang}`}${HEAD_SWAP_PATH}`;
 
 export function headSwapMetadata(lang: Lang): Metadata {
@@ -172,7 +182,7 @@ export function HeadSwapPage({ lang }: { lang: Lang }) {
               {c.more}{" "}
               <Link href="/video-head-swap" className="font-medium text-primary hover:underline">/video-head-swap</Link>
               {" · "}
-              <Link href="/blog/diffusion-head-swap-vs-gan-face-swap" className="font-medium text-primary hover:underline">Diffusion Head Swap vs GAN Face Swap</Link>
+              <Link href="/blog/diffusion-head-swap-vs-gan-face-swap" className="font-medium text-primary hover:underline">{DIFFUSION_POST_LABEL[lang]}</Link>
             </p>
             <p className="mt-3">
               {GUIDES.map((g, i) => (

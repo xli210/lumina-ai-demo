@@ -46,6 +46,18 @@ const FILM_URL = `https://youtu.be/${FILM_ID}`;
 const UPDATED = "2026-12-27";
 const FREE_HEADS = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
+/** The line under the skin test pointing at /head-swap-test (an English page, so the other languages say so). Rival names are plain text. */
+const RIVAL_TEST: Record<HsLocale, { text: string; link: string }> = {
+  en: { text: "We also tested HeadSwap Pro against VidMage, Magic Hour, HeadSwap.app and Vidnoz on the same five photos.", link: "See every result →" },
+  "zh-CN": { text: "我们还在同样的五张照片上，把 HeadSwap Pro 和 VidMage、Magic Hour、HeadSwap.app、Vidnoz 做了对比测试。", link: "查看全部结果（英文）→" },
+  ja: { text: "同じ 5 枚の写真で、HeadSwap Pro を VidMage、Magic Hour、HeadSwap.app、Vidnoz とも比較しました。", link: "すべての結果を見る（英語）→" },
+  ko: { text: "같은 사진 5장으로 HeadSwap Pro를 VidMage, Magic Hour, HeadSwap.app, Vidnoz와도 비교했습니다.", link: "모든 결과 보기(영어) →" },
+  es: { text: "También probamos HeadSwap Pro frente a VidMage, Magic Hour, HeadSwap.app y Vidnoz con las mismas cinco fotos.", link: "Ver todos los resultados (en inglés) →" },
+  "pt-BR": { text: "Também testamos o HeadSwap Pro contra VidMage, Magic Hour, HeadSwap.app e Vidnoz nas mesmas cinco fotos.", link: "Ver todos os resultados (em inglês) →" },
+  de: { text: "Wir haben HeadSwap Pro außerdem mit VidMage, Magic Hour, HeadSwap.app und Vidnoz an denselben fünf Fotos verglichen.", link: "Alle Ergebnisse ansehen (auf Englisch) →" },
+  fr: { text: "Nous avons aussi comparé HeadSwap Pro à VidMage, Magic Hour, HeadSwap.app et Vidnoz sur les cinq mêmes photos.", link: "Voir tous les résultats (en anglais) →" },
+};
+
 const pathFor = (locale: HsLocale) => (locale === "en" ? PATH : `/${locale}${PATH}`);
 
 export function headswapMetadata(locale: HsLocale): Metadata {
@@ -241,9 +253,9 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
           <SkinTestNote locale={locale} kind="headswap" dark />
           <p className="mx-auto mt-4 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-white/70">
             <span>
-              We also tested HeadSwap Pro against VidMage, Magic Hour, HeadSwap.app and Vidnoz on the same five photos.{" "}
+              {RIVAL_TEST[locale].text}{" "}
               <Link href="/head-swap-test" className="font-medium text-white underline underline-offset-4">
-                See every result →
+                {RIVAL_TEST[locale].link}
               </Link>
             </span>
           </p>

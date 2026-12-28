@@ -13,6 +13,17 @@ import { PRODUCTS } from "@/lib/products";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { FACESTUDIO_MAX_FACES, FACESTUDIO_PRICE_PER_FACE, FREE_TOPUP_CREDITS } from "@/lib/facestudio";
 import { IMAGE_EDIT_NAME, IMAGE_EDIT_PRICE_CREDITS } from "@/lib/image-edit-facts";
+import { SPOTEDIT1_PATH, SPOTEDIT2_CREDITS_FROM, SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit2";
+import {
+  PRESENTER_CREDITS_PER_MINUTE,
+  PRESENTER_FREE_CHARS,
+  PRESENTER_FREE_CHARS_CJK,
+  PRESENTER_MAX_SECONDS,
+  PRESENTER_MIN_CREDITS,
+  PRESENTER_NAME,
+  PRESENTER_OPEN,
+  PRESENTER_PATH,
+} from "@/lib/presenter";
 import { FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE, HEADSWAP_PRO_MAX_VARIATIONS, HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
 import { DAILY_FREE_DEFAULT_CAP, DAILY_FREE_FACE_SWAPS, FREE_PHOTO_MAX_SIDE } from "@/lib/facestudio-daily-free-rules";
@@ -44,7 +55,16 @@ const VALUES = {
   daily: DAILY_FREE_FACE_SWAPS,
   cap: DAILY_FREE_DEFAULT_CAP,
   side: FREE_PHOTO_MAX_SIDE,
+  // NanoPocket AI Avatar: the smallest charge, credits a minute, longest video, free script length (CJK too).
+  amin: PRESENTER_MIN_CREDITS,
+  apm: PRESENTER_CREDITS_PER_MINUTE,
+  amax: PRESENTER_MAX_SECONDS,
+  afree: PRESENTER_FREE_CHARS,
+  afreecjk: PRESENTER_FREE_CHARS_CJK,
 };
+
+// Chinese and Japanese list with "、"; Korean, like the rest, with a comma.
+const IDEOGRAPHIC_COMMA_LOCALES: readonly string[] = ["zh-CN", "ja"];
 
 const APP_PAGE: Record<string, string> = {
   "nano-facialedit": "/apps/nano-facialedit",
@@ -103,7 +123,17 @@ export default async function LocalizedPricingPage({ params }: PageProps) {
     { href: page("/face-studio"), name: "Nano FaceStudio Online", pay: c.faceStudioPay, tip: c.faceStudioNote },
     { href: page("/headswap-pro"), name: HEADSWAP_PRO_NAME, pay: c.headswapPay, tip: c.headswapNote },
     { href: page("/facestudio-v"), name: FACESTUDIO_V_NAME, pay: c.videoPay, tip: c.videoNote },
-    { href: page("/image-edit"), name: IMAGE_EDIT_NAME, pay: c.imageEditPay, tip: c.imageEditNote },
+    ...(PRESENTER_OPEN ? [{ href: page(PRESENTER_PATH), name: PRESENTER_NAME, pay: c.avatarPay, tip: c.avatarNote }] : []),
+    // SpotEdit 2.0 is the English /image-edit; the other languages' /image-edit pages still describe 1.0, so link the English page.
+    {
+      href: SPOTEDIT2_PATH,
+      name: SPOTEDIT2_NAME,
+      pay: fill(c.spotEdit2Pay, {
+        tiers: SPOTEDIT2_CREDIT_TIERS.map(([mp, cr]) => fill(c.spotEdit2Tier, { c: n(cr), mp: n(mp) })).join(IDEOGRAPHIC_COMMA_LOCALES.includes(locale) ? "、" : ", "),
+      }),
+      tip: c.spotEdit2Note,
+    },
+    { href: SPOTEDIT1_PATH, name: IMAGE_EDIT_NAME, pay: c.imageEditPay, tip: c.imageEditNote },
   ];
 
   return (
@@ -185,7 +215,7 @@ export default async function LocalizedPricingPage({ params }: PageProps) {
                         {n(total)}
                         {p.bonusCredits > 0 && ` (${fill(c.bonus, { bonus: n(p.bonusCredits), percent: bonusPercent(p) })})`}
                       </td>
-                      <td className={td}>{fill(c.roughly, { swaps: n(Math.floor(total / FACE)), edits: n(Math.floor(total / IMAGE_EDIT_PRICE_CREDITS)) })}</td>
+                      <td className={td}>{fill(c.roughly, { swaps: n(Math.floor(total / FACE)), edits: n(Math.floor(total / SPOTEDIT2_CREDITS_FROM)) })}</td>
                     </tr>
                   );
                 })}

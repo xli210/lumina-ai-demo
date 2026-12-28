@@ -110,8 +110,16 @@ export interface PricingPageCopy {
   headswapNote: string;
   videoPay: string;
   videoNote: string;
+  /** SpotEdit 1.0 (/spotedit-1). */
   imageEditPay: string;
   imageEditNote: string;
+  /** SpotEdit 2.0 (/image-edit): {tiers} is the spotEdit2Tier phrases ({c} credits, {mp} MP) joined. */
+  spotEdit2Pay: string;
+  spotEdit2Tier: string;
+  spotEdit2Note: string;
+  /** NanoPocket AI Avatar (/ai-avatar). */
+  avatarPay: string;
+  avatarNote: string;
   packsHeading: string;
   packsNote: string;
   packsLink: string;

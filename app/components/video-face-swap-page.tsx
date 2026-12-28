@@ -51,16 +51,17 @@ export function videoFaceSwapMetadata(lang: Lang): Metadata {
   };
 }
 
-const MORE_LINKS = [
-  { href: "/facestudio-v", label: "Video FaceSwap 2.5 Online" },
-  { href: "/neo", label: "Neo" },
-  { href: "/video-head-swap", label: "Video head swap" },
-  { href: "/video-face-swap-examples", label: "Video face swap examples" },
-  { href: "/data/face-swap-skin-test", label: "Skin texture test" },
-  { href: "/head-swap", label: "Head swap" },
-  { href: "/faceswap-pro", label: "Photo face swap (FaceSwap Pro)" },
-  { href: "/best-free-face-swap", label: "Best free face swap" },
-  { href: "/apps/nano-faceswap", label: "Nano FaceSwap for Windows (free, no watermark)" },
+/** "More" links at the bottom; labels per language (pages that exist only in English say so). */
+const MORE_LINKS: { href: string; label: Record<Lang, string> }[] = [
+  { href: "/facestudio-v", label: { en: "Video FaceSwap 2.5 Online", "pt-BR": "Video FaceSwap 2.5 Online", "zh-CN": "Video FaceSwap 2.5 Online" } },
+  { href: "/neo", label: { en: "Neo", "pt-BR": "Neo", "zh-CN": "Neo" } },
+  { href: "/video-head-swap", label: { en: "Video head swap", "pt-BR": "Troca de cabeça em vídeo (em inglês)", "zh-CN": "视频换头（英文）" } },
+  { href: "/video-face-swap-examples", label: { en: "Video face swap examples", "pt-BR": "Exemplos de troca de rosto em vídeo (em inglês)", "zh-CN": "视频换脸示例（英文）" } },
+  { href: "/data/face-swap-skin-test", label: { en: "Skin texture test", "pt-BR": "Teste de textura da pele", "zh-CN": "皮肤质感测试（英文）" } },
+  { href: "/head-swap", label: { en: "Head swap", "pt-BR": "Troca de cabeça", "zh-CN": "换头" } },
+  { href: "/faceswap-pro", label: { en: "Photo face swap (FaceSwap Pro)", "pt-BR": "Troca de rosto em foto (FaceSwap Pro, em inglês)", "zh-CN": "照片换脸（FaceSwap Pro，英文）" } },
+  { href: "/best-free-face-swap", label: { en: "Best free face swap", "pt-BR": "Melhor troca de rosto grátis", "zh-CN": "最好的免费换脸（英文）" } },
+  { href: "/apps/nano-faceswap", label: { en: "Nano FaceSwap for Windows (free, no watermark)", "pt-BR": "Nano FaceSwap para Windows (grátis, sem marca d'água)", "zh-CN": "Nano FaceSwap Windows 版（免费，无水印）" } },
 ];
 
 const h2 = "mb-4 mt-12 text-2xl font-bold tracking-tight text-foreground";
@@ -345,7 +346,7 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
               {MORE_LINKS.map((l, i) => (
                 <span key={l.href}>
                   {i > 0 && " · "}
-                  <Link href={translatedOrEnglish(l.href, lang)} className="font-medium text-primary hover:underline">{l.label}</Link>
+                  <Link href={translatedOrEnglish(l.href, lang)} className="font-medium text-primary hover:underline">{l.label[lang]}</Link>
                 </span>
               ))}
             </p>
