@@ -291,6 +291,27 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
               </p>
             </div>
           )}
+          {locale !== "en" && c.factsNote && (
+            <div className="mt-5 space-y-2 text-xs leading-relaxed text-white/50">
+              <p>
+                {c.factsNote.updated}
+                <time dateTime={UPDATED}>
+                  {new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${UPDATED}T12:00:00Z`))}
+                </time>
+                {c.factsNote.sources}{c.factsNote.launched}
+                <Link href="/whats-new" className="underline underline-offset-4 hover:text-white">{c.factsNote.whatsNew}</Link>
+                {c.factsNote.end}
+              </p>
+              <p>
+                {c.factsNote.related}
+                <Link href={`/${locale}/pricing`} className="underline underline-offset-4 hover:text-white">{c.factsNote.prices}</Link>
+                {" · "}
+                <Link href={locale === "zh-CN" || locale === "pt-BR" ? `/${locale}/video-face-swap` : "/video-face-swap"} className="underline underline-offset-4 hover:text-white">{c.factsNote.videoSwap}</Link>
+                {" · "}
+                <Link href="/fix-lip-sync-after-face-swap" className="underline underline-offset-4 hover:text-white">{c.factsNote.lipSync}</Link>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

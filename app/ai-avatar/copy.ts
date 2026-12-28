@@ -104,6 +104,8 @@ export interface PrCopy {
   exampleUses: Record<string, string>;
   factsTitle: string;
   facts: { label: string; value: string }[];
+  /** Line under the facts on translated pages (English has its own). */
+  factsNote?: { updated: string; sources: string; launched: string; whatsNew: string; end: string; related: string; prices: string; videoSwap: string; lipSync: string };
   rulesTitle: string;
   rules: string[];
   faqTitle: string;
@@ -161,6 +163,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "Speed", value: "About 2–3 minutes for 20 seconds" },
       { label: "Price", value: "From {min} credits, about {perMin} a minute" },
       { label: "Label", value: "A small “AI-generated” mark, bottom right" },
+      { label: "Billing", value: "Credits, no subscription; credits never expire" },
+      { label: "Limits", value: "No voice cloning from a sample; a video of you must show one person, face in view" },
     ],
     rulesTitle: "Use it fairly",
     rules: [
@@ -293,6 +297,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "下面每条视频都是用它下方的文案做的。点“用这段文案”就能试，再改成你自己的话。",
     exampleUses: { zh_yuna: "产品介绍", en_marcus: "新员工入职", ja_mina: "服务介绍", ko_ivy: "一句话推广", en_sofia: "社交媒体帖子", zh_ethan_eric: "每周更新" },
     factsTitle: "参数",
+    factsNote: { updated: "最后更新：", sources: "。价格、时长和文案上限都是工作台的实时设置，也就是开始前显示价格用的那一套；所需时间按 20 秒视频的常见情况计算。", launched: "2026 年 12 月 25 日上线，之后每次改动都记在", whatsNew: "What's new（英文）", end: "。", related: "相关：", prices: "积分价格", videoSwap: "给已有视频换脸", lipSync: "换脸后修复口型（英文）" },
     facts: [
       { label: "输出", value: "1080p MP4，带声音" },
       { label: "时长", value: "每条最长 {max} 秒" },
@@ -301,6 +306,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "速度", value: "20 秒视频约 2–3 分钟" },
       { label: "价格", value: "{min} 积分起，约每分钟 {perMin} 积分" },
       { label: "标记", value: "右下角有小小的“AI-generated”字样" },
+      { label: "计费", value: "按积分扣，不用订阅，积分不过期" },
+      { label: "限制", value: "不提供根据样本克隆声音；上传你自己的视频时，画面里只能有一个人，脸要露出来" },
     ],
     rulesTitle: "使用规则",
     rules: [
@@ -433,6 +440,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "下の動画はそれぞれ、その下の台本から作りました。「この台本を使う」を押して試し、言葉を書き換えてください。",
     exampleUses: { zh_yuna: "商品紹介", en_marcus: "新入社員向け案内", ja_mina: "サービス案内", ko_ivy: "ひとことPR", en_sofia: "SNS投稿", zh_ethan_eric: "週次アップデート" },
     factsTitle: "仕様",
+    factsNote: { updated: "最終更新：", sources: "。料金・長さ・台本の上限は、開始前に料金を表示するのと同じ、制作画面の現在の設定です。所要時間は20秒の動画での目安です。", launched: "2026年12月25日公開。それ以降の変更はすべて", whatsNew: "What's new（英語）", end: "に記載しています。", related: "関連：", prices: "クレジット料金", videoSwap: "手持ちの動画の顔を入れ替える", lipSync: "顔の入れ替え後に口の動きを直す（英語）" },
     facts: [
       { label: "出力", value: "1080p MP4（音声付き）" },
       { label: "長さ", value: "1本最長{max}秒" },
@@ -441,6 +449,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "速さ", value: "20秒の動画で約2〜3分" },
       { label: "料金", value: "{min}クレジットから、1分約{perMin}" },
       { label: "表示", value: "右下に小さな「AI-generated」表示" },
+      { label: "支払い", value: "クレジット制、サブスクなし、クレジットに有効期限なし" },
+      { label: "制限", value: "サンプルからの声のクローンは非対応。自分の動画は1人だけで、顔が映っていること" },
     ],
     rulesTitle: "利用ルール",
     rules: [
@@ -573,6 +583,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "아래 영상은 각각 바로 아래 대본으로 만들었습니다. ‘이 대본 사용’을 눌러 써 보고 내용을 바꿔 보세요.",
     exampleUses: { zh_yuna: "제품 소개", en_marcus: "신규 입사자 안내", ja_mina: "서비스 안내", ko_ivy: "짧은 홍보", en_sofia: "SNS 게시물", zh_ethan_eric: "주간 업데이트" },
     factsTitle: "사양",
+    factsNote: { updated: "최종 업데이트: ", sources: ". 가격·길이·대본 한도는 시작 전에 가격을 보여 줄 때 쓰는 것과 같은, 제작 화면의 현재 설정입니다. 소요 시간은 20초 영상 기준의 일반적인 값입니다.", launched: " 2026년 12월 25일 출시. 이후 변경 사항은 모두 ", whatsNew: "What's new(영어)", end: "에 있습니다.", related: "관련: ", prices: "크레딧 가격", videoSwap: "가지고 있는 영상의 얼굴 바꾸기", lipSync: "얼굴 교체 후 입 모양 고치기(영어)" },
     facts: [
       { label: "출력", value: "1080p MP4, 소리 포함" },
       { label: "길이", value: "한 편 최대 {max}초" },
@@ -581,6 +592,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "속도", value: "20초 영상 약 2~3분" },
       { label: "가격", value: "{min}크레딧부터, 1분 약 {perMin}" },
       { label: "표시", value: "오른쪽 아래에 작은 “AI-generated” 표시" },
+      { label: "결제", value: "크레딧 방식, 구독 없음, 크레딧 만료 없음" },
+      { label: "제한", value: "샘플로 목소리를 복제하는 기능은 없음. 본인 영상은 한 사람만, 얼굴이 보여야 함" },
     ],
     rulesTitle: "이용 규칙",
     rules: [
@@ -713,6 +726,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "Cada vídeo se hizo con el guion que tiene debajo. Pulsa «Usar este guion» para probarlo y luego cambia las palabras.",
     exampleUses: { zh_yuna: "Presentación de producto", en_marcus: "Bienvenida al equipo", ja_mina: "Guía de un servicio", ko_ivy: "Mensaje promocional corto", en_sofia: "Publicación en redes", zh_ethan_eric: "Novedades de la semana" },
     factsTitle: "Datos",
+    factsNote: { updated: "Última actualización: ", sources: ". Los límites de precio, duración y guion son los ajustes en vivo del estudio, los mismos que calculan el precio que ves antes de empezar; el tiempo es el habitual para un vídeo de 20 segundos.", launched: " Disponible desde el 25 de diciembre de 2026; cada cambio posterior está en ", whatsNew: "What's new (en inglés)", end: ".", related: "Relacionado: ", prices: "precios de los créditos", videoSwap: "cambiar la cara en un vídeo que ya tienes", lipSync: "corregir la sincronía labial tras un cambio de cara (en inglés)" },
     facts: [
       { label: "Salida", value: "MP4 1080p con sonido" },
       { label: "Duración", value: "Hasta {max} segundos por vídeo" },
@@ -721,6 +735,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "Velocidad", value: "Unos 2–3 minutos para 20 segundos" },
       { label: "Precio", value: "Desde {min} créditos, unos {perMin} por minuto" },
       { label: "Marca", value: "Una pequeña etiqueta «AI-generated» abajo a la derecha" },
+      { label: "Pago", value: "Créditos, sin suscripción; los créditos no caducan" },
+      { label: "Límites", value: "No se clonan voces a partir de una muestra; tu vídeo debe mostrar a una sola persona con la cara visible" },
     ],
     rulesTitle: "Úsalo con respeto",
     rules: [
@@ -853,6 +869,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "Cada vídeo foi feito com o roteiro logo abaixo. Toque em “Usar este roteiro” para testar e depois mude as palavras.",
     exampleUses: { zh_yuna: "Apresentação de produto", en_marcus: "Boas-vindas à equipe", ja_mina: "Guia de serviço", ko_ivy: "Chamada rápida", en_sofia: "Post para redes sociais", zh_ethan_eric: "Novidades da semana" },
     factsTitle: "Os números",
+    factsNote: { updated: "Última atualização: ", sources: ". Os limites de preço, duração e roteiro são as configurações ao vivo do estúdio, as mesmas que calculam o preço mostrado antes de começar; o tempo é o típico para um vídeo de 20 segundos.", launched: " Lançado em 25 de dezembro de 2026; cada mudança desde então está em ", whatsNew: "What's new (em inglês)", end: ".", related: "Relacionado: ", prices: "preços dos créditos", videoSwap: "trocar o rosto em um vídeo que você já tem", lipSync: "corrigir a sincronia labial depois da troca de rosto (em inglês)" },
     facts: [
       { label: "Saída", value: "MP4 1080p com som" },
       { label: "Duração", value: "Até {max} segundos por vídeo" },
@@ -861,6 +878,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "Velocidade", value: "Cerca de 2–3 minutos para 20 segundos" },
       { label: "Preço", value: "A partir de {min} créditos, cerca de {perMin} por minuto" },
       { label: "Marca", value: "Um pequeno selo “AI-generated” no canto inferior direito" },
+      { label: "Cobrança", value: "Créditos, sem assinatura; os créditos não expiram" },
+      { label: "Limites", value: "Sem clonagem de voz a partir de amostra; seu vídeo precisa mostrar uma só pessoa com o rosto visível" },
     ],
     rulesTitle: "Use com responsabilidade",
     rules: [
@@ -993,6 +1012,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "Jedes Video unten entstand aus dem Skript darunter. Klicken Sie auf „Dieses Skript nutzen“, um es zu testen, und ändern Sie dann den Text.",
     exampleUses: { zh_yuna: "Produktvorstellung", en_marcus: "Einarbeitung neuer Kollegen", ja_mina: "Service-Anleitung", ko_ivy: "Kurzer Werbespot", en_sofia: "Social-Media-Post", zh_ethan_eric: "Wochen-Update" },
     factsTitle: "Die Fakten",
+    factsNote: { updated: "Zuletzt aktualisiert: ", sources: ". Preis-, Längen- und Skriptgrenzen sind die aktuellen Einstellungen des Studios, dieselben, die den Preis vor dem Start berechnen; die Zeit ist typisch für ein 20-Sekunden-Video.", launched: " Seit 25. Dezember 2026 verfügbar; jede spätere Änderung steht unter ", whatsNew: "What's new (auf Englisch)", end: ".", related: "Siehe auch: ", prices: "Credit-Preise", videoSwap: "Gesicht in einem vorhandenen Video tauschen", lipSync: "Lippensynchronität nach einem Face Swap korrigieren (auf Englisch)" },
     facts: [
       { label: "Ausgabe", value: "1080p-MP4 mit Ton" },
       { label: "Länge", value: "Bis zu {max} Sekunden pro Video" },
@@ -1001,6 +1021,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "Tempo", value: "Etwa 2–3 Minuten für 20 Sekunden" },
       { label: "Preis", value: "Ab {min} Credits, etwa {perMin} pro Minute" },
       { label: "Kennzeichnung", value: "Kleiner Hinweis „AI-generated“ unten rechts" },
+      { label: "Abrechnung", value: "Credits, kein Abo; Credits verfallen nicht" },
+      { label: "Grenzen", value: "Kein Klonen von Stimmen aus einer Probe; ein Video von dir muss eine Person mit sichtbarem Gesicht zeigen" },
     ],
     rulesTitle: "Fair nutzen",
     rules: [
@@ -1133,6 +1155,7 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
     examplesLead: "Chaque vidéo ci-dessous a été faite à partir du script affiché dessous. Cliquez sur « Utiliser ce script » pour l'essayer, puis changez le texte.",
     exampleUses: { zh_yuna: "Présentation produit", en_marcus: "Accueil des nouveaux", ja_mina: "Présentation d'un service", ko_ivy: "Accroche courte", en_sofia: "Post pour les réseaux", zh_ethan_eric: "Le point de la semaine" },
     factsTitle: "En bref",
+    factsNote: { updated: "Dernière mise à jour : ", sources: ". Les limites de prix, de durée et de script sont les réglages en direct du studio, ceux qui calculent le prix affiché avant de commencer ; la durée est celle d'une vidéo typique de 20 secondes.", launched: " Disponible depuis le 25 décembre 2026 ; chaque changement depuis figure dans ", whatsNew: "What's new (en anglais)", end: ".", related: "Voir aussi : ", prices: "prix des crédits", videoSwap: "changer le visage dans une vidéo existante", lipSync: "corriger la synchro labiale après un face swap (en anglais)" },
     facts: [
       { label: "Sortie", value: "MP4 1080p avec son" },
       { label: "Durée", value: "Jusqu'à {max} secondes par vidéo" },
@@ -1141,6 +1164,8 @@ export const PR_COPY: Record<PrLocale, PrCopy> = {
       { label: "Vitesse", value: "Environ 2–3 minutes pour 20 secondes" },
       { label: "Prix", value: "Dès {min} crédits, environ {perMin} la minute" },
       { label: "Mention", value: "Une petite mention « AI-generated » en bas à droite" },
+      { label: "Paiement", value: "Crédits, sans abonnement ; les crédits n'expirent pas" },
+      { label: "Limites", value: "Pas de clonage de voix à partir d'un échantillon ; votre vidéo doit montrer une seule personne, visage visible" },
     ],
     rulesTitle: "Une utilisation loyale",
     rules: [
