@@ -32,6 +32,7 @@ export function ToolLanding({
   nav,
   heroExtra,
   heroTop,
+  beforeFaq,
 }: {
   locale: AppLocale;
   name: string;
@@ -48,6 +49,8 @@ export function ToolLanding({
   heroExtra?: React.ReactNode;
   /** Shown above the button, e.g. the way to a newer tool. */
   heroTop?: React.ReactNode;
+  /** Sections shown between the steps and the questions. */
+  beforeFaq?: React.ReactNode;
 }) {
   const items: TitleBody[] = copy.features ?? copy.tools ?? [];
   const itemsHeading = copy.featuresHeading ?? copy.toolsHeading ?? "";
@@ -139,6 +142,8 @@ export function ToolLanding({
           </Button>
         </div>
       </section>
+
+      {beforeFaq}
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-3xl">

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { FaceSwapProPill } from "../../components/faceswap-pro-pill";
 import { ToolLanding } from "../tool-landing";
+import { FaceStudioLimits, faceStudioExtraFaq } from "../../components/face-studio-limits";
 import { hreflangAlternates, isAppLocale, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { fillCopy, pageCopy } from "@/lib/i18n/page-copy";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
@@ -57,7 +58,9 @@ export default async function LocalizedFaceStudioPage({ params }: PageProps) {
     <ToolLanding
       locale={locale}
       name={FACE_STUDIO_FULL_NAME}
-      copy={c}
+      // Two questions from the English FAQ (price per face, group photos), shown in the list; the FAQPage data below keeps the original ones.
+      copy={locale === "en" ? c : { ...c, faq: [...faceStudioExtraFaq(locale), ...c.faq] }}
+      beforeFaq={locale === "en" ? null : <FaceStudioLimits locale={locale} />}
       launchHref="/face-studio/launch"
       englishHref={FACE_STUDIO_URL}
       examples={(["hero", "group"] as const).map((key) => ({
