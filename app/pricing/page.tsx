@@ -34,7 +34,7 @@ import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_FREE_CHARS, PRESENTER_FREE_CHAR
  * ask "how much does it cost" and /pricing used to redirect into the homepage.
  */
 
-const UPDATED = "2026-12-02";
+const UPDATED = "2026-12-27";
 
 /** Re-rendered every 10 minutes, so a launch price stops being described as one soon after it ends. */
 export const revalidate = 600;
@@ -44,7 +44,7 @@ const FACE = FACESTUDIO_PRICE_PER_FACE.face_swap;
 const HEAD = FACESTUDIO_PRICE_PER_FACE.head_swap;
 
 const TITLE = "Pricing: Free Apps, Pay-per-Use Credits";
-const DESCRIPTION = `Free desktop apps, online tools paid per use in credits, one-time Pro licences. Face swap from ${FACE} credits a face, photo edit from ${SPOTEDIT2_CREDITS_FROM} credits. No subscription.`;
+const DESCRIPTION = `Face swap, head swap and video face swap online, paid per use in credits that never expire, with no subscription. Free desktop apps and one-time Pro licences. Face swap from ${FACE} credits a face.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -153,6 +153,12 @@ export default function PricingPage() {
             virtual try-on are free. The online tools are paid per use from a credit balance, where 100 credits is one
             US dollar and the price is shown before you start. The Pro desktop apps are a one-time licence. Prices below
             were last checked on {UPDATED}.
+          </p>
+          <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-muted-foreground">
+            What the credits pay for: face swap and head swap in photos (<Link href="/faceswap-pro" className={textLink}>FaceSwap Pro</Link>,{" "}
+            <Link href="/headswap-pro" className={textLink}>HeadSwap Pro</Link>, FaceStudio Online), face swap and head swap in video (
+            <Link href="/video-face-swap" className={textLink}>Video FaceSwap 2.5 Online</Link>), and photo editing and virtual try-on (SpotEdit 2.0).
+            Credits never expire, and nothing is a subscription.
           </p>
         </header>
 

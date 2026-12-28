@@ -11,10 +11,14 @@ import {
   FACESWAP_PRO_LATEST_NAME,
   FACESWAP_PRO_LAUNCH_DATE,
   FACESWAP_PRO_MAX_REFS,
+  FACESWAP_PRO_MAX_PEOPLE,
   FACESWAP_PRO_MAX_RESULTS,
+  FACESWAP_PRO_MAX_SIDE,
+  FACESWAP_PRO_MAX_UPLOAD_MB,
   FACESWAP_PRO_PATH,
   FACESWAP_PRO_TOOL_URL,
 } from "@/lib/faceswap-pro";
+import { AtAGlance } from "@/app/components/at-a-glance";
 import { FaceSwapProBoot } from "./boot";
 import { FACESWAP_PRO_ASSETS } from "./assets";
 
@@ -28,6 +32,8 @@ import { FACESWAP_PRO_ASSETS } from "./assets";
  */
 
 const FREE = Math.floor(SIGNUP_GRANT_CREDITS / PRICE);
+// Last real change to the facts on this page; keep equal to the JSON-LD dateModified below.
+const UPDATED = "2026-12-27";
 const URL = `https://nanopocket.ai${FACESWAP_PRO_PATH}`;
 const TITLE = "FaceSwap Pro 1.0: AI Face Swap That Keeps Your Photo";
 const DESCRIPTION = `Put a new face in the same photo: hair, pose, light and whatever is in front of the face stay. One person or a whole group, from 1 to 4 photos of the new face. ${FREE} free face swaps when you sign up.`;
@@ -68,7 +74,11 @@ const JSONLD = [
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any (web browser)",
     datePublished: FACESWAP_PRO_LAUNCH_DATE,
+    dateModified: UPDATED,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: `${FREE} free face swaps on sign-up, then ${PRICE} credits for each face in each result` },
     featureList: [
+      `Keeps the photo's own size, up to ${FACESWAP_PRO_MAX_SIDE} px on the long side`,
+      `Up to ${FACESWAP_PRO_MAX_PEOPLE} people in one photo`,
       "Swaps one face or every face in a photo, each with its own new person",
       "1 to 4 photos of the new face",
       `Up to ${FACESWAP_PRO_MAX_RESULTS} results to choose from`,
@@ -188,6 +198,35 @@ export default function FaceSwapProPage() {
         <section className="end"><h2>Same photo. New face.</h2><a className="solid big" href={FACESWAP_PRO_TOOL_URL}>Swap a face</a><p className="note end-note">Only use photos of people who have agreed to it. Follow the law and respect the rights of others.</p></section>
         <div className="modal" id="modal" hidden><div className="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button className="x" id="mClose" type="button" aria-label="Close">×</button><div id="mPic"></div><div className="m-info"><h3 id="mTitle"></h3><p id="mText"></p><div className="m-ref"><img id="mRef" alt="" /><span id="mRefs"></span></div><a className="solid" href={FACESWAP_PRO_TOOL_URL} id="mGo">Swap a face</a></div></div></div>
       </main>
+      {/* Outside .fsp on purpose: the landing styles there would restyle the table. */}
+      <div className="bg-black text-white">
+      <AtAGlance
+        tone="dark"
+        heading="FaceSwap Pro 1.0 at a glance"
+        lead={`Nano FaceSwap Pro 1.0 is an online face swap for photos. It replaces the face of one person, or of up to ${FACESWAP_PRO_MAX_PEOPLE} people in a group photo, and keeps the hair, the pose, the light and anything in front of the face from your photo. You can give it 1 to ${FACESWAP_PRO_MAX_REFS} photos of the new face; each face costs ${PRICE} credits per result, and the ${SIGNUP_GRANT_CREDITS} free credits of a new account cover ${FREE} swaps.`}
+        rows={[
+          { label: "What changes", value: "Only the face of each person you pick. Hair, pose, light, background and everyone you leave out stay as they were." },
+          { label: "Photos of the new face", value: `1 to ${FACESWAP_PRO_MAX_REFS} photos of the same person, with no training step. Front, half-turned and side photos help most when the face in your photo is turned.` },
+          { label: "People in one photo", value: `Up to ${FACESWAP_PRO_MAX_PEOPLE}, each with their own new face, in one go.` },
+          { label: "Output size", value: `Your photo's own size, up to ${FACESWAP_PRO_MAX_SIDE} px on the long side. Uploads up to ${FACESWAP_PRO_MAX_UPLOAD_MB} MB.` },
+          { label: "Results per run", value: `Up to ${FACESWAP_PRO_MAX_RESULTS}, each a fresh take.` },
+          { label: "Price", value: `${PRICE} credits for each face in each result. A face that could not be swapped costs nothing. Pay per use: no subscription, and credits do not expire.` },
+          { label: "Time", value: "Usually 10 to 15 seconds for each face in each result, once your turn comes." },
+          { label: "Many photos", value: `Batch puts one new face into up to ${FACESWAP_PRO_BATCH_MAX} photos, for accounts that have bought credits.` },
+          { label: "Watermark", value: "Free results carry a light NanoPocket.ai mark; results made after buying credits have none." },
+          { label: "Known limits", value: "Full side views need a side photo of the new face. Glasses, masks and piercings can change. A wide-open mouth may come back calmer. A face less than half visible may not be found." },
+        ]}
+        sources={`Limits and prices are the tool's own. Likeness: four scenes, each run four times with 1 photo and with ${FACESWAP_PRO_MAX_REFS}, scored by a face recognition model, which found the ${FACESWAP_PRO_MAX_REFS}-photo results closer to the person in three of the four. Photos are deleted from My images after a day.`}
+        updated={UPDATED}
+        links={[
+          { href: "/group-face-swap", text: "Face swap in a group photo" },
+          { href: "/batch-face-swap", text: "Batch face swap" },
+          { href: "/data/face-swap-skin-test", text: "Face swap skin test" },
+          { href: "/head-swap", text: "Head swap (face and hair)" },
+          { href: "/pricing", text: "Pricing" },
+        ]}
+      />
+      </div>
       <div className="bg-black py-20">
         <ProductHistory product="photo-face" name="FaceSwap Pro and photo face swap" dark />
       </div>

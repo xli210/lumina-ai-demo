@@ -16,6 +16,7 @@ import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib
 import { ProNote } from "@/app/components/pro-note";
 import { ChristmasClaim } from "@/app/components/christmas-claim";
 import { VIDEO_DAILY_FREE_PUBLIC } from "@/lib/facestudio-v-daily-free-rules";
+import { FACESTUDIO_V_MAX_SECONDS, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 
 /**
  * /video-face-swap and /pt-BR/video-face-swap: the same page in each language. Copy is in lib/video-face-swap-copy.ts.
@@ -80,6 +81,23 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
       dateModified: VIDEO_FACE_SWAP_MODIFIED,
       image: `${BASE}${VIDEO_FACE_SWAP_DEMO.after.poster}`,
       author: { "@id": `${BASE}#organization` },
+      publisher: { "@id": `${BASE}#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: FACESTUDIO_V_NAME,
+      url,
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: "Any (web browser)",
+      inLanguage: lang,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free credits on sign-up; then paid per use in credits, no subscription" },
+      featureList: [
+        "Replaces one chosen person's face in a video with the face from one photo",
+        "1080p or 4K output, original sound kept",
+        `Clips up to ${FACESTUDIO_V_MAX_SECONDS.full} seconds after a top-up`,
+        "Fast and Best quality modes",
+      ],
       publisher: { "@id": `${BASE}#organization` },
     },
     {
@@ -270,6 +288,31 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
               <li key={s} className={`${listItem} list-disc`}>{s}</li>
             ))}
           </ul>
+
+          {lang === "en" && (
+            <section id="music-videos-short-dramas-ads" className="scroll-mt-24">
+              <h2 className={h2}>Music videos, short dramas and ads</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Each job changes one chosen person in one clip of up to {FACESTUDIO_V_MAX_SECONDS.full} seconds, in 1080p or 4K, and keeps
+                the original sound. For a music video or an episode, cut your edit into shots, swap the shots in which that person
+                appears, and put them back in your editor: everyone else, the background and the camera move stay as filmed.
+              </p>
+              <ul className="mt-3 space-y-2">
+                <li className={`${listItem} list-disc`}>Use the same reference photo for every shot, so the person looks the same from shot to shot.</li>
+                <li className={`${listItem} list-disc`}>Use Fast to try many shots, and Best quality for close-ups where the face is large and on screen for long. The table above shows what each mode changes and costs.</li>
+                <li className={`${listItem} list-disc`}>
+                  To change the hair as well as the face, use a{" "}
+                  <Link href="/video-head-swap" className="font-medium text-primary hover:underline">video head swap</Link> (shots up to{" "}
+                  {FACESTUDIO_V_MAX_SECONDS.head} seconds). To put one face into many photos for an ad set, use{" "}
+                  <Link href="/batch-face-swap" className="font-medium text-primary hover:underline">batch face swap</Link>.
+                </li>
+                <li className={`${listItem} list-disc`}>
+                  Use only faces of people who have agreed to it, and check the{" "}
+                  <Link href="/terms" className="font-medium text-primary hover:underline">Terms</Link> for how results may be used.
+                </li>
+              </ul>
+            </section>
+          )}
         </div>
       </article>
 

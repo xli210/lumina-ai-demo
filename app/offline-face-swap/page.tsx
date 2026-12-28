@@ -187,6 +187,10 @@ export default function Page() {
       url: URL_,
       inLanguage: "en",
       dateModified: MODIFIED,
+      about: [
+        { "@type": "SoftwareApplication", name: "Nano FaceSwap", url: "https://nanopocket.ai/apps/nano-faceswap", applicationCategory: "MultimediaApplication", operatingSystem: "Windows (NVIDIA GPU)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+        { "@type": "SoftwareApplication", name: "Nano FaceStudio Pro", url: "https://nanopocket.ai/apps/nano-facestudio-pro", applicationCategory: "MultimediaApplication", operatingSystem: "Windows (NVIDIA GPU), macOS (Apple Silicon)" },
+      ],
       author: { "@id": "https://nanopocket.ai#organization" },
       publisher: { "@id": "https://nanopocket.ai#organization" },
     },

@@ -180,11 +180,11 @@ export default function Page() {
       <article className="px-6 pb-8 pt-28">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl">{H1}</h1>
-          <p className="mb-5 text-xs text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER()}</p>
+          <p className="mt-3 text-xs text-muted-foreground">
             By NanoPocket, the maker of Nano FaceStudio Pro, {FACESWAP_PRO_NAME} and {HEADSWAP_PRO_NAME} · speeds measured by us on Apple Silicon Macs · other apps&rsquo; facts from their own pages, read on{" "}
             <time dateTime={MODIFIED}>{READ_ON}</time>
           </p>
-          <p className="text-base leading-relaxed text-muted-foreground">{ANSWER()}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/apps/nano-facestudio-pro" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               See Nano FaceStudio Pro

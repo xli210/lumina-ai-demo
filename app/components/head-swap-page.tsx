@@ -60,6 +60,10 @@ export function HeadSwapPage({ lang }: { lang: Lang }) {
       url,
       inLanguage: lang,
       dateModified: HEAD_SWAP_MODIFIED,
+      about: [
+        { "@type": "WebApplication", name: "Nano HeadSwap Pro 2.0", url: "https://nanopocket.ai/headswap-pro", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)" },
+        { "@type": "WebApplication", name: "Video FaceSwap 2.5 Online", url: "https://nanopocket.ai/video-head-swap", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)" },
+      ],
       author: { "@id": `${BASE}#organization` },
       publisher: { "@id": `${BASE}#organization` },
     },

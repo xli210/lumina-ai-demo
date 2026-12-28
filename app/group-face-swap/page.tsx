@@ -183,6 +183,10 @@ export default function Page() {
       url: URL_,
       inLanguage: "en",
       dateModified: MODIFIED,
+      about: [
+        { "@type": "WebApplication", name: FACESWAP_PRO_LATEST_NAME, url: "https://nanopocket.ai/faceswap-pro", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)" },
+        { "@type": "WebApplication", name: HEADSWAP_PRO_LATEST_NAME, url: "https://nanopocket.ai/headswap-pro", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)" },
+      ],
       author: { "@id": "https://nanopocket.ai#organization" },
       publisher: { "@id": "https://nanopocket.ai#organization" },
     },

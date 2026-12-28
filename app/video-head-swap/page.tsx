@@ -24,7 +24,7 @@ import { ChristmasClaim } from "@/app/components/christmas-claim";
  */
 
 const URL_ = "https://nanopocket.ai/video-head-swap";
-const MODIFIED = "2026-12-18";
+const MODIFIED = "2026-12-27";
 const TITLE = "AI Video Head Swap: Headswap Best vs Headswap Fast";
 /**
  * The H1 says the question people put to ChatGPT ("swap the whole head, not just the face, in a video"; 2026-12-11 probe:
@@ -507,6 +507,24 @@ export default function VideoHeadSwapPage() {
             <li>In heavy lens flare or strong backlight the head can be lost for a moment.</li>
             <li>If two people are equally prominent, the studio asks you to choose instead of guessing.</li>
           </ul>
+        </section>
+
+        <section id="music-videos-short-dramas-ads" className="mx-auto mt-28 max-w-6xl scroll-mt-28 px-6">
+          <SectionHead title="Music videos, short dramas and ads." sub="One shot at a time." />
+          <div className="mt-8 max-w-3xl space-y-3 text-[15px] leading-7 text-neutral-400">
+            <p>
+              Each head swap changes one person in one shot of up to 12 seconds and keeps the expression, the mouth movement and the
+              original sound. For a music video or an episode, cut the edit into shots, swap the shots in which that person appears,
+              and put them back in your editor. Use the same photo of the new head for every shot, so the person looks the same
+              throughout.
+            </p>
+            <p>
+              For longer shots in which only the face needs to change, a{" "}
+              <Link href="/video-face-swap#music-videos-short-dramas-ads" className="text-white underline underline-offset-4">video face swap</Link>{" "}
+              runs up to 60 seconds a clip. Use only faces of people who have agreed to it, and check the{" "}
+              <Link href="/terms" className="text-white underline underline-offset-4">Terms</Link> for how results may be used.
+            </p>
+          </div>
         </section>
 
         <ProductHistory product="video-head" name="Video head swap" dark className="mt-28" />

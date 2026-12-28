@@ -4,7 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { ProductHistory } from "../components/product-history";
-import { HEADSWAP_PRO_NAME } from "@/lib/headswap-pro";
+import {
+  HEADSWAP_PRO_2_LAUNCH_DATE,
+  HEADSWAP_PRO_BATCH_MAX,
+  HEADSWAP_PRO_CREDITS_PER_IMAGE,
+  HEADSWAP_PRO_MAX_PEOPLE,
+  HEADSWAP_PRO_MAX_VARIATIONS,
+  HEADSWAP_PRO_NAME,
+} from "@/lib/headswap-pro";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { AtAGlance } from "../components/at-a-glance";
 import { unavailableReason } from "@/lib/headswap-pro-server";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
 import { FilmFacade, Reveal, TeaserVideo } from "./launch-client";
@@ -33,6 +42,9 @@ const BASE = "https://nanopocket.ai";
 const PATH = "/headswap-pro";
 const FILM_ID = "qy2w3wVwZq0";
 const FILM_URL = `https://youtu.be/${FILM_ID}`;
+// Last real change to the English facts block; keep equal to the JSON-LD dateModified.
+const UPDATED = "2026-12-27";
+const FREE_HEADS = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
 const pathFor = (locale: HsLocale) => (locale === "en" ? PATH : `/${locale}${PATH}`);
 
@@ -86,6 +98,9 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
       inLanguage: locale,
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Any (web browser)",
+      softwareVersion: "2.0",
+      dateModified: UPDATED,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: `${FREE_HEADS} free head swaps on sign-up, then ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits an image` },
       publisher: { "@type": "Organization", name: "NanoPocket", url: BASE },
     },
     {
@@ -152,6 +167,36 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
           <TeaserVideo src="/headswap-pro/teaser.mp4" poster="/headswap-pro/teaser-poster.webp" />
         </div>
       </section>
+
+      {/* 1c. The plain facts first, for people and answer engines that want the short version (English only) */}
+      {locale === "en" && (
+        <AtAGlance
+          tone="dark"
+          heading="HeadSwap Pro 2.0 at a glance"
+          lead={`Nano HeadSwap Pro 2.0 is an online head swap for photos. It replaces a person's whole head (face, hair and head shape) with the head from one photo, keeps the body, the pose, the light and everyone else, and returns the photo at its own resolution. It costs ${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits an image, a failed swap costs nothing, and the ${SIGNUP_GRANT_CREDITS} free credits of a new account cover ${FREE_HEADS} head swaps.`}
+          rows={[
+            { label: "What changes", value: "The whole head: face, hair and head shape. Body, clothes, pose, background and everyone you did not pick stay as they were." },
+            { label: "New head", value: "One clear, front-facing photo with the face fully visible. Saved faces can be reused from My faces." },
+            { label: "People in one photo", value: `One person, or up to ${HEADSWAP_PRO_MAX_PEOPLE} on the group page, each with their own new head, in one go.` },
+            { label: "Light and angle", value: "The new head takes the light and colour of your photo and is rebuilt in the pose of the head it replaces, including side views and shots from below." },
+            { label: "Output size", value: "Your photo's own resolution. JPG, PNG or WebP up to 25 MB." },
+            { label: "Takes per run", value: `Up to ${HEADSWAP_PRO_MAX_VARIATIONS} variations, each charged as one image.` },
+            { label: "Price", value: `${HEADSWAP_PRO_CREDITS_PER_IMAGE} credits an image, shown before you start. Pay per use: no subscription, and credits do not expire while your account exists.` },
+            { label: "Many photos", value: `Batch puts one new head into up to ${HEADSWAP_PRO_BATCH_MAX} photos, for accounts that have bought credits.` },
+            { label: "Watermark", value: "A small NanoPocket.ai mark until an account has bought credits once; clean results after that." },
+            { label: "Model", value: `A diffusion model. Version 2.0 is the default since ${new Date(`${HEADSWAP_PRO_2_LAUNCH_DATE}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}; 1.0 can still be chosen in the tool.` },
+          ]}
+          sources="Limits and prices are the tool's own. Comparisons: the same five photos run through HeadSwap Pro, VidMage, Magic Hour, HeadSwap.app and Vidnoz (head swap test), and a skin-detail test against other face swaps."
+          updated={UPDATED}
+          links={[
+            { href: "/head-swap-test", text: "Head swap test: 5 tools, same photos" },
+            { href: "/data/face-swap-skin-test", text: "Skin detail test" },
+            { href: "/video-head-swap", text: "Head swap in a video" },
+            { href: "/faceswap-pro", text: "Face swap that keeps the hair" },
+            { href: "/pricing", text: "Pricing" },
+          ]}
+        />
+      )}
 
       {/* 2. The statements */}
       <section className="px-6 py-28 sm:py-40">

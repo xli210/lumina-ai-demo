@@ -112,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: homeLanguages },
     })),
     // FaceSwap Pro 1.0 (since 2026-12-22; English only, so no language alternates).
-    { url: `${BASE}/faceswap-pro`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly" as const, priority: 0.95 },
+    { url: `${BASE}/faceswap-pro`, lastModified: new Date("2026-12-27"), changeFrequency: "weekly" as const, priority: 0.95 },
     // Nano FaceStudio Online. High priority because it is the only indexable description
     // of the hosted product, and because /api/demos/open?id=image — every
     // "Try online" button on the site — now lands on it.
@@ -127,7 +127,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
     // Video FaceSwap Online 1.1.0: the public page of the release (its studio is behind sign-in).
-    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-19"),
+    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-27"),
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
     // AI Presenter: the product page with its generator, in every language (only once it is open).
     ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, PRESENTER_LAUNCH_DATE) : []),
@@ -141,8 +141,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/video-face-swap-test-results`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.75 },
     ...translatedEntries("/head-swap", "weekly", 0.9, "2026-12-12"),
     ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-19"),
-    { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.85 },
-    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-19"),
+    { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-12-27"), changeFrequency: "monthly", priority: 0.85 },
+    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-27"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/magic-hour-head-swap-alternative`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
@@ -159,7 +159,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
     // What everything costs: read from the code that charges it, so it is always current.
-    ...translatedEntries("/pricing", "weekly", 0.9, "2026-11-25"),
+    ...translatedEntries("/pricing", "weekly", 0.9, "2026-12-27"),
     { url: `${BASE}/use-cases`, lastModified: new Date("2026-10-05"), changeFrequency: "monthly", priority: 0.8 },
     ...IMAGE_EDIT_USE_CASES.map((u) => ({ url: `${BASE}/use-cases/${u.slug}`, lastModified: new Date("2026-10-05"), changeFrequency: "monthly" as const, priority: 0.85 })),
     // The index changes whenever a post is added, so it carries the newest post's date.

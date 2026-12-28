@@ -35,7 +35,7 @@ import {
 
 export const VIDEO_FACE_SWAP_PATH = "/video-face-swap";
 /** The daily free video (owner 2026-12-18) changes the page the day it opens to everyone: see DF below. */
-export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-21";
+export const VIDEO_FACE_SWAP_MODIFIED = "2026-12-27";
 
 /** The languages this page exists in: English at /video-face-swap, Portuguese at /pt-BR/video-face-swap (TRANSLATED_PAGES). */
 export const VIDEO_FACE_SWAP_LANGS = ["en", "pt-BR", "zh-CN"] as const;
