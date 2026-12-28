@@ -120,7 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // SpotEdit 2.0 (since 2026-12-16) and, since 2026-12-28, its pages in the other languages, rewritten from 1.0.
     ...translatedEntries("/image-edit", "weekly", 0.95, "2026-12-28", "2026-12-28"),
     // Video FaceSwap Online 1.1.0: the public page of the release (its studio is behind sign-in).
-    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-27"),
+    ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-27", "2026-12-28"), // translations got the version history 12/28
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
     // AI Presenter: the product page with its generator, in every language (only once it is open).
     ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, "2026-12-28") : []),
@@ -196,9 +196,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/apps/nano-videoenhance`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/apps/nano-videogen`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/apps/nano-imageedit`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
-    ...translatedEntries("/apps/nano-facialedit", "weekly", 0.8, "2026-05-29"),
-    ...translatedEntries("/apps/nano-imagetryon", "weekly", 0.8, "2026-05-29"),
-    ...translatedEntries("/apps/nano-faceswap", "weekly", 0.8, "2026-05-29"),
+    ...translatedEntries("/apps/nano-facialedit", "weekly", 0.8, "2026-05-29", "2026-12-28"), // translations got scope and limits 12/28
+    ...translatedEntries("/apps/nano-imagetryon", "weekly", 0.8, "2026-05-29", "2026-12-28"),
+    ...translatedEntries("/apps/nano-faceswap", "weekly", 0.8, "2026-05-29", "2026-12-28"),
     { url: `${BASE}/best-face-swap-app-2026`, lastModified: new Date("2026-10-30"), changeFrequency: "monthly", priority: 0.95 },
     { url: `${BASE}/compare`, lastModified: new Date("2026-10-30"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/compare/nanopocket-vs-reface`, lastModified: new Date("2026-10-30"), changeFrequency: "monthly", priority: 0.8 },

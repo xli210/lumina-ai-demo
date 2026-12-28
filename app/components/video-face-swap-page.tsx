@@ -327,7 +327,7 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
       {/* The note has English and Portuguese copy only; every language states its video limits in the table above. */}
       {lang !== "zh-CN" && <FreeTierNote copy={VIDEO_FREE_NOTE[lang]} lang={lang} signUpHref="/auth/sign-up?next=%2Ffacestudio-v%2Flaunch" />}
 
-      {lang === "en" && <ProductHistory product="video-face" name="Video face swap" className="pb-16" />}
+      <ProductHistory product="video-face" name={lang === "zh-CN" ? "视频换脸" : lang === "pt-BR" ? "Troca de rosto em vídeo" : "Video face swap"} locale={lang} className="pb-16" />
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-5xl">

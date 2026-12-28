@@ -14,6 +14,9 @@ import {
 } from "@/lib/headswap-pro";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
 import { AtAGlance } from "../components/at-a-glance";
+import { HS_GLANCE } from "./glance-copy";
+import { translatedOrEnglish } from "@/lib/i18n/locales";
+import { fillCopy } from "@/lib/i18n/page-copy";
 import { unavailableReason } from "@/lib/headswap-pro-server";
 import { hreflangAlternates, LOCALE_LABELS } from "@/lib/i18n/locales";
 import { FilmFacade, Reveal, TeaserVideo } from "./launch-client";
@@ -57,6 +60,28 @@ const RIVAL_TEST: Record<HsLocale, { text: string; link: string }> = {
   de: { text: "Wir haben HeadSwap Pro außerdem mit VidMage, Magic Hour, HeadSwap.app und Vidnoz an denselben fünf Fotos verglichen.", link: "Alle Ergebnisse ansehen (auf Englisch) →" },
   fr: { text: "Nous avons aussi comparé HeadSwap Pro à VidMage, Magic Hour, HeadSwap.app et Vidnoz sur les cinq mêmes photos.", link: "Voir tous les résultats (en anglais) →" },
 };
+
+/** The at-a-glance block in the other languages: the same rows and figures as the English one. */
+function TranslatedGlance({ locale }: { locale: Exclude<HsLocale, "en"> }) {
+  const g = HS_GLANCE[locale];
+  const date = new Date(`${HEADSWAP_PRO_2_LAUNCH_DATE}T12:00:00Z`).toLocaleDateString(locale, { dateStyle: "long", timeZone: "UTC" });
+  const v = { c: HEADSWAP_PRO_CREDITS_PER_IMAGE, grant: SIGNUP_GRANT_CREDITS, free: FREE_HEADS, max: HEADSWAP_PRO_MAX_PEOPLE, vars: HEADSWAP_PRO_MAX_VARIATIONS, batch: HEADSWAP_PRO_BATCH_MAX, date };
+  const f = (t: string) => fillCopy(t, v);
+  const hrefs = [translatedOrEnglish("/data/face-swap-skin-test", locale), "/video-head-swap", "/faceswap-pro", translatedOrEnglish("/pricing", locale), "/head-swap-test"];
+  return (
+    <AtAGlance
+      tone="dark"
+      locale={locale}
+      labels={{ updated: g.updated, related: g.related }}
+      heading={g.heading}
+      lead={f(g.lead)}
+      rows={g.labels.map((label, i) => ({ label, value: f(g.values[i]) }))}
+      sources={g.sources}
+      updated={UPDATED}
+      links={hrefs.map((href, i) => ({ href, text: g.links[i] }))}
+    />
+  );
+}
 
 const pathFor = (locale: HsLocale) => (locale === "en" ? PATH : `/${locale}${PATH}`);
 
@@ -180,7 +205,8 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
         </div>
       </section>
 
-      {/* 1c. The plain facts first, for people and answer engines that want the short version (English only) */}
+      {/* 1c. The plain facts first, for people and answer engines that want the short version (other languages: ./glance-copy.ts) */}
+      {locale !== "en" && <TranslatedGlance locale={locale} />}
       {locale === "en" && (
         <AtAGlance
           tone="dark"
@@ -321,7 +347,7 @@ export function HeadSwapLaunchPage({ locale }: { locale: HsLocale }) {
       </section>
 
       {/* 7b. Version history (English only), from lib/whats-new.ts */}
-      {locale === "en" && <ProductHistory product="photo-head" name="HeadSwap Pro" dark className="border-t border-white/10 py-24" />}
+      <ProductHistory product="photo-head" name="HeadSwap Pro" locale={locale} dark className="border-t border-white/10 py-24" />
 
       {/* 8. Questions */}
       <section className="border-t border-white/10 px-6 py-20">

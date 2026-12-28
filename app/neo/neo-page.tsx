@@ -57,7 +57,7 @@ export function NeoPage({ c, videoHref, locale }: { c: Record<string, string>; v
       </section>
       <NeoSection c={{ ...c, feedbackTitle: "" }} />
       <NeoRealism locale={locale} />
-      {locale === "en" && <ProductHistory product="video-face" name="Neo" only={["video-colour-steady", "hard-footage-retest", "neo"]} className="py-16" />}
+      <ProductHistory product="video-face" name="Neo" locale={locale} only={["video-colour-steady", "hard-footage-retest", "neo"]} className="py-16" />
       <Footer />
     </main>
   );

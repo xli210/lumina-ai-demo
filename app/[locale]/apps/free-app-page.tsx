@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { ToolLanding } from "../tool-landing";
 import { hreflangAlternates, isAppLocale, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { pageCopy, type PageCopy } from "@/lib/i18n/page-copy";
+import { FreeAppLimits } from "@/app/components/free-app-limits";
 
 // The free desktop apps in the other languages, shorter than their English pages (app/apps/<slug>/page.tsx). One layout, three sets of words.
 
@@ -56,6 +57,7 @@ export function freeAppPage(app: FreeApp) {
         launchHref={`/download#${app.downloadId}`}
         englishHref={app.path}
         examples={[]}
+        beforeFaq={locale === "en" ? undefined : <FreeAppLimits app={app.copyKey} locale={locale} />}
         jsonLd={[
           {
             "@context": "https://schema.org",

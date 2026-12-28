@@ -21,6 +21,8 @@ export function AtAGlance({
   links = [],
   tone = "light",
   className = "",
+  locale = "en",
+  labels,
 }: {
   id?: string;
   heading: string;
@@ -31,12 +33,15 @@ export function AtAGlance({
   links?: GlanceLink[];
   tone?: "light" | "dark";
   className?: string;
+  /** For a translated page: the date format, and the words for "Last updated" and "Related". */
+  locale?: string;
+  labels?: { updated: string; related: string };
 }) {
   const dark = tone === "dark";
   const muted = dark ? "text-white/65" : "text-neutral-600";
   const line = dark ? "border-white/15" : "border-neutral-200";
   const strong = dark ? "text-white" : "text-neutral-900";
-  const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-US" : locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   return (
     <section id={id} className={`px-6 py-16 ${className}`}>
       <div className="mx-auto max-w-4xl">
@@ -55,11 +60,11 @@ export function AtAGlance({
           </table>
         </div>
         <p className={`mt-4 text-xs leading-relaxed ${muted}`}>
-          Last updated <time dateTime={updated}>{date}</time>. {sources}
+          {labels?.updated ?? "Last updated"} <time dateTime={updated}>{date}</time>{locale === "zh-CN" || locale === "ja" ? "。" : ". "}{sources}
         </p>
         {links.length > 0 && (
           <p className={`mt-3 text-sm leading-relaxed ${muted}`}>
-            Related:{" "}
+            {labels?.related ?? "Related:"}{" "}
             {links.map((l, i) => (
               <span key={l.href}>
                 {i > 0 && " · "}
