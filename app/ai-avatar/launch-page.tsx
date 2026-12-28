@@ -33,6 +33,9 @@ import { PrefillButton, type Prefill } from "./prefill-button";
  */
 
 const BASE = "https://nanopocket.ai";
+/** The day the facts below last changed: keep it equal to dateModified in the JSON-LD and the sitemap lastmod, and change it only when a fact changes. */
+const UPDATED = "2026-12-28";
+const UPDATED_LABEL = "December 28, 2026";
 const HERO_VIDEO = process.env.NEXT_PUBLIC_PRESENTER_HERO === "0" ? null : "/ai-presenter/hero.mp4";
 /** Examples made by the live studio on 2026-12-25 (demo_avatar/tpl_real/launch_examples, make_examples.py), 720p, each with its poster. */
 type Example = { id: string; name: string; lang: string; portrait?: boolean; tpl: string; voice: string; style: string; text: string };
@@ -98,6 +101,14 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
       inLanguage: locale,
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Any (web browser)",
+      datePublished: PRESENTER_LAUNCH_DATE,
+      dateModified: UPDATED,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: `Free accounts can try it (up to ${PRESENTER_FREE_CHARS} characters or a ${PRESENTER_FREE_SECONDS}-second recording, with a watermark); then from ${PRESENTER_MIN_CREDITS} credits for a video up to about 20 seconds, about ${PRESENTER_CREDITS_PER_MINUTE} credits a minute.`,
+      },
       publisher: { "@type": "Organization", name: "NanoPocket", url: BASE },
     },
     ...(HERO_VIDEO
@@ -264,6 +275,22 @@ export function PresenterLaunchPage({ locale }: { locale: PrLocale }) {
               </div>
             ))}
           </dl>
+          {locale === "en" && (
+            <div className="mt-5 space-y-2 text-xs leading-relaxed text-white/50">
+              <p>
+                Last updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Price, length and script limits are the live studio&rsquo;s own
+                settings, the same ones that set the price shown before you start; the time is typical for a 20-second video. Launched{" "}
+                December 25, 2026; every change since is on <Link href="/whats-new" className="underline underline-offset-4 hover:text-white">What&rsquo;s new</Link>.
+              </p>
+              <p>
+                Related: <Link href="/pricing" className="underline underline-offset-4 hover:text-white">credit prices</Link>
+                {" · "}
+                <Link href="/video-face-swap" className="underline underline-offset-4 hover:text-white">change the face in a video you already have</Link>
+                {" · "}
+                <Link href="/fix-lip-sync-after-face-swap" className="underline underline-offset-4 hover:text-white">fix the lip sync after a face swap</Link>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

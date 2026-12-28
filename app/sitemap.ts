@@ -10,7 +10,7 @@ import { appReleases } from "@/lib/release-data";
 import { IMAGE_EDIT_USE_CASES } from "@/lib/image-edit-use-cases";
 import { VIDEO_EXAMPLES_PATH } from "@/lib/video-examples";
 import { TRANSLATED_PAGES } from "@/lib/i18n/locales";
-import { PRESENTER_LAUNCH_DATE, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
+import { PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 import { googleNoindexSince } from "@/lib/google-noindex";
 
 const BASE = "https://nanopocket.ai";
@@ -130,7 +130,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/headswap-pro", "weekly", 0.9, "2026-12-27"),
     ...translatedEntries("/facestudio-v", "daily", 0.95, "2026-11-20"),
     // AI Presenter: the product page with its generator, in every language (only once it is open).
-    ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, PRESENTER_LAUNCH_DATE) : []),
+    ...(PRESENTER_OPEN ? translatedEntries(PRESENTER_PATH, "weekly", 0.9, "2026-12-28") : []),
     // Neo, the model behind Best quality: its own launch page.
     ...translatedEntries("/neo", "weekly", 0.9, "2026-11-20"),
     // The example gallery: all nineteen clips on one page since 12/22 (see lib/video-examples.ts).
@@ -142,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...translatedEntries("/head-swap", "weekly", 0.9, "2026-12-12"),
     ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-19"),
     { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-12-27"), changeFrequency: "monthly", priority: 0.85 },
-    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-27"),
+    ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-28"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/free-video-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/magic-hour-head-swap-alternative`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
@@ -155,11 +155,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/head-swap-test`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/best-ai-head-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/edit-one-part-of-a-photo`, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/fix-lip-sync-after-face-swap`, lastModified: new Date("2026-12-28"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/group-face-swap`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/release-notes`, lastModified: new Date("2026-10-21"), changeFrequency: "weekly", priority: 0.7 },
     // What everything costs: read from the code that charges it, so it is always current.
-    ...translatedEntries("/pricing", "weekly", 0.9, "2026-12-27"),
+    ...translatedEntries("/pricing", "weekly", 0.9, "2026-12-28"),
     { url: `${BASE}/use-cases`, lastModified: new Date("2026-10-05"), changeFrequency: "monthly", priority: 0.8 },
     ...IMAGE_EDIT_USE_CASES.map((u) => ({ url: `${BASE}/use-cases/${u.slug}`, lastModified: new Date("2026-10-05"), changeFrequency: "monthly" as const, priority: 0.85 })),
     // The index changes whenever a post is added, so it carries the newest post's date.

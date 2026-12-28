@@ -16,6 +16,7 @@ import { hreflangAlternates, TRANSLATED_PAGES, translatedOrEnglish } from "@/lib
 import { ProNote } from "@/app/components/pro-note";
 import { ChristmasClaim } from "@/app/components/christmas-claim";
 import { VIDEO_DAILY_FREE_PUBLIC } from "@/lib/facestudio-v-daily-free-rules";
+import { PRESENTER_NAME, PRESENTER_OPEN, PRESENTER_PATH } from "@/lib/presenter";
 import { FACESTUDIO_V_MAX_SECONDS, FACESTUDIO_V_NAME } from "@/lib/facestudio-v";
 
 /**
@@ -306,6 +307,12 @@ export function VideoFaceSwapPage({ lang }: { lang: Lang }) {
                   {FACESTUDIO_V_MAX_SECONDS.head} seconds). To put one face into many photos for an ad set, use{" "}
                   <Link href="/batch-face-swap" className="font-medium text-primary hover:underline">batch face swap</Link>.
                 </li>
+                {PRESENTER_OPEN && (
+                  <li className={`${listItem} list-disc`}>
+                    No footage yet? <Link href={PRESENTER_PATH} className="font-medium text-primary hover:underline">{PRESENTER_NAME}</Link> makes a
+                    talking video from a typed script, read by a real, filmed person.
+                  </li>
+                )}
                 <li className={`${listItem} list-disc`}>
                   Use only faces of people who have agreed to it, and check the{" "}
                   <Link href="/terms" className="font-medium text-primary hover:underline">Terms</Link> for how results may be used.

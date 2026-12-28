@@ -34,7 +34,7 @@ import { PRESENTER_CREDITS_PER_MINUTE, PRESENTER_FREE_CHARS, PRESENTER_FREE_CHAR
  * ask "how much does it cost" and /pricing used to redirect into the homepage.
  */
 
-const UPDATED = "2026-12-27";
+const UPDATED = "2026-12-28";
 
 /** Re-rendered every 10 minutes, so a launch price stops being described as one soon after it ends. */
 export const revalidate = 600;
@@ -157,7 +157,13 @@ export default function PricingPage() {
           <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-muted-foreground">
             What the credits pay for: face swap and head swap in photos (<Link href="/faceswap-pro" className={textLink}>FaceSwap Pro</Link>,{" "}
             <Link href="/headswap-pro" className={textLink}>HeadSwap Pro</Link>, FaceStudio Online), face swap and head swap in video (
-            <Link href="/video-face-swap" className={textLink}>Video FaceSwap 2.5 Online</Link>), and photo editing and virtual try-on (SpotEdit 2.0).
+            <Link href="/video-face-swap" className={textLink}>Video FaceSwap 2.5 Online</Link>),{" "}
+            {PRESENTER_OPEN && (
+              <>
+                talking videos from a typed script (<Link href={PRESENTER_PATH} className={textLink}>{PRESENTER_NAME}</Link>),{" "}
+              </>
+            )}
+            and photo editing and virtual try-on (SpotEdit 2.0).
             Credits never expire, and nothing is a subscription.
           </p>
         </header>

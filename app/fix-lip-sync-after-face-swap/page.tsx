@@ -21,7 +21,7 @@ export const revalidate = 600;
 
 const PATH = "/fix-lip-sync-after-face-swap";
 const URL_ = `https://nanopocket.ai${PATH}`;
-const MODIFIED = "2026-12-07";
+const MODIFIED = "2026-12-28";
 const TITLE = "Fix Lip Sync After a Face or Head Swap in Video";
 const H1 = "Fix the lip sync after a face swap or head swap in video";
 const DESCRIPTION =
@@ -241,7 +241,8 @@ export default function Page() {
           <h2 className={h2}>What it is not</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Mouth fix keeps the words that were already spoken in your video. It does not make anyone say something new, translate or
-            dub a video, or animate a still photo; those are talking-avatar and dubbing tools. For lip sync to a new audio file on your
+            dub a video, or animate a still photo; those are talking-avatar and dubbing tools (to make a new talking video from a typed script, use{" "}
+            <Link href="/ai-avatar" className="text-primary hover:underline">NanoPocket AI Avatar</Link>). For lip sync to a new audio file on your
             own Windows PC, <Link href="/apps/nano-facestudio-v-pro" className="text-primary hover:underline">Nano FaceStudio V Pro</Link> has
             an optional lip sync download.
           </p>
