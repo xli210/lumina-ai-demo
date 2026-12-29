@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TERMS_EFFECTIVE_DATE, TERMS_VERSION } from "@/lib/terms-version";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -410,16 +411,16 @@ const POLICY_DOCS: PolicyDoc[] = [
     label: "Privacy Policy",
     description:
       "What we collect, why, where it goes, retention timelines, GDPR / CCPA rights, online demo handling.",
-    effective: "2026-05-29",
-    version: "v1.0",
+    effective: "2026-12-07",
+    version: "v1.5",
   },
   {
     href: "/terms",
     label: "Terms of Service",
     description:
       "License terms, billing, refunds, acceptable-use policy, warranty disclaimer, limitation of liability, governing law.",
-    effective: "2026-05-29",
-    version: "v1.0",
+    effective: TERMS_EFFECTIVE_DATE,
+    version: `v${TERMS_VERSION}`,
   },
   {
     href: "/security",

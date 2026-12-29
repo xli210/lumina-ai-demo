@@ -14,11 +14,12 @@ import {
   Terminal,
 } from "lucide-react";
 import { DOWNLOAD_HASHES, DOWNLOAD_HASHES_CHECKED, SIGNED_APPS_PHRASE, SIGNED_COUNT_WORD, SIGNED_DOWNLOADS, formatSize, virusTotalUrl } from "@/lib/download-hashes";
+import { TRACK_RECORD_EN, TRY_FIRST_EN } from "@/lib/trust-facts";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 
 const PAGE_URL = "https://nanopocket.ai/verify";
-const LAST_REVIEWED = "2026-12-19";
+const LAST_REVIEWED = "2026-12-29";
 
 export const metadata: Metadata = {
   title:
@@ -672,15 +673,53 @@ sudo tcpdump -i any -n 'not net 192.168.0.0/16 and not net 10.0.0.0/8 and not ne
             </li>
             <li>
               <strong className="text-foreground">User-volume disclosure:</strong> we do not
-              publish download counts or active-user counts as marketing. The closest public
-              signal is the Discord member count on{" "}
+              publish download counts of the desktop apps. Use of the online tools is published.{" "}
+              {TRACK_RECORD_EN}. The figures are computed from the jobs and shown live on{" "}
               <Link
-                href="/community"
+                href="/data/face-swap-stats"
                 className="text-rose-500 underline-offset-4 hover:underline"
               >
-                /community
+                /data/face-swap-stats
               </Link>
-              , which is fetched live from Discord&apos;s widget API.
+              .
+            </li>
+          </ul>
+          <h3 className="mb-2 mt-6 text-lg font-semibold text-foreground">
+            What you can check today instead
+          </h3>
+          <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <li>
+              <strong className="text-foreground">Your own hardest case, free:</strong> {TRY_FIRST_EN}.
+            </li>
+            <li>
+              <strong className="text-foreground">Live use and reliability:</strong> job counts,
+              finished share and waiting time per tool for the last 30 days, on{" "}
+              <Link href="/data/face-swap-stats" className="text-rose-500 underline-offset-4 hover:underline">
+                /data/face-swap-stats
+              </Link>
+              .
+            </li>
+            <li>
+              <strong className="text-foreground">Our published tests, with method and full-size outputs:</strong>{" "}
+              <Link href="/head-swap-test" className="text-rose-500 underline-offset-4 hover:underline">
+                five head swap tools on the same photos
+              </Link>
+              ,{" "}
+              <Link href="/data/face-swap-skin-test" className="text-rose-500 underline-offset-4 hover:underline">
+                skin detail
+              </Link>{" "}
+              and{" "}
+              <Link href="/video-face-swap-test-results" className="text-rose-500 underline-offset-4 hover:underline">
+                hard video footage
+              </Link>
+              . They are the maker&apos;s own; the inputs are described so the same test can be repeated.
+            </li>
+            <li>
+              <strong className="text-foreground">Who you are paying:</strong> NanoPocket AI LLC, a US
+              company, through Stripe; invoices on request at checkout. See{" "}
+              <Link href="/about#legit" className="text-rose-500 underline-offset-4 hover:underline">
+                Is NanoPocket legit?
+              </Link>
             </li>
           </ul>
         </section>

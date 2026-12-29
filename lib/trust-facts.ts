@@ -1,0 +1,59 @@
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
+import { SIGNUP_FREE_SWAPS } from "@/lib/face-studio-facts";
+import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
+import { FACESTUDIO_V_MAX_SECONDS } from "@/lib/facestudio-v";
+
+/**
+ * The answers to "is NanoPocket legit?", "has anyone tested it independently?" and "can I try it before paying?",
+ * in one place for /about, /verify, /llms.txt and /facts.json, so the four never disagree.
+ *
+ * TRACK_RECORD is a dated snapshot of /data/face-swap-stats (which computes the same figures live from the jobs).
+ * Refresh it by copying that page's totals and its lowest and highest "Finished" share among the face and head swap
+ * rows; never round up.
+ */
+export const TRACK_RECORD = {
+  /** The last day of the 30-day window, UTC. */
+  asOf: "2026-12-29",
+  windowDays: 30,
+  results: 9240,
+  people: 1596,
+  /** Lowest and highest share of face and head swap jobs that delivered a result, in whole percent. */
+  finishedLow: 96,
+  finishedHigh: 99,
+} as const;
+
+export const BRAND_SINCE = "2025";
+export const LEGAL_NAME = "NanoPocket AI LLC";
+
+const asOfLabel = new Date(`${TRACK_RECORD.asOf}T12:00:00Z`).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const FREE_HEAD_SWAPS = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
+
+/** One sentence with the dated figures; links to the live page are added by each page. */
+export const TRACK_RECORD_EN = `In the ${TRACK_RECORD.windowDays} days to ${asOfLabel}, NanoPocket's online tools delivered ${TRACK_RECORD.results.toLocaleString("en-US")} results for ${TRACK_RECORD.people.toLocaleString("en-US")} people, and ${TRACK_RECORD.finishedLow}–${TRACK_RECORD.finishedHigh}% of face swap and head swap jobs finished, depending on the tool`;
+
+export const TRY_FIRST_EN = `A new account gets ${SIGNUP_GRANT_CREDITS} free credits with no card: enough for ${FREE_HEAD_SWAPS} photo head swaps, ${SIGNUP_FREE_SWAPS} photo face swaps, or a short test video (up to ${FACESTUDIO_V_MAX_SECONDS.free} seconds of face swap or ${FACESTUDIO_V_MAX_SECONDS.headFree} seconds of head swap, watermarked until a first top-up). Every signed-in account also gets ${DAILY_FREE_FACE_SWAPS} free photo face swap a day, and a job that fails gives its credits back`;
+
+export const TRUST_QA_EN: { id: string; q: string; a: string }[] = [
+  {
+    id: "legit",
+    q: "Is NanoPocket legit?",
+    a: `Yes. NanoPocket is run by ${LEGAL_NAME}, a US company, and has made AI face tools under the NanoPocket name since ${BRAND_SINCE}. Payments and invoices go through Stripe. ${TRACK_RECORD_EN}; a job that fails gives its credits back, so it costs nothing. These are company figures, computed from the jobs themselves and shown live at /data/face-swap-stats. The Terms, the Privacy Policy and a security contact are published.`,
+  },
+  {
+    id: "independent",
+    q: "Has anyone tested NanoPocket independently?",
+    a: "Not yet: no major publication or third-party benchmark has reviewed NanoPocket. What is published is the maker's own testing, with the method and the full-size outputs so anyone can check them: five head swap tools on the same five photos (/head-swap-test), skin detail against open-source face swaps (/data/face-swap-skin-test) and hard video footage with head turns, hands over the face and low light (/video-face-swap-test-results). The most direct test is your own photo or clip, and the free credits cover one.",
+  },
+  {
+    id: "try-first",
+    q: "Can I try it before paying?",
+    a: `Yes. ${TRY_FIRST_EN}. Try your hardest case first, such as a turned head, hair over the face, hands or low light, then buy credits only if the result is good enough. Credits are prepaid, never expire and there is no subscription.`,
+  },
+];

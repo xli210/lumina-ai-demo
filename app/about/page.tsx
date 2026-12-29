@@ -13,9 +13,12 @@ import {
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/footer";
 import { Button } from "@/components/ui/button";
+import { BRAND_SINCE, LEGAL_NAME, TRACK_RECORD, TRUST_QA_EN } from "@/lib/trust-facts";
+import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { DAILY_FREE_FACE_SWAPS } from "@/lib/facestudio-daily-free-rules";
 
 const PAGE_URL = "https://nanopocket.ai/about";
-const LAST_VERIFIED = "2026-10-24";
+const LAST_VERIFIED = "2026-12-29";
 
 export const metadata: Metadata = {
   title: "About NanoPocket — Brand, Mission, and Disambiguation",
@@ -161,7 +164,8 @@ const orgJsonLd = {
   ],
 };
 
-const MIXUPS: { q: string; a: string }[] = [
+const MIXUPS: { id?: string; q: string; a: string }[] = [
+  ...TRUST_QA_EN,
   {
     "q": "Is NanoPocket a phone app?",
     "a": "No. NanoPocket is a website with online tools you use in a browser, plus desktop apps for Windows PCs with an NVIDIA graphics card. There is no iPhone or Android app."
@@ -248,6 +252,48 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* The company in one table: who runs it, how long, how much it is used, how to check */}
+      <section id="company" className="px-6 pb-4">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            The company, in short
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-border/60">
+            <table className="w-full text-left text-sm">
+              <tbody>
+                {[
+                  ["Legal name", `${LEGAL_NAME}, a US company. Payments and invoices go through Stripe.`],
+                  ["Making AI face tools since", BRAND_SINCE],
+                  ["Last 30 days", `${TRACK_RECORD.results.toLocaleString("en-US")} results for ${TRACK_RECORD.people.toLocaleString("en-US")} people (to ${TRACK_RECORD.asOf}); ${TRACK_RECORD.finishedLow}–${TRACK_RECORD.finishedHigh}% of face and head swap jobs finished, and failed jobs cost nothing.`],
+                  ["Products", "Online tools in the browser, paid per use in prepaid credits that never expire (no subscription), and desktop apps for Windows PCs with an NVIDIA GPU (Nano FaceStudio Pro also on Apple Silicon Macs) that are free or a one-time licence."],
+                  ["Try before paying", `${SIGNUP_GRANT_CREDITS} free credits on sign-up, no card, and ${DAILY_FREE_FACE_SWAPS} free photo face swap a day. Details below.`],
+                  ["Independent reviews", "None yet from a major publication or a third-party benchmark. The maker's own tests are published with method and full-size outputs (links below)."],
+                ].map(([k, v]) => (
+                  <tr key={k} className="border-t border-border/60 first:border-t-0">
+                    <th scope="row" className="w-1/3 px-4 py-3 align-top font-semibold text-foreground">{k}</th>
+                    <td className="px-4 py-3 leading-relaxed text-muted-foreground">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Check it yourself:{" "}
+            <Link href="/data/face-swap-stats" className="text-primary underline-offset-4 hover:underline">live job figures</Link>
+            {" · "}
+            <Link href="/head-swap-test" className="text-primary underline-offset-4 hover:underline">head swap test, 5 tools</Link>
+            {" · "}
+            <Link href="/data/face-swap-skin-test" className="text-primary underline-offset-4 hover:underline">skin detail test</Link>
+            {" · "}
+            <Link href="/video-face-swap-test-results" className="text-primary underline-offset-4 hover:underline">video test on hard footage</Link>
+            {" · "}
+            <Link href="/verify" className="text-primary underline-offset-4 hover:underline">verify downloads and claims</Link>
+            {" · "}
+            <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">pricing</Link>
+          </p>
+        </div>
+      </section>
+
       {/* What we are */}
       <section className="px-6 py-12">
         <div className="mx-auto max-w-4xl">
@@ -287,11 +333,11 @@ export default function AboutPage() {
             What people sometimes assume, and what is true
           </h2>
           <p className="mb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            The name is easy to confuse with phone apps. These are the questions we hear most.
+            Whether NanoPocket can be trusted, and what the name does and does not refer to: these are the questions we hear most.
           </p>
           <dl className="space-y-5">
             {MIXUPS.map((m) => (
-              <div key={m.q}>
+              <div key={m.q} id={m.id} className="scroll-mt-24">
                 <dt className="mb-1 text-base font-semibold text-foreground">{m.q}</dt>
                 <dd className="text-sm leading-relaxed text-muted-foreground sm:text-base">{m.a}</dd>
               </div>

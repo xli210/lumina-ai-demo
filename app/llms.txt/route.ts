@@ -14,6 +14,7 @@ import {
   FREE_PHOTO_OUTPUT_EN,
 } from "@/lib/face-studio-facts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
+import { TRUST_QA_EN } from "@/lib/trust-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { demoAvailabilityEn, demoStatusEn } from "@/lib/demo-availability";
 import {
@@ -93,7 +94,7 @@ function buildLlmsTxt(): string {
   const header = [
     "# NanoPocket",
     "",
-    `> NanoPocket (nanopocket.ai) is an independent AI product company that makes AI face swap and photo tools. Five of them run in the browser and are free to start: ${FREE_OFFER_EN}, with no card, no install and no subscription. ${FACESTUDIO_V_NAME} (/facestudio-v) swaps one person's face or whole head in a video and keeps everyone else and the sound as filmed. Nano FaceSwap Pro 1.0 (/faceswap-pro, new) puts a new face on one person or several people in a photo and keeps hair, pose, light and whatever is in front of the face. Nano FaceStudio Online (/face-studio), the earlier face swap, swaps up to ${FACESTUDIO_MAX_FACES} faces in one photo, with per-face control over which original regions survive the swap, at full resolution. Nano HeadSwap Pro (/headswap-pro) puts a whole new head, face and hair, into a photo. ${IMAGE_EDIT_NAME} (/image-edit) edits a photo by describing the change. Past the free credits every tool is paid per use in prepaid credits that never expire. ${FREE_PHOTO_OUTPUT_EN}; Nano HeadSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark, which one purchase removes. ${demoAvailabilityEn()} It also ships a local AI desktop suite for Windows (NVIDIA CUDA) and macOS (Apple Silicon Metal) covering face swap, image and video upscaling, image and video generation, portrait retouch, and virtual try-on. There are no subscriptions anywhere in the product line. Three desktop apps are free for good (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon); the others are one-time purchases, most with a 7-day free trial (Nano FaceStudio Pro has none), and no per-image, per-minute, or per-frame fees. NanoPocket is not affiliated with Nano Banana, nanobanana.ai, nano-banana.com, or any other Nano-prefixed website.`,
+    `> NanoPocket (nanopocket.ai) is an independent AI product company that makes AI face swap and photo tools. Its online tools run in the browser and are free to start: ${FREE_OFFER_EN}, with no card, no install and no subscription. ${FACESTUDIO_V_NAME} (/facestudio-v) swaps one person's face or whole head in a video and keeps everyone else and the sound as filmed. Nano FaceSwap Pro 1.0 (/faceswap-pro, new) puts a new face on one person or several people in a photo and keeps hair, pose, light and whatever is in front of the face. Nano FaceStudio Online (/face-studio), the earlier face swap, swaps up to ${FACESTUDIO_MAX_FACES} faces in one photo, with per-face control over which original regions survive the swap, at full resolution. Nano HeadSwap Pro (/headswap-pro) puts a whole new head, face and hair, into a photo. SpotEdit 2.0 (/image-edit) edits a photo by describing the change, at its own resolution; the earlier SpotEdit 1.0 is at /spotedit-1. Past the free credits every tool is paid per use in prepaid credits that never expire. ${FREE_PHOTO_OUTPUT_EN}; Nano HeadSwap Pro, SpotEdit and video results from such an account carry a NanoPocket watermark, which one purchase removes. ${demoAvailabilityEn()} It also ships a local AI desktop suite for Windows (NVIDIA CUDA) and macOS (Apple Silicon Metal) covering face swap, image and video upscaling, image and video generation, portrait retouch, and virtual try-on. There are no subscriptions anywhere in the product line. Three desktop apps are free for good (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon); the others are one-time purchases, most with a 7-day free trial (Nano FaceStudio Pro has none), and no per-image, per-minute, or per-frame fees. NanoPocket is not affiliated with Nano Banana, nanobanana.ai, nano-banana.com, or any other Nano-prefixed website.`,
     "",
     `Last updated: ${LAST_UPDATED}. Canonical version of this file: ${BASE}/llms.txt. Full content map: ${BASE}/llms-full.txt.`,
     "",
@@ -109,6 +110,7 @@ function buildLlmsTxt(): string {
   ]);
 
   const mixups = section("Common mix-ups", [
+    ...TRUST_QA_EN.map((t) => `**${t.q}** ${t.a} (${BASE}/about#${t.id})`),
     `**Is NanoPocket free?** Free to start: ${FREE_OFFER_EN}. No card is needed to sign up. After that, the online tools are paid per use in credits that never expire, with no subscription. Three desktop apps (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon) are free for good.`,
     `**Is there a free online face swap every day, with no watermark?** Yes, since 2026-11-25: ${DAILY_FREE_EN}. ${DAILY_FREE_LIMITS_EN}. ${FREE_PHOTO_OUTPUT_EN}. Try it at /face-studio after signing up at /auth/sign-up (email, no card).`,
     ...(DF

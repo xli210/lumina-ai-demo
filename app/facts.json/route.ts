@@ -1,5 +1,6 @@
 import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LAUNCH_DATE, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { SIGNUP_GRANT_CREDITS, CREDITS_PER_USD } from "@/lib/credits";
+import { BRAND_SINCE, LEGAL_NAME, TRACK_RECORD, TRUST_QA_EN, TRY_FIRST_EN } from "@/lib/trust-facts";
 import { CHRISTMAS_CAP, CHRISTMAS_CREDITS, CHRISTMAS_ENDS_AT, CHRISTMAS_PATH, CHRISTMAS_STARTS_AT, christmasOn } from "@/lib/christmas";
 import {
   CREDIT_PACKS,
@@ -77,6 +78,25 @@ function buildFacts() {
     generated_at: new Date().toISOString(),
     about:
       "AI face swap, head swap, video face swap and photo editing: online tools paid in prepaid credits, and Windows desktop apps.",
+    company: {
+      legal_name: LEGAL_NAME,
+      country: "United States",
+      making_ai_face_tools_since: BRAND_SINCE,
+      payments: "Stripe",
+      track_record: {
+        window_days: TRACK_RECORD.windowDays,
+        as_of: TRACK_RECORD.asOf,
+        results_delivered: TRACK_RECORD.results,
+        people: TRACK_RECORD.people,
+        face_and_head_swap_jobs_finished_percent: `${TRACK_RECORD.finishedLow}-${TRACK_RECORD.finishedHigh}`,
+        failed_jobs: "give their credits back in full",
+        live_source: `${BASE}/data/face-swap-stats`,
+      },
+      try_before_paying: TRY_FIRST_EN,
+      independent_reviews: "none yet from a major publication or a third-party benchmark; the maker's own tests are published with method and full-size outputs",
+      own_tests: [`${BASE}/head-swap-test`, `${BASE}/data/face-swap-skin-test`, `${BASE}/video-face-swap-test-results`],
+      questions: TRUST_QA_EN.map((t) => ({ q: t.q, a: t.a, url: `${BASE}/about#${t.id}` })),
+    },
     sources: {
       llms_txt: `${BASE}/llms.txt`,
       llms_full_txt: `${BASE}/llms-full.txt`,
