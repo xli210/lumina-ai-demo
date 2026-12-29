@@ -39,11 +39,22 @@ export interface WhatsNewEntry {
   short?: string;
   /** Not for the home page line: a smaller change, listed on /whats-new and the product page only. */
   quiet?: boolean;
+  /**
+   * "fixed" for a bug fix, "improved" for a smaller improvement to something that already worked; left out for a new
+   * product or feature. Fixes and improvements are always quiet (never the home page line). Several fixes of one product
+   * on one day go in one entry, with one detail line each, so the log does not fill with one-line entries.
+   */
+  kind?: "fixed" | "improved";
+}
+
+/** Newest entry that is a product or feature, not a fix: for "latest" lines such as /llms.txt. */
+export function whatsNewLatestFeature(): WhatsNewEntry | undefined {
+  return WHATS_NEW.find((e) => !e.kind);
 }
 
 /** The home page's one line: the newest entry that is not quiet. */
 export function whatsNewHomeEntry(): WhatsNewEntry | undefined {
-  return WHATS_NEW.find((e) => !e.quiet);
+  return WHATS_NEW.find((e) => !e.quiet && !e.kind);
 }
 
 /** Entries of one product line, newest first, for its Version history section. */
@@ -64,7 +75,102 @@ export const VERSION_HISTORY_PAGE: Partial<Record<ProductLine, string>> = {
   "photo-head": "/headswap-pro",
 };
 
-export const WHATS_NEW: WhatsNewEntry[] = [
+const ENTRIES: WhatsNewEntry[] = [
+  {
+    id: "fix-video-av1-uploads",
+    date: "2026-12-29",
+    title: "More phone videos accepted",
+    text: "Some phone videos in the AV1 format were refused with \"could not be shortened\". They are now accepted and shortened like any other video.",
+    href: "/video-face-swap",
+    product: "video-face",
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "video-closeup-pick",
+    date: "2026-12-27",
+    title: "Short close-ups can be picked",
+    text: "A face seen in a close-up for only about a second is now found and can be picked, and when one person is in the frame, a box beside them selects them.",
+    href: "/video-face-swap",
+    product: "video-face",
+    kind: "improved",
+    quiet: true,
+  },
+  {
+    id: "fix-video-head-cuts-bars-hair",
+    date: "2026-12-29",
+    title: "Cleaner head swaps around cuts, black bars and hair",
+    text: "Three fixes for video head swap in Headswap Best.",
+    href: "/video-head-swap",
+    product: "video-head",
+    details: [
+      "No stray box on the background right after a cut, and a cut between two shots of the same set is now found, which fixes a missed swap or a jumpy background around such cuts.",
+      "The black bars of a letterboxed film stay black; a light grey box could show in them before.",
+      "A stretch where the hair stayed the original is detected and made again.",
+    ],
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "fix-headswap-photo-retry",
+    date: "2026-12-28",
+    title: "A photo that fails to load is tried again",
+    text: "Now and then a photo did not reach the GPU and the head swap stopped with an error. The swap now tries once more by itself.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "fix-faceswap-pro-ref-check",
+    date: "2026-12-22",
+    title: "Reference photos checked before the swap",
+    text: "For a group photo, or a person given several reference photos, each new-face photo is checked first: a photo with no face is left out, or the job stops before any credits are used.",
+    href: "/faceswap-pro",
+    product: "photo-face",
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "fix-video-watermark-frames",
+    date: "2026-12-22",
+    title: "Free video results no longer stutter",
+    text: "Free, watermarked video face swap results now keep every frame at its own time, so they play as smoothly as the original.",
+    href: "/video-face-swap",
+    product: "video-face",
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "headswap-no-hourly-limit",
+    date: "2026-12-17",
+    title: "No hourly limit on photo head swaps",
+    text: "Head swaps sent while others are running now wait their turn in line and start by themselves, instead of failing or hitting an hourly limit.",
+    href: "/headswap-pro",
+    product: "photo-head",
+    kind: "improved",
+    quiet: true,
+  },
+  {
+    id: "fix-video-studio-memory",
+    date: "2026-12-16",
+    title: "Fewer interrupted video jobs",
+    text: "A memory problem that could restart the video studio while jobs were running is fixed, so a running job is no longer cut off by a restart.",
+    href: "/video-face-swap",
+    product: "video-face",
+    kind: "fixed",
+    quiet: true,
+  },
+  {
+    id: "fix-video-range-end",
+    date: "2026-12-15",
+    title: "A swap to the end of a clip reaches the last frame",
+    text: "A swap set to end a moment before the end of the clip left the last frames unswapped; it now runs to the last frame.",
+    href: "/video-face-swap",
+    product: "video-face",
+    kind: "fixed",
+    quiet: true,
+  },
   ...(PRESENTER_OPEN
     ? [
         {
@@ -304,6 +410,9 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     quiet: true,
   },
 ];
+
+/** The record, newest first (by date; entries of one day keep the order they are written in). */
+export const WHATS_NEW: WhatsNewEntry[] = [...ENTRIES].sort((a, b) => b.date.localeCompare(a.date));
 
 /** "Dec 18" style label for a WHATS_NEW date. */
 export function whatsNewShortDate(iso: string): string {

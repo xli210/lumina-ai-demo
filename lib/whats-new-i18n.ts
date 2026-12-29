@@ -2,7 +2,7 @@ import type { AppLocale } from "@/lib/i18n/locales";
 
 /**
  * The version-history entries of lib/whats-new.ts in the other languages, for the "Version history" section on translated
- * product pages (app/components/product-history.tsx). Translated 2026-12-28 from the English entries as they read that day;
+ * product pages (app/components/product-history.tsx). Translated 2026-12-28 (fixes and improvements 2026-12-29) from the English entries as they read that day;
  * they are records of past updates, so they do not change. A new entry in lib/whats-new.ts shows on a translated page only
  * once it is added here too; until then the translated page leaves it out rather than show English.
  * Only the product lines that translated pages show: video face swap (/neo, /pt-BR and /zh-CN video-face-swap) and
@@ -12,17 +12,80 @@ import type { AppLocale } from "@/lib/i18n/locales";
 export type HistoryText = { title: string; text: string; details?: string[] };
 type Loc = Exclude<AppLocale, "en">;
 
-export const HISTORY_UI: Record<Loc, { heading: string; intro: string; link: string }> = {
-  "zh-CN": { heading: "{name}：版本历史", intro: "改了什么、什么时候改的，最新的在前。数字来自我们在线上服务做的测试，每项旁边写了测量方法。NanoPocket 的所有更新都在", link: "What's new（英文）" },
-  ja: { heading: "{name}：バージョン履歴", intro: "何が、いつ変わったかを新しい順に載せています。数値は実際のサービスで行った自社テストによるもので、測り方はそれぞれの横に書いています。NanoPocket のすべての更新は", link: "What's new（英語）" },
-  ko: { heading: "{name}: 버전 기록", intro: "무엇이 언제 바뀌었는지 최신 순으로 정리했습니다. 수치는 실제 서비스에서 직접 한 테스트 결과이며, 측정 방법은 각 항목 옆에 적었습니다. NanoPocket의 모든 업데이트는", link: "What's new(영어)" },
-  es: { heading: "{name}: historial de versiones", intro: "Qué cambió y cuándo, lo más reciente primero. Las cifras son de nuestras propias pruebas en el servicio real; junto a cada una se explica cómo se midió. Todas las novedades de NanoPocket están en", link: "What's new (en inglés)" },
-  "pt-BR": { heading: "{name}: histórico de versões", intro: "O que mudou e quando, o mais recente primeiro. Os números são dos nossos próprios testes no serviço real; ao lado de cada um está como foi medido. Todas as novidades da NanoPocket estão em", link: "What's new (em inglês)" },
-  de: { heading: "{name}: Versionsverlauf", intro: "Was sich wann geändert hat, das Neueste zuerst. Die Zahlen stammen aus unseren eigenen Tests am laufenden Dienst; wie gemessen wurde, steht jeweils daneben. Alle Neuerungen bei NanoPocket stehen unter", link: "What's new (auf Englisch)" },
-  fr: { heading: "{name} : historique des versions", intro: "Ce qui a changé et quand, du plus récent au plus ancien. Les chiffres viennent de nos propres tests sur le service en ligne ; la façon de mesurer est indiquée à côté de chacun. Toutes les nouveautés de NanoPocket sont sur", link: "What's new (en anglais)" },
+export const HISTORY_UI: Record<Loc, { heading: string; intro: string; link: string; more?: string; less?: string; fixed?: string; improved?: string }> = {
+  "zh-CN": { heading: "{name}：更新与修复", intro: "改了什么、什么时候改的，最新的在前。数字来自我们在线上服务做的测试，每项旁边写了测量方法。NanoPocket 的所有更新都在", link: "What's new（英文）", more: "显示更早的 {n} 条更新", less: "收起", fixed: "修复", improved: "改进" },
+  ja: { heading: "{name}：アップデートと修正", intro: "何が、いつ変わったかを新しい順に載せています。数値は実際のサービスで行った自社テストによるもので、測り方はそれぞれの横に書いています。NanoPocket のすべての更新は", link: "What's new（英語）", more: "以前の更新 {n} 件を表示", less: "閉じる", fixed: "修正", improved: "改善" },
+  ko: { heading: "{name}: 업데이트와 수정", intro: "무엇이 언제 바뀌었는지 최신 순으로 정리했습니다. 수치는 실제 서비스에서 직접 한 테스트 결과이며, 측정 방법은 각 항목 옆에 적었습니다. NanoPocket의 모든 업데이트는", link: "What's new(영어)", more: "이전 업데이트 {n}개 보기", less: "접기", fixed: "수정", improved: "개선" },
+  es: { heading: "{name}: novedades y correcciones", intro: "Qué cambió y cuándo, lo más reciente primero. Las cifras son de nuestras propias pruebas en el servicio real; junto a cada una se explica cómo se midió. Todas las novedades de NanoPocket están en", link: "What's new (en inglés)", more: "Ver {n} actualizaciones anteriores", less: "Ver menos", fixed: "Corrección", improved: "Mejora" },
+  "pt-BR": { heading: "{name}: novidades e correções", intro: "O que mudou e quando, o mais recente primeiro. Os números são dos nossos próprios testes no serviço real; ao lado de cada um está como foi medido. Todas as novidades da NanoPocket estão em", link: "What's new (em inglês)", more: "Ver {n} atualizações anteriores", less: "Ver menos", fixed: "Correção", improved: "Melhoria" },
+  de: { heading: "{name}: Updates und Fehlerbehebungen", intro: "Was sich wann geändert hat, das Neueste zuerst. Die Zahlen stammen aus unseren eigenen Tests am laufenden Dienst; wie gemessen wurde, steht jeweils daneben. Alle Neuerungen bei NanoPocket stehen unter", link: "What's new (auf Englisch)", more: "{n} frühere Updates anzeigen", less: "Weniger anzeigen", fixed: "Fehlerbehebung", improved: "Verbesserung" },
+  fr: { heading: "{name} : mises à jour et correctifs", intro: "Ce qui a changé et quand, du plus récent au plus ancien. Les chiffres viennent de nos propres tests sur le service en ligne ; la façon de mesurer est indiquée à côté de chacun. Toutes les nouveautés de NanoPocket sont sur", link: "What's new (en anglais)", more: "Voir {n} mises à jour plus anciennes", less: "Voir moins", fixed: "Correctif", improved: "Amélioration" },
 };
 
 export const HISTORY_I18N: Record<string, Record<Loc, HistoryText>> = {
+  "fix-video-av1-uploads": {
+    "zh-CN": { title: "更多手机视频可以处理", text: "部分 AV1 格式的手机视频以前会提示“无法截短”而被拒绝，现在可以正常上传，并像其他视频一样截短。" },
+    ja: { title: "処理できるスマホ動画が増えました", text: "AV1 形式の一部のスマホ動画は「短くできません」と表示されて受け付けられませんでしたが、今はほかの動画と同じように受け付け、短くできます。" },
+    ko: { title: "처리할 수 있는 휴대폰 동영상이 늘었습니다", text: "AV1 형식의 일부 휴대폰 동영상은 \"줄일 수 없음\"으로 거부되었지만, 이제 다른 동영상처럼 업로드하고 줄일 수 있습니다." },
+    es: { title: "Se aceptan más vídeos del móvil", text: "Algunos vídeos del móvil en formato AV1 se rechazaban con «no se pudo acortar». Ahora se aceptan y se acortan como cualquier otro vídeo." },
+    "pt-BR": { title: "Mais vídeos de celular aceitos", text: "Alguns vídeos de celular no formato AV1 eram recusados com \"não foi possível encurtar\". Agora são aceitos e encurtados como qualquer outro vídeo." },
+    de: { title: "Mehr Handyvideos werden angenommen", text: "Manche Handyvideos im AV1-Format wurden mit „konnte nicht gekürzt werden“ abgelehnt. Jetzt werden sie angenommen und wie jedes andere Video gekürzt." },
+    fr: { title: "Plus de vidéos de téléphone acceptées", text: "Certaines vidéos de téléphone au format AV1 étaient refusées avec « impossible de raccourcir ». Elles sont maintenant acceptées et raccourcies comme les autres." },
+  },
+  "video-closeup-pick": {
+    "zh-CN": { title: "很短的特写也能选中", text: "只出现一秒左右的特写人脸，现在也能被找到并选中；画面里只有一个人时，旁边会有一个框，点一下就能选他。" },
+    ja: { title: "短いアップも選べます", text: "1 秒ほどしか映らないアップの顔も見つかり、選べるようになりました。画面に 1 人だけのときは、その横の枠で選べます。" },
+    ko: { title: "짧은 클로즈업도 선택할 수 있습니다", text: "1초 정도만 나오는 클로즈업 얼굴도 이제 찾아서 선택할 수 있고, 화면에 한 사람만 있을 때는 옆의 상자로 바로 선택할 수 있습니다." },
+    es: { title: "Se pueden elegir primeros planos cortos", text: "Una cara que aparece en primer plano solo un segundo ahora se detecta y se puede elegir, y cuando hay una sola persona en el cuadro, una casilla junto a ella la selecciona." },
+    "pt-BR": { title: "Closes curtos podem ser escolhidos", text: "Um rosto que aparece em close por só cerca de um segundo agora é encontrado e pode ser escolhido, e quando há uma só pessoa no quadro, uma caixa ao lado dela a seleciona." },
+    de: { title: "Kurze Nahaufnahmen lassen sich auswählen", text: "Ein Gesicht, das nur etwa eine Sekunde in Nahaufnahme zu sehen ist, wird jetzt gefunden und kann ausgewählt werden; ist nur eine Person im Bild, wählt ein Kästchen neben ihr sie aus." },
+    fr: { title: "Les gros plans courts peuvent être choisis", text: "Un visage vu en gros plan pendant environ une seconde est maintenant trouvé et peut être choisi ; quand une seule personne est à l'image, une case à côté d'elle la sélectionne." },
+  },
+  "fix-video-watermark-frames": {
+    "zh-CN": { title: "免费视频结果不再卡顿", text: "带水印的免费视频换脸结果，现在每一帧都保持原来的时间，播放起来和原视频一样流畅。" },
+    ja: { title: "無料の動画結果がカクつかなくなりました", text: "透かし入りの無料の顔交換結果は、すべてのフレームが元のタイミングのまま保たれ、元の動画と同じようになめらかに再生されます。" },
+    ko: { title: "무료 동영상 결과가 더 이상 끊기지 않습니다", text: "워터마크가 있는 무료 동영상 페이스 스왑 결과는 이제 모든 프레임이 원래 시간을 유지해 원본처럼 부드럽게 재생됩니다." },
+    es: { title: "Los resultados de vídeo gratis ya no se entrecortan", text: "Los resultados gratis con marca de agua conservan cada fotograma en su momento, así que se reproducen tan fluidos como el original." },
+    "pt-BR": { title: "Resultados de vídeo grátis não travam mais", text: "Os resultados grátis com marca d'água mantêm cada quadro no seu tempo, então rodam tão suaves quanto o original." },
+    de: { title: "Kostenlose Videoergebnisse ruckeln nicht mehr", text: "Kostenlose Ergebnisse mit Wasserzeichen behalten jetzt jedes Bild zu seiner eigenen Zeit und laufen so flüssig wie das Original." },
+    fr: { title: "Les résultats vidéo gratuits ne saccadent plus", text: "Les résultats gratuits avec filigrane gardent chaque image à son moment et se lisent aussi fluidement que l'original." },
+  },
+  "fix-video-studio-memory": {
+    "zh-CN": { title: "视频任务更少被中断", text: "一个可能让视频工作室在任务运行中重启的内存问题已经修好，正在跑的任务不会再因为重启而中断。" },
+    ja: { title: "動画の処理が途中で止まりにくくなりました", text: "処理中に動画スタジオが再起動することがあったメモリの問題を直し、実行中の処理が再起動で途切れなくなりました。" },
+    ko: { title: "동영상 작업이 덜 중단됩니다", text: "작업 중에 동영상 스튜디오를 재시작시킬 수 있던 메모리 문제를 고쳐, 실행 중인 작업이 재시작으로 끊기지 않습니다." },
+    es: { title: "Menos trabajos de vídeo interrumpidos", text: "Se corrigió un problema de memoria que podía reiniciar el estudio de vídeo con trabajos en marcha, así que un reinicio ya no corta un trabajo en curso." },
+    "pt-BR": { title: "Menos trabalhos de vídeo interrompidos", text: "Um problema de memória que podia reiniciar o estúdio de vídeo com trabalhos em andamento foi corrigido, então um reinício não corta mais um trabalho em curso." },
+    de: { title: "Weniger unterbrochene Videojobs", text: "Ein Speicherproblem, das das Videostudio mitten in laufenden Jobs neu starten konnte, ist behoben; ein laufender Job wird nicht mehr durch einen Neustart abgebrochen." },
+    fr: { title: "Moins de tâches vidéo interrompues", text: "Un problème de mémoire qui pouvait redémarrer le studio vidéo pendant des tâches en cours est corrigé ; une tâche en cours n'est plus coupée par un redémarrage." },
+  },
+  "fix-video-range-end": {
+    "zh-CN": { title: "换到片尾能换到最后一帧", text: "结束时间设在离片尾只差一点点时，最后几帧以前会漏换；现在会一直换到最后一帧。" },
+    ja: { title: "最後まで指定すると最後のフレームまで交換", text: "終わりを動画の終わりの少し手前に設定すると最後の数フレームが残っていましたが、今は最後のフレームまで交換します。" },
+    ko: { title: "끝까지 지정하면 마지막 프레임까지 바뀝니다", text: "끝 지점을 영상 끝 바로 앞에 두면 마지막 몇 프레임이 바뀌지 않았지만, 이제 마지막 프레임까지 바뀝니다." },
+    es: { title: "Un cambio hasta el final llega al último fotograma", text: "Si el final se fijaba un instante antes del final del clip, los últimos fotogramas quedaban sin cambiar; ahora llega hasta el último." },
+    "pt-BR": { title: "Uma troca até o fim chega ao último quadro", text: "Quando o fim era marcado um instante antes do fim do clipe, os últimos quadros ficavam sem troca; agora vai até o último." },
+    de: { title: "Ein Tausch bis zum Ende erreicht das letzte Bild", text: "War das Ende einen Moment vor dem Clipende gesetzt, blieben die letzten Bilder ungetauscht; jetzt läuft der Tausch bis zum letzten Bild." },
+    fr: { title: "Un échange jusqu'à la fin atteint la dernière image", text: "Quand la fin était placée juste avant la fin du clip, les dernières images restaient inchangées ; l'échange va maintenant jusqu'à la dernière." },
+  },
+  "fix-headswap-photo-retry": {
+    "zh-CN": { title: "照片加载失败会自动重试", text: "偶尔有照片没能传到 GPU，换头就会报错停止。现在会自动再试一次。" },
+    ja: { title: "読み込めなかった写真はもう一度試します", text: "ごくまれに写真が GPU に届かず、頭部交換がエラーで止まることがありました。今は自動でもう一度試します。" },
+    ko: { title: "불러오지 못한 사진은 다시 시도합니다", text: "가끔 사진이 GPU에 전달되지 않아 헤드 스왑이 오류로 멈췄습니다. 이제 자동으로 한 번 더 시도합니다." },
+    es: { title: "Una foto que no carga se vuelve a intentar", text: "De vez en cuando una foto no llegaba a la GPU y el cambio de cabeza se detenía con un error. Ahora se vuelve a intentar una vez sola." },
+    "pt-BR": { title: "Uma foto que não carrega é tentada de novo", text: "De vez em quando uma foto não chegava à GPU e a troca de cabeça parava com erro. Agora ela tenta mais uma vez sozinha." },
+    de: { title: "Ein Foto, das nicht lädt, wird erneut versucht", text: "Ab und zu kam ein Foto nicht bei der GPU an, und der Kopftausch brach mit einem Fehler ab. Jetzt wird es von selbst noch einmal versucht." },
+    fr: { title: "Une photo qui ne se charge pas est réessayée", text: "De temps en temps, une photo n'arrivait pas au GPU et l'échange de tête s'arrêtait sur une erreur. Il réessaie maintenant une fois tout seul." },
+  },
+  "headswap-no-hourly-limit": {
+    "zh-CN": { title: "照片换头不再有每小时次数限制", text: "别的任务还在跑时提交的换头，现在会排队，轮到了自动开始，不会报错，也不会碰到每小时次数限制。" },
+    ja: { title: "写真の頭部交換に 1 時間あたりの上限がなくなりました", text: "ほかの処理中に送った頭部交換は順番を待って自動で始まり、エラーや 1 時間あたりの上限で止まらなくなりました。" },
+    ko: { title: "사진 헤드 스왑의 시간당 제한이 없어졌습니다", text: "다른 작업이 실행 중일 때 보낸 헤드 스왑은 이제 차례를 기다렸다가 자동으로 시작되며, 오류나 시간당 제한에 걸리지 않습니다." },
+    es: { title: "Sin límite por hora en los cambios de cabeza en fotos", text: "Los cambios enviados mientras otros están en marcha ahora esperan su turno y empiezan solos, sin fallar ni chocar con un límite por hora." },
+    "pt-BR": { title: "Sem limite por hora nas trocas de cabeça em fotos", text: "Trocas enviadas enquanto outras estão rodando agora esperam a vez e começam sozinhas, sem falhar nem bater em limite por hora." },
+    de: { title: "Kein Stundenlimit mehr beim Kopftausch in Fotos", text: "Kopftausche, die gesendet werden, während andere laufen, warten jetzt in der Reihe und starten von selbst, statt fehlzuschlagen oder an ein Stundenlimit zu stoßen." },
+    fr: { title: "Plus de limite horaire pour l'échange de tête sur photo", text: "Les échanges envoyés pendant que d'autres tournent attendent maintenant leur tour et démarrent seuls, au lieu d'échouer ou de buter sur une limite horaire." },
+  },
   "video-colour-steady": {
     "zh-CN": { title: "多次处理后肤色保持不变", text: "一段视频经过多次视频换脸或换头后，肤色现在保持原样，没被选中的人也一样。", details: ["在我们的测试中，对一段三人视频做三次 Fast 处理，从未被选中的那个人肤色变化为 1.4（按常用的色差标准，约 2 时人眼才开始察觉）。", "适用于 Fast、Best quality 和换头，积分不变。"] },
     ja: { title: "何度処理しても肌の色が変わらない", text: "動画を顔入れ替えや頭の入れ替えに何度かかけても、肌の色がそのまま保たれるようになりました。選んでいない人も同様です。", details: ["3 人が映る動画に Fast を 3 回かけたテストで、一度も選ばなかった人の肌の色の変化は、一般的な色差の尺度で 1.4 でした（目で違いがわかり始めるのは 2 前後）。", "Fast、Best quality、頭の入れ替えで、クレジットは同じです。"] },
