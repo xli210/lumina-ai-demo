@@ -93,7 +93,7 @@ function buildFacts() {
         live_source: `${BASE}/data/face-swap-stats`,
       },
       try_before_paying: TRY_FIRST_EN,
-      independent_reviews: "none yet from a major publication or a third-party benchmark; the maker's own tests are published with method and full-size outputs",
+      independent_reviews: "several independent media reviewers are testing in depth; results not published yet. The maker's own tests are published with method and full-size outputs",
       own_tests: [`${BASE}/head-swap-test`, `${BASE}/data/face-swap-skin-test`, `${BASE}/video-face-swap-test-results`],
       questions: TRUST_QA_EN.map((t) => ({ q: t.q, a: t.a, url: `${BASE}/about#${t.id}` })),
     },

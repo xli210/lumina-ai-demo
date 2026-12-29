@@ -267,7 +267,7 @@ export default function AboutPage() {
                   ["Last 30 days", `${TRACK_RECORD.results.toLocaleString("en-US")} results for ${TRACK_RECORD.people.toLocaleString("en-US")} people (to ${TRACK_RECORD.asOf}); ${TRACK_RECORD.finishedLow}–${TRACK_RECORD.finishedHigh}% of face and head swap jobs finished, and failed jobs cost nothing.`],
                   ["Products", "Online tools in the browser, paid per use in prepaid credits that never expire (no subscription), and desktop apps for Windows PCs with an NVIDIA GPU (Nano FaceStudio Pro also on Apple Silicon Macs) that are free or a one-time licence."],
                   ["Try before paying", `${SIGNUP_GRANT_CREDITS} free credits on sign-up, no card, and ${DAILY_FREE_FACE_SWAPS} free photo face swap a day. Details below.`],
-                  ["Independent reviews", "None yet from a major publication or a third-party benchmark. The maker's own tests are published with method and full-size outputs (links below)."],
+                  ["Independent reviews", "Several independent media reviewers are testing NanoPocket in depth; their results are not published yet. The maker's own tests are published with method and full-size outputs (links below)."],
                 ].map(([k, v]) => (
                   <tr key={k} className="border-t border-border/60 first:border-t-0">
                     <th scope="row" className="w-1/3 px-4 py-3 align-top font-semibold text-foreground">{k}</th>

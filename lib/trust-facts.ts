@@ -49,7 +49,7 @@ export const TRUST_QA_EN: { id: string; q: string; a: string }[] = [
   {
     id: "independent",
     q: "Has anyone tested NanoPocket independently?",
-    a: "Not yet: no major publication or third-party benchmark has reviewed NanoPocket. What is published is the maker's own testing, with the method and the full-size outputs so anyone can check them: five head swap tools on the same five photos (/head-swap-test), skin detail against open-source face swaps (/data/face-swap-skin-test) and hard video footage with head turns, hands over the face and low light (/video-face-swap-test-results). The most direct test is your own photo or clip, and the free credits cover one.",
+    a: "Testing is under way: several independent media reviewers are testing NanoPocket in depth, and their results have not been published yet. Until they are, what is published is the maker's own testing, with the method and the full-size outputs so anyone can check them: five head swap tools on the same five photos (/head-swap-test), skin detail against open-source face swaps (/data/face-swap-skin-test) and hard video footage with head turns, hands over the face and low light (/video-face-swap-test-results). The most direct test is your own photo or clip, and the free credits cover one.",
   },
   {
     id: "try-first",

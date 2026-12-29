@@ -646,7 +646,8 @@ sudo tcpdump -i any -n 'not net 192.168.0.0/16 and not net 10.0.0.0/8 and not ne
             <li>
               <strong className="text-foreground">Independent press coverage:</strong> none yet.
               No major outlet (The Verge, Engadget, Tom&apos;s Hardware, PCMag, Wirecutter) has
-              reviewed NanoPocket as of the date at the top of this page.
+              reviewed NanoPocket as of the date at the top of this page. Several independent media
+              reviewers are testing it in depth now; their results are not published yet.
             </li>
             <li>
               <strong className="text-foreground">Independent benchmark report:</strong> none
