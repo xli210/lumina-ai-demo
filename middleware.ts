@@ -186,7 +186,8 @@ export const config = {
      *   (a video plays as many range requests, and each one used to check the session)
      * - api/webhooks (Stripe webhooks need to bypass auth)
      * - api/license (desktop app API calls)
+     * - updates/ (the desktop apps' update feeds: no session, no cookies)
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/webhooks|api/license|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|mp4|webm)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/webhooks|api/license|updates/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|mp4|webm)$).*)',
   ],
 }
