@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 
 /**
  * Fetches a page the moment a visitor shows they are about to open it (the pointer rests
@@ -42,7 +41,10 @@ const NEVER = ["internal-preview", "/launch", "/videos"];
 
 const HOVER_DELAY_MS = 65;
 const REFETCH_AFTER_MS = 4 * 60_000;
-const MAX_PER_PAGE = 40;
+const MAX_PER_PAGE = 20;
+// The full prefetch. Its enum lives on an internal Next path that may move in an upgrade, so
+// the value is written out here ("full" in next/dist/.../router-reducer-types PrefetchKind).
+const FULL_PREFETCH = { kind: "full" } as unknown as Parameters<ReturnType<typeof useRouter>["prefetch"]>[1];
 
 export function canPrefetchPath(path: string): boolean {
   if (NEVER.some((x) => path.includes(x))) return false;
@@ -78,6 +80,8 @@ export function LinkIntentPrefetch() {
       if (url.origin !== window.location.origin) return null;
       if (url.pathname === window.location.pathname) return null;
       if (!canPrefetchPath(url.pathname)) return null;
+      // ?ref= sets the referral cookie in middleware; only a real click may do that.
+      if (url.searchParams.has("ref")) return null;
       return url.pathname + url.search;
     };
 
@@ -91,7 +95,7 @@ export function LinkIntentPrefetch() {
         if (count >= MAX_PER_PAGE) return;
         fetchedAt.set(href, now);
         count += 1;
-        router.prefetch(href, { kind: PrefetchKind.FULL });
+        router.prefetch(href, FULL_PREFETCH);
       } catch {
         // A prefetch that fails only means the click works as it did before.
       }
