@@ -39,7 +39,9 @@ const LOCALES = new Set(["zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr"]);
 // Never fetched ahead, even inside an allowed section.
 const NEVER = ["internal-preview", "/launch", "/videos"];
 
-const HOVER_DELAY_MS = 65;
+// Between instant.page (65 ms) and Chrome speculation rules "moderate" (200 ms): most of the
+// gain, fewer fetches for links the pointer only passes over.
+const HOVER_DELAY_MS = 100;
 const REFETCH_AFTER_MS = 4 * 60_000;
 const MAX_PER_PAGE = 20;
 // The full prefetch. Its enum lives on an internal Next path that may move in an upgrade, so
