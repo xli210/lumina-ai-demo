@@ -13,7 +13,6 @@ import { AnalyticsEvents } from "./components/analytics-events";
 import { FirstTouch } from "./components/first-touch";
 import { FeedbackButton } from "./components/feedback-button";
 import { NavigationProgress } from "./components/navigation-progress";
-import { LinkIntentPrefetch } from "./components/link-intent-prefetch";
 import { DEFAULT_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/locales";
 import { demoAvailabilityEn } from "@/lib/demo-availability";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
@@ -473,7 +472,6 @@ export default async function RootLayout({
             <FirstTouch />
             <FeedbackButton />
             <NavigationProgress />
-            <LinkIntentPrefetch />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
