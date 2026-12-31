@@ -31,7 +31,7 @@ import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
 import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_LAUNCH_ENDS_AT, SPOTEDIT2_LAUNCH_PERCENT_OFF, SPOTEDIT2_NAME, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { PRODUCTS } from "@/lib/products";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
-import { packChargeCents, packPercentOff } from "@/lib/credit-packs";
+import { currentPackOffer, packChargeCents, packPercentOff } from "@/lib/credit-packs";
 import {
   FREE_TIER,
   FREE_VIDEO_FACE_SWAP_SECONDS,
@@ -174,7 +174,7 @@ function buildFacts() {
       packs: CREDIT_PACKS.map((p) => ({
         name: p.name,
         price_usd: usd(p.priceInCents),
-        ...(packPercentOff(p) > 0 ? { sale_price_usd: usd(packChargeCents(p)), sale_percent_off: packPercentOff(p) } : {}),
+        ...(packPercentOff(p) > 0 ? { sale_price_usd: usd(packChargeCents(p)), sale_percent_off: packPercentOff(p), sale_ends_at: new Date(currentPackOffer()!.endsAt).toISOString() } : {}),
         credits: totalCredits(p),
         bonus_credits: p.bonusCredits,
       })),
