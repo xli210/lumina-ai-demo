@@ -1,4 +1,5 @@
 import { BLACK_FRIDAY_ENDS_AT } from "@/lib/black-friday";
+import { christmasOn } from "@/lib/christmas";
 
 // Rebuilt hourly rather than only at deploy, so dated entries (the Black Friday pages) drop out when the sale ends.
 export const revalidate = 3600;
@@ -133,7 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/download`, lastModified: new Date("2026-11-09"), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/video-face-swap-test-results`, lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.75 },
     ...translatedEntries("/head-swap", "weekly", 0.9, "2026-12-12"),
-    ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-19"),
+    ...translatedEntries("/best-free-face-swap", "weekly", 0.9, "2026-12-31"),
     { url: `${BASE}/video-head-swap`, lastModified: new Date("2026-12-27"), changeFrequency: "monthly", priority: 0.85 },
     ...translatedEntries("/video-face-swap", "weekly", 0.9, "2026-12-28"),
     { url: `${BASE}/offline-face-swap`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.9 },
@@ -191,7 +192,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/apps/nano-facestudio-v-pro`, lastModified: new Date("2026-11-23"), changeFrequency: "weekly", priority: 0.95 },
     // Only while the sale runs (the sitemap is built at deploy; after Dec 24 the pages are out of Google too).
     ...(Date.now() < BLACK_FRIDAY_ENDS_AT ? translatedEntries("/black-friday", "daily", 0.9, "2026-11-23") : []),
-    { url: `${BASE}/christmas`, lastModified: new Date("2026-12-24"), changeFrequency: "daily", priority: 0.9 },
+    // Only while the gift runs (to 2027-01-02 08:00Z); the sitemap revalidates hourly, so it drops out by itself.
+    ...(christmasOn() ? [{ url: `${BASE}/christmas`, lastModified: new Date("2026-12-24"), changeFrequency: "daily" as const, priority: 0.9 }] : []),
     { url: `${BASE}/apps/nano-imageenh-pro`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/apps/nano-videoenhance`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/apps/nano-videogen`, lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.85 },
