@@ -11,7 +11,8 @@
  */
 
 import { CREDITS_PER_USD } from "@/lib/credits";
-import { BLACK_FRIDAY_PACK_PERCENT_OFF, blackFridayOn, formatUsdCents } from "@/lib/black-friday";
+import { BLACK_FRIDAY_CAMPAIGN, BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_ENDS_LABEL, BLACK_FRIDAY_PACK_PERCENT_OFF, blackFridayOn, formatUsdCents } from "@/lib/black-friday";
+import { NEW_YEAR_CAMPAIGN, NEW_YEAR_ENDS_AT, NEW_YEAR_ENDS_LABEL, NEW_YEAR_OFFER_NAME, NEW_YEAR_PACK_PERCENT_OFF, newYearOn } from "@/lib/new-year";
 
 /**
  * Because 1 credit = $0.01, a pack's base credits and its price in cents
@@ -149,12 +150,39 @@ export function autoRechargeThreshold(pack: CreditPack): number {
 /** The highest threshold of any pack: a balance at or above it never needs a look at the database. */
 export const AUTO_RECHARGE_MAX_THRESHOLD = Math.max(...CREDIT_PACKS.map(autoRechargeThreshold));
 
+/** A pack offer that runs now: what it is called, when it ends, and the campaign stamped on its checkouts. */
+export interface PackOffer {
+  /** "Black Friday", "New Year pack". */
+  name: string;
+  endsAt: number;
+  /** "Jan 15, 11:59 pm PT". */
+  endsLabel: string;
+  campaign: string;
+  percentOff: Readonly<Record<string, number>>;
+}
+
+/** The pack offer running right now (Black Friday, lib/black-friday.ts; New Year pack, lib/new-year.ts), or null. */
+export function currentPackOffer(now: number = Date.now()): PackOffer | null {
+  if (blackFridayOn(now))
+    return { name: "Black Friday", endsAt: BLACK_FRIDAY_ENDS_AT, endsLabel: BLACK_FRIDAY_ENDS_LABEL, campaign: BLACK_FRIDAY_CAMPAIGN, percentOff: BLACK_FRIDAY_PACK_PERCENT_OFF };
+  if (newYearOn(now))
+    return { name: NEW_YEAR_OFFER_NAME, endsAt: NEW_YEAR_ENDS_AT, endsLabel: NEW_YEAR_ENDS_LABEL, campaign: NEW_YEAR_CAMPAIGN, percentOff: NEW_YEAR_PACK_PERCENT_OFF };
+  return null;
+}
+
 /**
- * Percent off this pack right now (the Black Friday sale, lib/black-friday.ts), 0 outside it.
+ * Percent off this pack right now (currentPackOffer), 0 outside an offer.
  * A sale never changes the credits in a pack, only the charge.
  */
 export function packPercentOff(pack: CreditPack, now: number = Date.now()): number {
-  return blackFridayOn(now) ? BLACK_FRIDAY_PACK_PERCENT_OFF[pack.id] ?? 0 : 0;
+  return currentPackOffer(now)?.percentOff[pack.id] ?? 0;
+}
+
+/** "New Year pack: 10% off until Jan 15, 11:59 pm PT" for a pack on offer, "" otherwise. Billing wording, English. */
+export function packOfferLine(pack: CreditPack, now: number = Date.now()): string {
+  const offer = currentPackOffer(now);
+  const off = packPercentOff(pack, now);
+  return offer && off > 0 ? `${offer.name}: ${off}% off until ${offer.endsLabel}` : "";
 }
 
 /** What the pack is charged right now, in cents. */

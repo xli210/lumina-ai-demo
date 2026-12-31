@@ -5,9 +5,9 @@ import {
   bonusPercent,
   packChargeCents,
   packPercentOff,
+  currentPackOffer,
   totalCredits,
 } from "@/lib/credit-packs";
-import { BLACK_FRIDAY_ENDS_AT, blackFridayOn } from "@/lib/black-friday";
 import { CREDITS_PER_USD } from "@/lib/credits";
 
 export const runtime = "nodejs";
@@ -26,8 +26,8 @@ export function GET() {
   const now = Date.now();
   return NextResponse.json({
     credits_per_usd: CREDITS_PER_USD,
-    // The Black Friday sale (lib/black-friday.ts): charge_in_cents is what checkout charges now.
-    sale_ends_at: blackFridayOn(now) ? new Date(BLACK_FRIDAY_ENDS_AT).toISOString() : null,
+    // A pack offer (Black Friday, New Year pack; lib/credit-packs.ts currentPackOffer): charge_in_cents is what checkout charges now.
+    sale_ends_at: currentPackOffer(now) ? new Date(currentPackOffer(now)!.endsAt).toISOString() : null,
     packs: CREDIT_PACKS.map((pack) => ({
       id: pack.id,
       name: pack.name,

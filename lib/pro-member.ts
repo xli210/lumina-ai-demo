@@ -1,5 +1,5 @@
-import { CREDIT_PACKS, baseCredits, formatPackListPrice, formatPackPrice, packChargeCents, packPercentOff, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
-import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_ENDS_LABEL } from "@/lib/black-friday";
+import { CREDIT_PACKS, baseCredits, currentPackOffer, formatPackListPrice, formatPackPrice, packChargeCents, packPercentOff, suggestPack, totalCredits, type CreditPack } from "@/lib/credit-packs";
+import { BLACK_FRIDAY_ENDS_AT } from "@/lib/black-friday";
 import { HEADSWAP_PRO_CREDITS_PER_IMAGE } from "@/lib/headswap-pro";
 
 /**
@@ -182,7 +182,7 @@ export function proPackOptions(shortfall: number, now: number = Date.now()): Pro
 /** One English sentence for a low-balance message: the packs and what each adds, and that bigger is better value. */
 export function proPacksSentence(options: ProPackOption[]): string {
   const list = options.map((o) => `the ${o.label} adds ${o.credits.toLocaleString("en-US")} credits`).join("; ");
-  const sale = options.some((o) => o.onSale) ? ` Sale prices until ${BLACK_FRIDAY_ENDS_LABEL}.` : "";
+  const sale = options.some((o) => o.onSale) ? ` ${currentPackOffer()?.name} prices until ${currentPackOffer()?.endsLabel}.` : "";
   const rise = proBonusRiseSentence();
   const after = rise ? ` ${rise}` : "";
   if (options.length < 2) return `${list[0].toUpperCase()}${list.slice(1)}.${sale}${after}`;

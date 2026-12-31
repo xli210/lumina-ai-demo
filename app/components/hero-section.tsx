@@ -13,6 +13,7 @@ import { SPOTEDIT2_LAUNCH, SPOTEDIT2_NAME, SPOTEDIT2_PATH } from "@/lib/spotedit
 import { NEO_SALE_END } from "./neo-sale-badge";
 import { WhatsNewLine } from "./whats-new-line";
 import { ChristmasHomeLine } from "./christmas-draw-link";
+import { NewYearHomeLine } from "./new-year-line";
 import {
   ArrowRight,
   Download,
@@ -240,6 +241,7 @@ export function HeroSection() {
       <div className="w-full pt-3">
         <WhatsNewLine />
         <ChristmasHomeLine />
+        <NewYearHomeLine />
       </div>
       {/* The free offer, first thing under the navbar (owner, 2026-11-25): the hero below fills a desktop screen. */}
       <div className="w-full pb-4">

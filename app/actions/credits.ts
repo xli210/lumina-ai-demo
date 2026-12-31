@@ -21,6 +21,7 @@ import {
   formatPackPrice,
   packChargeCents,
   packPercentOff,
+  currentPackOffer,
   packSaleBonusCredits,
   totalCredits,
   type CreditPack,
@@ -86,7 +87,7 @@ function buildLineItem(
       : "";
   const proNote = proBonus > 0 ? `, plus ${proBonus.toLocaleString("en-US")} NanoPocket Pro credits` : "";
   const off = packPercentOff(pack, now);
-  const saleNote = off > 0 ? `, Black Friday ${off}% off ${formatPackListPrice(pack)}` : "";
+  const saleNote = off > 0 ? `, ${currentPackOffer(now)?.name} ${off}% off ${formatPackListPrice(pack)}` : "";
 
   return {
     price_data: {
@@ -195,7 +196,7 @@ export async function startCreditCheckoutSession(
       base_credits: String(packChargeCents(pack, now)),
       bonus_credits: String(pack.bonusCredits + packSaleBonusCredits(pack, now)),
       ...(proBonus > 0 ? { pro_bonus_credits: String(proBonus) } : {}),
-      ...(packPercentOff(pack, now) > 0 ? { campaign: BLACK_FRIDAY_CAMPAIGN } : {}),
+      ...(packPercentOff(pack, now) > 0 ? { campaign: currentPackOffer(now)?.campaign ?? BLACK_FRIDAY_CAMPAIGN } : {}),
       ...labels,
       ...firstTouch,
       ...(invoice ? { invoice: "1" } : {}),

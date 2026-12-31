@@ -22,6 +22,7 @@ import {
   findCreditPack,
   packChargeCents,
   packSaleBonusCredits,
+  currentPackOffer,
 } from "@/lib/credit-packs";
 import { autoTopUpDue, type AutoTopUpOutcome } from "@/lib/auto-topup-note";
 
@@ -404,6 +405,7 @@ async function autoRecharge(userId: string, available: number, needed?: number):
             base_credits: String(chargeCents),
             bonus_credits: String(pack.bonusCredits + packSaleBonusCredits(pack, now)),
             auto_bonus_credits: String(autoRechargeExtraBonus(pack)),
+            ...(packSaleBonusCredits(pack, now) > 0 ? { campaign: currentPackOffer(now)?.campaign ?? "" } : {}),
             ...(proBonus > 0 ? { pro_bonus_credits: String(proBonus) } : {}),
           },
         },

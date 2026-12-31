@@ -3,8 +3,8 @@
  * Price wording stays in English on every locale, like the rest of the billing text.
  */
 import type { Product } from "@/lib/products";
-import { BLACK_FRIDAY_ENDS_LABEL, formatUsdCents, promoUntilLabel } from "@/lib/black-friday";
-import { formatPackListPrice, packPercentOff, type CreditPack } from "@/lib/credit-packs";
+import { formatUsdCents, promoUntilLabel } from "@/lib/black-friday";
+import { currentPackOffer, formatPackListPrice, packPercentOff, type CreditPack } from "@/lib/credit-packs";
 
 
 /**
@@ -21,8 +21,9 @@ export function productPriceNote(p: Product): string {
     : ` (Black Friday price until ${until}; regular ${other})`;
 }
 
-/** " (Black Friday: 20% off $20 until Dec 24, 11:59 pm PT)", or "" when the pack is not on sale. */
+/** " (New Year pack: 10% off $50 until Jan 15, 11:59 pm PT)", or "" when the pack is not on sale. */
 export function packPriceNote(pack: CreditPack, now: number = Date.now()): string {
   const off = packPercentOff(pack, now);
-  return off > 0 ? ` (Black Friday: ${off}% off ${formatPackListPrice(pack)} until ${BLACK_FRIDAY_ENDS_LABEL})` : "";
+  const offer = currentPackOffer(now);
+  return off > 0 && offer ? ` (${offer.name}: ${off}% off ${formatPackListPrice(pack)} until ${offer.endsLabel})` : "";
 }

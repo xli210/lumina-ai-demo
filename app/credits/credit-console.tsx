@@ -41,6 +41,8 @@ import {
   formatPackPrice,
   packChargeCents,
   packPercentOff,
+  currentPackOffer,
+  packOfferLine,
   totalCredits,
   type CreditPack,
   type RepeatTopUpOffer,
@@ -159,7 +161,7 @@ function AutoRechargeCard({ setting }: { setting: AutoRechargeView | null }) {
             When your balance drops below {autoRechargeThreshold(pack).toLocaleString("en-US")} credits
             {autoRechargeCoversJobs(setting.termsVersion) && ", or is too low for a job that one more pack would cover,"} we
             charge your saved card {formatPackPrice(pack)}
-            {packPercentOff(pack) > 0 && ` (Black Friday price until ${BLACK_FRIDAY_ENDS_LABEL}, then ${formatPackListPrice(pack)})`} and
+            {packPercentOff(pack) > 0 && ` (${currentPackOffer()?.name} price until ${currentPackOffer()?.endsLabel}, then ${formatPackListPrice(pack)})`} and
             add {formatCredits(autoRechargeCredits(pack))} (the {pack.name} pack plus {AUTO_RECHARGE_EXTRA_BONUS_PERCENT}% extra). {autoRechargeLimitsText(setting.termsVersion)} Stripe
             emails a receipt each time.
           </p>
@@ -360,7 +362,7 @@ function PackCard({
       {off > 0 && (
         // Price wording stays in English on every locale, like the rest of the billing text.
         <p className="mt-1 text-xs font-semibold text-amber-500">
-          Black Friday: {off}% off until {BLACK_FRIDAY_ENDS_LABEL}
+          {packOfferLine(pack)}
         </p>
       )}
       <p className="mt-3 text-sm font-medium text-foreground">
@@ -830,7 +832,7 @@ export function CreditConsole({
                   that one more pack would cover, charge this card{" "}
                   {formatPackPrice(selectedPack)}
                   {packPercentOff(selectedPack) > 0 &&
-                    ` (the Black Friday price until ${BLACK_FRIDAY_ENDS_LABEL}, ${formatPackListPrice(selectedPack)} after)`}{" "}
+                    ` (the ${currentPackOffer()?.name} price until ${currentPackOffer()?.endsLabel}, ${formatPackListPrice(selectedPack)} after)`}{" "}
                   for another {selectedPack.name} pack and add{" "}
                   {formatCredits(autoRechargeCredits(selectedPack))} ({AUTO_RECHARGE_EXTRA_BONUS_PERCENT}% extra). At most $
                   {AUTO_RECHARGE_MAX_USD_PER_DAY} a day and ${AUTO_RECHARGE_MAX_USD_PER_MONTH.toLocaleString("en-US")} in
