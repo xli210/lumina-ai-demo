@@ -82,6 +82,24 @@ export const VERSION_HISTORY_PAGE: Partial<Record<ProductLine, string>> = {
 
 const ENTRIES: WhatsNewEntry[] = [
   {
+    id: "fix-video-head-paste-0101",
+    date: "2027-01-01",
+    title: "Head swaps fit better on small faces and push-ins",
+    text: "Fixes for video head swap, in Headswap Fast and Headswap Best.",
+    href: "/video-head-swap",
+    product: "video-head",
+    details: [
+      "A small face far from the camera no longer gets a square patch around the new head: only the person's own head is changed.",
+      "On a camera push-in, the new head now stays on the person all the way into the close-up and lines up with the background; before, the original face could come back as the camera moved in.",
+      "Tape, a microphone or anything else held over the mouth stays in the picture instead of being painted over.",
+      "No more flicker back to the original hair when someone turns their head quickly.",
+      "30 fps videos no longer show one repeated frame in five.",
+      "Checked on 11 clips where head swaps had gone wrong before, with the same clip, photo and settings: none came out worse and 7 came out better.",
+    ],
+    kind: "fixed",
+    quiet: true,
+  },
+  {
     id: "fix-video-av1-uploads",
     date: "2026-12-29",
     title: "More phone videos accepted",
