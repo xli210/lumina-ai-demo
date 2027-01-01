@@ -1,6 +1,6 @@
 import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { BLOG_POSTS } from "@/lib/blog-posts";
-import { whatsNewLatestFeature } from "@/lib/whats-new";
+import { whatsNewLastDate, whatsNewLatestFeature } from "@/lib/whats-new";
 import { VIDEO_FACE_SWAP_COPY } from "@/lib/video-face-swap-copy";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_LABELS, TRANSLATED_PAGES, type AppLocale } from "@/lib/i18n/locales";
 import { appReleases } from "@/lib/release-data";
@@ -70,7 +70,9 @@ const TRANSLATED_PAGE_NAMES: Record<string, string> = {
   "/best-free-face-swap": "best free face swap sites compared",
 };
 
-const LAST_UPDATED = new Date().toISOString().slice(0, 10);
+// The newest real content change (change record or blog edit), not the day the file was requested: a date that moves
+// every day without new content would be fake freshness.
+const LAST_UPDATED = BLOG_POSTS.reduce((d, p) => ((p.updated ?? p.date) > d ? (p.updated ?? p.date) : d), whatsNewLastDate());
 
 // llms.txt — emerging discovery standard for LLM crawlers (llmstxt.org).
 // This file is a curated index intended for ChatGPT, Claude, Gemini,

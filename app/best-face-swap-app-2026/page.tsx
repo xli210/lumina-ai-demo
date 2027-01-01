@@ -31,7 +31,7 @@ const LAST_EDITED = "2026-12-22";
 export const metadata: Metadata = {
   ...googleNoindex("/best-face-swap-app-2026"),
   // absolute: the "| NanoPocket" suffix would push the title past what Google shows.
-  title: { absolute: "8 Best Face Swap Apps in 2026, Tested (Updated November)" },
+  title: { absolute: "8 Best Face Swap Apps, Tested" },
   description:
     "8 face swap apps tested in 2026, prices re-checked in November: FaceFusion, Akool, DeepSwap, Magic Hour, Reface and more. Which are free, do video, run offline.",
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "NanoPocket" }],
     type: "article",
     url: PAGE_URL,
-    title: "8 Best Face Swap Apps in 2026, Tested (Updated November)",
+    title: "8 Best Face Swap Apps, Tested",
     description:
       "8 face swap apps tested in 2026, prices re-checked in November: which are free, which do video, which run offline.",
   },

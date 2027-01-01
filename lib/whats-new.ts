@@ -52,6 +52,11 @@ export function whatsNewLatestFeature(): WhatsNewEntry | undefined {
   return WHATS_NEW.find((e) => !e.kind);
 }
 
+/** Date (ISO, Pacific) of the newest change record entry: a real content date for "Last updated" lines such as /llms.txt. */
+export function whatsNewLastDate(): string {
+  return WHATS_NEW.reduce((d, e) => (e.date > d ? e.date : d), "");
+}
+
 /** The home page's one line: the newest entry that is not quiet. */
 export function whatsNewHomeEntry(): WhatsNewEntry | undefined {
   return WHATS_NEW.find((e) => !e.quiet && !e.kind);

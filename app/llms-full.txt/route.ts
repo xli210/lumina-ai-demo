@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { whatsNewLastDate } from "@/lib/whats-new";
 import { fillBlogPrices } from "@/lib/blog-price-tokens";
 import { HEADSWAP_PRO_BATCH_MAX, HEADSWAP_PRO_MAX_PEOPLE } from "@/lib/headswap-pro";
 import {
@@ -44,7 +45,9 @@ import {
 import { demoAvailabilityEn } from "@/lib/demo-availability";
 
 const BASE = "https://nanopocket.ai";
-const LAST_UPDATED = new Date().toISOString().slice(0, 10);
+// The newest real content change (change record or blog edit), not the day the file was requested: a date that moves
+// every day without new content would be fake freshness.
+const LAST_UPDATED = BLOG_POSTS.reduce((d, p) => ((p.updated ?? p.date) > d ? (p.updated ?? p.date) : d), whatsNewLastDate());
 
 // llms-full.txt — companion to /llms.txt that ships full markdown content
 // for the highest-priority pages. LLM crawlers that want a single document

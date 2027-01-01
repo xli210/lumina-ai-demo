@@ -41,8 +41,8 @@ const MODIFIED = "2026-12-21";
 const VIDEO_HEAD_SWAP_MAX_SECONDS = 12; // same figure as lib/head-swap-copy.ts and /video-head-swap
 const PRO_FREE = Math.floor(SIGNUP_GRANT_CREDITS / HEADSWAP_PRO_CREDITS_PER_IMAGE);
 
-const TITLE = "Best AI Head Swap Tools in 2026 (Whole Head and Hair)";
-const H1 = "The best AI head swap tools in 2026, for swapping the whole head with the hair";
+const TITLE = "Best AI Head Swap Tools (Whole Head and Hair)";
+const H1 = "The best AI head swap tools for swapping the whole head with the hair";
 const DESCRIPTION = "Which AI tools swap the whole head, hair included: NanoPocket, Magic Hour, iSamurai, iMideo, oVideo and AKOOL on video length, resolution, free tier and price.";
 
 export const metadata: Metadata = {
