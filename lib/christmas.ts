@@ -15,9 +15,10 @@ import { PRO_BONUS_PERCENT_REGULAR, proHowToJoinSentence } from "@/lib/pro-membe
 
 /** 24 December 2026, 00:00 PST. */
 export const CHRISTMAS_STARTS_AT = Date.parse("2026-12-24T08:00:00Z");
-/** 2 January 2027, 00:00 PST: the first instant after the gift (claims and use). */
-export const CHRISTMAS_ENDS_AT = Date.parse("2027-01-02T08:00:00Z");
-export const CHRISTMAS_ENDS_LABEL = "Jan 1, 11:59 pm PT";
+/** 31 December 2026, 10:45 pm PST: the first instant after the gift (claims and use). Ended early at the owner's word
+ *  (was 2 January 00:00 PST) so the New Year pack starts at once. */
+export const CHRISTMAS_ENDS_AT = Date.parse("2027-01-01T06:45:00Z");
+export const CHRISTMAS_ENDS_LABEL = "Dec 31, 10:45 pm PT";
 export const CHRISTMAS_STARTS_LABEL = "Dec 24";
 export const CHRISTMAS_CREDITS = 200;
 /** Accounts that can get the gift in all. */

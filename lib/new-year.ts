@@ -9,11 +9,11 @@
  * instant the window ends and every page drops the offer the next time it renders. Billing wording stays English.
  */
 
-/** 2 January 2027, 00:00 PST: the first instant after the Christmas gift (lib/christmas.ts CHRISTMAS_ENDS_AT). */
-export const NEW_YEAR_STARTS_AT = Date.parse("2027-01-02T08:00:00Z");
+/** 31 December 2026, 10:45 pm PST: the first instant after the Christmas gift (lib/christmas.ts CHRISTMAS_ENDS_AT). */
+export const NEW_YEAR_STARTS_AT = Date.parse("2027-01-01T06:45:00Z");
 /** 16 January 2027, 00:00 PST: the first instant at the regular price again. */
 export const NEW_YEAR_ENDS_AT = Date.parse("2027-01-16T08:00:00Z");
-export const NEW_YEAR_STARTS_LABEL = "Jan 2";
+export const NEW_YEAR_STARTS_LABEL = "Dec 31";
 export const NEW_YEAR_ENDS_LABEL = "Jan 15, 11:59 pm PT";
 /** Stamped on checkout metadata so these purchases can be counted later. */
 export const NEW_YEAR_CAMPAIGN = "new-year-2027";
