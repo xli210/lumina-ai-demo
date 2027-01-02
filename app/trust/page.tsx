@@ -496,7 +496,7 @@ const VERIFICATION_TRACKS: VerificationGap[] = [
     label: "Independent press coverage",
     status: "Honest gap",
     detail:
-      "No major outlet has reviewed NanoPocket as of 2026-05-29. We provide a reviewer track with free keys and raw assets at /community.",
+      "No major outlet has published a review yet. Several independent media reviewers are testing NanoPocket in depth; their results are not published yet. NanoPocket appears in third-party directory listings (dated list on /about), which are listings, not reviews.",
     href: "/community#coverage",
   },
   {

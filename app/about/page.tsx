@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThirdPartyListings } from "@/app/components/third-party-listings";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -291,6 +292,9 @@ export default function AboutPage() {
             {" · "}
             <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">pricing</Link>
           </p>
+          <div className="mt-8">
+            <ThirdPartyListings />
+          </div>
         </div>
       </section>
 

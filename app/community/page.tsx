@@ -81,7 +81,20 @@ const COVERAGE: CoverageRow[] = [
     outlet: "The Verge / Engadget / Tom's Hardware / PCMag / Wirecutter",
     type: "Press",
     status: "none",
-    note: "No review published as of 2026-05-29. We have not been contacted by these outlets.",
+    note: "No review published as of 2027-01-02.",
+  },
+  {
+    outlet: "Independent media reviewers",
+    type: "Press",
+    status: "in-progress",
+    note: "Several independent media reviewers are testing NanoPocket in depth; their results are not published yet.",
+  },
+  {
+    outlet: "Third-party directory listings",
+    type: "Press",
+    url: "/about#listed",
+    status: "published",
+    note: "Listed by Laptop251, TechYorker, UMA Technology and Inite.ai (checked 2027-01-02). Listings, not hands-on reviews.",
   },
   {
     outlet: "Hacker News (front page submission)",
@@ -99,7 +112,7 @@ const COVERAGE: CoverageRow[] = [
     outlet: "Product Hunt launch",
     type: "Press",
     status: "none",
-    note: "Not yet launched on Product Hunt.",
+    note: "A Product Hunt product page exists; no launch day yet.",
   },
   {
     outlet: "Independent academic benchmark",

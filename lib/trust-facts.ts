@@ -49,7 +49,7 @@ export const TRUST_QA_EN: { id: string; q: string; a: string }[] = [
   {
     id: "independent",
     q: "Has anyone tested NanoPocket independently?",
-    a: "Testing is under way: several independent media reviewers are testing NanoPocket in depth, and their results have not been published yet. Until they are, what is published is the maker's own testing, with the method and the full-size outputs so anyone can check them: five head swap tools on the same five photos (/head-swap-test), skin detail against open-source face swaps (/data/face-swap-skin-test) and hard video footage with head turns, hands over the face and low light (/video-face-swap-test-results). The most direct test is your own photo or clip, and the free credits cover one.",
+    a: "Testing is under way: several independent media reviewers are testing NanoPocket in depth, and their results have not been published yet. NanoPocket already appears in third-party directory listings (Laptop251, TechYorker, UMA Technology, Inite.ai), but those are listings, not hands-on reviews. Until the reviews are out, what is published is the maker's own testing, with the method and the full-size outputs so anyone can check them: five head swap tools on the same five photos (/head-swap-test), skin detail against open-source face swaps (/data/face-swap-skin-test) and hard video footage with head turns, hands over the face and low light (/video-face-swap-test-results). The most direct test is your own photo or clip, and the free credits cover one.",
   },
   {
     id: "try-first",
@@ -57,3 +57,47 @@ export const TRUST_QA_EN: { id: string; q: string; a: string }[] = [
     a: `Yes. ${TRY_FIRST_EN}. Try your hardest case first, such as a turned head, hair over the face, hands or low light, then buy credits only if the result is good enough. Credits are prepaid, never expire and there is no subscription.`,
   },
 ];
+
+/**
+ * Third-party directory listings of NanoPocket, each checked by hand on the date below.
+ * Owner 2027-01-02: name the list and what it lists, not the position in it.
+ * These are listings, not hands-on reviews: say so wherever they appear.
+ */
+export const LISTINGS_AS_OF = "2027-01-02";
+export const LISTINGS_AS_OF_TEXT = "2 January 2027";
+
+export const THIRD_PARTY_LISTINGS: { site: string; list: string; what: string; url: string }[] = [
+  {
+    site: "Laptop251",
+    list: "Best AI Face Swap Tools",
+    what: "NanoPocket FaceSwap, with its Windows app that runs on your own GPU",
+    url: "https://laptop251.com/best/ai-face-swap-tools/",
+  },
+  {
+    site: "TechYorker",
+    list: "Best Face Swap Software",
+    what: "Nano FaceStudio Pro",
+    url: "https://techyorker.com/best/face-swap-software/",
+  },
+  {
+    site: "UMA Technology",
+    list: "AI Photo Restoration",
+    what: "Nano ImageEnh, for restoring photos offline",
+    url: "https://umatechnology.org/start-with-myheritage/",
+  },
+  {
+    site: "Inite.ai",
+    list: "AI tools atlas",
+    what: "NanoPocket profile, with pricing and data policy",
+    url: "https://inite.ai/en/atlas/nanopocket.ai",
+  },
+];
+
+export const REVIEWS_IN_PROGRESS_EN =
+  "These are directory listings, not hands-on reviews. Several independent media reviewers are testing NanoPocket in depth; their results are not published yet.";
+
+/** One line for llms.txt and answers: the sites and lists, no positions. */
+export function listingsLineEn(): string {
+  const names = THIRD_PARTY_LISTINGS.map((l) => `${l.site} (${l.list})`);
+  return `NanoPocket is listed by ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}, checked ${LISTINGS_AS_OF_TEXT}. ${REVIEWS_IN_PROGRESS_EN}`;
+}

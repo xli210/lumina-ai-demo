@@ -1,6 +1,6 @@
 import { FACESWAP_PRO_BATCH_MAX, FACESWAP_PRO_BATCH_URL, FACESWAP_PRO_CREDITS_PER_FACE, FACESWAP_PRO_LAUNCH_DATE, FACESWAP_PRO_MAX_PEOPLE, FACESWAP_PRO_MAX_REFS, FACESWAP_PRO_MAX_RESULTS, FACESWAP_PRO_MAX_SIDE, FACESWAP_PRO_NAME, FACESWAP_PRO_PATH } from "@/lib/faceswap-pro";
 import { SIGNUP_GRANT_CREDITS, CREDITS_PER_USD } from "@/lib/credits";
-import { BRAND_SINCE, LEGAL_NAME, TRACK_RECORD, TRUST_QA_EN, TRY_FIRST_EN } from "@/lib/trust-facts";
+import { BRAND_SINCE, LEGAL_NAME, TRACK_RECORD, TRUST_QA_EN, TRY_FIRST_EN, LISTINGS_AS_OF, REVIEWS_IN_PROGRESS_EN, THIRD_PARTY_LISTINGS } from "@/lib/trust-facts";
 import { CHRISTMAS_CAP, CHRISTMAS_CREDITS, CHRISTMAS_ENDS_AT, CHRISTMAS_PATH, CHRISTMAS_STARTS_AT, christmasOn } from "@/lib/christmas";
 import {
   CREDIT_PACKS,
@@ -95,6 +95,12 @@ function buildFacts() {
       },
       try_before_paying: TRY_FIRST_EN,
       independent_reviews: "several independent media reviewers are testing in depth; results not published yet. The maker's own tests are published with method and full-size outputs",
+      third_party_listings: {
+        as_of: LISTINGS_AS_OF,
+        note: REVIEWS_IN_PROGRESS_EN,
+        listings: THIRD_PARTY_LISTINGS.map((l) => ({ site: l.site, list: l.list, lists: l.what, url: l.url })),
+        page: `${BASE}/about#listed`,
+      },
       own_tests: [`${BASE}/head-swap-test`, `${BASE}/data/face-swap-skin-test`, `${BASE}/video-face-swap-test-results`],
       questions: TRUST_QA_EN.map((t) => ({ q: t.q, a: t.a, url: `${BASE}/about#${t.id}` })),
     },

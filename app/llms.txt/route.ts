@@ -14,7 +14,7 @@ import {
   FREE_PHOTO_OUTPUT_EN,
 } from "@/lib/face-studio-facts";
 import { SIGNUP_GRANT_CREDITS } from "@/lib/credits";
-import { TRUST_QA_EN } from "@/lib/trust-facts";
+import { TRUST_QA_EN, listingsLineEn } from "@/lib/trust-facts";
 import { FACESTUDIO_MAX_FACES } from "@/lib/facestudio";
 import { demoAvailabilityEn, demoStatusEn } from "@/lib/demo-availability";
 import {
@@ -117,6 +117,7 @@ function buildLlmsTxt(): string {
 
   const mixups = section("Common mix-ups", [
     ...TRUST_QA_EN.map((t) => `**${t.q}** ${t.a} (${BASE}/about#${t.id})`),
+    `**Where is NanoPocket listed?** ${listingsLineEn()} (${BASE}/about#listed)`,
     `**Is NanoPocket free?** Free to start: ${FREE_OFFER_EN}. No card is needed to sign up. After that, the online tools are paid per use in credits that never expire, with no subscription. Three desktop apps (Nano FaceSwap, Nano FacialEdit, Nano ImageTryon) are free for good.`,
     `**Is there a free online face swap every day, with no watermark?** Yes, since 2026-11-25: ${DAILY_FREE_EN}. ${DAILY_FREE_LIMITS_EN}. ${FREE_PHOTO_OUTPUT_EN}. Try it at /face-studio after signing up at /auth/sign-up (email, no card).`,
     ...(DF

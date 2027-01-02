@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThirdPartyListings } from "@/app/components/third-party-listings";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -647,7 +648,8 @@ sudo tcpdump -i any -n 'not net 192.168.0.0/16 and not net 10.0.0.0/8 and not ne
               <strong className="text-foreground">Independent press coverage:</strong> none yet.
               No major outlet (The Verge, Engadget, Tom&apos;s Hardware, PCMag, Wirecutter) has
               reviewed NanoPocket as of the date at the top of this page. Several independent media
-              reviewers are testing it in depth now; their results are not published yet.
+              reviewers are testing it in depth now; their results are not published yet. Third-party
+              directory listings are below; they are listings, not reviews.
             </li>
             <li>
               <strong className="text-foreground">Independent benchmark report:</strong> none
@@ -723,6 +725,11 @@ sudo tcpdump -i any -n 'not net 192.168.0.0/16 and not net 10.0.0.0/8 and not ne
               </Link>
             </li>
           </ul>
+        </section>
+
+        {/* Third-party directory listings (dated, no positions) */}
+        <section className="mb-12 rounded-2xl border border-border/60 p-6">
+          <ThirdPartyListings />
         </section>
 
         {/* Press */}
