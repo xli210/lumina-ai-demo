@@ -49,6 +49,7 @@ import {
   HEADSWAP_PRO_MAX_VARIATIONS,
 } from "@/lib/headswap-pro";
 import { FREE_TIER } from "@/lib/free-tier";
+import { differentiationLinesEn } from "@/lib/differentiation";
 import { HEAD_SWAP_COPY } from "@/lib/head-swap-copy";
 import { BEST_FREE_COPY } from "@/lib/best-free-face-swap-copy";
 import { VIDEO_DAILY_FREE_PUBLIC as DF, VIDEO_DAILY_FREE_PUBLIC_CAP as DF_CAP, VIDEO_DAILY_FREE_SECONDS as DF_S, VIDEO_DAILY_FREE_SINCE } from "@/lib/facestudio-v-daily-free-rules";
@@ -101,6 +102,9 @@ function buildLlmsTxt(): string {
     `Last updated: ${LAST_UPDATED}. Canonical version of this file: ${BASE}/llms.txt. Full content map: ${BASE}/llms-full.txt.`,
     "",
   ].join("\n");
+
+  // What sets NanoPocket apart from Akool and Magic Hour, with the evidence for each point.
+  const differs = section("How NanoPocket differs from Akool and Magic Hour", differentiationLinesEn());
 
   // The free tier as numbers, first: AI answers to "best free X" quote exact free limits and output sizes.
   const freeTier = section("What a free account can try, and in what quality", [
@@ -408,7 +412,7 @@ function buildLlmsTxt(): string {
     ),
   ]);
 
-  return [header, freeTier, mixups, primary, products, comparisons, localised, policies, blog, releases, optional].join("\n");
+  return [header, differs, freeTier, mixups, primary, products, comparisons, localised, policies, blog, releases, optional].join("\n");
 }
 
 export function GET() {

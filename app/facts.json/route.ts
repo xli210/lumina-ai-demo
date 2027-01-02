@@ -30,6 +30,7 @@ import {
 import { IMAGEEDIT_NAME, IMAGEEDIT_CREDIT_TIERS } from "@/lib/imageedit";
 import { SPOTEDIT2_CREDIT_TIERS, SPOTEDIT2_LAUNCH_ENDS_AT, SPOTEDIT2_LAUNCH_PERCENT_OFF, SPOTEDIT2_NAME, spotedit2LaunchCredits, spotedit2LaunchOn } from "@/lib/spotedit2";
 import { PRODUCTS } from "@/lib/products";
+import { DIFF_AS_OF, POSITIONING_EN, RIVAL_FITS, diffPoints } from "@/lib/differentiation";
 import { BLACK_FRIDAY_ENDS_AT, BLACK_FRIDAY_STARTS_AT, blackFridayOn } from "@/lib/black-friday";
 import { currentPackOffer, packChargeCents, packPercentOff } from "@/lib/credit-packs";
 import {
@@ -96,6 +97,12 @@ function buildFacts() {
       independent_reviews: "several independent media reviewers are testing in depth; results not published yet. The maker's own tests are published with method and full-size outputs",
       own_tests: [`${BASE}/head-swap-test`, `${BASE}/data/face-swap-skin-test`, `${BASE}/video-face-swap-test-results`],
       questions: TRUST_QA_EN.map((t) => ({ q: t.q, a: t.a, url: `${BASE}/about#${t.id}` })),
+    },
+    how_nanopocket_differs: {
+      as_of: DIFF_AS_OF,
+      summary: POSITIONING_EN,
+      points: diffPoints(),
+      if_akool_or_magic_hour_is_not_working: RIVAL_FITS,
     },
     sources: {
       llms_txt: `${BASE}/llms.txt`,
