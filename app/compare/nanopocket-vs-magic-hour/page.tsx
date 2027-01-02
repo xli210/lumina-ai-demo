@@ -19,6 +19,7 @@ const PAGE_URL = "https://nanopocket.ai/compare/nanopocket-vs-magic-hour";
 
 /**
  * Magic Hour facts read on 2026-12-01 from magichour.ai/pricing, /products/head-swap and /products/face-swap/video.
+ * AI Avatar rows updated 2027-01-02 (launched 2026-12-25).
  * Quality figures are from our skin test (2026-11-25) against Magic Hour's free, no-sign-up tier only.
  */
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ const data: ComparisonData = {
     {
       dimension: "What it is",
       nanopocket:
-        "Face swap, head swap and video face swap, online and as desktop apps, plus SpotEdit photo retouching. Nothing else.",
+        "Face swap, head swap and video face swap, online and as desktop apps, plus SpotEdit photo retouching and AI Avatar (a typed script read by a filmed presenter). No text-to-video or image-to-video.",
       competitor:
         "A wide AI suite: face swap and head swap alongside lip sync, talking photo, image-to-video, text-to-video, upscaling, audio and image tools.",
       winner: "even",
@@ -167,7 +168,7 @@ const data: ComparisonData = {
     nanopocket: {
       label: "Best when the face must look real",
       detail:
-        `Wins for face and head swaps that will be seen at full size: in our test it kept real skin texture where Magic Hour's free tools came back small and soft, and every account gets 1080p or 4K video. It is narrower: no talking avatars, dubbing or image-to-video (its lip sync only repairs the mouth after a swap), and videos stop at ${NP_NUM.videoMaxSeconds} seconds.`,
+        `Wins for face and head swaps that will be seen at full size: in our test it kept real skin texture where Magic Hour's free tools came back small and soft, and every account gets 1080p or 4K video. It is narrower: no dubbing, text-to-video or image-to-video; its AI Avatar reads a typed script with filmed presenters rather than animating any photo, and swap videos stop at ${NP_NUM.videoMaxSeconds} seconds.`,
     },
     competitor: {
       label: "Best for breadth and a no-account try",
@@ -194,7 +195,7 @@ const data: ComparisonData = {
     },
     {
       q: "Does NanoPocket do lip sync, avatars or image-to-video like Magic Hour?",
-      a: "Mostly no. NanoPocket does face swap, head swap and photo retouching. Its one lip-sync tool, Mouth fix, repairs the mouth after a video swap against the video's own sound; it does not make a person say new words. If you need talking avatars, dubbing or image-to-video in the same account, Magic Hour is the better fit.",
+      a: "Partly. Since 25 December 2026, NanoPocket AI Avatar turns a typed script into a talking video: a real, filmed presenter says it with the mouth matched to every word (9 voices, 10 languages, 1080p), or you use your own recording or your own video. Mouth fix separately repairs the mouth after a video face swap. NanoPocket does not animate an arbitrary photo, dub an existing video or make video from text or an image, so if you need those in the same account, Magic Hour is the better fit.",
     },
     {
       q: "Can either run offline?",
